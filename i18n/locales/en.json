@@ -480,5 +480,302 @@
       "cgv": "Terms and conditions of sale",
       "privacy": "Privacy policy"
     }
+  },
+  "community": {
+    "seo": {
+      "title": "Create France community: Discord, votes and events",
+      "description": "Join the community of the French Minecraft Create server: a helpful Discord, announced events, server votes, live player count and screenshots."
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "self": "Community"
+    },
+    "hero": {
+      "eyebrow": "Community · Minecraft Create server",
+      "title": "The Create France community",
+      "lead": "Discord, votes, events and screenshots: everything that keeps Create France alive is right here. Come and build with us.",
+      "discord": "Join the Discord",
+      "vote": "Vote for the server"
+    },
+    "stats": {
+      "eyebrow": "Live",
+      "title": "The server in numbers",
+      "lead": "These numbers update by themselves while you read this page.",
+      "players": "Players online",
+      "history": "See the history",
+      "historyAria": "See the history of players online over 24 h, 7 days and 1 month",
+      "votesTotal": "Total votes",
+      "votesMonth": "Votes this month",
+      "votesToday": "including {n} today",
+      "downloads": "Modpack downloads",
+      "downloadsLink": "See it on CurseForge"
+    },
+    "vote": {
+      "eyebrow": "Vote",
+      "title": "Vote for Create France",
+      "lead": "Every vote pushes the server up the rankings: that is often how new players find us. It takes a minute and it is free.",
+      "stepsTitle": "How to vote",
+      "steps": [
+        "Pick a ranking site from the list.",
+        "Enter your Minecraft username if the site asks for it, then confirm your vote.",
+        "Come back and vote again later: each site sets its own delay between two votes."
+      ],
+      "sitesTitle": "Where to vote",
+      "btn": "Vote",
+      "btnAria": "Vote for Create France on {site}",
+      "sites": {
+        "tms": "The modded Minecraft server ranking",
+        "sp": "French Minecraft server ranking",
+        "ts": "French Minecraft server ranking"
+      },
+      "counterNote": "The vote counter adds up serveur-prive.net, top-serveurs.net and liste-serveurs-minecraft.org."
+    },
+    "discord": {
+      "eyebrow": "Discord",
+      "title": "Discord, the heart of the community",
+      "lead": "This is where players help each other with Create and where the team announces what is new on the server.",
+      "items": [
+        "Help with the Create mod and the modpack",
+        "Server and update announcements",
+        "Your questions about ranks and the shop"
+      ],
+      "cta": "Join the Discord"
+    },
+    "events": {
+      "title": "Events",
+      "text": "Server events are announced on Discord. Join it and turn on notifications for the announcements so you never miss one.",
+      "patron": "Patron players get early access to them.",
+      "cta": "See the announcements on Discord"
+    },
+    "goal": {
+      "eyebrow": "Monthly goal",
+      "title": "Keeping the server online, together",
+      "lead": "The server costs about €135 a month (hosting, backups, domain). It runs without ads, thanks to the players who support it.",
+      "cta": "Support the server"
+    },
+    "gallery": {
+      "eyebrow": "Screenshots",
+      "title": "The server in pictures",
+      "lead": "A few screenshots of the Create France modpack, taken from its CurseForge page.",
+      "all": "See the full gallery",
+      "dialog": "Full-screen gallery"
+    },
+    "join": {
+      "title": "Ready to join the game?",
+      "lead": "Playing is free. Install the launcher, or add the IP in Minecraft Java 1.21.1 with the modpack.",
+      "cta": "Play for free"
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal information",
+    "updated": "Last updated: {date}",
+    "date": "December 2, 2026",
+    "toc": "Contents",
+    "related": "See also",
+    "versionNote": "This English version is provided for convenience. In case of any difference, the French version prevails.",
+    "mentions": {
+      "seoTitle": "Legal notice · Create France",
+      "seoDescription": "Legal notice of create-france.com and the Create France Minecraft server: publisher, host, contact and intellectual property.",
+      "title": "Legal notice",
+      "lead": "Who publishes and hosts create-france.com, and who to contact with any question.",
+      "sections": [
+        {
+          "id": "editeur",
+          "title": "Publisher",
+          "html": "<p>The <strong>create-france.com</strong> website and the Create France Minecraft server (play.createfrance.fr) are published by:</p><ul><li><span class=\"legal-ph\">[NOM PRÉNOM]</span>, sole trader (entrepreneur individuel)</li><li>Address: <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN: <span class=\"legal-ph\">[SIREN]</span></li><li>Email: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>VAT not applicable, article 293 B of the French General Tax Code</li></ul>"
+        },
+        {
+          "id": "publication",
+          "title": "Publication director",
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, as publisher of the website.</p>"
+        },
+        {
+          "id": "hebergement",
+          "title": "Hosting",
+          "html": "<p>The website is hosted by: <span class=\"legal-ph\">[HÉBERGEUR ET ADRESSE]</span>. Phone: <span class=\"legal-ph\">[TÉLÉPHONE DE L'HÉBERGEUR]</span>.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "html": "<p>For any question about the website, the server or an order: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. You can also write to the team on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Create France Discord</a>.</p>"
+        },
+        {
+          "id": "propriete",
+          "title": "Intellectual property",
+          "html": "<p>The texts, wiki articles, visuals and logo of Create France are protected by copyright. Any reproduction or reuse without permission is forbidden, except for the exceptions allowed by law (for example a short quotation with its source).</p><p>Minecraft is a trademark of Mojang AB. The Create mod and the other mods of the modpack belong to their respective authors. The gallery screenshots come from the CurseForge page of the Create France modpack.</p>"
+        },
+        {
+          "id": "mojang",
+          "title": "Not affiliated with Mojang",
+          "html": "<p>Create France is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.</p>"
+        },
+        {
+          "id": "liens",
+          "title": "Links to other websites",
+          "html": "<p>The website links to third-party services (Discord, CurseForge, PayPal, server ranking sites). Create France is not responsible for their content or practices: their own terms apply.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Personal data",
+          "html": "<p>How your data is used is described in the <a href=\"/en/confidentialite\">privacy policy</a>. Purchases are governed by the <a href=\"/en/cgv\">terms of sale</a>.</p>"
+        }
+      ]
+    },
+    "cgv": {
+      "seoTitle": "Terms of sale · Create France",
+      "seoDescription": "Terms of sale of the Create France shop: monthly rank subscriptions you can cancel at any time, resource bomb packs, PayPal payment, withdrawal and mediation.",
+      "title": "Terms and conditions of sale",
+      "lead": "The rules that apply when you buy a rank or resource bombs in the Create France shop.",
+      "sections": [
+        {
+          "id": "objet",
+          "title": "Purpose and scope",
+          "html": "<p>These terms of sale apply to every purchase made in the <a href=\"/en/boutique\">shop</a> of create-france.com: monthly rank subscriptions (Mécène, Bienfaiteur, Patron) and resource bomb packs. They are agreed between the seller named below and anyone who places an order (the \"buyer\").</p><p>Placing an order means accepting the terms of sale in force on the day of the order.</p>"
+        },
+        {
+          "id": "vendeur",
+          "title": "Seller",
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, sole trader (entrepreneur individuel), <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, email: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. See also the <a href=\"/en/mentions-legales\">legal notice</a>.</p>"
+        },
+        {
+          "id": "produits",
+          "title": "Products",
+          "html": "<p>The products sold are <strong>digital content</strong> supplied without any physical medium, usable only on the Create France Minecraft server:</p><ul><li><strong>Ranks</strong> (monthly subscription): an in-game rank and the perks described on its card in the shop (cosmetics, comfort and monthly resource bombs). They never give anything to win against other players.</li><li><strong>Resource bombs</strong> (one-time purchase): a temporary 30-minute bonus (fishing, loot, XP or ores, chosen in game) that benefits every player on the server. There are three strengths: Small (+25 %), Medium (+75 %) and Big (+200 %).</li></ul><p>The main characteristics of each product are shown in the shop before ordering. The products have no monetary value, cannot be exchanged or resold, and are tied to the Minecraft account given when ordering.</p>"
+        },
+        {
+          "id": "prix",
+          "title": "Prices",
+          "html": "<p>Prices are shown in euros, all taxes included. <strong>VAT not applicable, article 293 B of the French General Tax Code.</strong></p><p>The applicable price is the one shown in the shop at the time of the order; a rank price is a monthly price. If the price of an ongoing subscription changes, the subscriber is told in advance and remains free to cancel before the new price applies.</p>"
+        },
+        {
+          "id": "commande",
+          "title": "Ordering",
+          "html": "<ol><li>The buyer picks a rank or a bomb pack in the shop.</li><li>They enter the Minecraft username of the account that will receive the product (their own, or the player they are giving it to). The account is checked.</li><li>For a rank, they confirm they are 18 or older, or have a parent's consent. For bombs, they tick the two boxes for immediate delivery and waiver of the right of withdrawal (see <a href=\"#retractation\">Right of withdrawal</a>).</li><li>They pay with PayPal. The order is final as soon as PayPal confirms the payment.</li></ol><p>A confirmation message with a reference is shown at the end of the payment, and PayPal sends a receipt to the PayPal account email. The buyer is responsible for the username they enter: in case of a mistake, they contact the seller (see <a href=\"#contact\">Customer service</a>) to fix the delivery.</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Minors",
+          "html": "<p>A PayPal account is for adults only. A minor can only order with the consent and under the responsibility of their legal guardian, who makes the payment.</p>"
+        },
+        {
+          "id": "paiement",
+          "title": "Payment",
+          "html": "<p>Payment is made only through PayPal, a secure payment provider (PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxembourg). The seller never has access to the buyer's bank details.</p><p>Ranks are paid with a <strong>PayPal subscription</strong> charged every month; bombs with a <strong>one-time payment</strong>, with no subscription.</p>"
+        },
+        {
+          "id": "abonnement",
+          "title": "Subscription term and cancellation",
+          "html": "<p>A rank is a monthly subscription with no minimum term, renewed automatically every month on the anniversary date of the subscription, until it is cancelled.</p><p>The subscriber can <strong>cancel at any time</strong>, at no cost and without giving a reason, from their PayPal account (<a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Automatic payments</a>, then \"Cancel\"), or by asking the seller. Cancelling stops the following payments; the rank stays active until the end of the month already paid, with no pro-rata refund for that month (subject to the <a href=\"#retractation\">right of withdrawal</a>).</p>"
+        },
+        {
+          "id": "livraison",
+          "title": "Delivery",
+          "html": "<p>The product is delivered in game automatically, usually within 2 minutes after the payment is confirmed. If the player is offline, they get it at their next login. The monthly bombs included in a rank are given every month while the subscription is active.</p><p>If nothing has arrived 48 hours after the payment, the buyer contacts the seller with the order reference (see <a href=\"#contact\">Customer service</a>).</p>"
+        },
+        {
+          "id": "retractation",
+          "title": "Right of withdrawal",
+          "html": "<h3>Bomb packs</h3><p>Bombs are digital content supplied immediately after payment. Under article L221-28, 13° of the French Consumer Code, <strong>the 14-day right of withdrawal cannot be exercised</strong>: before paying, the buyer gives their express consent to immediate delivery and expressly waives their right of withdrawal by ticking the two boxes provided for this (payment is impossible without them). A confirmation of this consent and waiver is sent to the buyer on a durable medium: <span class=\"legal-ph\">[MODE DE CONFIRMATION, par ex. e-mail]</span>.</p><h3>Ranks (subscriptions)</h3><p>The buyer of a rank has <strong>14 days</strong> from the subscription to withdraw, without giving any reason. They only need to send the seller a clear statement, for example by email to <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, using the model below or not. The seller then refunds the first payment through PayPal within 14 days of receiving the request, and removes the rank. The following monthly renewals do not open a new withdrawal period.</p><h3>Model withdrawal form</h3><p>(Fill in and return this form only if you wish to withdraw from the contract.)</p><blockquote><p>To <span class=\"legal-ph\">[NOM PRÉNOM]</span>, <span class=\"legal-ph\">[ADRESSE]</span>, <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>:</p><p>I hereby give notice that I withdraw from my contract for the digital content below:</p><ul><li>Rank and order reference:</li><li>Subscribed on:</li><li>Minecraft username:</li><li>Name of the buyer:</li><li>Address of the buyer:</li><li>Signature (only if this form is sent on paper):</li><li>Date:</li></ul></blockquote>"
+        },
+        {
+          "id": "garanties",
+          "title": "Legal guarantee of conformity",
+          "html": "<p>The buyer benefits from the legal guarantee of conformity for digital content and services (articles L224-25-1 and following of the French Consumer Code). If a product bought is not supplied or does not work as described, the seller brings it into conformity or, failing that, refunds it.</p>"
+        },
+        {
+          "id": "disponibilite",
+          "title": "Server availability and game rules",
+          "html": "<p>The server may be temporarily unavailable (maintenance, update, outage). The seller does their best to keep it online but cannot guarantee uninterrupted access.</p><p>The server rules apply to every player, with or without a rank: a rank does not protect against a sanction if those rules are broken. If the server closes for good, ongoing subscriptions are stopped and no further payment is taken.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Customer service and complaints",
+          "html": "<p>For any question or complaint: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, or on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Create France Discord</a>. Give the order reference and the Minecraft username concerned.</p>"
+        },
+        {
+          "id": "mediation",
+          "title": "Consumer mediation",
+          "html": "<p>If a dispute is not settled after a written complaint to the seller, the consumer buyer can use the following consumer mediator free of charge (articles L611-1 and following of the French Consumer Code): <span class=\"legal-ph\">[MÉDIATEUR DE LA CONSOMMATION]</span>.</p>"
+        },
+        {
+          "id": "droit",
+          "title": "Applicable law and disputes",
+          "html": "<p>These terms of sale are governed by French law. Failing an amicable solution, the dispute is brought before the competent French courts; the consumer may choose the court of the place where they lived when the contract was made or when the harmful event occurred.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Personal data",
+          "html": "<p>The data needed for the order is processed as described in the <a href=\"/en/confidentialite\">privacy policy</a>.</p>"
+        }
+      ]
+    },
+    "privacy": {
+      "seoTitle": "Privacy policy · Create France",
+      "seoDescription": "Data used by Create France: no ads or tracking, your Minecraft username and PayPal details to deliver your purchases, retention periods and your GDPR rights.",
+      "title": "Privacy policy",
+      "lead": "What data Create France uses, why, for how long, and how to exercise your rights. In short: no ads, no tracking, only what is needed to deliver your purchases.",
+      "sections": [
+        {
+          "id": "responsable",
+          "title": "Data controller",
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, sole trader (entrepreneur individuel), <span class=\"legal-ph\">[ADRESSE]</span>. Contact for any question about your data: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>.</p>"
+        },
+        {
+          "id": "visite",
+          "title": "When you visit the website",
+          "html": "<p>The website uses <strong>no audience measurement tool, no advertising and no tracking cookie</strong>. The fonts are hosted on the website itself.</p><p>Like any web server, the hosting keeps technical logs (IP address, date, page requested) for security and for the website to work properly. Legal basis: legitimate interest (website security). Retention: <span class=\"legal-ph\">[DURÉE DE CONSERVATION DES JOURNAUX]</span>. To limit abuse, the IP address is also used to slow down repeated requests to the shop; it then stays in memory and is not recorded.</p>"
+        },
+        {
+          "id": "achats",
+          "title": "When you buy in the shop",
+          "html": "<p>The following data is processed:</p><ul><li>the Minecraft username that receives the product;</li><li>the information sent by PayPal: payer name and email address, subscription or order ID, amount, date and status of the payments;</li><li>the product bought (rank or bomb pack).</li></ul><p><strong>Purposes:</strong> delivering the product in game, managing the subscription, answering customer service requests, bookkeeping. <strong>Legal bases:</strong> performance of the contract (article 6.1.b GDPR) and legal accounting obligations (article 6.1.c).</p><p><strong>Retention:</strong> for the whole subscription or until the bombs are delivered, then 5 years as evidence; accounting records are kept 10 years (article L123-22 of the French Commercial Code).</p>"
+        },
+        {
+          "id": "pseudo",
+          "title": "Username check",
+          "html": "<p>The username entered in the shop is sent to the public services of Mojang (Microsoft) and, as a fallback, to playerdb.co, to check that the Minecraft account exists. The character head is then shown from the mc-heads.net service. Only the username (or the account's public ID) is sent.</p>"
+        },
+        {
+          "id": "equipe",
+          "title": "Messages to the team",
+          "html": "<p>For each purchase, a message (username, product, reference) may be sent to the team in a private channel of the server Discord, to follow deliveries.</p>"
+        },
+        {
+          "id": "destinataires",
+          "title": "Who receives this data",
+          "html": "<ul><li>PayPal, for the payment;</li><li>the website host: <span class=\"legal-ph\">[HÉBERGEUR ET ADRESSE]</span>;</li><li>Mojang (Microsoft), playerdb.co and mc-heads.net, to check and display the username;</li><li>Discord, for the internal team messages;</li><li>the Create France Minecraft server, which receives the username and the product for in-game delivery.</li></ul><p>The data is never sold or used for advertising.</p>"
+        },
+        {
+          "id": "transferts",
+          "title": "Transfers outside the European Union",
+          "html": "<p>Some of these services (Microsoft, Discord, PayPal for part of its processing) may process data outside the European Union, in particular in the United States. These transfers are covered by the safeguards of the GDPR: adequacy decision (EU-US Data Privacy Framework) or standard contractual clauses of the European Commission.</p>"
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies and third-party content",
+          "html": "<p>The website sets no audience measurement or advertising cookie: that is why there is no cookie banner. A strictly necessary session cookie is used only for the administration area reserved to the team.</p><p>On the <a href=\"/en/boutique\">Shop</a> page, the payment buttons are provided by PayPal, which may set its own cookies needed for payment and fraud prevention. Some images come from third-party services (CurseForge gallery, TopModdedServers badge, mc-heads.net heads): displaying them sends your IP address to those services.</p>"
+        },
+        {
+          "id": "droits",
+          "title": "Your rights",
+          "html": "<p>Under the GDPR and the French Data Protection Act, you have the right to access, rectify, erase, restrict, object to and port your data, and to set instructions about what happens to it after your death. Some data must however be kept as long as a legal obligation requires it (bookkeeping).</p><p>To exercise these rights, write to <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> with your Minecraft username: you will get an answer within one month. If you think your rights are not respected, you can file a complaint with the CNIL, the French data protection authority (<a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">cnil.fr</a>).</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Minors",
+          "html": "<p>Purchases require a PayPal account, which is for adults only: a minor can only buy with the consent of their legal guardian. The website collects no data about players apart from purchases.</p>"
+        },
+        {
+          "id": "securite",
+          "title": "Security",
+          "html": "<p>Order data is stored on the host's server, outside the website code, and the administration area is reserved to the team and protected by a password.</p>"
+        },
+        {
+          "id": "modifications",
+          "title": "Changes",
+          "html": "<p>This policy may change: the date of the last update is shown at the top of the page.</p>"
+        }
+      ]
+    }
   }
 }

@@ -1,25 +1,14 @@
-<!--
-  PLACEHOLDER (refonte-v2 foundation): keeps /mentions-legales and /en/mentions-legales from returning 404 while the area agent writes the page.
-  Replace the whole file. When the real page lands: remove the noindex, call useI18nSeo({ paths: { fr: '/mentions-legales',
-  en: '/en/mentions-legales' }, ... }) and add the route to server/routes/sitemap.xml.ts.
--->
+<!-- Mentions légales (FR /mentions-legales, EN /en/mentions-legales): layout in components/LegalDocument.vue, texts in i18n legal.mentions.* -->
 <template>
-  <main>
-    <UiSection :title="t('layout.pages.legal')" title-tag="h1" :eyebrow="t('layout.placeholder.wip')" width="narrow">
-      <p class="wip">{{ t('layout.placeholder.text') }}</p>
-    </UiSection>
-  </main>
+  <LegalDocument doc="mentions" />
 </template>
 
 <script setup lang="ts">
 const { t } = useI18n()
 
-useHead({
-  title: () => `${t('layout.pages.legal')} · Create France`,
-  meta: [{ name: 'robots', content: 'noindex, follow' }],
+useI18nSeo({
+  paths: { fr: '/mentions-legales', en: '/en/mentions-legales' },
+  title: t('legal.mentions.seoTitle'),
+  description: t('legal.mentions.seoDescription'),
 })
 </script>
-
-<style scoped>
-.wip { color: var(--color-text-muted); font-size: var(--fs-md); min-height: 30vh; }
-</style>

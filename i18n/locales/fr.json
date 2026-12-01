@@ -480,5 +480,302 @@
       "cgv": "Conditions générales de vente",
       "privacy": "Politique de confidentialité"
     }
+  },
+  "community": {
+    "seo": {
+      "title": "Communauté Create France : Discord, votes et events",
+      "description": "Rejoins la communauté du serveur Minecraft Create français : Discord d'entraide, events annoncés, votes, joueurs en ligne en direct et captures du serveur."
+    },
+    "breadcrumb": {
+      "home": "Accueil",
+      "self": "Communauté"
+    },
+    "hero": {
+      "eyebrow": "Communauté · Serveur Minecraft Create",
+      "title": "La communauté Create France",
+      "lead": "Discord, votes, events et captures du serveur : tout ce qui fait vivre Create France est ici. Viens construire avec nous.",
+      "discord": "Rejoindre le Discord",
+      "vote": "Voter pour le serveur"
+    },
+    "stats": {
+      "eyebrow": "En direct",
+      "title": "Le serveur en chiffres",
+      "lead": "Ces chiffres se mettent à jour tout seuls pendant que tu lis cette page.",
+      "players": "Joueurs en ligne",
+      "history": "Voir l'historique",
+      "historyAria": "Voir l'historique des joueurs en ligne sur 24 h, 7 jours et 1 mois",
+      "votesTotal": "Votes au total",
+      "votesMonth": "Votes ce mois-ci",
+      "votesToday": "dont {n} aujourd'hui",
+      "downloads": "Téléchargements du modpack",
+      "downloadsLink": "Voir sur CurseForge"
+    },
+    "vote": {
+      "eyebrow": "Voter",
+      "title": "Vote pour Create France",
+      "lead": "Chaque vote fait monter le serveur dans les classements : c'est souvent comme ça que de nouveaux joueurs nous découvrent. Ça prend une minute et c'est gratuit.",
+      "stepsTitle": "Comment voter",
+      "steps": [
+        "Choisis un site de classement dans la liste.",
+        "Entre ton pseudo Minecraft si le site le demande, puis valide ton vote.",
+        "Reviens voter plus tard : chaque site fixe son propre délai entre deux votes."
+      ],
+      "sitesTitle": "Où voter",
+      "btn": "Voter",
+      "btnAria": "Voter pour Create France sur {site}",
+      "sites": {
+        "tms": "Le classement des serveurs Minecraft moddés",
+        "sp": "Classement des serveurs Minecraft français",
+        "ts": "Classement des serveurs Minecraft français"
+      },
+      "counterNote": "Le compteur de votes additionne serveur-prive.net, top-serveurs.net et liste-serveurs-minecraft.org."
+    },
+    "discord": {
+      "eyebrow": "Discord",
+      "title": "Le Discord, cœur de la communauté",
+      "lead": "C'est là que les joueurs s'entraident sur Create et que l'équipe annonce les nouveautés du serveur.",
+      "items": [
+        "De l'aide sur le mod Create et sur le modpack",
+        "Les annonces du serveur et des mises à jour",
+        "Tes questions sur les grades et la boutique"
+      ],
+      "cta": "Rejoindre le Discord"
+    },
+    "events": {
+      "title": "Événements",
+      "text": "Les events du serveur sont annoncés sur le Discord. Rejoins-le et active les notifications des annonces pour ne rien rater.",
+      "patron": "Les joueurs Patron y ont un accès anticipé.",
+      "cta": "Voir les annonces sur Discord"
+    },
+    "goal": {
+      "eyebrow": "Objectif du mois",
+      "title": "Garder le serveur en ligne, ensemble",
+      "lead": "Le serveur coûte environ 135 € par mois (hébergement, sauvegardes, domaine). Il vit sans pub, grâce aux joueurs qui le soutiennent.",
+      "cta": "Soutenir le serveur"
+    },
+    "gallery": {
+      "eyebrow": "Captures",
+      "title": "Le serveur en images",
+      "lead": "Quelques captures du modpack Create France, tirées de sa page CurseForge.",
+      "all": "Voir toute la galerie",
+      "dialog": "Galerie en plein écran"
+    },
+    "join": {
+      "title": "Prêt à rejoindre la partie ?",
+      "lead": "Jouer est gratuit. Installe le launcher, ou ajoute l'IP dans Minecraft Java 1.21.1 avec le modpack.",
+      "cta": "Jouer gratuitement"
+    }
+  },
+  "legal": {
+    "eyebrow": "Informations légales",
+    "updated": "Dernière mise à jour : {date}",
+    "date": "2 décembre 2026",
+    "toc": "Sommaire",
+    "related": "Voir aussi",
+    "versionNote": "En cas de différence entre les versions française et anglaise, la version française fait foi.",
+    "mentions": {
+      "seoTitle": "Mentions légales · Create France",
+      "seoDescription": "Mentions légales du site create-france.com et du serveur Minecraft Create France : éditeur, hébergeur, contact et propriété intellectuelle.",
+      "title": "Mentions légales",
+      "lead": "Qui édite et héberge create-france.com, et à qui t'adresser pour toute question.",
+      "sections": [
+        {
+          "id": "editeur",
+          "title": "Éditeur du site",
+          "html": "<p>Le site <strong>create-france.com</strong> et le serveur Minecraft Create France (play.createfrance.fr) sont édités par :</p><ul><li><span class=\"legal-ph\">[NOM PRÉNOM]</span>, entrepreneur individuel</li><li>Adresse : <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN : <span class=\"legal-ph\">[SIREN]</span></li><li>E-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>TVA non applicable, article 293 B du Code général des impôts</li></ul>"
+        },
+        {
+          "id": "publication",
+          "title": "Directeur de la publication",
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, en qualité d'éditeur du site.</p>"
+        },
+        {
+          "id": "hebergement",
+          "title": "Hébergement",
+          "html": "<p>Le site est hébergé par : <span class=\"legal-ph\">[HÉBERGEUR ET ADRESSE]</span>. Téléphone : <span class=\"legal-ph\">[TÉLÉPHONE DE L'HÉBERGEUR]</span>.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "html": "<p>Pour toute question sur le site, le serveur ou une commande : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. Tu peux aussi écrire à l'équipe sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord de Create France</a>.</p>"
+        },
+        {
+          "id": "propriete",
+          "title": "Propriété intellectuelle",
+          "html": "<p>Les textes, les articles du wiki, les visuels et le logo de Create France sont protégés par le droit d'auteur. Toute reproduction ou réutilisation sans autorisation est interdite, en dehors des exceptions prévues par la loi (par exemple une courte citation avec la source).</p><p>Minecraft est une marque de Mojang AB. Le mod Create et les autres mods du modpack appartiennent à leurs auteurs respectifs. Les captures de la galerie proviennent de la page CurseForge du modpack Create France.</p>"
+        },
+        {
+          "id": "mojang",
+          "title": "Non affilié à Mojang",
+          "html": "<p>Create France n'est pas un produit officiel Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à ces sociétés.</p>"
+        },
+        {
+          "id": "liens",
+          "title": "Liens vers d'autres sites",
+          "html": "<p>Le site renvoie vers des services tiers (Discord, CurseForge, PayPal, sites de classement de serveurs). Create France n'est pas responsable de leur contenu ni de leurs pratiques : leurs propres conditions s'appliquent.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Données personnelles",
+          "html": "<p>La façon dont tes données sont utilisées est décrite dans la <a href=\"/confidentialite\">politique de confidentialité</a>. Les achats sont régis par les <a href=\"/cgv\">conditions générales de vente</a>.</p>"
+        }
+      ]
+    },
+    "cgv": {
+      "seoTitle": "Conditions générales de vente · Create France",
+      "seoDescription": "CGV de la boutique Create France : grades en abonnement mensuel résiliable à tout moment, packs de bombes de ressources, paiement PayPal, rétractation et médiation.",
+      "title": "Conditions générales de vente",
+      "lead": "Les règles qui s'appliquent quand tu achètes un grade ou des bombes de ressources sur la boutique Create France.",
+      "sections": [
+        {
+          "id": "objet",
+          "title": "Objet et champ d'application",
+          "html": "<p>Les présentes conditions générales de vente (CGV) s'appliquent à tous les achats faits sur la <a href=\"/boutique\">boutique</a> du site create-france.com : abonnements mensuels aux grades (Mécène, Bienfaiteur, Patron) et packs de bombes de ressources. Elles sont conclues entre le vendeur désigné ci-dessous et toute personne qui passe commande (l'« acheteur »).</p><p>Passer une commande implique l'acceptation des CGV en vigueur au jour de la commande.</p>"
+        },
+        {
+          "id": "vendeur",
+          "title": "Vendeur",
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, e-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. Voir aussi les <a href=\"/mentions-legales\">mentions légales</a>.</p>"
+        },
+        {
+          "id": "produits",
+          "title": "Produits proposés",
+          "html": "<p>Les produits vendus sont des <strong>contenus numériques</strong> fournis sans support matériel et utilisables uniquement sur le serveur Minecraft Create France :</p><ul><li><strong>Grades</strong> (abonnement mensuel) : un grade en jeu et les avantages décrits sur sa carte dans la boutique (cosmétiques, confort et bombes de ressources mensuelles). Ils n'apportent jamais de quoi gagner contre les autres joueurs.</li><li><strong>Bombes de ressources</strong> (achat unique) : un bonus temporaire de 30 minutes (pêche, butin, XP ou minerais, au choix en jeu) qui profite à tous les joueurs du serveur. Trois puissances existent : Petite (+25 %), Moyenne (+75 %) et Grosse (+200 %).</li></ul><p>Les caractéristiques essentielles de chaque produit sont présentées sur la boutique avant la commande. Les produits n'ont aucune valeur monétaire, ne peuvent être ni échangés ni revendus, et sont liés au compte Minecraft indiqué lors de la commande.</p>"
+        },
+        {
+          "id": "prix",
+          "title": "Prix",
+          "html": "<p>Les prix sont indiqués en euros, toutes taxes comprises. <strong>TVA non applicable, article 293 B du Code général des impôts.</strong></p><p>Le prix applicable est celui affiché sur la boutique au moment de la commande ; le prix d'un grade est un prix mensuel. Si le prix d'un abonnement en cours change, l'abonné en est informé à l'avance et reste libre de résilier avant que le nouveau prix s'applique.</p>"
+        },
+        {
+          "id": "commande",
+          "title": "Commande",
+          "html": "<ol><li>L'acheteur choisit un grade ou un pack de bombes sur la boutique.</li><li>Il indique le pseudo Minecraft du compte qui recevra le produit (le sien, ou celui du joueur à qui il l'offre). L'existence du compte est vérifiée.</li><li>Pour un grade, il confirme avoir 18 ans ou plus, ou l'accord d'un parent. Pour des bombes, il coche les deux cases de livraison immédiate et de renonciation au droit de rétractation (voir <a href=\"#retractation\">Droit de rétractation</a>).</li><li>Il paie avec PayPal. La commande est ferme dès que PayPal confirme le paiement.</li></ol><p>Un message de confirmation avec une référence s'affiche à la fin du paiement, et PayPal envoie un reçu à l'adresse e-mail du compte PayPal. L'acheteur est responsable du pseudo indiqué : en cas d'erreur, il contacte le vendeur (voir <a href=\"#contact\">Service client</a>) pour corriger la livraison.</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Mineurs",
+          "html": "<p>Un compte PayPal est réservé aux personnes majeures. Un mineur ne peut commander qu'avec l'accord et sous la responsabilité de son représentant légal, qui effectue le paiement.</p>"
+        },
+        {
+          "id": "paiement",
+          "title": "Paiement",
+          "html": "<p>Le paiement se fait uniquement par PayPal, prestataire de paiement sécurisé (PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxembourg). Le vendeur n'a jamais accès aux coordonnées bancaires de l'acheteur.</p><p>Les grades sont payés par un <strong>abonnement PayPal</strong> prélevé chaque mois ; les bombes par un <strong>paiement unique</strong>, sans abonnement.</p>"
+        },
+        {
+          "id": "abonnement",
+          "title": "Durée de l'abonnement et résiliation",
+          "html": "<p>Un grade est un abonnement mensuel sans durée minimale, renouvelé automatiquement chaque mois à la date anniversaire de la souscription, jusqu'à sa résiliation.</p><p>L'abonné peut <strong>résilier à tout moment</strong>, sans frais ni justification, depuis son compte PayPal (<a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler »), ou en le demandant au vendeur. La résiliation arrête les prélèvements suivants ; le grade reste actif jusqu'à la fin du mois déjà payé, sans remboursement au prorata de ce mois (sous réserve du <a href=\"#retractation\">droit de rétractation</a>).</p>"
+        },
+        {
+          "id": "livraison",
+          "title": "Livraison",
+          "html": "<p>Le produit est livré automatiquement en jeu, en général dans les 2 minutes qui suivent la confirmation du paiement. Si le joueur n'est pas connecté, il le reçoit à sa prochaine connexion. Les bombes mensuelles comprises dans un grade sont données chaque mois tant que l'abonnement est actif.</p><p>Si rien n'est arrivé 48 heures après le paiement, l'acheteur contacte le vendeur avec la référence de sa commande (voir <a href=\"#contact\">Service client</a>).</p>"
+        },
+        {
+          "id": "retractation",
+          "title": "Droit de rétractation",
+          "html": "<h3>Packs de bombes</h3><p>Les bombes sont des contenus numériques fournis immédiatement après le paiement. Conformément à l'article L221-28, 13° du Code de la consommation, <strong>le droit de rétractation de 14 jours ne peut pas être exercé</strong> : avant de payer, l'acheteur donne son accord exprès à la livraison immédiate et renonce expressément à son droit de rétractation, en cochant les deux cases prévues à cet effet (le paiement est impossible sans elles). Une confirmation de cet accord et de cette renonciation est transmise à l'acheteur sur un support durable : <span class=\"legal-ph\">[MODE DE CONFIRMATION, par ex. e-mail]</span>.</p><h3>Grades (abonnements)</h3><p>L'acheteur d'un grade dispose d'un délai de <strong>14 jours</strong> à compter de la souscription pour se rétracter, sans avoir à se justifier. Il suffit d'adresser au vendeur une déclaration claire, par exemple par e-mail à <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, en utilisant ou non le modèle ci-dessous. Le vendeur rembourse alors le premier paiement, par PayPal, au plus tard 14 jours après avoir reçu la demande, et retire le grade. Les renouvellements mensuels suivants n'ouvrent pas de nouveau délai de rétractation.</p><h3>Modèle de formulaire de rétractation</h3><p>(À compléter et renvoyer uniquement si tu souhaites te rétracter du contrat.)</p><blockquote><p>À l'attention de <span class=\"legal-ph\">[NOM PRÉNOM]</span>, <span class=\"legal-ph\">[ADRESSE]</span>, <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> :</p><p>Je vous notifie par la présente ma rétractation du contrat portant sur le contenu numérique ci-dessous :</p><ul><li>Grade et référence de la commande :</li><li>Souscrit le :</li><li>Pseudo Minecraft :</li><li>Nom de l'acheteur :</li><li>Adresse de l'acheteur :</li><li>Signature (uniquement en cas d'envoi sur papier) :</li><li>Date :</li></ul></blockquote>"
+        },
+        {
+          "id": "garanties",
+          "title": "Garantie légale de conformité",
+          "html": "<p>L'acheteur bénéficie de la garantie légale de conformité des contenus et services numériques (articles L224-25-1 et suivants du Code de la consommation). Si un produit acheté n'est pas fourni ou ne fonctionne pas comme décrit, le vendeur le met en conformité ou, à défaut, le rembourse.</p>"
+        },
+        {
+          "id": "disponibilite",
+          "title": "Disponibilité du serveur et règles du jeu",
+          "html": "<p>Le serveur peut être momentanément indisponible (maintenance, mise à jour, panne). Le vendeur fait de son mieux pour le garder en ligne, sans pouvoir garantir un accès sans interruption.</p><p>Les règles du serveur s'appliquent à tous les joueurs, avec ou sans grade : un grade ne protège pas d'une sanction en cas de non-respect de ces règles. En cas de fermeture définitive du serveur, les abonnements en cours sont arrêtés et plus aucun prélèvement n'a lieu.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Service client et réclamations",
+          "html": "<p>Pour toute question ou réclamation : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, ou sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord de Create France</a>. Indique la référence de la commande et le pseudo Minecraft concerné.</p>"
+        },
+        {
+          "id": "mediation",
+          "title": "Médiation de la consommation",
+          "html": "<p>Si un litige n'est pas résolu après une réclamation écrite auprès du vendeur, l'acheteur consommateur peut recourir gratuitement au médiateur de la consommation suivant (articles L611-1 et suivants du Code de la consommation) : <span class=\"legal-ph\">[MÉDIATEUR DE LA CONSOMMATION]</span>.</p>"
+        },
+        {
+          "id": "droit",
+          "title": "Droit applicable et litiges",
+          "html": "<p>Les présentes CGV sont soumises au droit français. À défaut de solution amiable, le litige est porté devant les tribunaux français compétents ; le consommateur peut saisir, à son choix, la juridiction du lieu où il demeurait au moment de la conclusion du contrat ou de la survenance du fait dommageable.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Données personnelles",
+          "html": "<p>Les données nécessaires à la commande sont traitées comme décrit dans la <a href=\"/confidentialite\">politique de confidentialité</a>.</p>"
+        }
+      ]
+    },
+    "privacy": {
+      "seoTitle": "Politique de confidentialité · Create France",
+      "seoDescription": "Données utilisées par Create France : pas de pub ni de pistage, pseudo Minecraft et infos PayPal pour livrer tes achats, durées de conservation et droits RGPD.",
+      "title": "Politique de confidentialité",
+      "lead": "Quelles données Create France utilise, pourquoi, combien de temps, et comment exercer tes droits. En bref : pas de pub, pas de pistage, seulement le nécessaire pour livrer tes achats.",
+      "sections": [
+        {
+          "id": "responsable",
+          "title": "Responsable du traitement",
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>. Contact pour toute question sur tes données : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>.</p>"
+        },
+        {
+          "id": "visite",
+          "title": "Quand tu visites le site",
+          "html": "<p>Le site n'utilise <strong>aucun outil de mesure d'audience, aucune publicité et aucun cookie de pistage</strong>. Les polices d'écriture sont hébergées sur le site lui-même.</p><p>Comme tout serveur web, l'hébergement enregistre des journaux techniques (adresse IP, date, page demandée) pour la sécurité et le bon fonctionnement du site. Base légale : intérêt légitime (sécurité du site). Durée de conservation : <span class=\"legal-ph\">[DURÉE DE CONSERVATION DES JOURNAUX]</span>. Pour limiter les abus, l'adresse IP sert aussi à freiner les requêtes répétées vers la boutique ; elle reste alors en mémoire, sans être enregistrée.</p>"
+        },
+        {
+          "id": "achats",
+          "title": "Quand tu achètes sur la boutique",
+          "html": "<p>Les données suivantes sont traitées :</p><ul><li>le pseudo Minecraft qui reçoit le produit ;</li><li>les informations transmises par PayPal : nom et adresse e-mail du payeur, identifiant de l'abonnement ou de la commande, montant, date et statut des paiements ;</li><li>le produit acheté (grade ou pack de bombes).</li></ul><p><strong>Finalités :</strong> livrer le produit en jeu, gérer l'abonnement, répondre au service client, tenir la comptabilité. <strong>Bases légales :</strong> exécution du contrat (article 6.1.b du RGPD) et obligations légales comptables (article 6.1.c).</p><p><strong>Durée de conservation :</strong> pendant toute la durée de l'abonnement ou jusqu'à la livraison des bombes, puis 5 ans à titre de preuve ; les pièces comptables sont conservées 10 ans (article L123-22 du Code de commerce).</p>"
+        },
+        {
+          "id": "pseudo",
+          "title": "Vérification du pseudo",
+          "html": "<p>Le pseudo saisi sur la boutique est envoyé aux services publics de Mojang (Microsoft) et, en secours, au service playerdb.co, pour vérifier que le compte Minecraft existe. La tête du personnage est ensuite affichée depuis le service mc-heads.net. Seul le pseudo (ou l'identifiant public du compte) est transmis.</p>"
+        },
+        {
+          "id": "equipe",
+          "title": "Messages à l'équipe",
+          "html": "<p>À chaque achat, un message (pseudo, produit, référence) peut être envoyé à l'équipe dans un salon privé du Discord du serveur, pour suivre les livraisons.</p>"
+        },
+        {
+          "id": "destinataires",
+          "title": "Qui reçoit ces données",
+          "html": "<ul><li>PayPal, pour le paiement ;</li><li>l'hébergeur du site : <span class=\"legal-ph\">[HÉBERGEUR ET ADRESSE]</span> ;</li><li>Mojang (Microsoft), playerdb.co et mc-heads.net, pour la vérification et l'affichage du pseudo ;</li><li>Discord, pour les messages internes à l'équipe ;</li><li>le serveur Minecraft Create France, qui reçoit le pseudo et le produit pour la livraison en jeu.</li></ul><p>Les données ne sont jamais vendues ni utilisées pour de la publicité.</p>"
+        },
+        {
+          "id": "transferts",
+          "title": "Transferts hors de l'Union européenne",
+          "html": "<p>Certains de ces services (Microsoft, Discord, PayPal pour une partie de ses traitements) peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD : décision d'adéquation (EU-US Data Privacy Framework) ou clauses contractuelles types de la Commission européenne.</p>"
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies et contenus tiers",
+          "html": "<p>Le site ne dépose aucun cookie de mesure d'audience ou de publicité : c'est pour ça qu'il n'y a pas de bandeau cookies. Un cookie de session, strictement nécessaire, sert uniquement à l'espace d'administration réservé à l'équipe.</p><p>Sur la page <a href=\"/boutique\">Boutique</a>, les boutons de paiement sont fournis par PayPal, qui peut déposer ses propres cookies nécessaires au paiement et à la lutte contre la fraude. Certaines images viennent de services tiers (galerie CurseForge, badge TopModdedServers, têtes mc-heads.net) : les afficher transmet ton adresse IP à ces services.</p>"
+        },
+        {
+          "id": "droits",
+          "title": "Tes droits",
+          "html": "<p>Conformément au RGPD et à la loi Informatique et Libertés, tu disposes d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de tes données, ainsi que du droit de définir des directives sur leur sort après ton décès. Certaines données doivent toutefois être gardées tant qu'une obligation légale l'exige (comptabilité).</p><p>Pour exercer ces droits, écris à <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> en précisant ton pseudo Minecraft : une réponse t'est apportée dans un délai d'un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (<a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">cnil.fr</a>).</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Mineurs",
+          "html": "<p>Les achats demandent un compte PayPal, réservé aux majeurs : un mineur ne peut acheter qu'avec l'accord de son représentant légal. Le site ne collecte aucune donnée sur les joueurs en dehors des achats.</p>"
+        },
+        {
+          "id": "securite",
+          "title": "Sécurité",
+          "html": "<p>Les données des commandes sont stockées sur le serveur de l'hébergeur, hors du code du site, et l'espace d'administration est réservé à l'équipe et protégé par mot de passe.</p>"
+        },
+        {
+          "id": "modifications",
+          "title": "Modifications",
+          "html": "<p>Cette politique peut évoluer : la date de la dernière mise à jour figure en haut de la page.</p>"
+        }
+      ]
+    }
   }
 }

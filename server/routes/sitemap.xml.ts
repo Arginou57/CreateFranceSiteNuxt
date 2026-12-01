@@ -40,7 +40,12 @@ export default defineEventHandler(async (event) => {
     { fr: '/', en: '/en' },
     { fr: '/boutique', en: '/en/boutique' },
     { fr: '/wiki', en: '/en/wiki', lastmod: wikiLastmod },
+    { fr: '/communaute', en: '/en/communaute' },
     ...pages,
+    // legal pages last (low value for search, but indexable: they must be easy to find)
+    { fr: '/mentions-legales', en: '/en/mentions-legales', lastmod: '2026-12-02' },
+    { fr: '/cgv', en: '/en/cgv', lastmod: '2026-12-02' },
+    { fr: '/confidentialite', en: '/en/confidentialite', lastmod: '2026-12-02' },
   ]
 
   const lines: string[] = []
