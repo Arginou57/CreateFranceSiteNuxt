@@ -3,9 +3,15 @@
   <section id="bombes" class="bombs">
     <h2 class="bombs-title">✹ {{ t('bombs.title') }}</h2>
     <p class="bombs-lead">{{ t('bombs.lead') }}</p>
-    <ul class="bombs-what">
-      <li v-for="w in what" :key="w">{{ w }}</li>
-    </ul>
+    <p class="kinds-title">{{ t('bombs.kindsTitle') }}</p>
+    <div class="kinds">
+      <div v-for="k in kinds" :key="k.title" class="kind">
+        <span class="kind-icon" aria-hidden="true">{{ k.icon }}</span>
+        <span class="kind-title">{{ k.title }}</span>
+        <span class="kind-text">{{ k.text }}</span>
+      </div>
+    </div>
+    <p class="kinds-example">{{ t('bombs.example') }}</p>
 
     <div class="powers" role="tablist" :aria-label="t('bombs.title')">
       <button
@@ -33,7 +39,8 @@
       <div v-show="power === p" class="packs">
         <div v-for="k in packsOf(p)" :key="k.id" class="pack" :class="{ best: k.best }">
           <span v-if="k.best" class="pack-badge">{{ t('bombs.best') }}</span>
-          <span class="pack-name">{{ t('bombs.packName', { n: k.bombs }, k.bombs) }}</span>
+          <span class="pack-name">{{ t('bombs.packName', { n: k.paid }, k.paid) }}</span>
+          <span v-if="k.free" class="pack-free">{{ t('bombs.free', { n: k.free }, k.free) }}</span>
           <span class="pack-price">{{ price(k.price) }} €</span>
           <span class="pack-unit">{{ t('bombs.unit', { price: price((Number(k.price) / k.bombs).toFixed(2)) }) }}</span>
           <div v-if="done[k.id]" class="pack-thanks" role="status">{{ done[k.id] }}</div>
@@ -61,13 +68,19 @@ const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/
 type Power = 'petite' | 'moyenne' | 'grosse'
 const POWERS: Power[] = ['petite', 'moyenne', 'grosse']
 const PRICES: Record<Power, [string, string, string]> = {
-  petite: ['0.99', '2.49', '6.99'],
-  moyenne: ['1.99', '4.99', '13.99'],
-  grosse: ['3.99', '9.99', '27.99'],
+  petite: ['0.99', '2.99', '9.99'],
+  moyenne: ['1.99', '5.99', '19.99'],
+  grosse: ['3.99', '11.99', '39.99'],
 }
-const packsOf = (p: Power) => [1, 3, 10].map((n, i) => ({ id: `${p}-${n}`, bombs: n, price: PRICES[p][i], best: n === 10 }))
+// 1 bomb, 3 + 1 offered, 10 + 4 offered: the price counts the bought ones only
+const SIZES = [{ paid: 1, free: 0 }, { paid: 3, free: 1 }, { paid: 10, free: 4 }]
+const packsOf = (p: Power) => SIZES.map((z, i) => ({
+  id: `${p}-${z.paid + z.free}`, paid: z.paid, free: z.free, bombs: z.paid + z.free, price: PRICES[p][i], best: i === 2,
+}))
 const power = ref<Power>('moyenne')
-const what = computed(() => (tm('bombs.what') as unknown as unknown[]).map((w) => rt(w as any)))
+const kinds = computed(() => (tm('bombs.kinds') as unknown as Record<string, unknown>[]).map((k) => ({
+  icon: rt(k.icon as any), title: rt(k.title as any), text: rt(k.text as any),
+})))
 const price = (p: string) => (locale.value === 'en' ? p : p.replace('.', ','))
 
 /** Blocks the PayPal window until the pseudo and the three boxes are there (scrolls to what is missing). */
@@ -132,11 +145,16 @@ onMounted(() => {
 .bombs { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 1rem 2rem 3rem; text-align: center; }
 .bombs-title { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: var(--mandarine); margin-bottom: 0.6rem; }
 .bombs-lead { color: var(--text-secondary); line-height: 1.6; max-width: 680px; margin: 0 auto 0.8rem; }
-.bombs-what { list-style: none; padding: 0; margin: 0 auto 1.4rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
-.bombs-what li {
-  font-size: 0.8rem; color: var(--text-primary); padding: 0.35rem 0.75rem; border-radius: 20px;
-  background: rgba(240, 138, 36, 0.1); border: 1px solid rgba(240, 138, 36, 0.3);
+.kinds-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin: 0.4rem 0 0.8rem; }
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin: 0 auto 0.8rem; text-align: left; }
+.kind {
+  display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border-radius: 12px;
+  background: rgba(240, 138, 36, 0.06); border: 1px solid rgba(240, 138, 36, 0.22);
 }
+.kind-icon { font-size: 1.4rem; line-height: 1; }
+.kind-title { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--mandarine); }
+.kind-text { font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+.kinds-example { font-size: 0.8rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 1.6rem; line-height: 1.5; font-style: italic; }
 .powers { display: inline-flex; gap: 0.4rem; padding: 0.3rem; border-radius: 12px; background: var(--glass); border: 1px solid var(--glass-border); }
 .power {
   font: inherit; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer;
@@ -161,6 +179,10 @@ onMounted(() => {
   padding: 0.2rem 0.6rem; border-radius: 20px; background: linear-gradient(135deg, var(--terre-cuite), var(--mandarine));
 }
 .pack-name { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--text-primary); }
+.pack-free {
+  font-size: 0.78rem; font-weight: 700; color: var(--sauge-dark, #7fb27f); padding: 0.15rem 0.6rem; border-radius: 20px;
+  background: rgba(127, 178, 127, 0.12); border: 1px solid rgba(127, 178, 127, 0.35);
+}
 .pack-price { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem; color: var(--terre-cuite); }
 .pack-unit { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.6rem; }
 .pack-paypal { width: 100%; min-height: 44px; }
@@ -171,5 +193,7 @@ onMounted(() => {
   .powers { display: flex; }
   .power { flex: 1; padding: 0.55rem 0.3rem; font-size: 0.7rem; }
   .packs { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 420px) { .kinds { grid-template-columns: 1fr; } }
 </style>

@@ -374,12 +374,6 @@
   "bombs": {
     "title": "Resource bombs",
     "lead": "You buy a power; the kind is chosen in game when you set the bomb off (/bombe lancer or the HUD, Shop tab). It benefits the whole server for 30 minutes:",
-    "what": [
-      "🎣 Fishing",
-      "⚔ Monster loot",
-      "✨ Monster XP",
-      "⛏ Ores (mined by hand)"
-    ],
     "immediate": "I ask for my bombs to be delivered in game at once, before the end of the 14-day withdrawal period.",
     "waiver": "I acknowledge losing my right of withdrawal once they are delivered.",
     "waiverError": "Tick both boxes above: the bombs are delivered in game at once.",
@@ -398,6 +392,31 @@
       "moyenne": "+75 %: three chances in four of an extra copy.",
       "grosse": "+200 %: everything is tripled. Plus a vote crate for every online player and fireworks at spawn."
     },
-    "packName": "{n} bomb | {n} bombs"
+    "packName": "{n} bomb | {n} bombs",
+    "kindsTitle": "Your choice in game, when you set the bomb off:",
+    "kinds": [
+      {
+        "icon": "🎣",
+        "title": "Fishing",
+        "text": "Each catch (fish, treasure, items) can come out doubled or tripled depending on the power. Counts for players who fish themselves."
+      },
+      {
+        "icon": "⚔",
+        "title": "Monster loot",
+        "text": "Items dropped by the hostile mobs you kill: bones, gunpowder, ender pearls… Spawner mobs do not count."
+      },
+      {
+        "icon": "✨",
+        "title": "Monster XP",
+        "text": "Experience from hostile mobs is multiplied: +25 %, +75 % or x3. Great for enchanting and repairing gear."
+      },
+      {
+        "icon": "⛏",
+        "title": "Ores",
+        "text": "Natural ores broken with a pickaxe: coal, iron, copper, gold, diamond… No Silk Touch; Create drills and placed ores do not count."
+      }
+    ],
+    "example": "Example: a Big Ores bomb means 30 minutes during which every ore mined by hand drops 3 times its loot, for every player on the server.",
+    "free": "+ {n} free | + {n} free"
   }
 }

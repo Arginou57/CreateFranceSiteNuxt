@@ -7,12 +7,14 @@ export type BombPower = 'petite' | 'moyenne' | 'grosse'
 export interface ShopPack { id: string; power: BombPower; bombs: number; price: string; name: string }
 
 // Petite +25 %, Moyenne +75 %, Grosse +200 % (owner 2026-12-01); the kind (fishing, loot, XP, ores) is chosen in game
-const P = (power: BombPower, label: string, bombs: number, price: string): ShopPack =>
-  ({ id: `${power}-${bombs}`, power, bombs, price, name: `${bombs} bombe${bombs > 1 ? 's' : ''} ${label}` })
+// packs "bought + offered" (owner 2026-12-01): 1, 3 + 1 offerte, 10 + 4 offertes; the price is the bought ones only
+const P = (power: BombPower, label: string, paid: number, free: number, price: string): ShopPack =>
+  ({ id: `${power}-${paid + free}`, power, bombs: paid + free, price,
+    name: `${paid} bombe${paid > 1 ? 's' : ''} ${label}${free ? ` + ${free} offerte${free > 1 ? 's' : ''}` : ''}` })
 export const SHOP_PACKS: Record<string, ShopPack> = Object.fromEntries([
-  P('petite', 'Petite (+25 %)', 1, '0.99'), P('petite', 'Petite (+25 %)', 3, '2.49'), P('petite', 'Petite (+25 %)', 10, '6.99'),
-  P('moyenne', 'Moyenne (+75 %)', 1, '1.99'), P('moyenne', 'Moyenne (+75 %)', 3, '4.99'), P('moyenne', 'Moyenne (+75 %)', 10, '13.99'),
-  P('grosse', 'Grosse (+200 %)', 1, '3.99'), P('grosse', 'Grosse (+200 %)', 3, '9.99'), P('grosse', 'Grosse (+200 %)', 10, '27.99'),
+  P('petite', 'Petite (+25 %)', 1, 0, '0.99'), P('petite', 'Petite (+25 %)', 3, 1, '2.99'), P('petite', 'Petite (+25 %)', 10, 4, '9.99'),
+  P('moyenne', 'Moyenne (+75 %)', 1, 0, '1.99'), P('moyenne', 'Moyenne (+75 %)', 3, 1, '5.99'), P('moyenne', 'Moyenne (+75 %)', 10, 4, '19.99'),
+  P('grosse', 'Grosse (+200 %)', 1, 0, '3.99'), P('grosse', 'Grosse (+200 %)', 3, 1, '11.99'), P('grosse', 'Grosse (+200 %)', 10, 4, '39.99'),
 ].map((x) => [x.id, x]))
 
 /** Bomb given each month with a grade (Ranks action "bomb", tier = power). */

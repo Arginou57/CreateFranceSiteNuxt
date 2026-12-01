@@ -374,12 +374,6 @@
   "bombs": {
     "title": "Bombes de ressources",
     "lead": "Vous achetez une puissance ; le type se choisit en jeu au moment de lancer la bombe (/bombe lancer ou le HUD, onglet Boutique). Elle profite à tout le serveur pendant 30 minutes :",
-    "what": [
-      "🎣 Pêche",
-      "⚔ Butin des monstres",
-      "✨ XP des monstres",
-      "⛏ Minerais (minés à la main)"
-    ],
     "immediate": "Je demande la livraison immédiate de mes bombes en jeu, avant la fin du délai de rétractation de 14 jours.",
     "waiver": "Je reconnais perdre mon droit de rétractation dès cette livraison.",
     "waiverError": "Cochez les deux cases ci-dessus : les bombes sont livrées tout de suite en jeu.",
@@ -398,6 +392,31 @@
       "moyenne": "+75 % : trois chances sur quatre d'obtenir un exemplaire en plus.",
       "grosse": "+200 % : tout est triplé. En plus : une caisse de vote pour chaque joueur connecté et des feux d'artifice au spawn."
     },
-    "packName": "{n} bombe | {n} bombes"
+    "packName": "{n} bombe | {n} bombes",
+    "kindsTitle": "Au choix en jeu, au moment de lancer la bombe :",
+    "kinds": [
+      {
+        "icon": "🎣",
+        "title": "Pêche",
+        "text": "Chaque prise (poissons, trésors, objets) peut sortir en double ou en triple selon la puissance. Compte pour les joueurs qui pêchent eux-mêmes."
+      },
+      {
+        "icon": "⚔",
+        "title": "Butin des monstres",
+        "text": "Les objets lâchés par les monstres hostiles que vous tuez : os, poudre à canon, perles de l'Ender… Les monstres de spawner ne comptent pas."
+      },
+      {
+        "icon": "✨",
+        "title": "XP des monstres",
+        "text": "L'expérience des monstres hostiles est multipliée : +25 %, +75 % ou x3. Idéal pour enchanter et réparer son équipement."
+      },
+      {
+        "icon": "⛏",
+        "title": "Minerais",
+        "text": "Les minerais naturels cassés à la pioche : charbon, fer, cuivre, or, diamant… Sans Toucher de soie ; les foreuses Create et les minerais reposés ne comptent pas."
+      }
+    ],
+    "example": "Exemple : une Grosse bombe Minerais, c'est 30 minutes pendant lesquelles chaque minerai miné à la main donne 3 fois son butin, pour tous les joueurs du serveur.",
+    "free": "+ {n} offerte | + {n} offertes"
   }
 }
