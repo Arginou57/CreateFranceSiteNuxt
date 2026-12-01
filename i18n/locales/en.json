@@ -102,6 +102,10 @@
         },
         {
           "icon": "sparkles",
+          "text": "One Small resource bomb (+25 %) a month for the whole server: fishing, loot, XP or ores, your choice (/bombe)"
+        },
+        {
+          "icon": "sparkles",
           "text": "Every progression effect unlocked early: trails, auras, kill effects, name colours…"
         },
         {
@@ -121,6 +125,10 @@
         {
           "icon": "crown",
           "text": "In-game rank [Bienfaiteur]"
+        },
+        {
+          "icon": "sparkles",
+          "text": "One Medium resource bomb (+75 %) a month instead of the Small one"
         }
       ],
       "patron": [
@@ -134,7 +142,7 @@
         },
         {
           "icon": "sparkles",
-          "text": "One resource bomb a month for the whole server: fishing, monster loot and monster XP x2 for 30 min and a vote crate for every online player, set off whenever you like (/bombe)"
+          "text": "One Big resource bomb (+200 %) a month: fishing, loot, XP or ores tripled for 30 min for the whole server, plus a vote crate for every online player"
         },
         {
           "icon": "flag",
@@ -165,8 +173,8 @@
     },
     "tagline": {
       "mecene": "The essentials to support the server: your rank on show, every progression effect early and a seniority badge.",
-      "bienfaiteur": "Stronger support, with a rank that stands out in chat and tab.",
-      "patron": "The ultimate support: one resource bomb a month for the whole server, /spawn, /fly and early events."
+      "bienfaiteur": "Stronger support: one Medium resource bomb every month and a rank that stands out.",
+      "patron": "The ultimate support: one Big resource bomb a month for the whole server, /spawn, /fly and early events."
     },
     "gift": {
       "ribbon": "🎁 Current offer: 1 month of Mecene to give",
@@ -342,7 +350,7 @@
       },
       {
         "q": "Is it pay-to-win?",
-        "a": "No. Ranks give cosmetics and comfort. The Patron /fly is also earned in game at the last grade, and the Patron resource bomb benefits the whole server."
+        "a": "No. Ranks give cosmetics and comfort. The Patron /fly is also earned in game at the last grade, and resource bombs benefit the whole server, buyer included."
       },
       {
         "q": "Can I give a rank as a gift?",
@@ -365,25 +373,31 @@
   },
   "bombs": {
     "title": "Resource bombs",
-    "lead": "A bomb is set off in game whenever you like (/bombe lancer or the HUD, Shop tab) and benefits the whole server for 30 minutes:",
+    "lead": "You buy a power; the kind is chosen in game when you set the bomb off (/bombe lancer or the HUD, Shop tab). It benefits the whole server for 30 minutes:",
     "what": [
-      "🎣 Fishing x2",
-      "⚔ Monster loot x2",
-      "✨ Monster XP x2",
-      "📦 A vote crate for every online player",
-      "🎆 Fireworks at spawn"
+      "🎣 Fishing",
+      "⚔ Monster loot",
+      "✨ Monster XP",
+      "⛏ Ores (mined by hand)"
     ],
     "immediate": "I ask for my bombs to be delivered in game at once, before the end of the 14-day withdrawal period.",
     "waiver": "I acknowledge losing my right of withdrawal once they are delivered.",
     "waiverError": "Tick both boxes above: the bombs are delivered in game at once.",
     "best": "Best price",
-    "packs": {
-      "bombe-1": "1 bomb",
-      "bombe-3": "3 bombs"
-    },
     "unit": "that is €{price} a bomb",
     "thanks": "Thank you {name}! {n} bomb(s) sent to the server: they arrive in game within 2 minutes (or at your next login).",
     "thanksPending": "Thank you! PayPal is still validating the payment: the bombs will arrive in game once it is confirmed. Reference: {id}",
-    "note": "One-time purchase, no subscription. Bombs are chained when several are set off: none is lost. Patrons get one every month."
+    "note": "One-time purchase, no subscription. One bomb of each kind can run at the same time; two of the same kind are chained. Every rank gets one a month: Mecene a Small, Bienfaiteur a Medium, Patron a Big.",
+    "powers": {
+      "petite": "Small +25 %",
+      "moyenne": "Medium +75 %",
+      "grosse": "Big +200 %"
+    },
+    "powerHint": {
+      "petite": "+25 %: one chance in four of an extra copy of each catch, loot or ore.",
+      "moyenne": "+75 %: three chances in four of an extra copy.",
+      "grosse": "+200 %: everything is tripled. Plus a vote crate for every online player and fireworks at spawn."
+    },
+    "packName": "{n} bomb | {n} bombs"
   }
 }

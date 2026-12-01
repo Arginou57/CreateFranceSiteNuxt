@@ -1,14 +1,22 @@
 import type { PayPalOrder } from './paypal'
 
 // One-time shop packs (owner 2026-12-01): resource bombs bought on /boutique, delivered in game like the Patron's
-// (Ranks action "bomb", the "days" field = how many). The amount always comes from here, never from the browser.
+// (Ranks action "bomb": tier = power, days = how many). The amount always comes from here, never from the browser.
 
-export interface ShopPack { id: string; bombs: number; price: string; name: string }
+export type BombPower = 'petite' | 'moyenne' | 'grosse'
+export interface ShopPack { id: string; power: BombPower; bombs: number; price: string; name: string }
 
-export const SHOP_PACKS: Record<string, ShopPack> = {
-  'bombe-1': { id: 'bombe-1', bombs: 1, price: '1.99', name: '1 bombe de ressources' },
-  'bombe-3': { id: 'bombe-3', bombs: 3, price: '4.99', name: '3 bombes de ressources' },
-}
+// Petite +25 %, Moyenne +75 %, Grosse +200 % (owner 2026-12-01); the kind (fishing, loot, XP, ores) is chosen in game
+const P = (power: BombPower, label: string, bombs: number, price: string): ShopPack =>
+  ({ id: `${power}-${bombs}`, power, bombs, price, name: `${bombs} bombe${bombs > 1 ? 's' : ''} ${label}` })
+export const SHOP_PACKS: Record<string, ShopPack> = Object.fromEntries([
+  P('petite', 'Petite (+25 %)', 1, '0.99'), P('petite', 'Petite (+25 %)', 3, '2.49'), P('petite', 'Petite (+25 %)', 10, '6.99'),
+  P('moyenne', 'Moyenne (+75 %)', 1, '1.99'), P('moyenne', 'Moyenne (+75 %)', 3, '4.99'), P('moyenne', 'Moyenne (+75 %)', 10, '13.99'),
+  P('grosse', 'Grosse (+200 %)', 1, '3.99'), P('grosse', 'Grosse (+200 %)', 3, '9.99'), P('grosse', 'Grosse (+200 %)', 10, '27.99'),
+].map((x) => [x.id, x]))
+
+/** Bomb given each month with a grade (Ranks action "bomb", tier = power). */
+export const GRADE_BOMB: Record<string, BombPower> = { mecene: 'petite', bienfaiteur: 'moyenne', patron: 'grosse' }
 
 /** custom_id of a shop order: "shop|<pack>|<pseudo>". */
 export function shopCustomId(pack: string, pseudo: string) {
@@ -39,7 +47,7 @@ export async function deliverShopCapture(o: PayPalOrder): Promise<{ ok: boolean;
       id: cap.id, sub: null, time: cap.create_time ?? new Date().toISOString(), gross: Number(cap.amount!.value),
       fee: Math.abs(Number(cap.seller_receivable_breakdown?.paypal_fee?.value ?? 0)), currency: 'EUR', kind: 'payment', item: pack.id, pseudo,
     }
-    s.commands.push({ id: `bomb-${cap.id}`, sub: `shop-${o.id}`, pseudo, action: 'bomb', days: pack.bombs, reason: 'BOUTIQUE', createdAt: Date.now() })
+    s.commands.push({ id: `bomb-${cap.id}`, sub: `shop-${o.id}`, pseudo, action: 'bomb', tier: pack.power, days: pack.bombs, reason: 'BOUTIQUE', createdAt: Date.now() })
     return { ok: true, bombs: pack.bombs, pseudo, isNew: true }
   })
 }

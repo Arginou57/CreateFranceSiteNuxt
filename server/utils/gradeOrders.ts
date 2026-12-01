@@ -207,17 +207,19 @@ export async function syncSubscription(subId: string, reason: string, opts: { ps
 }
 
 /**
- * Resource bomb: every Patron payment (new subscription or renewal) gives the buyer one bomb in game, set off when he
- * wants with /bombe lancer (Ranks ResourceBombService). One bomb per payment id.
+ * Resource bomb of the month: every grade payment (new subscription or renewal) gives one bomb in game, its power by the
+ * grade (Mecene: petite, Bienfaiteur: moyenne, Patron: grosse); the kind is chosen when it is set off (/bombe lancer,
+ * Ranks ResourceBombService). One bomb per payment id.
  */
 export async function maybeBomb(subId: string, saleId: string) {
   const sub = await getSubscription(subId)
-  if (!sub || PLAN_TIERS[sub.plan_id]?.tier !== 'patron') return null
+  const power = sub ? GRADE_BOMB[PLAN_TIERS[sub.plan_id]?.tier ?? ''] : undefined
+  if (!power) return null
   return withStore((s) => {
     const rec = s.subs[subId]
     if (!rec?.pseudo) return null // unlinked subscription: the staff gives it by hand (/bombe admin donner)
-    enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'bomb', reason: 'BOMBE' }, `bomb-${saleId}`)
-    return { pseudo: rec.pseudo }
+    enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'bomb', tier: power, days: 1, reason: 'BOMBE' }, `bomb-${saleId}`)
+    return { pseudo: rec.pseudo, power }
   })
 }
 

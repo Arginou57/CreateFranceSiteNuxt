@@ -102,6 +102,10 @@
         },
         {
           "icon": "sparkles",
+          "text": "Une Petite bombe de ressources (+25 %) par mois pour tout le serveur : pêche, butin, XP ou minerais, au choix (/bombe)"
+        },
+        {
+          "icon": "sparkles",
           "text": "Tous les effets de progression débloqués d'avance : traînées, auras, effets de kill, couleurs de pseudo…"
         },
         {
@@ -121,6 +125,10 @@
         {
           "icon": "crown",
           "text": "Grade en jeu [Bienfaiteur]"
+        },
+        {
+          "icon": "sparkles",
+          "text": "Une Moyenne bombe de ressources (+75 %) par mois, au lieu de la Petite"
         }
       ],
       "patron": [
@@ -134,7 +142,7 @@
         },
         {
           "icon": "sparkles",
-          "text": "Une bombe de ressources par mois pour tout le serveur : pêche, butin et XP des monstres x2 pendant 30 min et une caisse de vote pour chaque joueur connecté, lancée quand vous voulez (/bombe)"
+          "text": "Une Grosse bombe de ressources (+200 %) par mois : pêche, butin, XP ou minerais triplés 30 min pour tout le serveur, plus une caisse de vote pour chaque joueur connecté"
         },
         {
           "icon": "flag",
@@ -165,8 +173,8 @@
     },
     "tagline": {
       "mecene": "L'essentiel pour soutenir le serveur : votre grade affiché, tous les effets de progression d'avance et un badge d'ancienneté.",
-      "bienfaiteur": "Un soutien plus fort, avec un grade qui se remarque dans le chat et le tab.",
-      "patron": "Le soutien ultime : une bombe de ressources par mois pour tout le serveur, /spawn, /fly et les events en avance."
+      "bienfaiteur": "Un soutien plus fort : une Moyenne bombe de ressources chaque mois et un grade qui se remarque.",
+      "patron": "Le soutien ultime : une Grosse bombe de ressources par mois pour tout le serveur, /spawn, /fly et les events en avance."
     },
     "gift": {
       "ribbon": "🎁 Offre en cours : 1 mois de Mécène offert",
@@ -342,7 +350,7 @@
       },
       {
         "q": "Est-ce que c'est du pay-to-win ?",
-        "a": "Non. Les grades donnent du cosmétique et du confort. Le /fly des Patron s'obtient aussi en jeu au dernier grade, et la bombe de ressources des Patron profite à tout le serveur."
+        "a": "Non. Les grades donnent du cosmétique et du confort. Le /fly des Patron s'obtient aussi en jeu au dernier grade, et les bombes de ressources profitent à tout le serveur, acheteur compris."
       },
       {
         "q": "Puis-je offrir un grade ?",
@@ -365,25 +373,31 @@
   },
   "bombs": {
     "title": "Bombes de ressources",
-    "lead": "Une bombe se lance en jeu quand vous voulez (/bombe lancer ou le HUD, onglet Boutique) et profite à tout le serveur pendant 30 minutes :",
+    "lead": "Vous achetez une puissance ; le type se choisit en jeu au moment de lancer la bombe (/bombe lancer ou le HUD, onglet Boutique). Elle profite à tout le serveur pendant 30 minutes :",
     "what": [
-      "🎣 Pêche x2",
-      "⚔ Butin des monstres x2",
-      "✨ XP des monstres x2",
-      "📦 Une caisse de vote pour chaque joueur connecté",
-      "🎆 Feux d'artifice au spawn"
+      "🎣 Pêche",
+      "⚔ Butin des monstres",
+      "✨ XP des monstres",
+      "⛏ Minerais (minés à la main)"
     ],
     "immediate": "Je demande la livraison immédiate de mes bombes en jeu, avant la fin du délai de rétractation de 14 jours.",
     "waiver": "Je reconnais perdre mon droit de rétractation dès cette livraison.",
     "waiverError": "Cochez les deux cases ci-dessus : les bombes sont livrées tout de suite en jeu.",
     "best": "Meilleur prix",
-    "packs": {
-      "bombe-1": "1 bombe",
-      "bombe-3": "3 bombes"
-    },
     "unit": "soit {price} € la bombe",
     "thanks": "Merci {name} ! {n} bombe(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à votre prochaine connexion).",
     "thanksPending": "Merci ! PayPal valide encore le paiement : les bombes arriveront en jeu dès sa confirmation. Référence : {id}",
-    "note": "Achat unique, sans abonnement. Les bombes s'enchaînent si plusieurs sont lancées : aucune n'est perdue. Les Patron en reçoivent une chaque mois."
+    "note": "Achat unique, sans abonnement. Une bombe de chaque type peut tourner en même temps ; deux du même type s'enchaînent. Chaque grade en reçoit une par mois : Mécène une Petite, Bienfaiteur une Moyenne, Patron une Grosse.",
+    "powers": {
+      "petite": "Petite +25 %",
+      "moyenne": "Moyenne +75 %",
+      "grosse": "Grosse +200 %"
+    },
+    "powerHint": {
+      "petite": "+25 % : une chance sur quatre d'obtenir un exemplaire en plus de chaque prise, butin ou minerai.",
+      "moyenne": "+75 % : trois chances sur quatre d'obtenir un exemplaire en plus.",
+      "grosse": "+200 % : tout est triplé. En plus : une caisse de vote pour chaque joueur connecté et des feux d'artifice au spawn."
+    },
+    "packName": "{n} bombe | {n} bombes"
   }
 }
