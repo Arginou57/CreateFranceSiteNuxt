@@ -480,5 +480,74 @@
       "cgv": "Terms and conditions of sale",
       "privacy": "Privacy policy"
     }
+  },
+  "home2": {
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · Season V6",
+      "title": "The French Minecraft Create server",
+      "lead": "Build automated factories, train networks and flying machines with the whole community. The free launcher installs the modpack and connects you to the server in one click.",
+      "cta": "Play for free",
+      "imageAlt": "Steam locomotive built with the Create mod in a station of the Create France server"
+    },
+    "stats": {
+      "label": "The server in numbers",
+      "history": "See the history",
+      "historyAria": "Players online: {n}. Open the player history chart",
+      "vote": "Vote",
+      "voteAria": "Votes: {n}. Vote for the server on Top Modded Servers (new tab)",
+      "versionValue": "Create 6",
+      "versionLabel": "Minecraft 1.21.1 · NeoForge",
+      "freeValue": "100% free",
+      "freeLabel": "No pay-to-win"
+    },
+    "steps": {
+      "eyebrow": "Quick start",
+      "title": "Join in 3 steps",
+      "lead": "No need to install the mods by hand: the Create France launcher does everything.",
+      "items": [
+        {
+          "title": "Download the launcher",
+          "text": "For Windows. It installs Java, Minecraft 1.21.1, NeoForge and the whole Create France modpack."
+        },
+        {
+          "title": "Sign in with Microsoft",
+          "text": "You need an official Minecraft Java Edition account, the same one as for the Mojang launcher."
+        },
+        {
+          "title": "Click Play",
+          "text": "The game starts with the up-to-date modpack and connects you straight to play.createfrance.fr."
+        }
+      ],
+      "more": "All the ways to play",
+      "curseforge": "Prefer CurseForge? The Create France modpack has {n} downloads there.",
+      "curseforgeLink": "See the modpack on CurseForge"
+    },
+    "features": {
+      "eyebrow": "The server",
+      "title": "A modded Minecraft server built around Create",
+      "imageAlt": "Walled medieval village at sunset, built on the Create France server"
+    },
+    "gallery": {
+      "eyebrow": "In pictures"
+    },
+    "support": {
+      "eyebrow": "No ads, no pay-to-win",
+      "gradeLink": "See the {name} rank in the shop",
+      "portraitAlt": "Portrait of the {name} rank"
+    },
+    "bombs": {
+      "eyebrow": "One-time purchase",
+      "lead": "Throw a bomb and the whole server gets more fish, loot, XP or ores for 30 minutes. You pick the type in game, when you throw it.",
+      "cta": "See the bombs"
+    },
+    "discord": {
+      "eyebrow": "Community",
+      "title": "Join us on Discord",
+      "text": "Ask your questions, show off your machines, follow the server news and events.",
+      "community": "Meet the community"
+    },
+    "faq": {
+      "eyebrow": "Frequently asked questions"
+    }
   }
 }
