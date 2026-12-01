@@ -549,5 +549,230 @@
     "faq": {
       "eyebrow": "Questions fréquentes"
     }
+  },
+  "play": {
+    "seo": {
+      "title": "Rejoindre le serveur Minecraft Create : launcher et IP · Create France",
+      "description": "Rejoins Create France, le serveur Minecraft Create 6 en 1.21.1 : launcher gratuit pour Windows, modpack CurseForge pour Mac et Linux, IP play.createfrance.fr, aide pas à pas.",
+      "howtoName": "Rejoindre le serveur Minecraft Create France avec le launcher",
+      "howtoDescription": "Installer le launcher Create France, se connecter avec son compte Microsoft et rejoindre le serveur Minecraft Create 1.21.1 play.createfrance.fr."
+    },
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100 % gratuit",
+      "title": "Rejoindre le serveur Minecraft Create",
+      "lead": "Le launcher Create France installe tout pour toi : Java, Minecraft 1.21.1, NeoForge et le modpack. Un clic sur Jouer et tu arrives sur le serveur.",
+      "ctaLauncher": "Télécharger le launcher",
+      "ctaLauncherMeta": "Windows · environ 120 Mo · gratuit",
+      "ctaCurseforge": "Installer avec CurseForge",
+      "ctaCurseforgeMeta": "Le launcher est réservé à Windows pour l'instant : sur {os}, passe par CurseForge.",
+      "ctaDiscord": "Rejoins le Discord",
+      "ctaDiscordMeta": "Minecraft Java se joue sur ordinateur : reviens sur cette page depuis ton PC pour l'installer.",
+      "ctaSteps": "Voir les étapes",
+      "tocLabel": "Sur cette page",
+      "toc": {
+        "prereq": "Prérequis",
+        "method": "Méthode",
+        "steps": "Installation",
+        "ip": "IP du serveur",
+        "help": "Dépannage",
+        "firstHour": "Première heure"
+      }
+    },
+    "os": {
+      "windows": "Windows",
+      "mac": "macOS",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "mobile": "téléphone ou tablette",
+      "unknown": "ton système"
+    },
+    "prereq": {
+      "eyebrow": "Étape 1",
+      "title": "Avant de commencer",
+      "lead": "Trois choses suffisent. Pas besoin de connaître Create : tu apprendras en jouant.",
+      "account": {
+        "title": "Un compte Minecraft Java Edition",
+        "text": "Le compte officiel, relié à ton compte Microsoft. Le serveur est moddé : Bedrock, les consoles et les téléphones ne peuvent pas s'y connecter."
+      },
+      "pc": {
+        "title": "Un ordinateur",
+        "text": "Windows, macOS ou Linux. Le modpack pèse plusieurs centaines de Mo : prévois un peu de place et une connexion stable pour le premier lancement."
+      },
+      "free": {
+        "title": "0 € à payer",
+        "text": "Jouer sur Create France est gratuit. La boutique sert seulement à soutenir le serveur."
+      },
+      "mobileTitle": "Tu es sur téléphone ?",
+      "mobileText": "Minecraft Java Edition ne tourne pas sur mobile. Rejoins le Discord pour discuter avec la communauté, puis reviens sur cette page depuis ton ordinateur pour installer le jeu.",
+      "mobileCta": "Rejoins le Discord"
+    },
+    "method": {
+      "eyebrow": "Étape 2",
+      "title": "Choisis ta méthode",
+      "lead": "Le launcher est le plus simple. Sur Mac ou Linux, passe par CurseForge : c'est le même modpack.",
+      "detected": "Système détecté : {os}",
+      "recommended": "Recommandé",
+      "forYou": "Conseillé pour toi",
+      "seeSteps": "Voir les étapes",
+      "launcher": {
+        "title": "Launcher Create France",
+        "text": "Tout-en-un : connecte ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur.",
+        "meta": "Windows uniquement · environ 120 Mo · gratuit",
+        "cta": "Télécharger le launcher",
+        "notWindows": "Le launcher n'existe que pour Windows pour l'instant. Sur {os}, utilise CurseForge : c'est le même modpack."
+      },
+      "curseforge": {
+        "title": "Modpack CurseForge",
+        "text": "Installe le modpack Create France avec l'application CurseForge, lance-le, puis ajoute l'IP du serveur dans Multijoueur.",
+        "meta": "Windows, macOS et Linux · gratuit",
+        "cta": "Ouvrir le modpack sur CurseForge"
+      },
+      "manual": {
+        "summary": "Installation manuelle (autre launcher)",
+        "html": "<p>Tu utilises déjà Prism Launcher ou un autre launcher qui sait importer les modpacks CurseForge ?</p><ol><li>Télécharge l'archive du modpack dans l'onglet <strong>Files</strong> de la <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">page CurseForge du modpack</a>.</li><li>Importe-la dans ton launcher : il crée une instance Minecraft 1.21.1 avec NeoForge et télécharge les mods.</li><li>Vérifie que l'instance utilise <strong>Java 21</strong> et assez de mémoire (voir le dépannage plus bas).</li><li>Lance l'instance et ajoute l'IP <strong>play.createfrance.fr</strong> dans Multijoueur.</li></ol><p>Ne retire aucun mod du modpack : le serveur demande les mêmes mods que toi.</p>"
+      }
+    },
+    "steps": {
+      "eyebrow": "Étape 3",
+      "title": "Installe et lance le jeu",
+      "lead": "Suis les étapes de la méthode que tu as choisie.",
+      "tabsLabel": "Méthode d'installation",
+      "tabLauncher": "Launcher",
+      "tabCurseforge": "CurseForge",
+      "launcher": [
+        {
+          "title": "Télécharge le launcher",
+          "text": "Clique sur <strong>Télécharger le launcher</strong>, puis ouvre le fichier <code>CreateFrance-Launcher-Setup.exe</code> pour l'installer."
+        },
+        {
+          "title": "Connecte ton compte Microsoft",
+          "text": "Utilise le compte Microsoft qui possède Minecraft Java Edition."
+        },
+        {
+          "title": "Clique sur Jouer",
+          "text": "Le launcher installe Java, Minecraft 1.21.1, NeoForge et tout le modpack. Le premier lancement est plus long : il télécharge plusieurs centaines de Mo."
+        },
+        {
+          "title": "Tu es sur le serveur",
+          "text": "Le launcher te connecte directement à <strong>play.createfrance.fr</strong>. Rien d'autre à régler."
+        }
+      ],
+      "curseforge": [
+        {
+          "title": "Installe l'application CurseForge",
+          "text": "Télécharge-la sur <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com</a> : elle existe pour Windows, macOS et Linux."
+        },
+        {
+          "title": "Installe le modpack Create France",
+          "text": "Ouvre la <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">page du modpack</a> et clique sur <strong>Install</strong> : il s'ajoute à tes profils Minecraft dans CurseForge."
+        },
+        {
+          "title": "Lance le profil",
+          "text": "Clique sur <strong>Jouer</strong> dans CurseForge. Le launcher officiel de Minecraft s'ouvre : connecte ton compte Microsoft et lance le jeu."
+        },
+        {
+          "title": "Ajoute le serveur",
+          "text": "Dans <strong>Multijoueur › Ajouter un serveur</strong>, entre l'IP <strong>play.createfrance.fr</strong>, comme sur l'écran ci-dessous, puis double-clique sur le serveur."
+        }
+      ]
+    },
+    "server": {
+      "eyebrow": "Étape 4",
+      "title": "Ajoute l'IP du serveur",
+      "lead": "Avec CurseForge ou un autre launcher, il reste une chose à faire dans Minecraft. Avec le launcher Create France, c'est déjà fait.",
+      "howTitle": "Dans Minecraft",
+      "how": [
+        "Ouvre <strong>Multijoueur</strong> depuis le menu principal.",
+        "Clique sur <strong>Ajouter un serveur</strong>.",
+        "Colle l'adresse <strong>play.createfrance.fr</strong> dans « Adresse du serveur ».",
+        "Clique sur <strong>Terminé</strong>, puis double-clique sur Create France."
+      ],
+      "copyHint": "Copie l'adresse ici, puis colle-la dans Minecraft avec Ctrl+V (Cmd+V sur Mac).",
+      "version": "Minecraft Java 1.21.1 · NeoForge · modpack Create France",
+      "screen": {
+        "caption": "Reproduction de l'écran « Ajouter un serveur » de Minecraft Java Edition, avec l'adresse de Create France.",
+        "title": "Modifier les infos du serveur",
+        "nameLabel": "Nom du serveur",
+        "nameValue": "Create France",
+        "addrLabel": "Adresse du serveur",
+        "copy": "Copier",
+        "copied": "Copiée !",
+        "packs": "Packs de ressources : Demander",
+        "done": "Terminé",
+        "cancel": "Annuler"
+      }
+    },
+    "help": {
+      "eyebrow": "En cas de souci",
+      "title": "Dépannage",
+      "lead": "Les problèmes les plus fréquents et quoi faire. Toujours bloqué ? Demande sur le Discord.",
+      "items": [
+        {
+          "q": "Le launcher ne s'installe pas sur Mac ou Linux",
+          "a": "Le launcher Create France existe seulement pour Windows pour l'instant. Sur macOS et Linux, installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.createfrance.fr</strong>."
+        },
+        {
+          "q": "Quelle version de Java faut-il ?",
+          "a": "Minecraft 1.21.1 fonctionne avec <strong>Java 21</strong>. Le launcher Create France installe Java tout seul, et CurseForge utilise le Java fourni avec Minecraft : tu n'as rien à installer. Seule l'installation manuelle dans un autre launcher peut te demander d'installer Java 21 toi-même."
+        },
+        {
+          "q": "Le jeu manque de mémoire (RAM) ou rame beaucoup",
+          "a": "Un modpack Create avec des dizaines de mods demande plus de mémoire que Minecraft sans mods. Dans CurseForge, augmente la mémoire dans <strong>Paramètres › Minecraft › Paramètres Java › Mémoire allouée</strong> ; dans un autre launcher, dans les réglages de l'instance. Laisse toujours de la mémoire à ton système : ne donne pas toute ta RAM à Minecraft."
+        },
+        {
+          "q": "Le jeu plante (crash) au lancement ou en jeu",
+          "a": "N'ajoute et ne retire aucun mod : le serveur demande exactement le modpack Create France. Relance le jeu ; si le crash revient, récupère le rapport dans le dossier <code>crash-reports</code> (ou le fichier <code>logs/latest.log</code>) de ton dossier de jeu et envoie-le sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a> : on t'aide à trouver la cause."
+        },
+        {
+          "q": "« Version incompatible » ou mods manquants à la connexion",
+          "a": "Le serveur tourne en <strong>Minecraft Java 1.21.1</strong> avec NeoForge et le modpack Create France. Vérifie que tu lances bien le profil Create France (pas Minecraft sans mods ni une autre version) et que ton modpack est à jour : dans CurseForge, mets le profil à jour quand une nouvelle version est proposée."
+        },
+        {
+          "q": "Je joue sur Bedrock, console ou téléphone",
+          "a": "Le serveur est moddé : il faut Minecraft <strong>Java Edition</strong> sur ordinateur (Windows, macOS ou Linux), avec un compte officiel. Bedrock, les consoles et les téléphones ne peuvent pas s'y connecter."
+        },
+        {
+          "q": "Je n'arrive pas à me connecter au serveur",
+          "a": "Vérifie l'adresse : <strong>play.createfrance.fr</strong>, sans faute de frappe ni espace. Si elle est juste et que ça ne passe toujours pas, demande sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a> : quelqu'un vérifiera avec toi."
+        }
+      ]
+    },
+    "firstHour": {
+      "eyebrow": "Une fois en jeu",
+      "title": "Ta première heure sur Create",
+      "lead": "Pas besoin de tout savoir avant de te connecter. Voici par quoi commencer, avec les guides du wiki.",
+      "ponderTitle": "Le réflexe Ponder",
+      "ponderText": "Survole un bloc de Create et maintiens la touche <kbd>W</kbd> : une animation te montre comment la machine fonctionne.",
+      "cards": {
+        "rotation": {
+          "title": "Ta première rotation",
+          "text": "Tout commence par faire tourner un arbre : une manivelle à la main, puis une roue à eau qui tourne toute seule."
+        },
+        "transmission": {
+          "title": "Transmettre le mouvement",
+          "text": "Les roues dentées emmènent la rotation plus loin, changent son sens et sa vitesse."
+        },
+        "tools": {
+          "title": "Tes deux outils",
+          "text": "La clé tourne et ramasse les blocs, les lunettes d'ingénieur affichent le stress et la vitesse des machines."
+        },
+        "materials": {
+          "title": "Zinc et laiton",
+          "text": "Trouve du zinc, fabrique de l'alliage d'andésite : ce sont les matériaux de tes premières machines."
+        },
+        "machine": {
+          "title": "Ta première machine",
+          "text": "Une presse mécanique pour les plaques de fer, un tapis roulant pour déplacer les objets : ton usine démarre."
+        }
+      },
+      "allWiki": "Voir tout le wiki"
+    },
+    "discord": {
+      "eyebrow": "Besoin d'aide ?",
+      "title": "La communauté t'aide sur Discord",
+      "lead": "Une question sur l'installation, un crash, une machine qui ne tourne pas ? Pose-la sur le Discord Create France : des joueurs et l'équipe te répondent.",
+      "cta": "Rejoindre le Discord",
+      "wiki": "Ouvrir le wiki"
+    }
   }
 }
