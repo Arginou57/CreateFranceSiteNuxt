@@ -96,11 +96,14 @@
               <span class="sub">
                 <span v-for="(n, tier) in data.byTier" :key="tier" class="tier-chip" :data-tier="tier">{{ tier }} {{ n }}</span>
               </span>
+              <span v-if="data.unpaidCount" class="sub down">
+                dont {{ data.unpaidCount }} en impayé (paiement échoué, PayPal réessaie) · <a href="#" @click.prevent="tab = 'subs'; filter = 'unpaid'">voir</a>
+              </span>
             </div>
             <div class="tile">
               <span class="label">Revenu mensuel attendu</span>
               <span class="value">{{ eur(data.mrr) }}</span>
-              <span class="sub">si tous les abonnés actifs renouvellent (brut)</span>
+              <span class="sub">si tous les abonnés à jour renouvellent (brut, impayés exclus)</span>
             </div>
             <div class="tile">
               <span class="label">Joueurs en ligne</span>
@@ -210,6 +213,7 @@
             <select v-model="filter">
               <option value="active">Actifs</option>
               <option value="unlinked">Actifs sans pseudo</option>
+              <option value="unpaid">Impayés</option>
               <option value="ended">Résiliés / suspendus</option>
               <option value="all">Tous</option>
             </select>
@@ -231,7 +235,8 @@
                     <div class="id">{{ s.id }}</div>
                   </td>
                   <td><span class="tier-chip" :data-tier="s.tier">{{ s.tier }}</span> <span class="muted small">{{ eur(s.price) }}</span></td>
-                  <td><span class="status" :data-status="s.status">{{ STATUS[s.status] || s.status }}</span></td>
+                  <td><span class="status" :data-status="s.status">{{ STATUS[s.status] || s.status }}</span>
+                    <span v-if="s.unpaid" class="status" data-status="SUSPENDED">Impayé</span></td>
                   <td>{{ date(s.since) }}</td>
                   <td class="num">{{ s.months }}</td>
                   <td class="num">{{ eur(s.total) }}</td>
@@ -631,6 +636,7 @@ const shownSubs = computed(() => {
   return (data.value?.subscribers ?? []).filter((s: any) => {
     if (filter.value === 'active' && s.status !== 'ACTIVE') return false
     if (filter.value === 'unlinked' && (s.status !== 'ACTIVE' || s.pseudo)) return false
+    if (filter.value === 'unpaid' && !s.unpaid) return false
     if (filter.value === 'ended' && s.status === 'ACTIVE') return false
     return !q || [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q))
   })

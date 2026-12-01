@@ -42,6 +42,8 @@ export interface PayPalSubscription {
     next_billing_time?: string
     last_payment?: { time?: string; amount?: { value?: string } }
     cycle_executions?: { tenure_type?: string; cycles_completed?: number }[]
+    failed_payments_count?: number // payments that failed since the last success (PayPal retries, then suspends)
+    outstanding_balance?: { value?: string }
   }
   subscriber?: { email_address?: string; name?: { given_name?: string; surname?: string } }
 }

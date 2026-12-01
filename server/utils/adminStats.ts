@@ -227,10 +227,12 @@ export async function dashboard(force = false) {
       nextBilling: r?.status === 'ACTIVE' ? r?.nextBilling ?? null : null,
       payerName: r?.payerName ?? null,
       payerEmail: r?.payerEmail ?? null,
+      unpaid: !!r?.unpaid,
     }
   }).sort((x, y) => (rank[x.status] ?? 9) - (rank[y.status] ?? 9) || y.price - x.price || (x.since ?? '').localeCompare(y.since ?? ''))
 
   const active = subscribers.filter((s) => s.status === 'ACTIVE')
+  const paying = active.filter((s) => !s.unpaid) // PayPal "Impayés" stay ACTIVE while it retries: not counted as income
   const byTier: Record<string, number> = { Mecene: 0, Bienfaiteur: 0, Patron: 0 }
   for (const s of active) byTier[s.tier] = (byTier[s.tier] ?? 0) + 1
   const commands = [...store.commands].sort((a, b) => b.createdAt - a.createdAt)
@@ -241,8 +243,9 @@ export async function dashboard(force = false) {
     thisMonth: months[nowKey],
     prevMonth: months[prevKey],
     months: keys.map((k) => months[k]),
-    mrr: round(active.reduce((n, s) => n + s.price, 0)),
-    mrrNet: round(active.reduce((n, s) => n + s.price - estFee(s.price), 0)), // after PayPal's standard fees
+    mrr: round(paying.reduce((n, s) => n + s.price, 0)),
+    mrrNet: round(paying.reduce((n, s) => n + s.price - estFee(s.price), 0)), // after PayPal's standard fees
+    unpaidCount: active.length - paying.length,
     activeCount: active.length,
     byTier,
     unlinked: active.filter((s) => !s.pseudo).length,

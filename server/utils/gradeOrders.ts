@@ -41,6 +41,7 @@ export interface SubRecord {
   lastPayment?: string | null
   payerName?: string | null
   payerEmail?: string | null
+  unpaid?: boolean // PayPal "Impayés": a payment failed and is still owed (outstanding balance)
 }
 
 /** A payment seen by the webhook (amounts in the plan currency; refunds negative). */
@@ -165,6 +166,7 @@ function storeDetails(s: Store, sub: PayPalSubscription, opts: { pseudo?: string
     lastPayment: sub.billing_info?.last_payment?.time ?? prev?.lastPayment ?? null,
     payerName: name ? [name.given_name, name.surname].filter(Boolean).join(' ') : prev?.payerName ?? null,
     payerEmail: sub.subscriber?.email_address ?? prev?.payerEmail ?? null,
+    unpaid: (sub.billing_info?.failed_payments_count ?? 0) > 0 || Number(sub.billing_info?.outstanding_balance?.value ?? 0) > 0,
   }
   s.subs[sub.id] = rec
   return { rec, prev }
