@@ -78,9 +78,6 @@
     "title": "Grades et soutien du serveur",
     "subtitle": "Choisissez votre grade et aidez-nous à faire tourner les engrenages !",
     "notice": "Indiquez votre <strong>pseudo Minecraft</strong> avant de vous abonner : le grade est donné automatiquement en jeu, même si vous n'êtes pas connecté (il s'applique alors à votre prochaine connexion).",
-    "giftTitle": "Noël : offrez 1 mois de Mécène à un ami",
-    "giftPlaceholder": "Pseudo Minecraft de l'ami (facultatif)",
-    "giftHint": "À chaque paiement Patron pendant l'offre. Laissé vide, vous le choisirez en jeu avec /rank parrain <pseudo>.",
     "pseudoLabel": "Votre pseudo Minecraft",
     "pseudoPlaceholder": "Ex. : Steve_42",
     "pseudoError": "Entrez votre pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
@@ -91,26 +88,98 @@
     "thanksPending": "Merci pour votre soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
     "perks": {
       "mecene": [
-        "Grade en jeu [Mecene] et icône dans le chat et le tab",
-        "Tout le catalogue cosmétique débloqué (couleurs de pseudo, auras, traînées…)",
-        "/fly dans les claims de votre équipe",
-        "Effet d'arrivée à la connexion",
-        "+2 likes par jour",
-        "/hdv - Hôtel des ventes à distance",
-        "Badge d'ancienneté (3, 6 et 12 mois)"
+        {
+          "icon": "crown",
+          "text": "Grade en jeu [Mecene] et son icône dans le chat et le tab"
+        },
+        {
+          "icon": "sparkles",
+          "text": "Tout le catalogue cosmétique débloqué : couleurs de pseudo, auras, traînées…"
+        },
+        {
+          "icon": "feather",
+          "text": "/fly dans les claims de votre équipe"
+        },
+        {
+          "icon": "star",
+          "text": "Effet d'arrivée à chaque connexion"
+        },
+        {
+          "icon": "heart",
+          "text": "+2 likes par jour"
+        },
+        {
+          "icon": "store",
+          "text": "/hdv : l'hôtel des ventes à distance"
+        },
+        {
+          "icon": "medal",
+          "text": "Badge d'ancienneté à 3, 6 et 12 mois"
+        }
       ],
       "bienfaiteur": [
-        "Tous les avantages Mécène",
-        "Grade en jeu [Bienfaiteur]",
-        "+5 likes par jour"
+        {
+          "icon": "layers",
+          "text": "Tous les avantages Mécène"
+        },
+        {
+          "icon": "crown",
+          "text": "Grade en jeu [Bienfaiteur]"
+        },
+        {
+          "icon": "heart",
+          "text": "+5 likes par jour"
+        }
       ],
       "patron": [
-        "Tous les avantages Bienfaiteur",
-        "Grade en jeu [Patron]",
-        "/spawn - Retourner au spawn (exclusif Patron)",
-        "+10 likes par jour",
-        "Accès anticipé aux events"
+        {
+          "icon": "layers",
+          "text": "Tous les avantages Bienfaiteur"
+        },
+        {
+          "icon": "crown",
+          "text": "Grade en jeu [Patron]"
+        },
+        {
+          "icon": "flag",
+          "text": "/spawn : retour au spawn, exclusif Patron"
+        },
+        {
+          "icon": "heart",
+          "text": "+10 likes par jour"
+        },
+        {
+          "icon": "calendar",
+          "text": "Accès anticipé aux events"
+        },
+        {
+          "icon": "gift",
+          "text": "Pendant les offres : 1 mois de Mécène à offrir à un joueur"
+        }
       ]
+    },
+    "tagline": {
+      "mecene": "L'essentiel pour soutenir le serveur : tous les cosmétiques et le vol dans vos claims.",
+      "bienfaiteur": "Un soutien plus fort, et plus de likes pour faire briller la communauté.",
+      "patron": "Le soutien ultime : /spawn exclusif, events en avance, et un Mécène à offrir pendant les offres."
+    },
+    "gift": {
+      "ribbon": "🎁 Offre en cours : 1 mois de Mécène offert",
+      "title": "Qui reçoit le Mécène offert ?",
+      "friend": "Un ami",
+      "later": "Je le choisirai plus tard en jeu",
+      "laterHint": "Vous aurez 7 jours pour le choisir avec /rank parrain <pseudo>.",
+      "placeholder": "Pseudo Minecraft de l'ami",
+      "checking": "Vérification du pseudo…",
+      "found": "Compte Minecraft trouvé",
+      "notFound": "Aucun compte Minecraft avec ce pseudo",
+      "self": "Choisissez un autre joueur que vous",
+      "choose": "Choisissez qui reçoit le Mécène offert avant de payer.",
+      "summary": "Patron pour {buyer} · Mécène 1 mois offert à {friend}",
+      "summaryLater": "Patron pour {buyer} · Mécène 1 mois à offrir (choix en jeu)",
+      "thanks": " Le Mécène offert part vers {friend}.",
+      "thanksLater": " Choisissez le joueur qui reçoit le Mécène en jeu : /rank parrain <pseudo>.",
+      "until": "jusqu'au {date}"
     }
   },
   "faq": {

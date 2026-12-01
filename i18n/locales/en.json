@@ -78,9 +78,6 @@
     "title": "Ranks and server support",
     "subtitle": "Pick your rank and help us keep the gears turning!",
     "notice": "Enter your <strong>Minecraft username</strong> before subscribing: the rank is given automatically in game, even if you are offline (it then applies at your next login).",
-    "giftTitle": "Christmas: give a friend 1 month of Mecene",
-    "giftPlaceholder": "Friend's Minecraft username (optional)",
-    "giftHint": "With every Patron payment during the offer. Left empty, you pick them in game with /rank parrain <name>.",
     "pseudoLabel": "Your Minecraft username",
     "pseudoPlaceholder": "E.g. Steve_42",
     "pseudoError": "Enter your Minecraft username (3 to 16 characters: letters, digits or _) before paying.",
@@ -91,26 +88,98 @@
     "thanksPending": "Thank you for your support! PayPal is still validating the payment: the rank will arrive in game as soon as it is confirmed. Reference: {id}",
     "perks": {
       "mecene": [
-        "In-game rank [Mecene] with its icon in chat and tab",
-        "The whole cosmetic catalogue unlocked (name colours, auras, trails…)",
-        "/fly inside your team's claims",
-        "Arrival effect when you log in",
-        "+2 likes a day",
-        "/hdv - Auction house from anywhere",
-        "Seniority badge (3, 6 and 12 months)"
+        {
+          "icon": "crown",
+          "text": "In-game rank [Mecene] with its icon in chat and tab"
+        },
+        {
+          "icon": "sparkles",
+          "text": "The whole cosmetic catalogue unlocked: name colours, auras, trails…"
+        },
+        {
+          "icon": "feather",
+          "text": "/fly inside your team's claims"
+        },
+        {
+          "icon": "star",
+          "text": "Arrival effect each time you log in"
+        },
+        {
+          "icon": "heart",
+          "text": "+2 likes a day"
+        },
+        {
+          "icon": "store",
+          "text": "/hdv: the auction house from anywhere"
+        },
+        {
+          "icon": "medal",
+          "text": "Seniority badge at 3, 6 and 12 months"
+        }
       ],
       "bienfaiteur": [
-        "All Mecene perks",
-        "In-game rank [Bienfaiteur]",
-        "+5 likes a day"
+        {
+          "icon": "layers",
+          "text": "All Mecene perks"
+        },
+        {
+          "icon": "crown",
+          "text": "In-game rank [Bienfaiteur]"
+        },
+        {
+          "icon": "heart",
+          "text": "+5 likes a day"
+        }
       ],
       "patron": [
-        "All Bienfaiteur perks",
-        "In-game rank [Patron]",
-        "/spawn - Go back to spawn (Patron only)",
-        "+10 likes a day",
-        "Early access to events"
+        {
+          "icon": "layers",
+          "text": "All Bienfaiteur perks"
+        },
+        {
+          "icon": "crown",
+          "text": "In-game rank [Patron]"
+        },
+        {
+          "icon": "flag",
+          "text": "/spawn: back to spawn, Patron only"
+        },
+        {
+          "icon": "heart",
+          "text": "+10 likes a day"
+        },
+        {
+          "icon": "calendar",
+          "text": "Early access to events"
+        },
+        {
+          "icon": "gift",
+          "text": "During offers: 1 month of Mecene to give to a player"
+        }
       ]
+    },
+    "tagline": {
+      "mecene": "The essentials to support the server: every cosmetic and flight in your claims.",
+      "bienfaiteur": "Stronger support, and more likes to make the community shine.",
+      "patron": "The ultimate support: exclusive /spawn, early events, and a Mecene to give during offers."
+    },
+    "gift": {
+      "ribbon": "🎁 Current offer: 1 month of Mecene to give",
+      "title": "Who receives the gifted Mecene?",
+      "friend": "A friend",
+      "later": "I'll choose later in game",
+      "laterHint": "You will have 7 days to pick them with /rank parrain <name>.",
+      "placeholder": "Friend's Minecraft username",
+      "checking": "Checking the username…",
+      "found": "Minecraft account found",
+      "notFound": "No Minecraft account with this username",
+      "self": "Pick a player other than yourself",
+      "choose": "Choose who receives the gifted Mecene before paying.",
+      "summary": "Patron for {buyer} · 1 month of Mecene gifted to {friend}",
+      "summaryLater": "Patron for {buyer} · 1 month of Mecene to give (chosen in game)",
+      "thanks": " The gifted Mecene goes to {friend}.",
+      "thanksLater": " Pick the player who receives the Mecene in game: /rank parrain <name>.",
+      "until": "until {date}"
     }
   },
   "faq": {

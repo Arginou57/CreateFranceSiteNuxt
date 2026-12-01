@@ -38,7 +38,8 @@ const pseudoError = useState('grade-pseudo-error', () => false)
 // Rank names are the in-game tags ([Mecene], [Bienfaiteur], [Patron]) and the PayPal plan ids never change;
 // the perks come from the locale files (grades.perks.<slug>).
 const { t, tm, rt } = useI18n()
-const perksOf = (slug: string) => (tm(`grades.perks.${slug}`) as unknown as unknown[]).map((p) => rt(p as any))
+// each perk: { icon, text } (icon names: components/GradeCard.vue ICONS)
+const perksOf = (slug: string) => (tm(`grades.perks.${slug}`) as unknown as any[]).map((p) => ({ icon: rt(p.icon), text: rt(p.text) }))
 
 const gradeData = [
   {
@@ -58,7 +59,6 @@ const gradeData = [
     price: '5.99',
     image: '/images/bienfaiteur.webp',
     planId: 'P-48M95932LE9502235NHDRDCY',
-    featured: true,
   },
   {
     tier: 3,
@@ -68,9 +68,10 @@ const gradeData = [
     price: '9.99',
     image: '/images/patron.webp',
     planId: 'P-3DT928258J300445TNHDRFMA',
+    featured: true, // best seller (owner 2026-12-01)
   },
 ]
-const grades = computed(() => gradeData.map((g) => ({ ...g, perks: perksOf(g.slug) })))
+const grades = computed(() => gradeData.map((g) => ({ ...g, perks: perksOf(g.slug), tagline: t(`grades.tagline.${g.slug}`) })))
 
 onMounted(() => {
   const observer = new IntersectionObserver((entries) => {
