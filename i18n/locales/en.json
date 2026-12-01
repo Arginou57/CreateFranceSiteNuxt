@@ -480,5 +480,45 @@
       "cgv": "Terms and conditions of sale",
       "privacy": "Privacy policy"
     }
+  },
+  "shop2": {
+    "seo": {
+      "title": "Create France shop: Minecraft ranks and resource bombs",
+      "description": "Minecraft ranks from €2.99/month and resource bombs from €0.99 on Create France, delivered in game even when offline. No ads, no pay-to-win, cancel anytime."
+    },
+    "hero": {
+      "eyebrow": "Shop · 100% optional",
+      "lead": "Monthly ranks from €2.99 and resource bombs that boost the whole server. Everything is delivered in game automatically, even when you're offline.",
+      "trust": {
+        "delivery": "Delivered in game within 2 minutes",
+        "cancel": "Cancel your subscription in one click",
+        "fair": "Never pay-to-win",
+        "secure": "Secure payment with PayPal"
+      },
+      "ctaGrades": "See the ranks",
+      "ctaBombs": "Resource bombs"
+    },
+    "grades": {
+      "eyebrow": "Monthly subscription",
+      "title": "Mecene, Bienfaiteur and Patron ranks",
+      "step1": "Your Minecraft username",
+      "step2": "Pick your rank",
+      "tier": "Rank {n} of 3",
+      "portraitAlt": "Character of the {name} rank on Create France",
+      "perksLabel": "Perks of the {name} rank"
+    },
+    "bombs": {
+      "eyebrow": "One-time purchase · no subscription",
+      "powersTitle": "Pick the power",
+      "deliverTo": "Delivered in game to",
+      "deliverMissing": "Enter your Minecraft username at the top of the page first.",
+      "setPseudo": "Enter my username",
+      "editPseudo": "Change",
+      "waiversTitle": "Before you pay"
+    },
+    "faq": {
+      "eyebrow": "Shop",
+      "parentsLabel": "Note for parents"
+    }
   }
 }
