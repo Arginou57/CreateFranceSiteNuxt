@@ -33,6 +33,9 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
+const pseudo = useState('grade-pseudo', () => '')
+const pseudoError = useState('grade-pseudo-error', () => false)
+const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/ // same rule as server/utils/gradeOrders.ts
 // 2,99 in French, 2.99 in English
 const displayPrice = computed(() => (locale.value === 'en' ? props.price : props.price.replace('.', ',')))
 
@@ -41,8 +44,23 @@ onMounted(() => {
   const renderPayPal = () => loadPayPal().then((paypal) => {
     paypal.Buttons({
       style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
-      createSubscription: (_d: any, actions: any) => actions.subscription.create({ plan_id: props.planId }),
-      onApprove: (data: any) => { alert(t('grades.thanks', { id: data.subscriptionID })) },
+      // no pseudo, no payment: the field is highlighted and the PayPal window does not open
+      onClick: (_d: any, actions: any) => {
+        if (PSEUDO_RE.test(pseudo.value)) return actions.resolve()
+        pseudoError.value = true
+        document.querySelector('.pseudo-field input')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        return actions.reject()
+      },
+      // the pseudo travels with the subscription (custom_id): the server reads it back from PayPal
+      createSubscription: (_d: any, actions: any) => actions.subscription.create({ plan_id: props.planId, custom_id: pseudo.value }),
+      onApprove: async (data: any) => {
+        let queued = false
+        try {
+          const r = await $fetch<{ queued: boolean }>('/api/paypal/confirm', { method: 'POST', body: { subscriptionID: data.subscriptionID } })
+          queued = r.queued
+        } catch { /* the PayPal webhook delivers the grade anyway */ }
+        alert(t(queued ? 'grades.thanks' : 'grades.thanksPending', { id: data.subscriptionID }))
+      },
     }).render(selector)
   }).catch(() => { /* PayPal blocked or offline: the card stays without its button */ })
   // the SDK is only fetched when the card gets close to the screen (composables/usePayPal.ts)

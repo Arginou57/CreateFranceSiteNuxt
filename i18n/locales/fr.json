@@ -69,11 +69,15 @@
   "grades": {
     "title": "Grades et soutien du serveur",
     "subtitle": "Choisissez votre grade et aidez-nous à faire tourner les engrenages !",
-    "notice": "Avant de vous abonner, merci d'envoyer un message à <strong>arginou#9106</strong> sur Discord afin de recevoir votre grade.",
+    "notice": "Indiquez votre <strong>pseudo Minecraft</strong> avant de vous abonner : le grade est donné automatiquement en jeu, même si vous n'êtes pas connecté (il s'applique alors à votre prochaine connexion).",
+    "pseudoLabel": "Votre pseudo Minecraft",
+    "pseudoPlaceholder": "Ex. : Steve_42",
+    "pseudoError": "Entrez votre pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
     "popular": "Populaire",
     "price": "{price} €",
     "period": "/30 jours",
-    "thanks": "Merci pour votre soutien ! ID : {id}",
+    "thanks": "Merci pour votre soutien ! Votre grade arrive en jeu dans les 2 minutes, ou à votre prochaine connexion. Référence : {id}",
+    "thanksPending": "Merci pour votre soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
     "perks": {
       "mecene": [
         "Grade en jeu [Mecene]",

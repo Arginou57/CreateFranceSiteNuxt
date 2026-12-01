@@ -20,4 +20,8 @@ jobs:
             git checkout -- package-lock.json
             /var/www/createfrance/deploy.sh
             export NUXT_CURSEFORGE_API_KEY='${{ secrets.NUXT_CURSEFORGE_API_KEY }}'
+            export NUXT_PAYPAL_CLIENT_SECRET='${{ secrets.NUXT_PAYPAL_CLIENT_SECRET }}'
+            export NUXT_PAYPAL_WEBHOOK_ID='${{ secrets.NUXT_PAYPAL_WEBHOOK_ID }}'
+            export NUXT_RANKS_TOKEN='${{ secrets.NUXT_RANKS_TOKEN }}'
+            export NUXT_DISCORD_GRADES_WEBHOOK='${{ secrets.NUXT_DISCORD_GRADES_WEBHOOK }}'
             pm2 restart createfrance --update-env

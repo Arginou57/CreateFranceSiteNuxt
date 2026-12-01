@@ -20,6 +20,15 @@ export default defineNuxtConfig({
     // Clé API CurseForge (console.curseforge.com) — surchargée par
     // la variable d'environnement NUXT_CURSEFORGE_API_KEY sur le serveur.
     curseforgeApiKey: '',
+    // Grades sold on the site (PayPal subscriptions) → Ranks mod (server/utils/gradeOrders.ts). Each one is overridden
+    // by its NUXT_* environment variable on the VPS (GitHub Actions secrets, .github/workflows/deploy.yml).
+    paypalApiBase: 'https://api-m.paypal.com', // NUXT_PAYPAL_API_BASE (https://api-m.sandbox.paypal.com for tests)
+    paypalClientId: 'AS93E-_QKCB8stw2HU5dxk4c6WjAI_Qbyp8fa5iIoPbHEtXPfhLmpP4qPgccCVIw5k4PK10gGz78eopO', // public, same as the buttons
+    paypalClientSecret: '', // NUXT_PAYPAL_CLIENT_SECRET
+    paypalWebhookId: '', // NUXT_PAYPAL_WEBHOOK_ID (developer.paypal.com → Live → Default App → Webhooks)
+    ranksToken: '', // NUXT_RANKS_TOKEN: shared with config/ranks-boutique-web.json on the Minecraft server
+    discordGradesWebhook: '', // NUXT_DISCORD_GRADES_WEBHOOK (optional staff channel)
+    gradesDataFile: '.data/grade-orders.json', // NUXT_GRADES_DATA_FILE, relative to the app folder, outside git
   },
 
   // Bilingue : français par défaut sans préfixe (/, /wiki/presse-mecanique), anglais sous /en (/en, /en/wiki/mechanical-press).

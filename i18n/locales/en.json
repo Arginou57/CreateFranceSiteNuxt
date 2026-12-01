@@ -69,11 +69,15 @@
   "grades": {
     "title": "Ranks and server support",
     "subtitle": "Pick your rank and help us keep the gears turning!",
-    "notice": "Before subscribing, please send a message to <strong>arginou#9106</strong> on Discord so you can receive your rank.",
+    "notice": "Enter your <strong>Minecraft username</strong> before subscribing: the rank is given automatically in game, even if you are offline (it then applies at your next login).",
+    "pseudoLabel": "Your Minecraft username",
+    "pseudoPlaceholder": "E.g. Steve_42",
+    "pseudoError": "Enter your Minecraft username (3 to 16 characters: letters, digits or _) before paying.",
     "popular": "Popular",
     "price": "€{price}",
     "period": "/30 days",
-    "thanks": "Thank you for your support! ID: {id}",
+    "thanks": "Thank you for your support! Your rank arrives in game within 2 minutes, or at your next login. Reference: {id}",
+    "thanksPending": "Thank you for your support! PayPal is still validating the payment: the rank will arrive in game as soon as it is confirmed. Reference: {id}",
     "perks": {
       "mecene": [
         "In-game rank [Mecene]",

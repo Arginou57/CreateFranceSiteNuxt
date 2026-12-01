@@ -6,6 +6,20 @@
       <span class="notice-icon">&#9888;</span>
       <span v-html="t('grades.notice')" />
     </div>
+    <!-- one pseudo for the three cards: sent to PayPal with the subscription (custom_id), then to the Ranks mod -->
+    <label class="pseudo-field" :class="{ invalid: pseudoError }">
+      <span class="pseudo-label">{{ t('grades.pseudoLabel') }}</span>
+      <input
+        v-model.trim="pseudo"
+        type="text"
+        maxlength="16"
+        autocomplete="nickname"
+        spellcheck="false"
+        :placeholder="t('grades.pseudoPlaceholder')"
+        @input="pseudoError = false"
+      >
+      <span v-if="pseudoError" class="pseudo-error" role="alert">{{ t('grades.pseudoError') }}</span>
+    </label>
     <div class="grades-container">
       <GradeCard
         v-for="grade in grades"
@@ -17,6 +31,9 @@
 </template>
 
 <script setup lang="ts">
+// shared with GradeCard.vue (PayPal buttons read it when clicked)
+const pseudo = useState('grade-pseudo', () => '')
+const pseudoError = useState('grade-pseudo-error', () => false)
 // Rank names are the in-game tags ([Mecene], [Bienfaiteur], [Patron]) and the PayPal plan ids never change;
 // the perks come from the locale files (grades.perks.<slug>).
 const { t, tm, rt } = useI18n()
@@ -82,6 +99,17 @@ onMounted(() => {
 }
 .donate-notice .notice-icon { color: var(--mandarine); font-size: 1.2rem; flex-shrink: 0; }
 .donate-notice :deep(strong) { color: var(--terre-cuite); }
+
+.pseudo-field { display: flex; flex-direction: column; gap: 0.4rem; max-width: 360px; margin: 0 auto 2rem; text-align: left; }
+.pseudo-label { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.pseudo-field input {
+    font: inherit; font-size: 1rem; padding: 0.7rem 0.9rem; border-radius: 10px;
+    background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary);
+    outline: none; transition: border-color 0.2s ease;
+}
+.pseudo-field input:focus { border-color: var(--terre-cuite); }
+.pseudo-field.invalid input { border-color: #d9534f; }
+.pseudo-error { font-size: 0.8rem; color: #d9534f; }
 
 
 @media (max-width: 768px) {
