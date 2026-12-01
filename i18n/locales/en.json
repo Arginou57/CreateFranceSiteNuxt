@@ -480,5 +480,230 @@
       "cgv": "Terms and conditions of sale",
       "privacy": "Privacy policy"
     }
+  },
+  "play": {
+    "seo": {
+      "title": "Join the Create Minecraft server: launcher and IP · Create France",
+      "description": "Join Create France, the Create 6 Minecraft server on 1.21.1: free Windows launcher, CurseForge modpack for Mac and Linux, IP play.createfrance.fr, step-by-step help.",
+      "howtoName": "Join the Create France Minecraft server with the launcher",
+      "howtoDescription": "Install the Create France launcher, sign in with your Microsoft account and join the Create 1.21.1 Minecraft server play.createfrance.fr."
+    },
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100% free",
+      "title": "Join the Create Minecraft server",
+      "lead": "The Create France launcher installs everything for you: Java, Minecraft 1.21.1, NeoForge and the modpack. One click on Play and you land on the server.",
+      "ctaLauncher": "Download the launcher",
+      "ctaLauncherMeta": "Windows · about 120 MB · free",
+      "ctaCurseforge": "Install with CurseForge",
+      "ctaCurseforgeMeta": "The launcher is Windows only for now: on {os}, use CurseForge.",
+      "ctaDiscord": "Join the Discord",
+      "ctaDiscordMeta": "Minecraft Java is played on a computer: come back to this page from your PC to install it.",
+      "ctaSteps": "See the steps",
+      "tocLabel": "On this page",
+      "toc": {
+        "prereq": "Requirements",
+        "method": "Method",
+        "steps": "Install",
+        "ip": "Server IP",
+        "help": "Troubleshooting",
+        "firstHour": "First hour"
+      }
+    },
+    "os": {
+      "windows": "Windows",
+      "mac": "macOS",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "mobile": "a phone or tablet",
+      "unknown": "your system"
+    },
+    "prereq": {
+      "eyebrow": "Step 1",
+      "title": "Before you start",
+      "lead": "Three things are enough. No need to know Create: you will learn as you play.",
+      "account": {
+        "title": "A Minecraft Java Edition account",
+        "text": "The official account, linked to your Microsoft account. The server is modded: Bedrock, consoles and phones cannot connect to it."
+      },
+      "pc": {
+        "title": "A computer",
+        "text": "Windows, macOS or Linux. The modpack weighs several hundred MB: keep some free space and a stable connection for the first launch."
+      },
+      "free": {
+        "title": "Nothing to pay",
+        "text": "Playing on Create France is free. The shop only exists to support the server."
+      },
+      "mobileTitle": "On your phone?",
+      "mobileText": "Minecraft Java Edition does not run on mobile. Join the Discord to chat with the community, then come back to this page from your computer to install the game.",
+      "mobileCta": "Join the Discord"
+    },
+    "method": {
+      "eyebrow": "Step 2",
+      "title": "Pick your method",
+      "lead": "The launcher is the easiest. On Mac or Linux, use CurseForge: it is the same modpack.",
+      "detected": "Detected system: {os}",
+      "recommended": "Recommended",
+      "forYou": "Best for you",
+      "seeSteps": "See the steps",
+      "launcher": {
+        "title": "Create France launcher",
+        "text": "All-in-one: sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server.",
+        "meta": "Windows only · about 120 MB · free",
+        "cta": "Download the launcher",
+        "notWindows": "The launcher only exists for Windows for now. On {os}, use CurseForge: it is the same modpack."
+      },
+      "curseforge": {
+        "title": "CurseForge modpack",
+        "text": "Install the Create France modpack with the CurseForge app, launch it, then add the server IP under Multiplayer.",
+        "meta": "Windows, macOS and Linux · free",
+        "cta": "Open the modpack on CurseForge"
+      },
+      "manual": {
+        "summary": "Manual install (another launcher)",
+        "html": "<p>Already using Prism Launcher or another launcher that can import CurseForge modpacks?</p><ol><li>Download the modpack archive from the <strong>Files</strong> tab of the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack's CurseForge page</a>.</li><li>Import it into your launcher: it creates a Minecraft 1.21.1 instance with NeoForge and downloads the mods.</li><li>Check that the instance uses <strong>Java 21</strong> and enough memory (see troubleshooting below).</li><li>Launch the instance and add the IP <strong>play.createfrance.fr</strong> under Multiplayer.</li></ol><p>Do not remove any mod from the modpack: the server expects the same mods as you.</p>"
+      }
+    },
+    "steps": {
+      "eyebrow": "Step 3",
+      "title": "Install and launch the game",
+      "lead": "Follow the steps of the method you picked.",
+      "tabsLabel": "Install method",
+      "tabLauncher": "Launcher",
+      "tabCurseforge": "CurseForge",
+      "launcher": [
+        {
+          "title": "Download the launcher",
+          "text": "Click <strong>Download the launcher</strong>, then open <code>CreateFrance-Launcher-Setup.exe</code> to install it."
+        },
+        {
+          "title": "Sign in with Microsoft",
+          "text": "Use the Microsoft account that owns Minecraft Java Edition."
+        },
+        {
+          "title": "Click Play",
+          "text": "The launcher installs Java, Minecraft 1.21.1, NeoForge and the whole modpack. The first launch takes longer: it downloads several hundred MB."
+        },
+        {
+          "title": "You are on the server",
+          "text": "The launcher connects you straight to <strong>play.createfrance.fr</strong>. Nothing else to set up."
+        }
+      ],
+      "curseforge": [
+        {
+          "title": "Install the CurseForge app",
+          "text": "Download it from <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com</a>: it exists for Windows, macOS and Linux."
+        },
+        {
+          "title": "Install the Create France modpack",
+          "text": "Open the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack page</a> and click <strong>Install</strong>: it is added to your Minecraft profiles in CurseForge."
+        },
+        {
+          "title": "Launch the profile",
+          "text": "Click <strong>Play</strong> in CurseForge. The official Minecraft launcher opens: sign in with your Microsoft account and start the game."
+        },
+        {
+          "title": "Add the server",
+          "text": "Under <strong>Multiplayer › Add Server</strong>, enter the IP <strong>play.createfrance.fr</strong> as on the screen below, then double-click the server."
+        }
+      ]
+    },
+    "server": {
+      "eyebrow": "Step 4",
+      "title": "Add the server IP",
+      "lead": "With CurseForge or another launcher, one thing is left to do in Minecraft. With the Create France launcher, it is already done.",
+      "howTitle": "In Minecraft",
+      "how": [
+        "Open <strong>Multiplayer</strong> from the main menu.",
+        "Click <strong>Add Server</strong>.",
+        "Paste the address <strong>play.createfrance.fr</strong> into \"Server Address\".",
+        "Click <strong>Done</strong>, then double-click Create France."
+      ],
+      "copyHint": "Copy the address here, then paste it into Minecraft with Ctrl+V (Cmd+V on Mac).",
+      "version": "Minecraft Java 1.21.1 · NeoForge · Create France modpack",
+      "screen": {
+        "caption": "A recreation of the Minecraft Java Edition \"Add Server\" screen, filled in with the Create France address.",
+        "title": "Edit Server Info",
+        "nameLabel": "Server Name",
+        "nameValue": "Create France",
+        "addrLabel": "Server Address",
+        "copy": "Copy",
+        "copied": "Copied!",
+        "packs": "Server Resource Packs: Prompt",
+        "done": "Done",
+        "cancel": "Cancel"
+      }
+    },
+    "help": {
+      "eyebrow": "Something wrong?",
+      "title": "Troubleshooting",
+      "lead": "The most common problems and what to do. Still stuck? Ask on the Discord.",
+      "items": [
+        {
+          "q": "The launcher does not install on Mac or Linux",
+          "a": "The Create France launcher only exists for Windows for now. On macOS and Linux, install the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">Create France modpack with CurseForge</a> (it is the same modpack), then add the IP <strong>play.createfrance.fr</strong>."
+        },
+        {
+          "q": "Which Java version do I need?",
+          "a": "Minecraft 1.21.1 runs on <strong>Java 21</strong>. The Create France launcher installs Java by itself, and CurseForge uses the Java bundled with Minecraft: you have nothing to install. Only a manual install in another launcher may ask you to install Java 21 yourself."
+        },
+        {
+          "q": "The game runs out of memory (RAM) or lags a lot",
+          "a": "A Create modpack with dozens of mods needs more memory than unmodded Minecraft. In CurseForge, raise it under <strong>Settings › Minecraft › Java Settings › Allocated Memory</strong>; in another launcher, in the instance settings. Always leave some memory to your system: do not give all your RAM to Minecraft."
+        },
+        {
+          "q": "The game crashes on launch or in game",
+          "a": "Do not add or remove any mod: the server expects exactly the Create France modpack. Restart the game; if the crash comes back, grab the report from the <code>crash-reports</code> folder (or the <code>logs/latest.log</code> file) of your game folder and post it on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>: we will help you find the cause."
+        },
+        {
+          "q": "\"Incompatible version\" or missing mods when joining",
+          "a": "The server runs <strong>Minecraft Java 1.21.1</strong> with NeoForge and the Create France modpack. Make sure you launch the Create France profile (not unmodded Minecraft or another version) and that your modpack is up to date: in CurseForge, update the profile when a new version is offered."
+        },
+        {
+          "q": "I play on Bedrock, console or phone",
+          "a": "The server is modded: you need Minecraft <strong>Java Edition</strong> on a computer (Windows, macOS or Linux), with an official account. Bedrock, consoles and phones cannot connect to it."
+        },
+        {
+          "q": "I cannot connect to the server",
+          "a": "Check the address: <strong>play.createfrance.fr</strong>, with no typo or space. If it is right and it still fails, ask on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>: someone will check it with you."
+        }
+      ]
+    },
+    "firstHour": {
+      "eyebrow": "Once in game",
+      "title": "Your first hour on Create",
+      "lead": "No need to know everything before you join. Here is where to start, with the wiki guides.",
+      "ponderTitle": "The Ponder habit",
+      "ponderText": "Hover a Create block and hold the <kbd>W</kbd> key: an animation shows you how the machine works.",
+      "cards": {
+        "rotation": {
+          "title": "Your first rotation",
+          "text": "It all starts with turning a shaft: a hand crank first, then a water wheel that spins on its own."
+        },
+        "transmission": {
+          "title": "Carry the motion",
+          "text": "Cogwheels take rotation further and change its direction and speed."
+        },
+        "tools": {
+          "title": "Your two tools",
+          "text": "The wrench rotates and picks up blocks, the engineer's goggles show the stress and speed of machines."
+        },
+        "materials": {
+          "title": "Zinc and brass",
+          "text": "Find zinc, craft andesite alloy: these are the materials of your first machines."
+        },
+        "machine": {
+          "title": "Your first machine",
+          "text": "A mechanical press for iron sheets, a conveyor belt to move items: your factory starts."
+        }
+      },
+      "allWiki": "Browse the whole wiki"
+    },
+    "discord": {
+      "eyebrow": "Need help?",
+      "title": "The community helps you on Discord",
+      "lead": "A question about the install, a crash, a machine that will not turn? Ask it on the Create France Discord: players and the team will answer.",
+      "cta": "Join the Discord",
+      "wiki": "Open the wiki"
+    }
   }
 }
