@@ -203,7 +203,7 @@ onMounted(() => {
 
 <style scoped>
 .grade-card {
-    position: relative; border-radius: 16px; padding: 2rem;
+    position: relative; border-radius: 16px; padding: 2rem; display: flex; flex-direction: column;
     background: var(--glass); border: 1px solid var(--glass-border);
     backdrop-filter: blur(12px); transition: all 0.4s ease;
     opacity: 0; transform: translateY(20px); overflow: hidden;
@@ -213,8 +213,9 @@ onMounted(() => {
 .grade-card:hover { border-color: rgba(212, 118, 78, 0.18); }
 
 .grade-card.featured { border-color: rgba(212, 118, 78, 0.2); box-shadow: 0 0 30px rgba(212, 118, 78, 0.06); }
-.grade-card.featured.visible { transform: scale(1.02); }
-.grade-card.featured:hover { transform: scale(1.04); }
+/* same size as the others (aligned row): the glow, the border and the badge make it stand out */
+.grade-card.featured { border-color: rgba(212, 118, 78, 0.45); box-shadow: 0 0 34px rgba(212, 118, 78, 0.12); }
+.grade-card:hover { transform: translateY(-3px); }
 
 .popular-badge {
     position: absolute; top: 1rem; right: 1rem;
@@ -225,6 +226,8 @@ onMounted(() => {
 }
 
 .card-header { text-align: center; margin-bottom: 1.5rem; }
+/* side by side: headers of one height so the portraits and the perk lists start on the same line */
+@media (min-width: 769px) { .card-header { min-height: 15.5rem; } }
 
 .tier-badge {
     display: inline-flex; align-items: center; justify-content: center;
@@ -249,17 +252,18 @@ onMounted(() => {
 
 .scene-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 80%, rgba(212, 118, 78, 0.06) 0%, transparent 60%); }
 
-/* portraits on their own dark backdrop (2026-12-01): they fill the frame */
+/* cut-out portraits (transparent background): whole character, soft shadow */
 .grade-img {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+    height: 96%; width: auto; max-width: 100%; object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
     transition: transform 0.4s ease;
 }
 
 .grade-card:hover .grade-img { transform: translate(-50%, -50%) scale(1.05); }
 
 /* Perks */
-.perks-list { list-style: none; margin-bottom: 1.5rem; }
+.perks-list { list-style: none; margin-bottom: 1.5rem; flex: 1 1 auto; }
 .perks-list li { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem; border-bottom: 1px solid var(--border-light); font-weight: 300; }
 .perks-list li:last-child { border-bottom: none; }
 .perk-icon { color: var(--terre-cuite); font-size: 0.7rem; flex-shrink: 0; }

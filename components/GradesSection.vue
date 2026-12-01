@@ -108,7 +108,7 @@ const gradeData = [
     name: 'Mecene',
     slug: 'mecene',
     price: '2.99',
-    image: '/images/mecene-v2.webp',
+    image: '/images/mecene-v3.webp',
     planId: 'P-0MC85129CX493101DNHDRBOA',
   },
   {
@@ -117,7 +117,7 @@ const gradeData = [
     name: 'Bienfaiteur',
     slug: 'bienfaiteur',
     price: '5.99',
-    image: '/images/bienfaiteur-v2.webp',
+    image: '/images/bienfaiteur-v3.webp',
     planId: 'P-48M95932LE9502235NHDRDCY',
   },
   {
@@ -126,7 +126,7 @@ const gradeData = [
     name: 'Patron',
     slug: 'patron',
     price: '9.99',
-    image: '/images/patron-v2.webp',
+    image: '/images/patron-v3.webp',
     planId: 'P-3DT928258J300445TNHDRFMA',
     featured: true, // best seller (owner 2026-12-01)
   },
@@ -157,7 +157,7 @@ onMounted(() => {
 <style scoped>
 .grades-section { position: relative; z-index: 2; padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
 
-.grades-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.grades-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: stretch; }
 
 .donate-notice {
     display: flex; align-items: center; gap: 0.6rem;
