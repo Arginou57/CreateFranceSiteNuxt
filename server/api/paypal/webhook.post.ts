@@ -49,6 +49,17 @@ export default defineEventHandler(async (event) => {
     return { ok: true }
   }
 
+  // shop pack (one-time order): backup of the browser call (closed tab, network cut); delivered once per capture id
+  if (type === 'PAYMENT.CAPTURE.COMPLETED') {
+    const orderId = res.supplementary_data?.related_ids?.order_id
+    const order = orderId ? await getOrder(orderId) : null
+    if (order) {
+      const out = await deliverShopCapture(order)
+      if (out.ok && out.isNew) await notifyDiscord(`💣 Boutique : **${out.pseudo}** a acheté ${out.bombs} bombe(s) de ressources → envoyée(s) au serveur (${orderId})`)
+    }
+    return { ok: true }
+  }
+
   if (type === 'PAYMENT.SALE.REFUNDED' || type === 'PAYMENT.SALE.REVERSED') {
     // refund: resource = the refund (sale_id); reversal: resource = the sale itself
     const rec = await revokeForSale(res.sale_id ?? res.id, type)

@@ -60,6 +60,61 @@ export async function getSubscription(id: string): Promise<PayPalSubscription | 
   return (await res.json()) as PayPalSubscription
 }
 
+/** One-time order (shop packs): what the capture / order read returns that we use. */
+export interface PayPalOrder {
+  id: string
+  status: string // CREATED, APPROVED, COMPLETED...
+  purchase_units?: {
+    custom_id?: string
+    payments?: { captures?: { id: string; status: string; amount?: { value?: string; currency_code?: string }; create_time?: string;
+      seller_receivable_breakdown?: { paypal_fee?: { value?: string } } }[] }
+  }[]
+}
+
+async function ordersCall(method: 'GET' | 'POST', path: string, body?: unknown): Promise<Response> {
+  const call = async () => fetch(`${cfg().base}${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  let res = await call()
+  if (res.status === 403) { token = null; res = await call() }
+  return res
+}
+
+/** Creates a one-time EUR order of one item; the server decides the amount (never the browser). */
+export async function createOrder(o: { amount: string; name: string; description: string; customId: string; sku: string }): Promise<string> {
+  const res = await ordersCall('POST', '/v2/checkout/orders', {
+    intent: 'CAPTURE',
+    purchase_units: [{
+      custom_id: o.customId,
+      description: o.description.slice(0, 127),
+      amount: { currency_code: 'EUR', value: o.amount, breakdown: { item_total: { currency_code: 'EUR', value: o.amount } } },
+      items: [{ name: o.name.slice(0, 127), description: o.description.slice(0, 127), sku: o.sku, quantity: '1', category: 'DIGITAL_GOODS',
+        unit_amount: { currency_code: 'EUR', value: o.amount } }],
+    }],
+    application_context: { brand_name: 'Create France', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' },
+  })
+  if (!res.ok) throw new Error(`PayPal order: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
+  return ((await res.json()) as PayPalOrder).id
+}
+
+/** Captures an approved order; an order already captured is read back instead (replay of the browser call). */
+export async function captureOrder(id: string): Promise<PayPalOrder | null> {
+  const res = await ordersCall('POST', `/v2/checkout/orders/${encodeURIComponent(id)}/capture`, {})
+  if (res.ok) return (await res.json()) as PayPalOrder
+  if (res.status === 404) return null
+  if (res.status === 422) return getOrder(id) // ORDER_ALREADY_CAPTURED or not approved: the order tells
+  throw new Error(`PayPal capture ${id}: HTTP ${res.status}`)
+}
+
+export async function getOrder(id: string): Promise<PayPalOrder | null> {
+  const res = await ordersCall('GET', `/v2/checkout/orders/${encodeURIComponent(id)}`)
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`PayPal order ${id}: HTTP ${res.status}`)
+  return (await res.json()) as PayPalOrder
+}
+
 /**
  * Asks PayPal whether a webhook call really comes from it. The event is passed RAW (not re-serialized): PayPal checks
  * the signature against the exact bytes it sent.

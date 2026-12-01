@@ -8,6 +8,8 @@
 
     <GradesSection page />
 
+    <BombPacks />
+
     <section class="shop-faq" aria-labelledby="shop-faq-title">
       <h2 id="shop-faq-title" class="faq-title">{{ t('shop.faqTitle') }}</h2>
       <div class="faq-list">

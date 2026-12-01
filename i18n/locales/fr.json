@@ -109,10 +109,6 @@
           "text": "Effet d'arrivée à chaque connexion"
         },
         {
-          "icon": "store",
-          "text": "/hdv : l'hôtel des ventes à distance"
-        },
-        {
           "icon": "medal",
           "text": "Badge d'ancienneté à 3, 6 et 12 mois"
         }
@@ -168,7 +164,7 @@
       "patron": "≈ 2 jours de serveur payés chaque mois"
     },
     "tagline": {
-      "mecene": "L'essentiel pour soutenir le serveur : votre grade affiché, tous les effets de progression d'avance et l'hôtel des ventes à distance.",
+      "mecene": "L'essentiel pour soutenir le serveur : votre grade affiché, tous les effets de progression d'avance et un badge d'ancienneté.",
       "bienfaiteur": "Un soutien plus fort, avec un grade qui se remarque dans le chat et le tab.",
       "patron": "Le soutien ultime : une bombe de ressources par mois pour tout le serveur, /spawn, /fly et les events en avance."
     },
@@ -366,5 +362,28 @@
   "seoShop": {
     "title": "Boutique — Soutenir Create France (grades Mécène, Bienfaiteur, Patron)",
     "description": "Soutenez le serveur Minecraft Create France : grades mensuels dès 2,99 €, livrés en jeu même hors ligne, résiliables à tout moment. Pas de pub, pas de pay-to-win."
+  },
+  "bombs": {
+    "title": "Bombes de ressources",
+    "lead": "Une bombe se lance en jeu quand vous voulez (/bombe lancer ou le HUD, onglet Boutique) et profite à tout le serveur pendant 30 minutes :",
+    "what": [
+      "🎣 Pêche x2",
+      "⚔ Butin des monstres x2",
+      "✨ XP des monstres x2",
+      "📦 Une caisse de vote pour chaque joueur connecté",
+      "🎆 Feux d'artifice au spawn"
+    ],
+    "immediate": "Je demande la livraison immédiate de mes bombes en jeu, avant la fin du délai de rétractation de 14 jours.",
+    "waiver": "Je reconnais perdre mon droit de rétractation dès cette livraison.",
+    "waiverError": "Cochez les deux cases ci-dessus : les bombes sont livrées tout de suite en jeu.",
+    "best": "Meilleur prix",
+    "packs": {
+      "bombe-1": "1 bombe",
+      "bombe-3": "3 bombes"
+    },
+    "unit": "soit {price} € la bombe",
+    "thanks": "Merci {name} ! {n} bombe(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à votre prochaine connexion).",
+    "thanksPending": "Merci ! PayPal valide encore le paiement : les bombes arriveront en jeu dès sa confirmation. Référence : {id}",
+    "note": "Achat unique, sans abonnement. Les bombes s'enchaînent si plusieurs sont lancées : aucune n'est perdue. Les Patron en reçoivent une chaque mois."
   }
 }

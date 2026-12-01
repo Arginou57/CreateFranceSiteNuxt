@@ -275,7 +275,7 @@
                   <td><strong>{{ c.pseudo }}</strong></td>
                   <td>{{ c.action === 'set' ? `${c.tier} pour ${c.days} j` + (c.months ? ` · ${c.months} mois cumulés` : '')
                     : c.action === 'gift' ? `offre Mécène 1 mois à ${c.friend || '(choix en jeu)'}`
-                    : c.action === 'bomb' ? 'bombe de ressources (+1 à lancer)' : 'retrait du grade' }}</td>
+                    : c.action === 'bomb' ? `bombe de ressources (+${c.days || 1} à lancer)` : 'retrait du grade' }}</td>
                   <td class="small muted">{{ REASON[c.reason] || c.reason }}</td>
                   <td>
                     <span v-if="!c.doneAt" class="status" data-status="PENDING">En attente</span>
@@ -458,6 +458,7 @@ const EVENT: Record<string, string> = {
 }
 const REASON: Record<string, string> = {
   BOMBE: 'Patron : bombe de ressources',
+  BOUTIQUE: 'achat boutique (bombes)',
   BROWSER_CONFIRM: 'achat sur le site', 'BILLING.SUBSCRIPTION.ACTIVATED': 'abonnement activé', 'PAYMENT.SALE.COMPLETED': 'paiement mensuel',
   'BILLING.SUBSCRIPTION.UPDATED': 'abonnement modifié', 'BILLING.SUBSCRIPTION.RE-ACTIVATED': 'abonnement réactivé',
   'PAYMENT.SALE.REFUNDED': 'remboursement', 'PAYMENT.SALE.REVERSED': 'litige', STAFF_LINK: 'liaison en jeu', ADMIN_LINK: 'liaison depuis le panneau',

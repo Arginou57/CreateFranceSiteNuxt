@@ -109,10 +109,6 @@
           "text": "Arrival effect each time you log in"
         },
         {
-          "icon": "store",
-          "text": "/hdv: the auction house from anywhere"
-        },
-        {
           "icon": "medal",
           "text": "Seniority badge at 3, 6 and 12 months"
         }
@@ -168,7 +164,7 @@
       "patron": "≈ 2 days of server paid each month"
     },
     "tagline": {
-      "mecene": "The essentials to support the server: your rank on show, every progression effect early and the auction house from anywhere.",
+      "mecene": "The essentials to support the server: your rank on show, every progression effect early and a seniority badge.",
       "bienfaiteur": "Stronger support, with a rank that stands out in chat and tab.",
       "patron": "The ultimate support: one resource bomb a month for the whole server, /spawn, /fly and early events."
     },
@@ -366,5 +362,28 @@
   "seoShop": {
     "title": "Shop — Support Create France (Mecene, Bienfaiteur, Patron ranks)",
     "description": "Support the Create France Minecraft server: monthly ranks from €2.99, delivered in game even offline, cancellable at any time. No ads, no pay-to-win."
+  },
+  "bombs": {
+    "title": "Resource bombs",
+    "lead": "A bomb is set off in game whenever you like (/bombe lancer or the HUD, Shop tab) and benefits the whole server for 30 minutes:",
+    "what": [
+      "🎣 Fishing x2",
+      "⚔ Monster loot x2",
+      "✨ Monster XP x2",
+      "📦 A vote crate for every online player",
+      "🎆 Fireworks at spawn"
+    ],
+    "immediate": "I ask for my bombs to be delivered in game at once, before the end of the 14-day withdrawal period.",
+    "waiver": "I acknowledge losing my right of withdrawal once they are delivered.",
+    "waiverError": "Tick both boxes above: the bombs are delivered in game at once.",
+    "best": "Best price",
+    "packs": {
+      "bombe-1": "1 bomb",
+      "bombe-3": "3 bombs"
+    },
+    "unit": "that is €{price} a bomb",
+    "thanks": "Thank you {name}! {n} bomb(s) sent to the server: they arrive in game within 2 minutes (or at your next login).",
+    "thanksPending": "Thank you! PayPal is still validating the payment: the bombs will arrive in game once it is confirmed. Reference: {id}",
+    "note": "One-time purchase, no subscription. Bombs are chained when several are set off: none is lost. Patrons get one every month."
   }
 }

@@ -53,6 +53,8 @@ export interface PaymentRecord {
   fee: number
   currency: string
   kind: 'payment' | 'refund' | 'reversal'
+  pseudo?: string // shop pack: who it was bought for
+  item?: string // one-time shop pack (server/utils/shopPacks.ts), counted as income like the subscriptions
 }
 
 export interface GradeCommand {
