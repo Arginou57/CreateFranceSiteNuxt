@@ -92,25 +92,23 @@
     "perks": {
       "mecene": [
         "In-game rank [Mecene]",
+        "/fly inside your team's claims",
         "1 home",
-        "/tpa - Teleport to other players",
-        "/spawn - Go back to spawn",
-        "/hdv - Auction house from anywhere"
+        "/hdv - Auction house from anywhere",
+        "Seniority badge (3, 6 and 12 months)"
       ],
       "bienfaiteur": [
         "In-game rank [Bienfaiteur]",
+        "/fly inside your team's claims",
         "3 homes",
-        "/tpa - Teleport to other players",
-        "/tpahere - Teleport a player to you",
-        "/spawn - Go back to spawn",
-        "/hdv - Auction house from anywhere"
+        "/hdv - Auction house from anywhere",
+        "Seniority badge (3, 6 and 12 months)"
       ],
       "patron": [
         "All Bienfaiteur perks",
         "In-game rank [Patron]",
         "5 homes",
-        "/spawn - Go back to spawn",
-        "/hdv - Auction house from anywhere",
+        "/spawn - Go back to spawn (Patron only)",
         "Early access to events"
       ]
     }

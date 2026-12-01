@@ -92,25 +92,23 @@
     "perks": {
       "mecene": [
         "Grade en jeu [Mecene]",
+        "/fly dans les claims de votre équipe",
         "1 home",
-        "/tpa - Se téléporter aux joueurs",
-        "/spawn - Retourner au spawn",
-        "/hdv - Hôtel des ventes à distance"
+        "/hdv - Hôtel des ventes à distance",
+        "Badge d'ancienneté (3, 6 et 12 mois)"
       ],
       "bienfaiteur": [
         "Grade en jeu [Bienfaiteur]",
+        "/fly dans les claims de votre équipe",
         "3 homes",
-        "/tpa - Se téléporter aux joueurs",
-        "/tpahere - Téléporter un joueur à soi",
-        "/spawn - Retourner au spawn",
-        "/hdv - Hôtel des ventes à distance"
+        "/hdv - Hôtel des ventes à distance",
+        "Badge d'ancienneté (3, 6 et 12 mois)"
       ],
       "patron": [
         "Tous les avantages Bienfaiteur",
         "Grade en jeu [Patron]",
         "5 homes",
-        "/spawn - Retourner au spawn",
-        "/hdv - Hôtel des ventes à distance",
+        "/spawn - Retourner au spawn (exclusif Patron)",
         "Accès anticipé aux events"
       ]
     }
