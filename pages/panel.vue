@@ -117,8 +117,9 @@
                 <span>Ligne rouge {{ eur(data.monthlyCost) }}</span>
               </div>
               <div class="bars">
-                <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0"
-                     @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null">
+                <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0" role="button" :class="{ picked: detail?.month === m.month }"
+                     @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null"
+                     @click="openMonth(m.month)" @keydown.enter="openMonth(m.month)">
                   <div class="bar" :class="{ current: m.month === data.thisMonth.month, est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }" />
                   <span class="bar-label">{{ monthShort(m.month) }}</span>
                   <div v-if="hover === m" class="tip">
@@ -136,6 +137,47 @@
               <span class="swatch" /> Barres hachurées : mois reconstitués d'après les abonnements (prix du grade × mois payés comptés par PayPal ;
               frais PayPal estimés à 2,9 % + 0,35 €). Les vrais montants les remplacent dès que l'historique PayPal est accessible.
             </p>
+            <p class="muted small">Cliquez sur un mois pour voir chaque transaction PayPal, comptée ou non, et pourquoi.</p>
+            <div v-if="detail" class="month-detail">
+              <div class="head-row">
+                <h3>Détail de {{ monthName(detail.month) }}</h3>
+                <button class="btn ghost small" @click="detail = null">Fermer</button>
+              </div>
+              <p v-if="!detail.historyOk" class="banner warn">Historique PayPal indisponible : seuls les paiements vus par le webhook apparaissent.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Joueur / payeur</th><th>Grade</th><th>Type</th><th>Brut</th><th>Frais</th><th>Compté</th></tr></thead>
+                  <tbody>
+                    <tr v-for="r in detail.rows" :key="r.id" :class="{ ignored: !r.counted }">
+                      <td>{{ dateTime(r.time) }}</td>
+                      <td><strong v-if="r.pseudo">{{ r.pseudo }}</strong><span v-else class="muted">{{ r.payer || '—' }}</span>
+                        <div class="id">{{ r.sub || r.id }}</div></td>
+                      <td>{{ r.tier || '—' }}</td>
+                      <td class="small">{{ EVENT[r.event] || r.event }}<span v-if="r.source === 'webhook'" class="muted"> (webhook)</span></td>
+                      <td class="num">{{ r.gross.toFixed(2) }} {{ r.currency }}</td>
+                      <td class="num">{{ r.fee.toFixed(2) }}</td>
+                      <td><span class="status" :data-status="r.counted ? 'ACTIVE' : 'CANCELLED'">{{ r.counted ? 'Oui' : 'Non' }}</span>
+                        <div v-if="r.reason" class="small muted">{{ r.reason }}</div></td>
+                    </tr>
+                    <tr v-if="!detail.rows.length"><td colspan="7" class="muted">Aucune transaction PayPal ce mois-là.</td></tr>
+                  </tbody>
+                  <tfoot v-if="detail.rows.length">
+                    <tr><td colspan="4">Total compté ({{ detail.rows.filter((r: any) => r.counted).length }} transaction(s))</td>
+                      <td class="num">{{ sum(detail.rows.filter((r: any) => r.counted), 'gross') }}</td><td class="num">{{ sum(detail.rows.filter((r: any) => r.counted), 'fee') }}</td><td /></tr>
+                    <tr class="muted"><td colspan="4">Ignoré ({{ detail.rows.filter((r: any) => !r.counted).length }} transaction(s))</td>
+                      <td class="num">{{ sum(detail.rows.filter((r: any) => !r.counted), 'gross') }}</td><td class="num">{{ sum(detail.rows.filter((r: any) => !r.counted), 'fee') }}</td><td /></tr>
+                  </tfoot>
+                </table>
+              </div>
+              <template v-if="detail.notPaid.length">
+                <h3 class="np-title">Abonnés actifs sans paiement compté ce mois-là ({{ detail.notPaid.length }})</h3>
+                <ul class="plain small">
+                  <li v-for="n in detail.notPaid" :key="n.sub">
+                    <strong>{{ n.pseudo || n.payer || n.sub }}</strong> — {{ n.tier }} · abonné depuis {{ date(n.since) }} · dernier paiement {{ date(n.lastPayment) }}
+                  </li>
+                </ul>
+              </template>
+            </div>
             <details class="table-view">
               <summary>Voir le tableau</summary>
               <table>
@@ -349,6 +391,12 @@ const TABS = [
 const STATUS: Record<string, string> = {
   ACTIVE: 'Actif', CANCELLED: 'Résilié', SUSPENDED: 'Suspendu', EXPIRED: 'Expiré', APPROVED: 'Approuvé', APPROVAL_PENDING: 'En attente', UNKNOWN: 'Inconnu',
 }
+const EVENT: Record<string, string> = {
+  T0002: 'Paiement d\'abonnement', T0000: 'Paiement reçu', T0001: 'Paiement groupé', T0003: 'Paiement pré-approuvé',
+  T0006: 'Paiement PayPal (checkout)', T0007: 'Paiement sur le site', T0011: 'Paiement mobile', T0013: 'Don',
+  T1107: 'Remboursement', T1106: 'Annulation de paiement', T1201: 'Litige / rétrofacturation', T0400: 'Virement vers la banque',
+  T0300: 'Approvisionnement', T0200: 'Conversion de devise', T1900: 'Ajustement',
+}
 const REASON: Record<string, string> = {
   BROWSER_CONFIRM: 'achat sur le site', 'BILLING.SUBSCRIPTION.ACTIVATED': 'abonnement activé', 'PAYMENT.SALE.COMPLETED': 'paiement mensuel',
   'BILLING.SUBSCRIPTION.UPDATED': 'abonnement modifié', 'BILLING.SUBSCRIPTION.RE-ACTIVATED': 'abonnement réactivé',
@@ -370,6 +418,7 @@ const search = ref('')
 const filter = ref('active')
 const linkInput = reactive<Record<string, string>>({})
 const linking = ref('')
+const detail = ref<any>(null)
 const linkMsg = ref<{ ok: boolean; text: string } | null>(null)
 const pw = reactive({ current: '', next: '', again: '' })
 const pwMsg = ref<{ ok: boolean; text: string } | null>(null)
@@ -544,6 +593,15 @@ async function savePromo() {
   }
 }
 
+async function openMonth(m: string) {
+  try {
+    detail.value = await $fetch('/api/admin/month', { query: { m } })
+  } catch (e) {
+    loadError.value = errText(e)
+  }
+}
+const sum = (rows: any[], k: 'gross' | 'fee') => rows.reduce((n, r) => n + (r.currency === 'EUR' ? r[k] : 0), 0).toFixed(2) + ' €'
+
 async function changePw() {
   pwMsg.value = null
   try {
@@ -686,6 +744,12 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 .bar-slot:first-child .tip { left: 0; transform: none; }
 .bar-slot:last-child .tip { left: auto; right: 0; transform: none; }
 .table-view summary { cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); }
+.bar-slot { cursor: pointer; }
+.bar-slot.picked .bar { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+.month-detail { margin: 0.6rem 0 1rem; padding: 1rem; border-radius: 12px; background: var(--bg-lighter); border: 1px solid var(--glass-border); }
+.month-detail tr.ignored td { opacity: 0.6; }
+.month-detail tfoot td { font-weight: 600; border-top: 1px solid var(--glass-border); }
+.np-title { margin-top: 1rem; font-size: 0.95rem; }
 
 /* tables */
 .table-wrap { overflow-x: auto; }

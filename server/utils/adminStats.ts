@@ -82,6 +82,20 @@ export function syncTransactions(force = false): Promise<void> {
   return syncing
 }
 
+/** Subscription a transaction belongs to: its own I-... reference, or (refund) the one of the payment it refunds. */
+function subOf(t: PayPalTxn, byId: Map<string, PayPalTxn>): string | null {
+  if (t.ref?.startsWith('I-')) return t.ref
+  const orig = t.ref ? byId.get(t.ref) : undefined
+  return orig?.ref?.startsWith('I-') ? orig.ref : null
+}
+
+/** Why a transaction is (not) counted as subscription money: null = counted. */
+function ignoredReason(t: PayPalTxn, sub: string | null): string | null {
+  if (t.status !== 'S') return `statut PayPal « ${({ P: 'en attente', V: 'annulé', D: 'refusé' } as Record<string, string>)[t.status] ?? t.status} »`
+  if (!sub && t.event !== 'T0002') return 'pas un paiement d\'abonnement'
+  return null
+}
+
 interface Pay { id: string; sub: string | null; time: string; gross: number; fee: number; currency: string; refund: boolean; estimated?: boolean }
 
 /** PayPal's standard French rate, only for payments rebuilt from a subscription (no real amount known). */
@@ -109,11 +123,8 @@ export async function dashboard(force = false) {
   const byId = new Map(txns.map((t) => [t.id, t]))
   const pays = new Map<string, Pay>()
   for (const t of txns) {
-    if (t.status !== 'S') continue
-    let sub: string | null = null
-    if (t.ref?.startsWith('I-')) sub = t.ref // subscription payment (whatever the reference type PayPal gives)
-    else if (t.ref && byId.get(t.ref)?.refType === 'SUB') sub = byId.get(t.ref)!.ref // refund of a subscription payment
-    if (!sub && t.event !== 'T0002') continue // only subscription money here
+    const sub = subOf(t, byId)
+    if (ignoredReason(t, sub)) continue // only completed subscription money here (detail: monthDetail)
     pays.set(t.id, { id: t.id, sub, time: t.time, gross: t.gross, fee: t.fee, currency: t.currency, refund: t.gross < 0 })
   }
   const store = await readStore((s) => JSON.parse(JSON.stringify(s)) as Store)
@@ -251,3 +262,42 @@ export async function dashboard(force = false) {
 }
 
 function round(n: number) { return Math.round(n * 100) / 100 }
+
+/**
+ * Every PayPal transaction of a month (Paris time) with what the dashboard does with it: counted (subscription money)
+ * or ignored and why - the "click a bar" detail of the admin panel, to explain a monthly figure.
+ */
+export async function monthDetail(month: string) {
+  const c = await load()
+  const all = Object.values(c.months).flatMap((m) => m.txns)
+  const byId = new Map(all.map((t) => [t.id, t]))
+  const store = await readStore((s) => JSON.parse(JSON.stringify(s)) as Store)
+  const who = (sub: string | null) => (sub ? store.subs[sub] : undefined)
+  const rows = all.filter((t) => monthOf(t.time) === month).map((t) => {
+    const sub = subOf(t, byId)
+    const reason = ignoredReason(t, sub)
+    return {
+      id: t.id, time: t.time, sub, pseudo: who(sub)?.pseudo ?? null, payer: t.payer ?? who(sub)?.payerName ?? null,
+      tier: who(sub) ? PLAN_TIERS[who(sub)!.planId]?.name ?? null : null,
+      event: t.event, status: t.status, gross: t.gross, fee: t.fee, currency: t.currency, counted: !reason, reason, source: 'PayPal',
+    }
+  })
+  // payments only the webhook saw (not in the history yet: PayPal's history lags a few hours)
+  for (const p of Object.values(store.payments)) {
+    if (monthOf(p.time) !== month || byId.has(p.id)) continue
+    rows.push({
+      id: p.id, time: p.time, sub: p.sub, pseudo: who(p.sub)?.pseudo ?? null, payer: who(p.sub)?.payerName ?? null,
+      tier: who(p.sub) ? PLAN_TIERS[who(p.sub)!.planId]?.name ?? null : null,
+      event: p.kind === 'payment' ? 'T0002' : 'T1107', status: 'S', gross: p.gross, fee: p.fee, currency: p.currency,
+      counted: true, reason: null, source: 'webhook',
+    })
+  }
+  rows.sort((a, b) => a.time.localeCompare(b.time))
+  // active subscriptions with no counted payment this month (did not pay, or paid another month)
+  const paid = new Set(rows.filter((r) => r.counted && r.sub && r.gross > 0).map((r) => r.sub))
+  const notPaid = Object.values(store.subs).filter((r) => r.status === 'ACTIVE' && !paid.has(r.id)).map((r) => ({
+    sub: r.id, pseudo: r.pseudo, payer: r.payerName ?? null, tier: PLAN_TIERS[r.planId]?.name ?? null,
+    since: r.startTime ?? null, lastPayment: r.lastPayment ?? null,
+  }))
+  return { month, historyOk: !c.error, rows, notPaid }
+}
