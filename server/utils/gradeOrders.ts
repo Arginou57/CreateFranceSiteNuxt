@@ -58,9 +58,11 @@ export interface GradeCommand {
   id: string
   sub: string
   pseudo: string
-  action: 'set' | 'remove'
+  action: 'set' | 'remove' | 'gift'
   tier?: string
   days?: number
+  months?: number // months paid in all by this pseudo (Ranks seniority badge)
+  friend?: string // gift: who receives the Mecene ('' = the buyer picks him in game)
   reason: string
   createdAt: number
   doneAt?: number
@@ -123,15 +125,30 @@ function daysUntil(nextBilling: string | null): number {
 }
 
 /** Queues a command; an unsent command of the same subscription is replaced (only the latest state matters). */
-function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>) {
-  s.commands = s.commands.filter((o) => o.doneAt || o.sub !== c.sub)
-  s.commands.push({ ...c, id: `${c.sub}-${Date.now().toString(36)}`, createdAt: Date.now() })
+function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>, id?: string) {
+  // an unsent grade command of the same subscription is replaced (only the latest state matters); gifts are kept, one
+  // per payment (their id is the payment id: Ranks refuses a second delivery of the same one)
+  if (c.action !== 'gift') s.commands = s.commands.filter((o) => o.doneAt || o.sub !== c.sub || o.action === 'gift')
+  else if (s.commands.some((o) => o.id === id)) return
+  s.commands.push({ ...c, id: id ?? `${c.sub}-${Date.now().toString(36)}`, createdAt: Date.now() })
+}
+
+/** custom_id of a subscription: "pseudo" or "pseudo|friend" (Christmas gift field of the Patron card). */
+export function parseCustomId(v?: string | null): { pseudo: string | null; friend: string | null } {
+  const [p, f] = String(v ?? '').split('|')
+  return { pseudo: PSEUDO_RE.test(p ?? '') ? p : null, friend: f && PSEUDO_RE.test(f) ? f : null }
+}
+
+/** Months paid in all by a pseudo, every subscription of his counted (gaps allowed): PayPal's billing cycles. */
+function monthsOf(s: Store, pseudo: string): number {
+  const p = pseudo.toLowerCase()
+  return Object.values(s.subs).filter((r) => r.pseudo?.toLowerCase() === p).reduce((n, r) => n + (r.cycles ?? 0), 0)
 }
 
 /** Merges what PayPal says about a subscription into its record (never queues anything). */
 function storeDetails(s: Store, sub: PayPalSubscription, opts: { pseudo?: string; sale?: string } = {}): { rec: SubRecord; prev?: SubRecord } {
   const prev = s.subs[sub.id]
-  const fromPayPal = sub.custom_id && PSEUDO_RE.test(sub.custom_id) ? sub.custom_id : null
+  const fromPayPal = parseCustomId(sub.custom_id).pseudo
   const name = sub.subscriber?.name
   const rec: SubRecord = {
     id: sub.id,
@@ -177,10 +194,29 @@ export async function syncSubscription(subId: string, reason: string, opts: { ps
     const { rec, prev } = storeDetails(s, sub, opts)
     let queued: GradeCommand | null = null
     if (sub.status === 'ACTIVE' && rec.pseudo && rec.tier) {
-      enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'set', tier: rec.tier, days: daysUntil(rec.nextBilling), reason })
+      enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'set', tier: rec.tier, days: daysUntil(rec.nextBilling), months: monthsOf(s, rec.pseudo), reason })
       queued = s.commands[s.commands.length - 1]
     }
     return { ok: true as const, rec, isNew: !prev, statusChanged: prev?.status !== rec.status, queued }
+  })
+}
+
+/**
+ * Christmas offer: a Patron payment (new subscription or renewal) inside the promo window gives one month of Mecene to
+ * a friend (named on the site, else picked in game by the buyer). One gift per payment id.
+ */
+export async function maybeGift(subId: string, saleId: string, paidAt: string) {
+  const promo = await getPromo()
+  const t = Date.parse(paidAt)
+  if (!promo.enabled || !(t >= Date.parse(promo.start)) || !(t < Date.parse(promo.end) + 86_400_000)) return null
+  const sub = await getSubscription(subId)
+  if (!sub || PLAN_TIERS[sub.plan_id]?.tier !== 'patron') return null
+  const { friend } = parseCustomId(sub.custom_id)
+  return withStore((s) => {
+    const rec = s.subs[subId]
+    if (!rec?.pseudo) return null // gift waits for the subscription to be linked (staff is told on Discord)
+    enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'gift', days: 30, friend: friend ?? '', reason: 'NOEL' }, `gift-${saleId}`)
+    return { pseudo: rec.pseudo, friend }
   })
 }
 

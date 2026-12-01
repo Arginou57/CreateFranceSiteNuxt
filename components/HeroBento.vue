@@ -77,14 +77,15 @@
         <div class="bento-card-bg"></div>
         <div class="funding-header">
           <span class="funding-title">{{ t('hero.fundingTitle') }}</span>
-          <span class="funding-percent" :style="{ color: fundingColor }">{{ progressPercent }}%</span>
+          <!-- capped: past the goal the card says "reached" instead of more than 100 % (owner rule) -->
+          <span class="funding-percent" :style="{ color: fundingColor }">{{ funding?.reached ? t('goal.done') : progressPercent + '%' }}</span>
         </div>
         <div class="funding-bar">
           <div class="funding-fill" :style="{ width: barVisible ? progressPercent + '%' : '0%', background: fundingGradient }" />
         </div>
         <div class="funding-details">
-          <span class="funding-amount">{{ t('hero.fundingRaised', { amount: money(currentFunding) }) }}</span>
-          <span class="funding-goal">{{ t('hero.fundingGoal', { amount: goalFunding }) }}</span>
+          <span class="funding-amount">{{ funding ? (funding.reached ? t('goal.reached') : t('hero.fundingRaised', { amount: money(funding.raised) })) : '…' }}</span>
+          <span class="funding-goal">{{ funding ? t('hero.fundingGoal', { amount: funding.goal }) : '' }}</span>
         </div>
         <span class="bento-arrow">&rarr;</span>
       </a>
@@ -103,11 +104,11 @@ const { downloads: curseforgeDownloads } = useCurseForgeStats()
 const ipCopied = ref(false)
 const showPlayerChart = ref(false)
 
-const currentFunding = 43.27
-const goalFunding = 143
+// live monthly goal (server/api/goal.get.ts: money received this month, net, capped at the goal set in the admin panel)
+const funding = ref<{ goal: number; pct: number; reached: boolean; raised: number } | null>(null)
 // 43,27 in French, 43.27 in English
 const money = (n: number) => n.toFixed(2).replace('.', locale.value === 'en' ? '.' : ',')
-const progressPercent = computed(() => Math.round((currentFunding / goalFunding) * 100))
+const progressPercent = computed(() => funding.value?.pct ?? 0)
 const barVisible = ref(false)
 
 const fundingColor = computed(() => {
@@ -132,6 +133,7 @@ function copyIp() {
 }
 
 onMounted(() => {
+  $fetch<any>('/api/goal').then((r) => { if (r?.goal > 0) funding.value = r }).catch(() => {})
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {

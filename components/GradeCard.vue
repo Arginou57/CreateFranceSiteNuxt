@@ -15,6 +15,12 @@
         <span class="perk-icon">&#9881;</span> {{ perk }}
       </li>
     </ul>
+    <!-- Christmas offer (server/api/promo.get.ts): a Patron offers one month of Mecene to a friend -->
+    <div v-if="slug === 'patron' && promo?.active" class="gift">
+      <span class="gift-title">🎁 {{ t('grades.giftTitle') }}</span>
+      <input v-model.trim="friend" type="text" maxlength="16" spellcheck="false" :placeholder="t('grades.giftPlaceholder')">
+      <span class="gift-hint">{{ t('grades.giftHint') }}</span>
+    </div>
     <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
   </div>
 </template>
@@ -36,10 +42,13 @@ const { t, locale } = useI18n()
 const pseudo = useState('grade-pseudo', () => '')
 const pseudoError = useState('grade-pseudo-error', () => false)
 const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/ // same rule as server/utils/gradeOrders.ts
+const promo = useState<{ active: boolean; end: string } | null>('grade-promo', () => null)
+const friend = ref('')
 // 2,99 in French, 2.99 in English
 const displayPrice = computed(() => (locale.value === 'en' ? props.price : props.price.replace('.', ',')))
 
 onMounted(() => {
+  if (props.slug === 'patron' && promo.value === null) $fetch<any>('/api/promo').then((r) => (promo.value = r)).catch(() => {})
   const selector = `#paypal-button-container-${props.planId}`
   const renderPayPal = () => loadPayPal().then((paypal) => {
     paypal.Buttons({
@@ -52,7 +61,11 @@ onMounted(() => {
         return actions.reject()
       },
       // the pseudo travels with the subscription (custom_id): the server reads it back from PayPal
-      createSubscription: (_d: any, actions: any) => actions.subscription.create({ plan_id: props.planId, custom_id: pseudo.value }),
+      // "pseudo|friend" when a Patron names a friend for the Christmas Mecene (server/utils/gradeOrders.ts parseCustomId)
+      createSubscription: (_d: any, actions: any) => actions.subscription.create({
+        plan_id: props.planId,
+        custom_id: props.slug === 'patron' && promo.value?.active && PSEUDO_RE.test(friend.value) ? `${pseudo.value}|${friend.value}` : pseudo.value,
+      }),
       onApprove: async (data: any) => {
         let queued = false
         try {
@@ -137,6 +150,12 @@ onMounted(() => {
 .perk-icon { color: var(--terre-cuite); font-size: 0.7rem; flex-shrink: 0; }
 
 .paypal-container { position: relative; z-index: 3; margin-top: 0.5rem; }
+.gift { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; padding: 0.8rem; border-radius: 10px;
+    background: rgba(143, 174, 139, 0.08); border: 1px dashed rgba(143, 174, 139, 0.45); }
+.gift-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.gift input { font: inherit; font-size: 0.9rem; padding: 0.5rem 0.7rem; border-radius: 8px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); outline: none; }
+.gift input:focus { border-color: var(--sauge); }
+.gift-hint { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
 
 /* Patron - accent sauge */
 .grade-card[data-tier="3"] .tier-badge { border-color: var(--sauge); color: var(--sauge); }

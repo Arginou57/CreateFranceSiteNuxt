@@ -226,7 +226,8 @@
                 <tr v-for="c in data.commands" :key="c.id">
                   <td>{{ dateTime(c.createdAt) }}</td>
                   <td><strong>{{ c.pseudo }}</strong></td>
-                  <td>{{ c.action === 'set' ? `${c.tier} pour ${c.days} j` : 'retrait du grade' }}</td>
+                  <td>{{ c.action === 'set' ? `${c.tier} pour ${c.days} j` + (c.months ? ` · ${c.months} mois cumulés` : '')
+                    : c.action === 'gift' ? `offre Mécène 1 mois à ${c.friend || '(choix en jeu)'}` : 'retrait du grade' }}</td>
                   <td class="small muted">{{ REASON[c.reason] || c.reason }}</td>
                   <td>
                     <span v-if="!c.doneAt" class="status" data-status="PENDING">En attente</span>
@@ -302,6 +303,15 @@
             </form>
             <p v-if="totpMsg" :class="totpMsg.ok ? 'okText' : 'error'">{{ totpMsg.text }}</p>
           </div>
+          <form class="card narrow" @submit.prevent="savePromo">
+            <h3>Offre de Noël <span class="status" :data-status="promoForm.enabled ? 'ACTIVE' : 'PENDING'">{{ promoForm.enabled ? 'Activée' : 'Désactivée' }}</span></h3>
+            <p class="muted small">Chaque paiement Patron (nouvel abonnement ou renouvellement) entre ces dates offre 1 mois de Mécène à un ami :
+              celui indiqué sur le site, sinon l'acheteur le choisit en jeu (/rank parrain). Le champ « ami » n'apparaît sur la carte Patron que pendant l'offre.</p>
+            <label class="row"><input v-model="promoForm.enabled" type="checkbox"> <span>Offre active</span></label>
+            <div class="row"><span class="muted small">Du</span> <input v-model="promoForm.start" type="date"> <span class="muted small">au</span> <input v-model="promoForm.end" type="date"></div>
+            <button class="btn primary">Enregistrer l'offre</button>
+            <p v-if="promoMsg" :class="promoMsg.ok ? 'okText' : 'error'">{{ promoMsg.text }}</p>
+          </form>
           <form class="card narrow" @submit.prevent="saveCost">
             <h3>Ligne rouge et objectif public</h3>
             <p class="muted small">Ce que les abonnements doivent couvrir chaque mois (VPS, hébergement…). Affiché sur le tableau de bord et le graphique.</p>
@@ -343,6 +353,7 @@ const REASON: Record<string, string> = {
   BROWSER_CONFIRM: 'achat sur le site', 'BILLING.SUBSCRIPTION.ACTIVATED': 'abonnement activé', 'PAYMENT.SALE.COMPLETED': 'paiement mensuel',
   'BILLING.SUBSCRIPTION.UPDATED': 'abonnement modifié', 'BILLING.SUBSCRIPTION.RE-ACTIVATED': 'abonnement réactivé',
   'PAYMENT.SALE.REFUNDED': 'remboursement', 'PAYMENT.SALE.REVERSED': 'litige', STAFF_LINK: 'liaison en jeu', ADMIN_LINK: 'liaison depuis le panneau',
+  NOEL: 'cadeau de Noël',
 }
 
 const state = ref<'loading' | 'login' | 'in'>('loading')
@@ -374,6 +385,8 @@ const importText = ref('')
 const costInput = ref<number>(135)
 const costMsg = ref<{ ok: boolean; text: string } | null>(null)
 const goalInput = ref<number>(165)
+const promoForm = reactive({ enabled: false, start: '2026-12-01', end: '2027-01-06' })
+const promoMsg = ref<{ ok: boolean; text: string } | null>(null)
 const importing = ref(false)
 
 const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
@@ -464,6 +477,7 @@ async function load(force: boolean) {
   try {
     data.value = await $fetch('/api/admin/dashboard', { query: force ? { refresh: '1' } : {} })
     if (!costMsg.value) { costInput.value = data.value.monthlyCost; goalInput.value = data.value.publicGoal }
+    if (!promoMsg.value && data.value.promo) Object.assign(promoForm, data.value.promo)
     loadError.value = ''
   } catch (e: any) {
     if (e?.statusCode === 401 || e?.status === 401) { state.value = 'login'; return }
@@ -516,6 +530,17 @@ async function saveCost() {
     await load(false)
   } catch (e) {
     costMsg.value = { ok: false, text: errText(e) }
+  }
+}
+
+async function savePromo() {
+  promoMsg.value = null
+  try {
+    const r = await $fetch<any>('/api/admin/settings', { method: 'POST', body: { promo: { ...promoForm } } })
+    Object.assign(promoForm, r.promo)
+    promoMsg.value = { ok: true, text: r.promo.enabled ? `Offre active du ${date(r.promo.start)} au ${date(r.promo.end)}.` : 'Offre désactivée.' }
+  } catch (e) {
+    promoMsg.value = { ok: false, text: errText(e) }
   }
 }
 

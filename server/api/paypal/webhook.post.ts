@@ -41,6 +41,10 @@ export default defineEventHandler(async (event) => {
     })
     const out = await syncSubscription(res.billing_agreement_id, type, { sale: res.id })
     if (out.ok) await tell(type, out.rec, !!out.queued, res.amount?.total, res.amount?.currency)
+    const gift = await maybeGift(res.billing_agreement_id, res.id, res.create_time ?? new Date().toISOString())
+    if (gift) {
+      await notifyDiscord(`🎁 Noël : **${gift.pseudo}** offre 1 mois de Mécène à ${gift.friend ? `**${gift.friend}**` : 'un ami (à choisir en jeu : /rank parrain <pseudo>)'}`)
+    }
     return { ok: true }
   }
 

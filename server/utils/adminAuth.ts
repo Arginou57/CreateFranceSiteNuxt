@@ -24,7 +24,10 @@ interface AdminFile {
   totpLast?: number // last accepted time step (a code works once)
   monthlyCost?: number // server costs per month, the panel's "ligne rouge" (euros)
   publicGoal?: number // monthly goal shown to players on the site (euros, net)
+  promo?: Promo // Christmas offer: Patron payment = 1 month of Mecene for a friend
 }
+
+export interface Promo { enabled: boolean; start: string; end: string }
 
 let state: AdminFile | null = null
 const fails = new Map<string, { n: number; since: number }>()
@@ -72,6 +75,17 @@ export async function getMonthlyCost(): Promise<number> {
 export async function setMonthlyCost(n: number) {
   const s = await load()
   s.monthlyCost = Math.round(n * 100) / 100
+  await save()
+}
+
+/** Christmas offer window (dates YYYY-MM-DD, end included). Off until the owner switches it on in the panel. */
+export async function getPromo(): Promise<Promo> {
+  return (await load()).promo ?? { enabled: false, start: '2026-12-01', end: '2027-01-06' }
+}
+
+export async function setPromo(p: Promo) {
+  const s = await load()
+  s.promo = p
   await save()
 }
 
