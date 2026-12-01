@@ -170,6 +170,13 @@
             </table>
           </div>
           <p v-if="linkMsg" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
+          <form class="card import" @submit.prevent="importSubs">
+            <h3>Ajouter des abonnés par leur identifiant PayPal</h3>
+            <p class="muted small">Sur paypal.com → Gérer les abonnements → Abonnements, copiez les identifiants <code>I-…</code> (un ou plusieurs, n'importe quel
+              format : le texte copié de la page convient). Le panneau lit leurs détails chez PayPal : payeur, début, mois payés, échéance.</p>
+            <textarea v-model="importText" rows="3" placeholder="I-ABC123DEF456 I-…" spellcheck="false" />
+            <button class="btn primary" :disabled="importing || !/I-[A-Za-z0-9]{6,}/.test(importText)">{{ importing ? 'Lecture chez PayPal…' : 'Ajouter' }}</button>
+          </form>
           <p class="muted small">« Lier » relie un abonnement à un pseudo Minecraft : si l'abonnement est actif, le grade part aussitôt vers le serveur (même joueur hors ligne).</p>
         </section>
 
@@ -323,6 +330,8 @@ const totp = ref<{ qr: string; secret: string } | null>(null)
 const totpCode = ref('')
 const totpMsg = ref<{ ok: boolean; text: string } | null>(null)
 const off = reactive({ password: '', code: '' })
+const importText = ref('')
+const importing = ref(false)
 
 const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
 
@@ -436,6 +445,22 @@ async function linkSub(id: string) {
     linkMsg.value = { ok: false, text: errText(e) }
   } finally {
     linking.value = ''
+  }
+}
+
+async function importSubs() {
+  linkMsg.value = null
+  importing.value = true
+  try {
+    const r = await $fetch<{ asked: number; found: number }>('/api/admin/import', { method: 'POST', body: { text: importText.value } })
+    linkMsg.value = { ok: r.found > 0, text: `${r.found} abonnement(s) sur ${r.asked} trouvé(s) chez PayPal et ajouté(s).` + (r.found < r.asked ? ' Les autres identifiants sont inconnus de PayPal (faute de frappe ?).' : '') }
+    importText.value = ''
+    filter.value = 'all'
+    await load(false)
+  } catch (e) {
+    linkMsg.value = { ok: false, text: errText(e) }
+  } finally {
+    importing.value = false
   }
 }
 
@@ -580,6 +605,9 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .link-form { display: flex; gap: 0.3rem; }
 .link-form input { width: 9rem; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
 .search { min-width: 220px; }
+.import { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; max-width: 640px; }
+.import textarea { font: inherit; font-size: 0.85rem; font-family: monospace; background: var(--bg-lighter); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.6rem 0.8rem; resize: vertical; }
+.import button { align-self: flex-start; }
 .plain { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
 .actions p { flex-basis: 100%; }

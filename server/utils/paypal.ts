@@ -48,9 +48,11 @@ export interface PayPalSubscription {
 
 /** null when PayPal does not know this id. */
 export async function getSubscription(id: string): Promise<PayPalSubscription | null> {
-  const res = await fetch(`${cfg().base}/v1/billing/subscriptions/${encodeURIComponent(id)}`, {
+  const get = async () => fetch(`${cfg().base}/v1/billing/subscriptions/${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${await accessToken()}` },
   })
+  let res = await get()
+  if (res.status === 403) { token = null; res = await get() } // feature switched on since the token was issued
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`PayPal subscription ${id}: HTTP ${res.status}`)
   return (await res.json()) as PayPalSubscription
