@@ -23,7 +23,7 @@
         <h4>{{ t('footer.links') }}</h4>
         <a :href="`${home}#serveur`">{{ t('footer.server') }}</a>
         <NuxtLink :to="localePath('/wiki')">{{ t('footer.wiki') }}</NuxtLink>
-        <a :href="`${home}#grades`">{{ t('footer.shop') }}</a>
+        <NuxtLink :to="localePath('/boutique')">{{ t('footer.shop') }}</NuxtLink>
         <a href="https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop" target="_blank">CurseForge</a>
       </div>
       <div class="footer-col">

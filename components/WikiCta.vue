@@ -6,6 +6,7 @@
     <div class="wiki-cta-actions">
       <a :href="launcher" class="wiki-cta-btn" download>{{ t('wiki.cta.launcher') }}</a>
       <a :href="discord" class="wiki-cta-link" target="_blank" rel="noopener">{{ t('wiki.cta.discord') }}</a>
+      <NuxtLink :to="localePath('/boutique')" class="wiki-cta-link">{{ t('wiki.cta.support') }}</NuxtLink>
     </div>
     <p class="wiki-cta-ip" v-html="t('wiki.cta.ip')" />
   </aside>
@@ -14,6 +15,7 @@
 <script setup lang="ts">
 const props = defineProps<{ lead?: string }>()
 const { t } = useI18n()
+const localePath = useLocalePath()
 const launcher = WIKI_LAUNCHER
 const discord = WIKI_DISCORD
 // the lead is plain text (page name inside): escape it, the rest of the message is our own HTML

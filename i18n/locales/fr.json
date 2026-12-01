@@ -76,14 +76,22 @@
   },
   "grades": {
     "title": "Grades et soutien du serveur",
-    "subtitle": "Choisissez votre grade et aidez-nous à faire tourner les engrenages !",
+    "subtitle": "Le serveur vit grâce à ses joueurs : pas de pub, pas de pay-to-win. Un grade, c'est d'abord un merci.",
     "notice": "Indiquez votre <strong>pseudo Minecraft</strong> avant de vous abonner : le grade est donné automatiquement en jeu, même si vous n'êtes pas connecté (il s'applique alors à votre prochaine connexion).",
     "pseudoLabel": "Votre pseudo Minecraft",
     "pseudoPlaceholder": "Ex. : Steve_42",
     "pseudoError": "Entrez votre pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
+    "pseudoHint": "Le grade est donné en jeu automatiquement, même hors ligne. Pour offrir un grade, entrez le pseudo du joueur.",
+    "buyerFound": "Compte trouvé : {name}",
+    "buyerMissing": "Compte Minecraft introuvable : vérifiez l'orthographe.",
+    "consent": "J'ai 18 ans ou plus, ou l'accord d'un parent pour cet abonnement.",
+    "consentError": "Cochez la case ci-dessus avant de payer : un abonnement PayPal demande d'être majeur ou d'avoir l'accord d'un parent.",
+    "pick": "Choisissez votre grade",
+    "recurring": "Abonnement mensuel, renouvelé automatiquement et résiliable à tout moment depuis votre compte PayPal.",
+    "thanksTitle": "Merci {name} !",
     "popular": "Populaire",
     "price": "{price} €",
-    "period": "/30 jours",
+    "period": "/mois",
     "thanks": "Merci pour votre soutien ! Votre grade arrive en jeu dans les 2 minutes, ou à votre prochaine connexion. Référence : {id}",
     "thanksPending": "Merci pour votre soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
     "perks": {
@@ -129,12 +137,16 @@
           "text": "Grade en jeu [Patron]"
         },
         {
+          "icon": "sparkles",
+          "text": "Une bombe de ressources par mois pour tout le serveur : pêche, butin et XP des monstres x2 pendant 30 min et une caisse de vote pour chaque joueur connecté, lancée quand vous voulez (/bombe)"
+        },
+        {
           "icon": "flag",
           "text": "/spawn : retour au spawn, exclusif Patron"
         },
         {
           "icon": "feather",
-          "text": "/fly dans les claims de votre équipe, exclusif Patron"
+          "text": "/fly dans les claims de votre équipe (débloqué aussi au dernier grade en jeu)"
         },
         {
           "icon": "heart",
@@ -150,10 +162,15 @@
         }
       ]
     },
+    "impact": {
+      "mecene": "≈ 14 h de serveur payées chaque mois",
+      "bienfaiteur": "≈ 29 h de serveur payées chaque mois",
+      "patron": "≈ 2 jours de serveur payés chaque mois"
+    },
     "tagline": {
       "mecene": "L'essentiel pour soutenir le serveur : votre grade affiché, tous les effets de progression d'avance et l'hôtel des ventes à distance.",
       "bienfaiteur": "Un soutien plus fort, avec un grade qui se remarque dans le chat et le tab.",
-      "patron": "Le soutien ultime : /fly et /spawn exclusifs, events en avance, et un Mécène à offrir pendant les offres."
+      "patron": "Le soutien ultime : une bombe de ressources par mois pour tout le serveur, /spawn, /fly et les events en avance."
     },
     "gift": {
       "ribbon": "🎁 Offre en cours : 1 mois de Mécène offert",
@@ -306,7 +323,48 @@
       "text": "{lead} Sur <strong>Create France</strong>, serveur Minecraft Create 1.21.1 français, tu construis tes usines avec une communauté qui aime les engrenages. Le launcher installe Java, NeoForge et tout le modpack, puis te connecte en un clic.",
       "launcher": "Télécharger le launcher",
       "discord": "Rejoindre le Discord",
+      "support": "Soutenir le serveur",
       "ip": "IP : <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows"
     }
+  },
+  "shop": {
+    "title": "Soutenir Create France",
+    "faqTitle": "Questions fréquentes",
+    "parents": "<strong>Note aux parents :</strong> les achats sont facultatifs. Ils financent l'hébergement du serveur et n'apportent que du cosmétique et du confort, jamais de quoi gagner contre les autres. L'abonnement s'arrête en un clic depuis le compte PayPal. Une question ? Écrivez-nous sur <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>.",
+    "faq": [
+      {
+        "q": "Quand est-ce que je reçois mon grade ?",
+        "a": "Dans les 2 minutes après le paiement, automatiquement. Si vous n'êtes pas connecté, il s'applique à votre prochaine connexion."
+      },
+      {
+        "q": "Comment arrêter mon abonnement ?",
+        "a": "À tout moment, depuis votre compte PayPal : <a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler ». Vous gardez votre grade jusqu'à la fin du mois déjà payé."
+      },
+      {
+        "q": "À quoi sert l'argent ?",
+        "a": "Le serveur coûte environ <strong>135 € par mois</strong> (hébergement, sauvegardes, domaine). La jauge vise 165 € : ce qui dépasse les frais sert de réserve pour les mois plus calmes."
+      },
+      {
+        "q": "Est-ce que c'est du pay-to-win ?",
+        "a": "Non. Les grades donnent du cosmétique et du confort. Le /fly des Patron s'obtient aussi en jeu au dernier grade, et la bombe de ressources des Patron profite à tout le serveur."
+      },
+      {
+        "q": "Puis-je offrir un grade ?",
+        "a": "Oui : entrez simplement le pseudo du joueur à qui vous l'offrez dans le champ pseudo. Pendant les offres, un Patron peut aussi offrir un mois de Mécène à un ami."
+      },
+      {
+        "q": "J'ai moins de 18 ans, comment faire ?",
+        "a": "Un abonnement PayPal demande un compte PayPal, réservé aux personnes majeures. Le paiement se fait donc avec l'accord et le compte d'un parent."
+      }
+    ]
+  },
+  "teaser": {
+    "title": "Soutenir le serveur",
+    "cta": "Voir la boutique",
+    "perMonth": "/mois"
+  },
+  "seoShop": {
+    "title": "Boutique — Soutenir Create France (grades Mécène, Bienfaiteur, Patron)",
+    "description": "Soutenez le serveur Minecraft Create France : grades mensuels dès 2,99 €, livrés en jeu même hors ligne, résiliables à tout moment. Pas de pub, pas de pay-to-win."
   }
 }

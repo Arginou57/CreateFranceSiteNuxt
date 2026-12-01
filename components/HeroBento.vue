@@ -39,14 +39,14 @@
         </div>
       </a>
 
-      <!-- Boutique (scroll vers grades) -->
-      <a href="#grades" class="bento-card bento-shop" ref="cards">
+      <!-- Boutique (page /boutique) -->
+      <NuxtLink :to="localePath('/boutique')" class="bento-card bento-shop" ref="cards">
         <div class="bento-card-bg"></div>
         <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         <span class="bento-card-title">{{ t('hero.shop') }}</span>
         <span class="bento-card-sub">{{ t('hero.shopSub') }}</span>
         <span class="bento-arrow">&rarr;</span>
-      </a>
+      </NuxtLink>
 
       <!-- Discord -->
       <a href="https://discord.gg/JW7XQKPpVC" target="_blank" class="bento-card bento-discord" ref="cards">
@@ -73,7 +73,7 @@
       </div>
 
       <!-- Objectif mensuel -->
-      <a href="#grades" class="bento-card bento-funding" ref="cards">
+      <NuxtLink :to="localePath('/boutique')" class="bento-card bento-funding" ref="cards">
         <div class="bento-card-bg"></div>
         <div class="funding-header">
           <span class="funding-title">{{ t('hero.fundingTitle') }}</span>
@@ -88,7 +88,7 @@
           <span class="funding-goal">{{ funding ? t('hero.fundingGoal', { amount: funding.goal }) : '' }}</span>
         </div>
         <span class="bento-arrow">&rarr;</span>
-      </a>
+      </NuxtLink>
 
     </div>
 
@@ -98,6 +98,7 @@
 
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const { playersOnline, votesToday, votesMonth, totalVotes } = useServerStats()
 const { downloads: curseforgeDownloads } = useCurseForgeStats()
 

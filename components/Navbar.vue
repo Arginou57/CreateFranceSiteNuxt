@@ -9,9 +9,9 @@
         <li><a :href="`${home}#serveur`" @click="menuOpen = false">{{ t('nav.server') }}</a></li>
         <li><NuxtLink :to="localePath('/wiki')" @click="menuOpen = false">{{ t('nav.wiki') }}</NuxtLink></li>
         <li><a :href="`${home}#galerie`" @click="menuOpen = false">{{ t('nav.gallery') }}</a></li>
-        <li><a :href="`${home}#grades`" @click="menuOpen = false">{{ t('nav.shop') }}</a></li>
         <li><a href="https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop" target="_blank">{{ t('nav.curseforge') }}</a></li>
         <li><a href="https://topmoddedservers.com/serveur/create-france/vote" target="_blank" :title="t('nav.voteTitle')">{{ t('nav.vote') }}</a></li>
+        <li><NuxtLink :to="localePath('/boutique')" class="nav-shop" @click="menuOpen = false">{{ t('nav.shop') }}</NuxtLink></li>
         <li><a href="https://discord.gg/JW7XQKPpVC" target="_blank" class="nav-discord">{{ t('nav.discord') }}</a></li>
         <!-- language row inside the mobile menu (the flag next to the burger stays visible too) -->
         <li class="nav-lang-row">
@@ -114,6 +114,13 @@ onUnmounted(() => {
 
 .nav-discord:hover { background: #4752c4; }
 
+/* the shop: last link before Discord, highlighted (first item of the mobile menu) */
+.nav-links .nav-shop {
+    color: var(--terre-cuite-light); border: 1px solid rgba(212, 118, 78, 0.55);
+    padding: 0.35rem 0.9rem; border-radius: 8px; font-weight: 600;
+}
+.nav-links .nav-shop:hover, .nav-links .nav-shop.router-link-active { background: rgba(212, 118, 78, 0.14); color: var(--terre-cuite-light); }
+
 /* language switch: small inline-SVG flag (emoji flags do not render on Windows) */
 .nav-lang {
     display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 1.4rem;
@@ -149,6 +156,8 @@ onUnmounted(() => {
         border-bottom: 1px solid var(--border);
     }
     .nav-links.open { display: flex; }
+    .nav-links li:has(.nav-shop) { order: -1; }
+    .nav-links .nav-shop { display: inline-block; }
     .nav-lang { margin-left: auto; margin-right: 0.9rem; }
     .nav-lang-row { display: list-item; padding-top: 0.8rem; border-top: 1px solid var(--border); }
 }

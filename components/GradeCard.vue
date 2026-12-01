@@ -6,6 +6,7 @@
       <div class="tier-badge">{{ tierLabel }}</div>
       <h3 class="grade-name">{{ name }}</h3>
       <div class="price">{{ t('grades.price', { price: displayPrice }) }}<span>{{ t('grades.period') }}</span></div>
+      <p v-if="impact" class="impact">{{ impact }}</p>
       <p class="tagline">{{ tagline }}</p>
     </div>
     <div class="card-scene" :class="`scene-${slug}`">
@@ -53,7 +54,14 @@
         ? t('grades.gift.summary', { buyer: pseudo, friend: friendName })
         : t('grades.gift.summaryLater', { buyer: pseudo }) }}
     </p>
-    <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
+    <div v-if="thanks" class="thanks-box" role="status">
+      <p class="thanks-title">{{ t('grades.thanksTitle', { name: thanksName }) }}</p>
+      <p>{{ thanks }}</p>
+    </div>
+    <template v-else>
+      <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
+      <p class="recurring">{{ t('grades.recurring') }}</p>
+    </template>
   </div>
 </template>
 
@@ -66,6 +74,7 @@ const props = defineProps<{
   price: string
   perks: { icon: string; text: string }[]
   tagline?: string
+  impact?: string
   planId: string
   image: string
   featured?: boolean
@@ -74,6 +83,11 @@ const props = defineProps<{
 const { t, locale } = useI18n()
 const pseudo = useState('grade-pseudo', () => '')
 const pseudoError = useState('grade-pseudo-error', () => false)
+const consent = useState('grade-consent', () => false)
+const consentError = useState('grade-consent-error', () => false)
+// shown in place of the PayPal button once the subscription is approved (no browser alert)
+const thanks = ref('')
+const thanksName = ref('')
 const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/ // same rule as server/utils/gradeOrders.ts
 const promo = useState<{ active: boolean; end: string } | null>('grade-promo', () => null)
 
@@ -149,6 +163,11 @@ onMounted(() => {
           document.querySelector('.pseudo-field input')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           return actions.reject()
         }
+        if (!consent.value) { // adult, or a parent's agreement (a PayPal account is for adults)
+          consentError.value = true
+          document.querySelector('.consent')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          return actions.reject()
+        }
         const why = giftProblem() // Patron during an offer: who receives the Mecene must be chosen first
         if (why) { giftError.value = why; return actions.reject() }
         return actions.resolve()
@@ -166,7 +185,8 @@ onMounted(() => {
           queued = r.queued
         } catch { /* the PayPal webhook delivers the grade anyway */ }
         const gift = !giftOffer.value ? '' : giftMode.value === 'friend' ? t('grades.gift.thanks', { friend: friendName.value }) : t('grades.gift.thanksLater')
-        alert(t(queued ? 'grades.thanks' : 'grades.thanksPending', { id: data.subscriptionID }) + gift)
+        thanksName.value = pseudo.value
+        thanks.value = t(queued ? 'grades.thanks' : 'grades.thanksPending', { id: data.subscriptionID }) + gift
       },
     }).render(selector)
   }).catch(() => { /* PayPal blocked or offline: the card stays without its button */ })
@@ -244,6 +264,12 @@ onMounted(() => {
 .perk-icon { color: var(--terre-cuite); font-size: 0.7rem; flex-shrink: 0; }
 
 .paypal-container { position: relative; z-index: 3; margin-top: 0.5rem; }
+.impact { margin-top: 0.35rem; font-size: 0.8rem; font-weight: 600; color: var(--sauge-dark); }
+.impact::before { content: '\23F1\FE0E\00A0'; }
+.recurring { margin-top: 0.6rem; font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); text-align: center; }
+.thanks-box { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 12px; background: rgba(127, 178, 127, 0.1); border: 1px solid rgba(127, 178, 127, 0.4); }
+.thanks-box p { font-size: 0.85rem; line-height: 1.55; color: var(--text-secondary); margin: 0; }
+.thanks-box .thanks-title { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--sauge-dark, #7fb27f); margin-bottom: 0.4rem; }
 .tagline { margin-top: 0.6rem; font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); font-weight: 300; }
 .perks-list .perk-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--terre-cuite); }
 .perks-list li.perk-gift { color: var(--text-primary); font-weight: 500; }

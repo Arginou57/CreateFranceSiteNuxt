@@ -38,6 +38,7 @@ export default defineEventHandler(async (event) => {
 
   const entries: Entry[] = [
     { fr: '/', en: '/en' },
+    { fr: '/boutique', en: '/en/boutique' },
     { fr: '/wiki', en: '/en/wiki', lastmod: wikiLastmod },
     ...pages,
   ]

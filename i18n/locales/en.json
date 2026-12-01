@@ -76,14 +76,22 @@
   },
   "grades": {
     "title": "Ranks and server support",
-    "subtitle": "Pick your rank and help us keep the gears turning!",
+    "subtitle": "The server lives thanks to its players: no ads, no pay-to-win. A rank is first of all a thank-you.",
     "notice": "Enter your <strong>Minecraft username</strong> before subscribing: the rank is given automatically in game, even if you are offline (it then applies at your next login).",
     "pseudoLabel": "Your Minecraft username",
     "pseudoPlaceholder": "E.g. Steve_42",
     "pseudoError": "Enter your Minecraft username (3 to 16 characters: letters, digits or _) before paying.",
+    "pseudoHint": "The rank is given in game automatically, even offline. To give a rank as a gift, enter that player's username.",
+    "buyerFound": "Account found: {name}",
+    "buyerMissing": "Minecraft account not found: check the spelling.",
+    "consent": "I am 18 or older, or I have a parent's agreement for this subscription.",
+    "consentError": "Tick the box above before paying: a PayPal subscription requires being an adult or having a parent's agreement.",
+    "pick": "Choose your rank",
+    "recurring": "Monthly subscription, renewed automatically and cancellable at any time from your PayPal account.",
+    "thanksTitle": "Thank you {name}!",
     "popular": "Popular",
     "price": "€{price}",
-    "period": "/30 days",
+    "period": "/month",
     "thanks": "Thank you for your support! Your rank arrives in game within 2 minutes, or at your next login. Reference: {id}",
     "thanksPending": "Thank you for your support! PayPal is still validating the payment: the rank will arrive in game as soon as it is confirmed. Reference: {id}",
     "perks": {
@@ -129,12 +137,16 @@
           "text": "In-game rank [Patron]"
         },
         {
+          "icon": "sparkles",
+          "text": "One resource bomb a month for the whole server: fishing, monster loot and monster XP x2 for 30 min and a vote crate for every online player, set off whenever you like (/bombe)"
+        },
+        {
           "icon": "flag",
           "text": "/spawn: back to spawn, Patron only"
         },
         {
           "icon": "feather",
-          "text": "/fly inside your team's claims, Patron only"
+          "text": "/fly inside your team's claims (also unlocked at the last in-game grade)"
         },
         {
           "icon": "heart",
@@ -150,10 +162,15 @@
         }
       ]
     },
+    "impact": {
+      "mecene": "≈ 14 h of server paid each month",
+      "bienfaiteur": "≈ 29 h of server paid each month",
+      "patron": "≈ 2 days of server paid each month"
+    },
     "tagline": {
       "mecene": "The essentials to support the server: your rank on show, every progression effect early and the auction house from anywhere.",
       "bienfaiteur": "Stronger support, with a rank that stands out in chat and tab.",
-      "patron": "The ultimate support: exclusive /fly and /spawn, early events, and a Mecene to give during offers."
+      "patron": "The ultimate support: one resource bomb a month for the whole server, /spawn, /fly and early events."
     },
     "gift": {
       "ribbon": "🎁 Current offer: 1 month of Mecene to give",
@@ -306,7 +323,48 @@
       "text": "{lead} On <strong>Create France</strong>, a French Minecraft Create 1.21.1 server, you build your factories with a community that loves gears. The launcher installs Java, NeoForge and the whole modpack, then connects you in one click.",
       "launcher": "Download the launcher",
       "discord": "Join the Discord",
+      "support": "Support the server",
       "ip": "IP: <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows"
     }
+  },
+  "shop": {
+    "title": "Support Create France",
+    "faqTitle": "Frequently asked questions",
+    "parents": "<strong>Note to parents:</strong> purchases are optional. They pay for the server's hosting and only bring cosmetics and comfort, never anything to win against others. The subscription stops in one click from the PayPal account. A question? Write to us on <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>.",
+    "faq": [
+      {
+        "q": "When do I get my rank?",
+        "a": "Within 2 minutes of the payment, automatically. If you are not online, it applies at your next login."
+      },
+      {
+        "q": "How do I stop my subscription?",
+        "a": "Any time, from your PayPal account: <a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Automatic payments</a>, then \"Cancel\". You keep your rank until the end of the month already paid."
+      },
+      {
+        "q": "What is the money for?",
+        "a": "The server costs about <strong>€135 a month</strong> (hosting, backups, domain). The bar aims at €165: what goes beyond the costs is a reserve for quieter months."
+      },
+      {
+        "q": "Is it pay-to-win?",
+        "a": "No. Ranks give cosmetics and comfort. The Patron /fly is also earned in game at the last grade, and the Patron resource bomb benefits the whole server."
+      },
+      {
+        "q": "Can I give a rank as a gift?",
+        "a": "Yes: just enter the username of the player you give it to in the username field. During offers, a Patron can also give a month of Mecene to a friend."
+      },
+      {
+        "q": "I am under 18, what can I do?",
+        "a": "A PayPal subscription needs a PayPal account, which is for adults. The payment is made with a parent's agreement and account."
+      }
+    ]
+  },
+  "teaser": {
+    "title": "Support the server",
+    "cta": "Open the shop",
+    "perMonth": "/month"
+  },
+  "seoShop": {
+    "title": "Shop — Support Create France (Mecene, Bienfaiteur, Patron ranks)",
+    "description": "Support the Create France Minecraft server: monthly ranks from €2.99, delivered in game even offline, cancellable at any time. No ads, no pay-to-win."
   }
 }

@@ -59,7 +59,7 @@ export interface GradeCommand {
   id: string
   sub: string
   pseudo: string
-  action: 'set' | 'remove' | 'gift'
+  action: 'set' | 'remove' | 'gift' | 'bomb'
   tier?: string
   days?: number
   months?: number // months paid in all by this pseudo (Ranks seniority badge)
@@ -127,9 +127,10 @@ function daysUntil(nextBilling: string | null): number {
 
 /** Queues a command; an unsent command of the same subscription is replaced (only the latest state matters). */
 function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>, id?: string) {
-  // an unsent grade command of the same subscription is replaced (only the latest state matters); gifts are kept, one
-  // per payment (their id is the payment id: Ranks refuses a second delivery of the same one)
-  if (c.action !== 'gift') s.commands = s.commands.filter((o) => o.doneAt || o.sub !== c.sub || o.action === 'gift')
+  // an unsent grade command of the same subscription is replaced (only the latest state matters); gifts and bombs are
+  // kept, one per payment (their id is the payment id: Ranks refuses a second delivery of the same one)
+  const perPayment = (a: GradeCommand['action']) => a === 'gift' || a === 'bomb'
+  if (!perPayment(c.action)) s.commands = s.commands.filter((o) => o.doneAt || o.sub !== c.sub || perPayment(o.action))
   else if (s.commands.some((o) => o.id === id)) return
   s.commands.push({ ...c, id: id ?? `${c.sub}-${Date.now().toString(36)}`, createdAt: Date.now() })
 }
@@ -200,6 +201,21 @@ export async function syncSubscription(subId: string, reason: string, opts: { ps
       queued = s.commands[s.commands.length - 1]
     }
     return { ok: true as const, rec, isNew: !prev, statusChanged: prev?.status !== rec.status, queued }
+  })
+}
+
+/**
+ * Resource bomb: every Patron payment (new subscription or renewal) gives the buyer one bomb in game, set off when he
+ * wants with /bombe lancer (Ranks ResourceBombService). One bomb per payment id.
+ */
+export async function maybeBomb(subId: string, saleId: string) {
+  const sub = await getSubscription(subId)
+  if (!sub || PLAN_TIERS[sub.plan_id]?.tier !== 'patron') return null
+  return withStore((s) => {
+    const rec = s.subs[subId]
+    if (!rec?.pseudo) return null // unlinked subscription: the staff gives it by hand (/bombe admin donner)
+    enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'bomb', reason: 'BOMBE' }, `bomb-${saleId}`)
+    return { pseudo: rec.pseudo }
   })
 }
 
