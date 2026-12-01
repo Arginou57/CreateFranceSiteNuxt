@@ -1,4 +1,4 @@
-// Checks that a Minecraft username exists (Mojang) for the gift step of the Patron card: { found, name, id }.
+// Checks that a Minecraft username exists (Mojang, PlayerDB as a fallback) for the gift step of the Patron card: { found, name, id }.
 // Cached 1 h per name; light flood guard per IP (Mojang rate-limits the server's address).
 
 const cache = new Map<string, { at: number; data: { found: boolean; name?: string; id?: string } }>()
@@ -35,6 +35,14 @@ export default defineEventHandler(async (event) => {
       }
       if (res.status === 204 || res.status === 404) { data = { found: false }; break }
     } catch { /* next endpoint */ }
+  }
+  if (!data) { // Mojang refuses hosting providers' addresses: PlayerDB (public Minecraft profile lookup) as a last resort
+    try {
+      const res = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(name)}`, { headers: { 'User-Agent': 'CreateFranceSite' } })
+      const j: any = await res.json()
+      if (j?.code === 'player.found' && j.data?.player) data = { found: true, name: j.data.player.username, id: j.data.player.raw_id }
+      else if (j?.code === 'minecraft.invalid_username') data = { found: false }
+    } catch { /* unreachable too */ }
   }
   if (!data) return { found: false, unknown: true } // Mojang unreachable: the step does not block the purchase
   cache.set(key, { at: Date.now(), data })
