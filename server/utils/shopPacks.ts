@@ -17,8 +17,12 @@ export const SHOP_PACKS: Record<string, ShopPack> = Object.fromEntries([
   P('grosse', 'Grosse (+200 %)', 1, 0, '3.99'), P('grosse', 'Grosse (+200 %)', 3, 1, '11.99'), P('grosse', 'Grosse (+200 %)', 10, 4, '39.99'),
 ].map((x) => [x.id, x]))
 
-/** Bomb given each month with a grade (Ranks action "bomb", tier = power). */
-export const GRADE_BOMB: Record<string, BombPower> = { mecene: 'petite', bienfaiteur: 'moyenne', patron: 'grosse' }
+/** Bombs given each month with a grade, cumulative (owner 2026-12-01): one Ranks "bomb" command per power. */
+export const GRADE_BOMBS: Record<string, BombPower[]> = {
+  mecene: ['petite'],
+  bienfaiteur: ['petite', 'moyenne'],
+  patron: ['petite', 'moyenne', 'grosse'],
+}
 
 /** custom_id of a shop order: "shop|<pack>|<pseudo>". */
 export function shopCustomId(pack: string, pseudo: string) {

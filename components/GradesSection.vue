@@ -108,7 +108,7 @@ const gradeData = [
     name: 'Mecene',
     slug: 'mecene',
     price: '2.99',
-    image: '/images/mecene.webp',
+    image: '/images/mecene-v2.webp',
     planId: 'P-0MC85129CX493101DNHDRBOA',
   },
   {
@@ -117,7 +117,7 @@ const gradeData = [
     name: 'Bienfaiteur',
     slug: 'bienfaiteur',
     price: '5.99',
-    image: '/images/bienfaiteur.webp',
+    image: '/images/bienfaiteur-v2.webp',
     planId: 'P-48M95932LE9502235NHDRDCY',
   },
   {
@@ -126,7 +126,7 @@ const gradeData = [
     name: 'Patron',
     slug: 'patron',
     price: '9.99',
-    image: '/images/patron.webp',
+    image: '/images/patron-v2.webp',
     planId: 'P-3DT928258J300445TNHDRFMA',
     featured: true, // best seller (owner 2026-12-01)
   },

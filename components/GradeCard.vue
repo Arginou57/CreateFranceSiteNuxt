@@ -104,6 +104,7 @@ const ICONS: Record<string, string> = {
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   gift: 'M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7C10 3 6 3 6 6c0 1 1 1 6 1M12 7c2-4 6-4 6-1 0 1-1 1-6 1',
+  bomb: 'M10 21a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8 7.5V6h4v1.5M10 6c0-2 2-3 4-3M17 2l.6 1.6M20.5 4l-1.6.6M19.5 7.5l-1.2-1',
 }
 
 // gift (Patron, during an offer): explicit choice, friend's account checked at Mojang and shown with his head
@@ -248,10 +249,10 @@ onMounted(() => {
 
 .scene-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 80%, rgba(212, 118, 78, 0.06) 0%, transparent 60%); }
 
+/* portraits on their own dark backdrop (2026-12-01): they fill the frame */
 .grade-img {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    height: 100%; width: auto; object-fit: contain;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
     transition: transform 0.4s ease;
 }
 

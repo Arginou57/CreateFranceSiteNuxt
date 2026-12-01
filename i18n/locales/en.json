@@ -101,8 +101,8 @@
           "text": "In-game rank [Mecene] with its icon in chat and tab"
         },
         {
-          "icon": "sparkles",
-          "text": "One Small resource bomb (+25 %) a month for the whole server: fishing, loot, XP or ores, your choice (/bombe)"
+          "icon": "bomb",
+          "text": "1 Small resource bomb (+25 %) a month: fishing, loot, XP or ores for the whole server, your choice (/bombe)"
         },
         {
           "icon": "sparkles",
@@ -119,30 +119,34 @@
       ],
       "bienfaiteur": [
         {
-          "icon": "layers",
-          "text": "All Mecene perks"
+          "icon": "crown",
+          "text": "In-game rank [Bienfaiteur] with its icon in chat and tab"
         },
         {
-          "icon": "crown",
-          "text": "In-game rank [Bienfaiteur]"
+          "icon": "bomb",
+          "text": "2 resource bombs a month: 1 Small (+25 %) and 1 Medium (+75 %), fishing, loot, XP or ores, your choice (/bombe)"
         },
         {
           "icon": "sparkles",
-          "text": "One Medium resource bomb (+75 %) a month instead of the Small one"
+          "text": "Every progression effect unlocked early: trails, auras, kill effects, name colours…"
+        },
+        {
+          "icon": "star",
+          "text": "Arrival effect each time you log in"
+        },
+        {
+          "icon": "medal",
+          "text": "Seniority badge at 3, 6 and 12 months"
         }
       ],
       "patron": [
         {
-          "icon": "layers",
-          "text": "All Bienfaiteur perks"
-        },
-        {
           "icon": "crown",
-          "text": "In-game rank [Patron]"
+          "text": "In-game rank [Patron] with its icon in chat and tab"
         },
         {
-          "icon": "sparkles",
-          "text": "One Big resource bomb (+200 %) a month: fishing, loot, XP or ores tripled for 30 min for the whole server, plus a vote crate for every online player"
+          "icon": "bomb",
+          "text": "3 resource bombs a month: 1 Small (+25 %), 1 Medium (+75 %) and 1 Big (+200 %, with a vote crate for every online player)"
         },
         {
           "icon": "flag",
@@ -161,6 +165,18 @@
           "text": "Early access to events"
         },
         {
+          "icon": "sparkles",
+          "text": "Every progression effect unlocked early: trails, auras, kill effects, name colours…"
+        },
+        {
+          "icon": "star",
+          "text": "Arrival effect each time you log in"
+        },
+        {
+          "icon": "medal",
+          "text": "Seniority badge at 3, 6 and 12 months"
+        },
+        {
           "icon": "gift",
           "text": "During offers: 1 month of Mecene to give to a player"
         }
@@ -172,9 +188,9 @@
       "patron": "≈ 2 days of server paid each month"
     },
     "tagline": {
-      "mecene": "The essentials to support the server: your rank on show, every progression effect early and a seniority badge.",
-      "bienfaiteur": "Stronger support: one Medium resource bomb every month and a rank that stands out.",
-      "patron": "The ultimate support: one Big resource bomb a month for the whole server, /spawn, /fly and early events."
+      "mecene": "The essentials to support the server: a Small bomb every month, every progression effect early and a seniority badge.",
+      "bienfaiteur": "Stronger support: everything in Mecene, plus a Medium bomb every month on top of the Small one.",
+      "patron": "The ultimate support: 3 bombs a month (Small, Medium and Big), /spawn, /fly and early events."
     },
     "gift": {
       "ribbon": "🎁 Current offer: 1 month of Mecene to give",
@@ -381,7 +397,7 @@
     "unit": "that is €{price} a bomb",
     "thanks": "Thank you {name}! {n} bomb(s) sent to the server: they arrive in game within 2 minutes (or at your next login).",
     "thanksPending": "Thank you! PayPal is still validating the payment: the bombs will arrive in game once it is confirmed. Reference: {id}",
-    "note": "One-time purchase, no subscription. One bomb of each kind can run at the same time; two of the same kind are chained. Every rank gets one a month: Mecene a Small, Bienfaiteur a Medium, Patron a Big.",
+    "note": "One-time purchase, no subscription. One bomb of each kind can run at the same time; two of the same kind are chained. Ranks give some every month: Mecene 1 Small, Bienfaiteur 1 Small + 1 Medium, Patron 1 Small + 1 Medium + 1 Big.",
     "powers": {
       "petite": "Small +25 %",
       "moyenne": "Medium +75 %",

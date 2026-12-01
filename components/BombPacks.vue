@@ -24,6 +24,7 @@
         :aria-selected="power === p"
         @click="power = p"
       >
+        <img :src="`/images/bombes/bombe-${p}-1.webp`" alt="" width="26" height="26" class="power-icon">
         {{ t(`bombs.powers.${p}`) }}
       </button>
     </div>
@@ -39,6 +40,7 @@
       <div v-show="power === p" class="packs">
         <div v-for="k in packsOf(p)" :key="k.id" class="pack" :class="{ best: k.best }">
           <span v-if="k.best" class="pack-badge">{{ t('bombs.best') }}</span>
+          <img :src="`/images/bombes/bombe-${p}-${k.level}.webp`" :alt="t(`bombs.powers.${p}`)" width="150" height="150" class="pack-img" loading="lazy">
           <span class="pack-name">{{ t('bombs.packName', { n: k.paid }, k.paid) }}</span>
           <span v-if="k.free" class="pack-free">{{ t('bombs.free', { n: k.free }, k.free) }}</span>
           <span class="pack-price">{{ price(k.price) }} €</span>
@@ -75,7 +77,7 @@ const PRICES: Record<Power, [string, string, string]> = {
 // 1 bomb, 3 + 1 offered, 10 + 4 offered: the price counts the bought ones only
 const SIZES = [{ paid: 1, free: 0 }, { paid: 3, free: 1 }, { paid: 10, free: 4 }]
 const packsOf = (p: Power) => SIZES.map((z, i) => ({
-  id: `${p}-${z.paid + z.free}`, paid: z.paid, free: z.free, bombs: z.paid + z.free, price: PRICES[p][i], best: i === 2,
+  id: `${p}-${z.paid + z.free}`, paid: z.paid, free: z.free, bombs: z.paid + z.free, price: PRICES[p][i], best: i === 2, level: i + 1,
 }))
 const power = ref<Power>('moyenne')
 const kinds = computed(() => (tm('bombs.kinds') as unknown as Record<string, unknown>[]).map((k) => ({
@@ -178,6 +180,10 @@ onMounted(() => {
   position: absolute; top: -0.6rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;
   padding: 0.2rem 0.6rem; border-radius: 20px; background: linear-gradient(135deg, var(--terre-cuite), var(--mandarine));
 }
+.pack-img { width: 150px; height: 150px; object-fit: contain; margin: -0.4rem 0 0.2rem; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); transition: transform 0.3s ease; }
+.pack:hover .pack-img { transform: translateY(-3px) scale(1.04); }
+.power { display: inline-flex; align-items: center; gap: 0.45rem; }
+.power-icon { width: 26px; height: 26px; object-fit: contain; }
 .pack-name { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--text-primary); }
 .pack-free {
   font-size: 0.78rem; font-weight: 700; color: var(--sauge-dark, #7fb27f); padding: 0.15rem 0.6rem; border-radius: 20px;
@@ -191,7 +197,8 @@ onMounted(() => {
 @media (max-width: 768px) {
   .bombs { padding: 1rem 1rem 2.5rem; }
   .powers { display: flex; }
-  .power { flex: 1; padding: 0.55rem 0.3rem; font-size: 0.7rem; }
+  .power { flex: 1; flex-direction: column; gap: 0.2rem; padding: 0.5rem 0.3rem; font-size: 0.68rem; }
+  .pack-img { width: 120px; height: 120px; }
   .packs { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
   .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

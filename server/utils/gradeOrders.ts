@@ -207,19 +207,20 @@ export async function syncSubscription(subId: string, reason: string, opts: { ps
 }
 
 /**
- * Resource bomb of the month: every grade payment (new subscription or renewal) gives one bomb in game, its power by the
- * grade (Mecene: petite, Bienfaiteur: moyenne, Patron: grosse); the kind is chosen when it is set off (/bombe lancer,
- * Ranks ResourceBombService). One bomb per payment id.
+ * Resource bombs of the month: every grade payment (new subscription or renewal) gives bombs in game, cumulative by grade
+ * (Mecene: 1 Petite; Bienfaiteur: + 1 Moyenne; Patron: + 1 Grosse); the kind is chosen when one is set off (/bombe lancer,
+ * Ranks ResourceBombService). One command per payment and power (Ranks refuses a replayed id).
  */
 export async function maybeBomb(subId: string, saleId: string) {
   const sub = await getSubscription(subId)
-  const power = sub ? GRADE_BOMB[PLAN_TIERS[sub.plan_id]?.tier ?? ''] : undefined
-  if (!power) return null
+  const powers = sub ? GRADE_BOMBS[PLAN_TIERS[sub.plan_id]?.tier ?? ''] : undefined
+  if (!powers?.length) return null
   return withStore((s) => {
     const rec = s.subs[subId]
-    if (!rec?.pseudo) return null // unlinked subscription: the staff gives it by hand (/bombe admin donner)
-    enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'bomb', tier: power, days: 1, reason: 'BOMBE' }, `bomb-${saleId}`)
-    return { pseudo: rec.pseudo, power }
+    if (!rec?.pseudo) return null // unlinked subscription: the staff gives them by hand (/bombe admin donner)
+    for (const power of powers)
+      enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'bomb', tier: power, days: 1, reason: 'BOMBE' }, `bomb-${saleId}-${power}`)
+    return { pseudo: rec.pseudo, powers }
   })
 }
 
