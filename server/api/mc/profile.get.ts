@@ -19,18 +19,24 @@ export default defineEventHandler(async (event) => {
   recent.set(ip, calls)
   if (recent.size > 5000) recent.clear()
 
-  let data: { found: boolean; name?: string; id?: string } = { found: false }
-  try {
-    const res = await fetch(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(name)}`)
-    if (res.status === 200) {
-      const j: any = await res.json()
-      data = { found: true, name: j.name, id: j.id }
-    } else if (res.status !== 204 && res.status !== 404) {
-      return { found: false, unknown: true } // Mojang down: the step does not block the purchase
-    }
-  } catch {
-    return { found: false, unknown: true }
+  // two official Mojang endpoints (the first one refuses some hosting ranges); 404 / 204 = no such account
+  const urls = [
+    `https://api.minecraftservices.com/minecraft/profile/lookup/name/${encodeURIComponent(name)}`,
+    `https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(name)}`,
+  ]
+  let data: { found: boolean; name?: string; id?: string } | null = null
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'CreateFranceSite' } })
+      if (res.status === 200) {
+        const j: any = await res.json()
+        data = { found: true, name: j.name, id: j.id }
+        break
+      }
+      if (res.status === 204 || res.status === 404) { data = { found: false }; break }
+    } catch { /* next endpoint */ }
   }
+  if (!data) return { found: false, unknown: true } // Mojang unreachable: the step does not block the purchase
   cache.set(key, { at: Date.now(), data })
   if (cache.size > 5000) cache.clear()
   return data
