@@ -66,6 +66,14 @@
     "prev": "Image précédente",
     "next": "Image suivante"
   },
+  "goal": {
+    "title": "Objectif du mois : {goal}",
+    "done": "Atteint ✓",
+    "reached": "Objectif du mois atteint !",
+    "text": "Chaque grade aide à garder le serveur en ligne et à le faire grandir.",
+    "thanks": "Merci à tous les soutiens : le serveur est financé ce mois-ci.",
+    "aria": "Part de l'objectif du mois atteinte"
+  },
   "grades": {
     "title": "Grades et soutien du serveur",
     "subtitle": "Choisissez votre grade et aidez-nous à faire tourner les engrenages !",

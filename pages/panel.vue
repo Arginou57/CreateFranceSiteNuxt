@@ -86,6 +86,11 @@
               </span>
             </div>
             <div class="tile">
+              <span class="label">Objectif public du site</span>
+              <span class="value">{{ data.publicGoal ? Math.min(100, Math.floor(Math.max(0, data.thisMonth.net) / data.publicGoal * 100)) : 0 }} %</span>
+              <span class="sub">de {{ eur(data.publicGoal) }} (jauge affichée aux joueurs, en pourcentage seulement ; mise à jour toutes les 10 min)</span>
+            </div>
+            <div class="tile">
               <span class="label">Abonnés actifs</span>
               <span class="value">{{ data.activeCount }}</span>
               <span class="sub">
@@ -298,9 +303,10 @@
             <p v-if="totpMsg" :class="totpMsg.ok ? 'okText' : 'error'">{{ totpMsg.text }}</p>
           </div>
           <form class="card narrow" @submit.prevent="saveCost">
-            <h3>Ligne rouge : frais mensuels du serveur</h3>
+            <h3>Ligne rouge et objectif public</h3>
             <p class="muted small">Ce que les abonnements doivent couvrir chaque mois (VPS, hébergement…). Affiché sur le tableau de bord et le graphique.</p>
-            <div class="row"><input v-model.number="costInput" type="number" min="0" step="0.01" class="cost-input"> <span class="muted">€ / mois</span></div>
+            <div class="row"><input v-model.number="costInput" type="number" min="0" step="0.01" class="cost-input"> <span class="muted">€ / mois (frais réels, interne)</span></div>
+            <div class="row"><input v-model.number="goalInput" type="number" min="0" step="1" class="cost-input"> <span class="muted">€ / mois (objectif public du site)</span></div>
             <button class="btn primary" :disabled="!(costInput >= 0)">Enregistrer</button>
             <p v-if="costMsg" :class="costMsg.ok ? 'okText' : 'error'">{{ costMsg.text }}</p>
           </form>
@@ -367,6 +373,7 @@ const off = reactive({ password: '', code: '' })
 const importText = ref('')
 const costInput = ref<number>(135)
 const costMsg = ref<{ ok: boolean; text: string } | null>(null)
+const goalInput = ref<number>(165)
 const importing = ref(false)
 
 const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
@@ -456,7 +463,7 @@ async function load(force: boolean) {
   if (force) refreshing.value = true
   try {
     data.value = await $fetch('/api/admin/dashboard', { query: force ? { refresh: '1' } : {} })
-    if (!costMsg.value) costInput.value = data.value.monthlyCost
+    if (!costMsg.value) { costInput.value = data.value.monthlyCost; goalInput.value = data.value.publicGoal }
     loadError.value = ''
   } catch (e: any) {
     if (e?.statusCode === 401 || e?.status === 401) { state.value = 'login'; return }
@@ -504,8 +511,8 @@ async function importSubs() {
 async function saveCost() {
   costMsg.value = null
   try {
-    const r = await $fetch<{ monthlyCost: number }>('/api/admin/settings', { method: 'POST', body: { monthlyCost: costInput.value } })
-    costMsg.value = { ok: true, text: `Ligne rouge : ${eur(r.monthlyCost)} par mois.` }
+    const r = await $fetch<{ monthlyCost: number; publicGoal: number }>('/api/admin/settings', { method: 'POST', body: { monthlyCost: costInput.value, publicGoal: goalInput.value } })
+    costMsg.value = { ok: true, text: `Ligne rouge : ${eur(r.monthlyCost)} par mois · objectif public : ${eur(r.publicGoal)}.` }
     await load(false)
   } catch (e) {
     costMsg.value = { ok: false, text: errText(e) }

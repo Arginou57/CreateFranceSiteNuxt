@@ -2,6 +2,7 @@
   <section id="grades" class="grades-section">
     <h2 class="section-title">{{ t('grades.title') }}</h2>
     <p class="section-subtitle">{{ t('grades.subtitle') }}</p>
+    <GoalBar />
     <div class="donate-notice">
       <span class="notice-icon">&#9888;</span>
       <span v-html="t('grades.notice')" />

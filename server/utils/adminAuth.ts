@@ -23,6 +23,7 @@ interface AdminFile {
   totpPending?: string // shown as a QR code, waiting for a first valid code
   totpLast?: number // last accepted time step (a code works once)
   monthlyCost?: number // server costs per month, the panel's "ligne rouge" (euros)
+  publicGoal?: number // monthly goal shown to players on the site (euros, net)
 }
 
 let state: AdminFile | null = null
@@ -71,6 +72,17 @@ export async function getMonthlyCost(): Promise<number> {
 export async function setMonthlyCost(n: number) {
   const s = await load()
   s.monthlyCost = Math.round(n * 100) / 100
+  await save()
+}
+
+/** Monthly goal shown on the site (owner 2026-12-01: 165 €, above the 135 € of real costs). */
+export async function getPublicGoal(): Promise<number> {
+  return (await load()).publicGoal ?? 165
+}
+
+export async function setPublicGoal(n: number) {
+  const s = await load()
+  s.publicGoal = Math.round(n * 100) / 100
   await save()
 }
 

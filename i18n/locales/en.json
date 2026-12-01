@@ -66,6 +66,14 @@
     "prev": "Previous picture",
     "next": "Next picture"
   },
+  "goal": {
+    "title": "Monthly goal: {goal}",
+    "done": "Reached ✓",
+    "reached": "Monthly goal reached!",
+    "text": "Every rank helps keep the server online and growing.",
+    "thanks": "Thanks to every supporter: the server is funded this month.",
+    "aria": "Share of this month's goal reached"
+  },
   "grades": {
     "title": "Ranks and server support",
     "subtitle": "Pick your rank and help us keep the gears turning!",
