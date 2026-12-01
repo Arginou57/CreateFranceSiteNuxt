@@ -434,5 +434,51 @@
     ],
     "example": "Exemple : une Grosse bombe Minerais, c'est 30 minutes pendant lesquelles chaque minerai miné à la main donne 3 fois son butin, pour tous les joueurs du serveur.",
     "free": "+ {n} offerte | + {n} offertes"
+  },
+  "layout": {
+    "skip": "Aller au contenu",
+    "nav": {
+      "primary": "Navigation principale",
+      "homeAria": "Create France, accueil",
+      "play": "Jouer",
+      "community": "Communauté",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu"
+    },
+    "bottomBar": {
+      "label": "Accès rapide",
+      "play": "Jouer",
+      "ip": "Copier l'IP",
+      "discord": "Discord"
+    },
+    "ip": {
+      "label": "IP",
+      "copy": "Copier",
+      "copied": "Copiée !",
+      "copyAria": "Copier l'adresse du serveur {ip}",
+      "failed": "Copie impossible : tape l'adresse {ip} à la main."
+    },
+    "status": {
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "playersOnline": "En ligne · {n} joueurs"
+    },
+    "footer": {
+      "legalNav": "Informations légales",
+      "legal": "Mentions légales",
+      "cgv": "CGV",
+      "privacy": "Confidentialité"
+    },
+    "placeholder": {
+      "wip": "En construction",
+      "text": "Cette page arrive très bientôt."
+    },
+    "pages": {
+      "play": "Jouer sur Create France",
+      "community": "Communauté",
+      "legal": "Mentions légales",
+      "cgv": "Conditions générales de vente",
+      "privacy": "Politique de confidentialité"
+    }
   }
 }

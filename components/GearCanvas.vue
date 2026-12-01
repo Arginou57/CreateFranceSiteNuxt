@@ -1,168 +1,63 @@
+<!--
+  GearCanvas: STATIC decorative gears for a dark band (theme D: no permanently spinning gears, no physics loop).
+  It used to be a full-screen canvas animated on every page; it is no longer in app.vue. Drop it into a dark section
+  if you want the brass gear motif (the parent must be position: relative; the gears sit behind the content).
+
+  Props
+    opacity   number, default 0.12 (stroke opacity of the brass outlines)
+    side      'right' (default) | 'left'   (which side of the band the gear cluster sits on)
+  Example
+    <section class="hero surface-dark" style="position: relative">
+      <GearCanvas side="right" />
+      ...
+    </section>
+-->
 <template>
-  <canvas ref="canvasRef" class="gear-canvas"></canvas>
+  <svg
+    class="gear-deco"
+    :class="`gear-deco--${side}`"
+    viewBox="0 0 400 400"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g fill="none" :stroke="'#E3B65A'" :stroke-opacity="opacity" stroke-width="2">
+      <g v-for="(g, i) in gears" :key="i" :transform="`translate(${g.x} ${g.y}) rotate(${g.rot})`">
+        <path :d="g.path" />
+        <circle :r="g.r * 0.3" />
+        <circle :r="g.r * 0.08" :fill="'#E3B65A'" :fill-opacity="opacity" />
+      </g>
+    </g>
+  </svg>
 </template>
 
 <script setup lang="ts">
-interface Gear {
-  x: number; y: number; vx: number; vy: number;
-  radius: number; teeth: number; rotation: number;
-  spinSpeed: number; opacity: number; mass: number;
-}
+withDefaults(defineProps<{ opacity?: number; side?: 'left' | 'right' }>(), { opacity: 0.12, side: 'right' })
 
-const canvasRef = ref<HTMLCanvasElement | null>(null)
-let physGears: Gear[] = []
-let animId: number
-
-function resizeCanvas(canvas: HTMLCanvasElement) {
-  canvas.width = window.innerWidth
-  canvas.height = window.innerHeight
-}
-
-function initPhysGears(canvas: HTMLCanvasElement) {
-  physGears = []
-  for (let i = 0; i < 15; i++) {
-    const radius = 15 + Math.random() * 35
-    const angle = Math.random() * Math.PI * 2
-    const speed = 0.4 + Math.random() * 0.8
-    physGears.push({
-      x: radius + Math.random() * (canvas.width - radius * 2),
-      y: radius + Math.random() * (canvas.height - radius * 2),
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      radius,
-      teeth: Math.round(radius / 4) + 4,
-      rotation: Math.random() * Math.PI * 2,
-      spinSpeed: (0.005 + Math.random() * 0.01) * (Math.random() > 0.5 ? 1 : -1),
-      opacity: 0.12 + Math.random() * 0.12,
-      mass: radius,
-    })
+// deterministic gear outlines (same on server and client, no hydration mismatch)
+function gearPath(r: number, teeth: number): string {
+  const inner = r * 0.8
+  const pts: string[] = []
+  for (let i = 0; i < teeth; i++) {
+    const a = (k: number) => ((i + k) / teeth) * Math.PI * 2
+    const p = (rad: number, ang: number) => `${(Math.cos(ang) * rad).toFixed(2)} ${(Math.sin(ang) * rad).toFixed(2)}`
+    pts.push(`${i === 0 ? 'M' : 'L'}${p(inner, a(0))}`, `L${p(r, a(0.15))}`, `L${p(r, a(0.35))}`, `L${p(inner, a(0.5))}`)
   }
+  return pts.join(' ') + ' Z'
 }
 
-function getButtonRect(): { x: number; y: number; w: number; h: number } | null {
-  const btn = document.querySelector('.bento-shop')
-  if (!btn) return null
-  const r = btn.getBoundingClientRect()
-  const pad = 5
-  return { x: r.left - pad, y: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2 }
-}
-
-function drawPhysGear(ctx: CanvasRenderingContext2D, g: Gear) {
-  ctx.save()
-  ctx.translate(g.x, g.y)
-  ctx.rotate(g.rotation)
-  ctx.globalAlpha = g.opacity
-  ctx.strokeStyle = '#D4764E'
-  ctx.lineWidth = 1.2
-  ctx.beginPath()
-  const outerR = g.radius, innerR = g.radius * 0.78
-  for (let i = 0; i < g.teeth; i++) {
-    const a0 = (i / g.teeth) * Math.PI * 2
-    const a1 = ((i + 0.15) / g.teeth) * Math.PI * 2
-    const a2 = ((i + 0.35) / g.teeth) * Math.PI * 2
-    const a3 = ((i + 0.5) / g.teeth) * Math.PI * 2
-    if (i === 0) ctx.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR)
-    else ctx.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR)
-    ctx.lineTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR)
-    ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR)
-    ctx.lineTo(Math.cos(a3) * innerR, Math.sin(a3) * innerR)
-  }
-  ctx.closePath()
-  ctx.stroke()
-  ctx.fillStyle = `rgba(212,118,78,${g.opacity * 0.1})`
-  ctx.fill()
-  ctx.beginPath()
-  ctx.arc(0, 0, g.radius * 0.28, 0, Math.PI * 2)
-  ctx.stroke()
-  ctx.beginPath()
-  ctx.arc(0, 0, g.radius * 0.08, 0, Math.PI * 2)
-  ctx.fillStyle = `rgba(212,118,78,${g.opacity})`
-  ctx.fill()
-  ctx.restore()
-}
-
-function collideGears(a: Gear, b: Gear) {
-  const dx = b.x - a.x, dy = b.y - a.y
-  const dist = Math.sqrt(dx * dx + dy * dy)
-  const min = a.radius + b.radius
-  if (dist < min && dist > 0) {
-    const nx = dx / dist, ny = dy / dist
-    const overlap = min - dist, total = a.mass + b.mass
-    a.x -= nx * overlap * (b.mass / total)
-    a.y -= ny * overlap * (b.mass / total)
-    b.x += nx * overlap * (a.mass / total)
-    b.y += ny * overlap * (a.mass / total)
-    const dvx = a.vx - b.vx, dvy = a.vy - b.vy
-    const dot = dvx * nx + dvy * ny
-    if (dot > 0) {
-      const imp = dot / total * 0.9
-      a.vx -= imp * b.mass * nx; a.vy -= imp * b.mass * ny
-      b.vx += imp * a.mass * nx; b.vy += imp * a.mass * ny
-    }
-    a.spinSpeed = -Math.abs(a.spinSpeed) * Math.sign(b.spinSpeed || 1) * -1
-    b.spinSpeed = -a.spinSpeed
-  }
-}
-
-function collideRect(g: Gear, rect: { x: number; y: number; w: number; h: number } | null) {
-  if (!rect) return
-  const cx = Math.max(rect.x, Math.min(g.x, rect.x + rect.w))
-  const cy = Math.max(rect.y, Math.min(g.y, rect.y + rect.h))
-  const dx = g.x - cx, dy = g.y - cy
-  const dist = Math.sqrt(dx * dx + dy * dy)
-  if (dist < g.radius && dist > 0) {
-    const nx = dx / dist, ny = dy / dist
-    g.x = cx + nx * g.radius
-    g.y = cy + ny * g.radius
-    const dot = g.vx * nx + g.vy * ny
-    g.vx -= 2 * dot * nx * 0.8
-    g.vy -= 2 * dot * ny * 0.8
-    g.spinSpeed *= -1
-  }
-}
-
-onMounted(() => {
-  const canvas = canvasRef.value
-  if (!canvas) return
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-
-  resizeCanvas(canvas)
-  initPhysGears(canvas)
-
-  function physicsLoop() {
-    ctx!.clearRect(0, 0, canvas!.width, canvas!.height)
-    const btnRect = getButtonRect()
-    for (let i = 0; i < physGears.length; i++) {
-      const g = physGears[i]
-      g.x += g.vx; g.y += g.vy; g.rotation += g.spinSpeed
-      if (g.x - g.radius < 0) { g.x = g.radius; g.vx = Math.abs(g.vx); g.spinSpeed *= -1 }
-      if (g.x + g.radius > canvas!.width) { g.x = canvas!.width - g.radius; g.vx = -Math.abs(g.vx); g.spinSpeed *= -1 }
-      if (g.y - g.radius < 0) { g.y = g.radius; g.vy = Math.abs(g.vy); g.spinSpeed *= -1 }
-      if (g.y + g.radius > canvas!.height) { g.y = canvas!.height - g.radius; g.vy = -Math.abs(g.vy); g.spinSpeed *= -1 }
-      collideRect(g, btnRect)
-      for (let j = i + 1; j < physGears.length; j++) collideGears(g, physGears[j])
-      drawPhysGear(ctx!, g)
-    }
-    animId = requestAnimationFrame(physicsLoop)
-  }
-
-  physicsLoop()
-
-  window.addEventListener('resize', () => {
-    resizeCanvas(canvas!)
-    initPhysGears(canvas!)
-  })
-})
-
-onUnmounted(() => {
-  if (animId) cancelAnimationFrame(animId)
-})
+const gears = [
+  { x: 250, y: 150, r: 110, teeth: 18, rot: 4 },
+  { x: 345, y: 290, r: 62, teeth: 11, rot: 12 },
+  { x: 140, y: 300, r: 48, teeth: 9, rot: 0 },
+].map((g) => ({ ...g, path: gearPath(g.r, g.teeth) }))
 </script>
 
 <style scoped>
-.gear-canvas {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-  pointer-events: none; z-index: 1;
+.gear-deco {
+  position: absolute; top: 0; bottom: 0; width: min(520px, 60%); height: 100%;
+  pointer-events: none; z-index: 0;
 }
+.gear-deco--right { right: 0; }
+.gear-deco--left { left: 0; transform: scaleX(-1); }
 </style>

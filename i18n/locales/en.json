@@ -434,5 +434,51 @@
     ],
     "example": "Example: a Big Ores bomb means 30 minutes during which every ore mined by hand drops 3 times its loot, for every player on the server.",
     "free": "+ {n} free | + {n} free"
+  },
+  "layout": {
+    "skip": "Skip to content",
+    "nav": {
+      "primary": "Main navigation",
+      "homeAria": "Create France, home",
+      "play": "Play",
+      "community": "Community",
+      "openMenu": "Open the menu",
+      "closeMenu": "Close the menu"
+    },
+    "bottomBar": {
+      "label": "Quick access",
+      "play": "Play",
+      "ip": "Copy IP",
+      "discord": "Discord"
+    },
+    "ip": {
+      "label": "IP",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "copyAria": "Copy the server address {ip}",
+      "failed": "Could not copy: type the address {ip} by hand."
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline",
+      "playersOnline": "Online · {n} players"
+    },
+    "footer": {
+      "legalNav": "Legal information",
+      "legal": "Legal notice",
+      "cgv": "Terms of sale",
+      "privacy": "Privacy"
+    },
+    "placeholder": {
+      "wip": "Under construction",
+      "text": "This page is coming very soon."
+    },
+    "pages": {
+      "play": "Play on Create France",
+      "community": "Community",
+      "legal": "Legal notice",
+      "cgv": "Terms and conditions of sale",
+      "privacy": "Privacy policy"
+    }
   }
 }

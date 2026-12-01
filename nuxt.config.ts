@@ -6,12 +6,21 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/google-fonts', '@nuxtjs/i18n'],
 
+  // Fonts are downloaded at build time and served from the site itself (download: true, no request to Google at runtime).
+  // Theme D: Saira Condensed (headings, var(--font-heading)) + IBM Plex Sans (body, var(--font-body)).
+  // DEPRECATED: Orbitron / Poppins stay only for the components not redone yet and the admin panel (pages/panel.vue);
+  // browsers download a font file only when text uses it. Remove them once `grep -r "Orbitron\|Poppins" components pages`
+  // only finds panel.vue (then keep Poppins 400/600 + Orbitron 700 for the panel, or move the panel to the new fonts).
   googleFonts: {
     families: {
+      'Saira Condensed': [600, 700, 800],
+      'IBM Plex Sans': [400, 500, 600, 700],
       Orbitron: [400, 700, 900],
       Poppins: [300, 400, 500, 600, 700],
     },
     display: 'swap',
+    download: true,
+    subsets: ['latin', 'latin-ext'],
   },
 
   css: ['~/assets/css/main.css'],
