@@ -95,6 +95,16 @@ export interface PayPalTxn {
  * most 31 days; data can lag ~3 h behind. Throws with the HTTP status so the dashboard can explain a 403.
  */
 export async function searchTransactions(start: Date, end: Date): Promise<PayPalTxn[]> {
+  try {
+    return await searchOnce(start, end)
+  } catch (e: any) {
+    if (e?.status !== 403) throw e
+    token = null // a feature just switched on in the app only shows up in a NEW token: ask again, once
+    return searchOnce(start, end)
+  }
+}
+
+async function searchOnce(start: Date, end: Date): Promise<PayPalTxn[]> {
   const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, 'Z')
   const out: PayPalTxn[] = []
   for (let page = 1; page <= 20; page++) {
