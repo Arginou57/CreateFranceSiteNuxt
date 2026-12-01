@@ -41,6 +41,10 @@
               La double authentification n'est pas activée : avec le seul mot de passe, quelqu'un qui le devine voit tous les abonnés et leurs e-mails.
               <a href="#" @click.prevent="tab = 'settings'">L'activer (QR code)</a>
             </p>
+            <p v-if="data.paypal.historyOk" class="banner ok">
+              Historique PayPal réel chargé (depuis {{ monthName(data.paypal.historyFrom) }}) : les montants sont ceux encaissés, plus aucune estimation.
+              <template v-if="data.paypal.unmatched"> {{ data.paypal.unmatched }} paiement(s) d'abonnement sans identifiant d'abonnement : comptés dans les mois, pas dans les totaux par abonné.</template>
+            </p>
             <p v-if="data.paypal.error" class="banner warn">
               Historique PayPal indisponible ({{ data.paypal.error.message }}).
               <template v-if="data.paypal.error.status === 403">

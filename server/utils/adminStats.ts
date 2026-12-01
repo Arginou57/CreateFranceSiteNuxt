@@ -111,7 +111,7 @@ export async function dashboard(force = false) {
   for (const t of txns) {
     if (t.status !== 'S') continue
     let sub: string | null = null
-    if (t.refType === 'SUB' && t.ref?.startsWith('I-')) sub = t.ref
+    if (t.ref?.startsWith('I-')) sub = t.ref // subscription payment (whatever the reference type PayPal gives)
     else if (t.ref && byId.get(t.ref)?.refType === 'SUB') sub = byId.get(t.ref)!.ref // refund of a subscription payment
     if (!sub && t.event !== 'T0002') continue // only subscription money here
     pays.set(t.id, { id: t.id, sub, time: t.time, gross: t.gross, fee: t.fee, currency: t.currency, refund: t.gross < 0 })
@@ -132,9 +132,11 @@ export async function dashboard(force = false) {
     Object.assign(store.subs, await readStore((s) => JSON.parse(JSON.stringify(s.subs))))
   }
 
-  // payments PayPal counted (billing cycles) but that no history shows yet (Transaction Search off, subscriptions older
-  // than the webhook): rebuilt one per month from the start date at the plan price, flagged as estimated
-  {
+  // payments PayPal counted (billing cycles) but that no history shows yet (Transaction Search off): rebuilt one per month
+  // from the start date at the plan price, flagged as estimated. Once the real history is readable, NOTHING is rebuilt
+  // (owner saw rebuilt and real payments added up, 2026-12-01).
+  const historyOk = !c.error && Object.keys(c.months).length > 0
+  if (!historyOk) {
     const realBySub = new Map<string, Set<string>>()
     for (const p of pays.values()) {
       if (!p.sub || p.refund) continue
@@ -240,6 +242,9 @@ export async function dashboard(force = false) {
     paypal: {
       syncedAt: Math.max(0, ...Object.values(c.months).map((m) => m.fetchedAt)) || null,
       historyFrom: (useRuntimeConfig().paypalHistoryStart as string) || '2025-01',
+      historyOk,
+      transactions: pays.size,
+      unmatched: [...pays.values()].filter((p) => !p.sub && !p.estimated).length, // subscription money not tied to a subscription
       error: c.error ?? null,
     },
   }
