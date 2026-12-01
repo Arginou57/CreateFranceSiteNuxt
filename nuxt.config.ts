@@ -29,14 +29,14 @@ export default defineNuxtConfig({
     ranksToken: '', // NUXT_RANKS_TOKEN: shared with config/ranks-boutique-web.json on the Minecraft server
     discordGradesWebhook: '', // NUXT_DISCORD_GRADES_WEBHOOK (optional staff channel)
     gradesDataFile: '.data/grade-orders.json', // NUXT_GRADES_DATA_FILE, relative to the app folder, outside git
-    // Admin panel /admin (server/utils/adminAuth.ts): first password; once changed from the panel, its hash wins
+    // Admin panel /panel (server/utils/adminAuth.ts): first password; once changed from the panel, its hash wins
     adminPassword: '', // NUXT_ADMIN_PASSWORD
     paypalHistoryStart: '2025-01', // NUXT_PAYPAL_HISTORY_START: first month read from PayPal's transaction history
   },
 
-  // admin panel: client-only page, never indexed, never cached
+  // admin panel /panel (/admin is the modpack tool, routed by the VPS nginx): client-only page, never indexed or cached
   routeRules: {
-    '/admin': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' } },
+    '/panel': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' } },
     '/api/admin/**': { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } },
   },
 

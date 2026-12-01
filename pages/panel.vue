@@ -279,7 +279,7 @@
 </template>
 
 <script setup lang="ts">
-defineI18nRoute(false) // /admin only, no /en/admin
+defineI18nRoute(false) // /panel only, no /en/panel
 useHead({ title: 'Administration — Create France', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
 const TABS = [

@@ -3,7 +3,7 @@ import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypt
 import { dirname, resolve } from 'node:path'
 import type { H3Event } from 'h3'
 
-// Admin panel (/admin) access: one password. The first one comes from NUXT_ADMIN_PASSWORD (GitHub Actions secret);
+// Admin panel (/panel) access: one password. The first one comes from NUXT_ADMIN_PASSWORD (GitHub Actions secret);
 // once changed from the panel, its scrypt hash in .data/admin.json wins. Session = signed cookie (HMAC, 7 days),
 // invalidated by every password or 2FA change. Login attempts are limited per IP.
 // 2FA: TOTP (RFC 6238, the 6-digit codes of Google Authenticator / Authy / Microsoft Authenticator), set up from the

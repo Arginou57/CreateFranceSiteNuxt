@@ -30,8 +30,8 @@ export default defineEventHandler(async (event) => {
       : null,
     launcher: latest ? { version: yml('version'), releasedAt: yml('releaseDate'), file: yml('path') } : null,
     links: {
-      modpackAdmin: `${BASE}/admin-cf/`,
-      launcherDownload: `${BASE}/launcher-createfrance/CreateFrance-Launcher-Setup.exe`,
+      modpackAdmin: 'https://create-france.com/admin/', // the modpack tool (VPS nginx → createfrance-admin container)
+      launcherDownload: 'https://create-france.com/launcher/CreateFrance-Launcher-Setup.exe',
       pterodactyl: 'https://admin.create-france.com/',
     },
   }
