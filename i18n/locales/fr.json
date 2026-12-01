@@ -91,24 +91,24 @@
     "thanksPending": "Merci pour votre soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
     "perks": {
       "mecene": [
-        "Grade en jeu [Mecene]",
+        "Grade en jeu [Mecene] et icône dans le chat et le tab",
+        "Tout le catalogue cosmétique débloqué (couleurs de pseudo, auras, traînées…)",
         "/fly dans les claims de votre équipe",
-        "1 home",
+        "Effet d'arrivée à la connexion",
+        "+2 likes par jour",
         "/hdv - Hôtel des ventes à distance",
         "Badge d'ancienneté (3, 6 et 12 mois)"
       ],
       "bienfaiteur": [
+        "Tous les avantages Mécène",
         "Grade en jeu [Bienfaiteur]",
-        "/fly dans les claims de votre équipe",
-        "3 homes",
-        "/hdv - Hôtel des ventes à distance",
-        "Badge d'ancienneté (3, 6 et 12 mois)"
+        "+5 likes par jour"
       ],
       "patron": [
         "Tous les avantages Bienfaiteur",
         "Grade en jeu [Patron]",
-        "5 homes",
         "/spawn - Retourner au spawn (exclusif Patron)",
+        "+10 likes par jour",
         "Accès anticipé aux events"
       ]
     }

@@ -91,24 +91,24 @@
     "thanksPending": "Thank you for your support! PayPal is still validating the payment: the rank will arrive in game as soon as it is confirmed. Reference: {id}",
     "perks": {
       "mecene": [
-        "In-game rank [Mecene]",
+        "In-game rank [Mecene] with its icon in chat and tab",
+        "The whole cosmetic catalogue unlocked (name colours, auras, trails…)",
         "/fly inside your team's claims",
-        "1 home",
+        "Arrival effect when you log in",
+        "+2 likes a day",
         "/hdv - Auction house from anywhere",
         "Seniority badge (3, 6 and 12 months)"
       ],
       "bienfaiteur": [
+        "All Mecene perks",
         "In-game rank [Bienfaiteur]",
-        "/fly inside your team's claims",
-        "3 homes",
-        "/hdv - Auction house from anywhere",
-        "Seniority badge (3, 6 and 12 months)"
+        "+5 likes a day"
       ],
       "patron": [
         "All Bienfaiteur perks",
         "In-game rank [Patron]",
-        "5 homes",
         "/spawn - Go back to spawn (Patron only)",
+        "+10 likes a day",
         "Early access to events"
       ]
     }
