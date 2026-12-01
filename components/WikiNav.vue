@@ -11,13 +11,13 @@
           <details :open="c.id === currentCategory">
             <summary :class="{ current: c.id === currentCategory }">
               <img v-if="c.icon" :src="wikiItemIcon(c.icon)!" alt="" width="20" height="20" loading="lazy">
-              {{ c.id === m.id ? t('wiki.allPages') : c.name }} <small>{{ c.pages.length }}</small>
+              <span>{{ c.id === m.id ? t('wiki.allPages') : c.name }}</span> <small>{{ c.pages.length }}</small>
             </summary>
             <ul class="wnav-pages">
               <li v-for="p in c.pages" :key="p.slug">
                 <NuxtLink :to="p.path" :aria-current="p.slug === currentSlug ? 'page' : undefined">
                   <img :src="wikiItemIcon(p.blockId)!" alt="" width="20" height="20" loading="lazy">
-                  {{ p.name }}
+                  <span>{{ p.name }}</span>
                 </NuxtLink>
               </li>
             </ul>
@@ -39,33 +39,50 @@ const tree = computed(() => props.mods)
 </script>
 
 <style scoped>
-.wnav { font-size: 0.84rem; }
-.wnav-mod + .wnav-mod { margin-top: 0.35rem; }
+/* light sidebar (desktop) / collapsible panel (mobile), see WikiArticle */
+.wnav { font-size: var(--fs-sm); }
+.wnav-mod + .wnav-mod { margin-top: 2px; }
 .wnav-mod-head {
-  display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.55rem; border-radius: 9px; text-decoration: none;
-  color: var(--text-secondary); font-family: 'Orbitron', sans-serif; font-size: 0.74rem; letter-spacing: 0.4px;
+  display: flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm); text-decoration: none; color: var(--color-text);
+  font-family: var(--font-heading); font-size: var(--fs-base); font-weight: var(--fw-semibold); letter-spacing: 0.02em; line-height: 1.2;
 }
-.wnav-mod-head:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
-.wnav-mod.current .wnav-mod-head { color: var(--terre-cuite-light); background: rgba(212, 118, 78, 0.1); }
-.wnav-mod-head img { width: 28px; height: 28px; }
-.wnav-mod-head span { flex: 1; }
-.wnav-mod-head small, summary small { color: var(--text-muted); font-family: 'Poppins', sans-serif; font-size: 0.7rem; }
-.wnav-cats { list-style: none; margin: 0.3rem 0 0.4rem 0.6rem; padding-left: 0.5rem; border-left: 1px solid rgba(212, 118, 78, 0.15); }
+.wnav-mod-head:hover { background: var(--color-surface); color: var(--color-text); }
+.wnav-mod.current .wnav-mod-head { color: var(--color-heading); background: var(--color-surface); box-shadow: inset 3px 0 0 var(--color-accent); }
+.wnav-mod-head img { width: 28px; height: 28px; flex: none; }
+.wnav-mod-head span { flex: 1; min-width: 0; }
+.wnav-mod-head small, summary small {
+  font-family: var(--font-body); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.wnav-cats { list-style: none; margin: var(--space-1) 0 var(--space-3) var(--space-4); padding-left: var(--space-2); border-left: 1px solid var(--color-border); }
 summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.45rem; padding: 0.32rem 0.4rem;
-  border-radius: 7px; color: var(--text-secondary);
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--space-2); min-height: 36px;
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--color-text);
 }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '▸'; margin-left: auto; color: var(--text-muted); transition: transform 0.15s; }
-details[open] > summary::after { transform: rotate(90deg); }
-summary:hover { color: var(--text-primary); }
-summary.current { color: var(--text-primary); font-weight: 600; }
-summary img, .wnav-pages img { width: 20px; height: 20px; flex: none; }
-.wnav-pages { list-style: none; margin: 0.15rem 0 0.35rem 0.4rem; }
-.wnav-pages a {
-  display: flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.4rem; border-radius: 6px; text-decoration: none;
-  color: var(--text-secondary); font-size: 0.8rem; line-height: 1.3;
+summary::after {
+  content: ''; flex: none; width: 7px; height: 7px; margin: 0 var(--space-1) 0 var(--space-1);
+  border-right: 2px solid var(--color-text-muted); border-bottom: 2px solid var(--color-text-muted);
+  transform: rotate(-45deg); transition: transform var(--dur-fast) var(--ease-out);
 }
-.wnav-pages a:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }
-.wnav-pages a[aria-current] { color: var(--mandarine-light); background: rgba(242, 166, 90, 0.1); font-weight: 600; }
+details[open] > summary::after { transform: rotate(45deg); }
+summary > span { flex: 1; min-width: 0; }
+summary:hover { background: var(--color-surface); }
+summary.current { font-weight: var(--fw-semibold); color: var(--color-heading); }
+summary img, .wnav-pages img { width: 20px; height: 20px; flex: none; }
+.wnav-pages { list-style: none; margin: 2px 0 var(--space-2) var(--space-2); }
+.wnav-pages a {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm); text-decoration: none; color: var(--color-text-muted); line-height: var(--lh-snug);
+}
+.wnav-pages a:hover { color: var(--color-text); background: var(--color-surface); }
+.wnav-pages a[aria-current] {
+  color: var(--color-heading); background: var(--color-surface); font-weight: var(--fw-semibold);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+/* touch screens: 44px rows */
+@media (pointer: coarse) {
+  .wnav-mod-head, summary, .wnav-pages a { min-height: var(--tap); }
+}
 </style>

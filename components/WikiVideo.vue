@@ -50,9 +50,9 @@
           <span v-for="a in c.actions || []" :key="a" class="wv-ctrl-chip">
             <svg viewBox="0 0 24 32" width="18" height="24" aria-hidden="true">
               <rect x="2" y="2" width="20" height="28" rx="10" fill="none" stroke="currentColor" stroke-width="2" />
-              <path v-if="a === 'rightClick'" d="M12 2a10 10 0 0 1 10 10v2H12z" fill="var(--mandarine)" />
-              <path v-else-if="a === 'leftClick'" d="M12 2A10 10 0 0 0 2 12v2h10z" fill="var(--mandarine)" />
-              <rect v-else-if="a === 'scroll'" x="10.5" y="6" width="3" height="7" rx="1.5" fill="var(--mandarine)" />
+              <path v-if="a === 'rightClick'" d="M12 2a10 10 0 0 1 10 10v2H12z" fill="var(--c-brass)" />
+              <path v-else-if="a === 'leftClick'" d="M12 2A10 10 0 0 0 2 12v2h10z" fill="var(--c-brass)" />
+              <rect v-else-if="a === 'scroll'" x="10.5" y="6" width="3" height="7" rx="1.5" fill="var(--c-brass)" />
               <line x1="12" y1="2" x2="12" y2="14" stroke="currentColor" stroke-width="1.5" />
             </svg>
             {{ t(`wiki.video.ctrl.${a}`) }}
@@ -425,79 +425,88 @@ onUnmounted(() => observer?.disconnect())
 <style scoped>
 .wiki-video { margin: 0; min-width: 0; }
 .wiki-video-frame {
-  position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 14px; overflow: hidden;
-  background: var(--bg-lighter); border: 1px solid var(--glass-border);
-  box-shadow: 0 10px 40px var(--shadow-md);
+  container-type: inline-size; position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: var(--radius-md); overflow: hidden;
+  background: var(--c-slate-900); border: 1px solid var(--color-border); box-shadow: var(--shadow-card);
 }
 .wiki-video video { display: block; width: 100%; max-width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+/* big play button: brass on the video, like the primary CTA on dark */
 .wiki-video-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
-  background: rgba(212, 118, 78, 0.92); color: #1C1816; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); transition: transform 0.2s;
+  width: 64px; height: 64px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--c-brass); color: var(--c-brass-ink); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); transition: background-color var(--dur-fast) var(--ease-out);
 }
-.wiki-video-play:hover { transform: translate(-50%, -50%) scale(1.08); }
-.wiki-video-play.corner { left: auto; top: auto; right: 12px; bottom: 58px; transform: none; width: 44px; height: 44px; }
-.wiki-video-play.corner:hover { transform: scale(1.08); }
+.wiki-video-play:hover { background: var(--c-brass-hover); }
+.wiki-video-play:focus-visible { outline: 2px solid var(--c-brass); outline-offset: 3px; }
+.wiki-video-play.corner { left: auto; top: auto; right: var(--space-3); bottom: 60px; transform: none; width: var(--tap); height: var(--tap); }
 
 /* control bar, over the bottom of the video (always visible on touch screens, on hover / focus otherwise) */
 .wv-bar {
-  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.35rem; padding: 1.4rem 0.6rem 0.5rem;
-  background: linear-gradient(to top, rgba(20, 16, 14, 0.85), rgba(20, 16, 14, 0));
-  transition: opacity 0.25s;
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-2); background: rgba(44, 54, 64, 0.9); border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: opacity var(--dur-base) var(--ease-out);
 }
 @media (hover: hover) {
   .wiki-video-frame .wv-bar { opacity: 0; }
   .wiki-video-frame:hover .wv-bar, .wiki-video-frame:focus-within .wv-bar, .has-chapters .wv-bar { opacity: 1; }
 }
 .wv-btn {
-  flex: none; width: 30px; height: 30px; border-radius: 7px; border: none; cursor: pointer; display: flex; align-items: center;
-  justify-content: center; color: #fff; background: rgba(255, 255, 255, 0.1);
+  flex: none; width: 36px; height: 36px; border-radius: var(--radius-sm); border: none; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; color: var(--c-paper); background: rgba(255, 255, 255, 0.08);
 }
-.wv-btn:hover, .wv-btn:focus-visible { background: rgba(212, 118, 78, 0.75); outline: none; }
-.wv-track {
-  position: relative; flex: 1; height: 22px; cursor: pointer; touch-action: none; outline: none;
-}
+.wv-btn:hover { background: var(--c-slate-600); }
+.wv-btn:focus-visible { outline: 2px solid var(--c-brass); outline-offset: 1px; }
+.wv-track { position: relative; flex: 1; min-width: 48px; height: 28px; cursor: pointer; touch-action: none; outline: none; }
 .wv-track::before {
   content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 3px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(244, 241, 235, 0.25);
 }
-.wv-track:focus-visible::before { box-shadow: 0 0 0 2px var(--mandarine); }
+.wv-track:focus-visible::before { box-shadow: 0 0 0 2px var(--c-brass); }
 .wv-fill {
-  position: absolute; left: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--terre-cuite);
+  position: absolute; left: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 3px; background: var(--c-brass);
   pointer-events: none;
 }
 .wv-knob {
-  position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff;
+  position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--c-paper);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); pointer-events: none;
 }
 /* key moments: Ponder-like notches */
 .wv-mark {
-  position: absolute; top: 50%; width: 14px; height: 18px; margin: -9px 0 0 -7px; padding: 0; border: none; background: none; cursor: pointer;
+  position: absolute; top: 50%; width: 16px; height: 24px; margin: -12px 0 0 -8px; padding: 0; border: none; background: none; cursor: pointer;
 }
 .wv-mark::after {
-  content: ''; position: absolute; left: 5px; top: 1px; width: 4px; height: 16px; border-radius: 2px;
-  background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+  content: ''; position: absolute; left: 6px; top: 3px; width: 4px; height: 18px; border-radius: 2px;
+  background: var(--c-paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
-.wv-mark.done::after { background: var(--mandarine-light); }
-.wv-mark:hover::after, .wv-mark:focus-visible::after { transform: scaleY(1.2); background: var(--mandarine); }
-.wv-time { flex: none; font-size: 0.72rem; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.wv-mark.done::after { background: var(--c-brass); }
+.wv-mark:hover::after, .wv-mark:focus-visible::after { transform: scaleY(1.2); background: var(--c-brass-hover); }
+.wv-mark:focus-visible { outline: none; }
+.wv-time { flex: none; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-paper); font-variant-numeric: tabular-nums; padding: 0 var(--space-1); }
+/* small players (video floated beside the text): drop the clock, the chapter list below gives the times */
+@container (max-width: 330px) {
+  .wv-time { display: none; }
+  .wv-bar { gap: 2px; padding: var(--space-1); }
+}
+@media (pointer: coarse) {
+  .wv-btn { width: var(--tap); height: var(--tap); }
+  .wv-track { height: var(--tap); }
+}
 
-/* Ponder overlays */
+/* Ponder overlays (the in-game look: dark violet bubbles, kept on purpose) */
 .wv-bubble {
   position: absolute; max-width: 46%; padding: 0.45rem 0.65rem; border-radius: 4px; pointer-events: none; z-index: 3;
   background: rgba(16, 12, 24, 0.9); border: 2px solid #3a2f6a; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 .wv-bubble p { margin: 0; color: #fff; font-size: clamp(0.66rem, 1.9vw, 0.82rem); line-height: 1.4; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
-.wv-bubble-enter-active, .wv-bubble-leave-active { transition: opacity 0.25s, transform 0.25s; }
+.wv-bubble-enter-active, .wv-bubble-leave-active { transition: opacity var(--dur-base), transform var(--dur-base); }
 .wv-bubble-enter-from, .wv-bubble-leave-to { opacity: 0; transform: translateY(4px); }
 .wv-ctrl {
   position: absolute; transform: translate(-50%, -100%); display: flex; gap: 0.3rem; align-items: center; padding: 0.25rem 0.4rem;
-  border-radius: 6px; background: rgba(16, 12, 24, 0.88); border: 1px solid rgba(255, 255, 255, 0.25); pointer-events: none; z-index: 3;
+  border-radius: var(--radius-sm); background: rgba(16, 12, 24, 0.88); border: 1px solid rgba(255, 255, 255, 0.25); pointer-events: none; z-index: 3;
 }
 .wv-ctrl-chip { display: inline-flex; align-items: center; gap: 0.25rem; color: #fff; font-size: 0.7rem; white-space: nowrap; }
 .wv-ctrl-chip kbd {
-  font-family: inherit; font-size: 0.72rem; color: #1C1816; background: #f0e8e0; border-radius: 4px; padding: 0.05rem 0.4rem;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--c-ink); background: var(--c-paper); border-radius: 4px; padding: 0.05rem 0.4rem;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
 }
 .wv-ctrl-arrow {
@@ -508,37 +517,38 @@ onUnmounted(() => observer?.disconnect())
 /* loupe */
 .wv-loupe { position: absolute; inset: 0; cursor: crosshair; }
 .wv-loupe svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.wv-loupe-poly { fill: rgba(242, 166, 90, 0.22); stroke: var(--mandarine-light); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.wv-loupe-poly { fill: rgba(227, 182, 90, 0.25); stroke: var(--c-brass); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .wv-loupe-hint {
-  position: absolute; left: 50%; top: 0.8rem; transform: translateX(-50%); padding: 0.3rem 0.8rem; border-radius: 999px;
-  font-size: 0.75rem; color: #fff; background: rgba(20, 16, 14, 0.75); white-space: nowrap; pointer-events: none;
+  position: absolute; left: 50%; top: var(--space-3); transform: translateX(-50%); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+  font-size: var(--fs-xs); color: var(--c-paper); background: rgba(44, 54, 64, 0.9); white-space: nowrap; pointer-events: none;
 }
 .wv-loupe-card {
-  position: absolute; display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.7rem 0.45rem 0.45rem; border-radius: 10px;
-  background: rgba(28, 24, 22, 0.94); border: 1px solid var(--terre-cuite); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); max-width: 70%;
+  position: absolute; display: flex; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border-radius: var(--radius-sm); background: var(--c-slate-900); border: 1px solid var(--c-brass); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); max-width: 70%;
 }
 .wv-loupe-card img { width: 40px; height: 40px; flex: none; }
-.wv-loupe-card span { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-.wv-loupe-card strong { color: var(--text-primary); font-size: 0.85rem; }
-.wv-loupe-card a { color: var(--mandarine); font-size: 0.75rem; text-decoration: none; }
-.wv-loupe-card small { color: var(--text-muted); font-size: 0.68rem; }
-.wv-loupe-btn.on { background: var(--terre-cuite); color: #1C1816; }
+.wv-loupe-card span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wv-loupe-card strong { color: var(--c-paper); font-size: var(--fs-sm); }
+.wv-loupe-card a { color: var(--c-brass); font-size: var(--fs-xs); text-decoration: none; }
+.wv-loupe-card small { color: var(--c-mist); font-size: var(--fs-xs); }
+.wv-loupe-btn.on { background: var(--c-brass); color: var(--c-brass-ink); }
 
-.wiki-video figcaption { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; margin-top: 0.6rem; text-align: center; }
+.wiki-video figcaption { color: var(--color-text-muted); font-size: var(--fs-sm); line-height: var(--lh-snug); margin-top: var(--space-2); }
 
-.wv-chapters { list-style: none; display: grid; gap: 0.3rem; margin-top: 0.6rem; }
+.wv-chapters { list-style: none; display: grid; gap: var(--space-1); margin-top: var(--space-3); }
 .wv-chapters button {
-  width: 100%; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.6rem; border-radius: 9px; cursor: pointer;
-  font: inherit; text-align: left; color: var(--text-secondary); background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06); transition: border-color 0.2s, background 0.2s;
+  width: 100%; min-height: 40px; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm); cursor: pointer; text-align: left; color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.wv-chapters button:hover { border-color: rgba(212, 118, 78, 0.4); }
-.wv-chapters button.active { color: var(--text-primary); background: rgba(212, 118, 78, 0.16); border-color: var(--terre-cuite); }
+.wv-chapters button:hover { border-color: var(--color-accent); }
+.wv-chapters button.active { border-color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent); }
 .wv-chap-num {
-  flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-family: 'Orbitron', sans-serif; font-size: 0.68rem; font-weight: 700; color: #1C1816; background: var(--text-muted);
+  flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--color-text); background: var(--color-surface-muted);
 }
-.wv-chapters button.active .wv-chap-num { background: var(--terre-cuite); }
-.wv-chap-label { flex: 1; font-size: 0.82rem; }
-.wv-chap-time { font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wv-chapters button.active .wv-chap-num { background: var(--c-copper); color: var(--c-white); }
+.wv-chap-label { flex: 1; font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.wv-chap-time { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .wv-chapters button { min-height: var(--tap); } }
 </style>

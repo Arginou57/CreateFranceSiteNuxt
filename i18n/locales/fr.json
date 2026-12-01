@@ -774,5 +774,21 @@
       "cta": "Rejoindre le Discord",
       "wiki": "Ouvrir le wiki"
     }
+  },
+  "wiki2": {
+    "toc": {
+      "title": "Sur cette page",
+      "count": "{n} parties",
+      "top": "Revenir en haut de la page"
+    },
+    "mods": {
+      "prev": "Voir les mods précédents",
+      "next": "Voir les mods suivants"
+    },
+    "cta": {
+      "eyebrow": "Serveur Create France",
+      "play": "Joue avec nous",
+      "meta": "Java 1.21.1 · NeoForge · launcher pour Windows"
+    }
   }
 }
