@@ -480,5 +480,21 @@
       "cgv": "Terms and conditions of sale",
       "privacy": "Privacy policy"
     }
+  },
+  "wiki2": {
+    "toc": {
+      "title": "On this page",
+      "count": "{n} sections",
+      "top": "Back to the top of the page"
+    },
+    "mods": {
+      "prev": "Show previous mods",
+      "next": "Show next mods"
+    },
+    "cta": {
+      "eyebrow": "Create France server",
+      "play": "Play with us",
+      "meta": "Java 1.21.1 · NeoForge · Windows launcher"
+    }
   }
 }

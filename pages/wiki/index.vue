@@ -1,133 +1,148 @@
 <template>
   <main class="wiki-home">
-    <nav class="wiki-crumbs" :aria-label="t('wiki.breadcrumb')">
-      <ol>
-        <li><NuxtLink :to="localePath('/')">{{ t('wiki.home') }}</NuxtLink></li>
-        <li aria-current="page">{{ t('wiki.wiki') }}</li>
-      </ol>
-    </nav>
-
-    <header class="wiki-home-head">
-      <p class="wiki-kicker">{{ t('wiki.kicker') }}</p>
-      <h1>{{ t('wiki.h1') }}</h1>
-      <p class="wiki-lead" v-html="t('wiki.lead', { count: home.count })" />
+    <!-- dark top band: breadcrumb, title, lead and the search field -->
+    <header class="wiki-hero surface-dark">
+      <div class="container wiki-hero-inner">
+        <nav class="wiki-crumbs" :aria-label="t('wiki.breadcrumb')">
+          <ol>
+            <li><NuxtLink :to="localePath('/')">{{ t('wiki.home') }}</NuxtLink></li>
+            <li aria-current="page">{{ t('wiki.wiki') }}</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">{{ t('wiki.kicker') }}</p>
+        <h1>{{ t('wiki.h1') }}</h1>
+        <p class="wiki-lead" v-html="t('wiki.lead', { count: home.count })" />
+        <WikiSearch class="wiki-home-search" size="lg" :initial="initialQ" shortcut />
+      </div>
     </header>
 
     <!-- one tab per mod (sticky): only the chosen mod is shown, every link stays in the HTML for search engines -->
     <WikiModBar :lang="lang" :mods="tree" :active="activeMod" />
-    <WikiSearch class="wiki-home-search" size="lg" :initial="initialQ" shortcut />
 
-    <section
-      v-for="m in tree"
-      v-show="m.id === activeMod"
-      :id="`mod-${m.id}`"
-      :key="m.id"
-      class="wiki-mod"
-      :aria-labelledby="`mod-${m.id}-title`"
-    >
-      <header class="wiki-mod-head">
-        <img :src="wikiItemIcon(m.icon)!" alt="" width="72" height="72" loading="lazy">
-        <div>
-          <h2 :id="`mod-${m.id}-title`">{{ m.name }} <small>v{{ m.version }}</small></h2>
-          <p>{{ m.description }}</p>
+    <div class="container wiki-home-body">
+      <section
+        v-for="m in tree"
+        v-show="m.id === activeMod"
+        :id="`mod-${m.id}`"
+        :key="m.id"
+        class="wiki-mod"
+        :aria-labelledby="`mod-${m.id}-title`"
+      >
+        <header class="wiki-mod-head">
+          <img :src="wikiItemIcon(m.icon)!" alt="" width="72" height="72" loading="lazy">
+          <div>
+            <h2 :id="`mod-${m.id}-title`">{{ m.name }} <small>v{{ m.version }}</small></h2>
+            <p>{{ m.description }}</p>
+          </div>
+        </header>
+
+        <div v-if="startOf(m).length" class="wiki-start">
+          <h3 class="wiki-sub">{{ t('wiki.start') }}</h3>
+          <ol>
+            <li v-for="(s, i) in startOf(m)" :key="s.page.slug">
+              <NuxtLink :to="s.page.path" class="wiki-start-step">
+                <span class="wiki-start-num">{{ i + 1 }}</span>
+                <img :src="wikiItemIcon(s.page.blockId)!" alt="" width="40" height="40" loading="lazy">
+                <span class="wiki-start-txt">
+                  <small>{{ s.label }}</small>
+                  <strong>{{ s.page.name }}</strong>
+                </span>
+              </NuxtLink>
+            </li>
+          </ol>
         </div>
-      </header>
 
-      <div v-if="startOf(m).length" class="wiki-start">
-        <h3 class="wiki-sub">{{ t('wiki.start') }}</h3>
-        <ol>
-          <li v-for="(s, i) in startOf(m)" :key="s.page.slug">
-            <NuxtLink :to="s.page.path" class="wiki-start-step">
-              <span class="wiki-start-num">{{ i + 1 }}</span>
-              <img :src="wikiItemIcon(s.page.blockId)!" alt="" width="40" height="40" loading="lazy">
-              <span class="wiki-start-txt">
-                <small>{{ s.label }}</small>
-                <strong>{{ s.page.name }}</strong>
+        <!-- category tiles: filter the pages below -->
+        <template v-if="m.cats.length > 1">
+          <h3 class="wiki-sub">{{ t('wiki.categories') }}</h3>
+          <div class="wiki-tiles">
+            <NuxtLink
+              :to="{ query: { mod: m.id } }"
+              class="wiki-tile"
+              :class="{ active: !activeCat }"
+              :aria-current="!activeCat ? 'true' : undefined"
+              replace
+            >
+              <span class="wiki-tile-all" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
               </span>
+              <strong>{{ t('wiki.allPages') }}</strong>
+              <small>{{ m.count }}</small>
             </NuxtLink>
+            <NuxtLink
+              v-for="c in m.cats"
+              :key="c.id"
+              :to="{ query: { mod: m.id, cat: c.id } }"
+              class="wiki-tile"
+              :class="{ active: activeCat === c.id }"
+              :aria-current="activeCat === c.id ? 'true' : undefined"
+              replace
+            >
+              <img v-if="c.icon" :src="wikiItemIcon(c.icon)!" alt="" width="40" height="40" loading="lazy">
+              <strong>{{ c.name }}</strong>
+              <small>{{ c.pages.length }}</small>
+            </NuxtLink>
+          </div>
+        </template>
+
+        <div
+          v-for="c in m.cats"
+          v-show="!activeCat || activeCat === c.id || m.cats.length === 1"
+          :id="c.id"
+          :key="c.id"
+          class="wiki-catblock"
+        >
+          <h3>
+            <img v-if="c.icon" :src="wikiItemIcon(c.icon)!" alt="" width="32" height="32" loading="lazy">
+            <span>{{ c.id === m.id ? t('wiki.allPages') : c.name }}</span>
+            <small>{{ t('wiki.pageCount', { n: c.pages.length }) }}</small>
+          </h3>
+          <p>{{ c.description }}</p>
+          <ul class="wiki-pagecards">
+            <li v-for="p in c.pages" :key="p.slug">
+              <NuxtLink :to="p.path" class="wiki-pagecard">
+                <img :src="wikiItemIcon(p.blockId)!" alt="" width="44" height="44" loading="lazy">
+                <span>
+                  <strong>{{ p.name }}</strong>
+                  <small>{{ p.description }}</small>
+                </span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- how the wiki is organised, in three steps -->
+      <section class="wiki-howto" aria-labelledby="wiki-howto-title">
+        <h2 id="wiki-howto-title" class="wiki-h2">{{ t('wiki.howto.title') }}</h2>
+        <ol class="wiki-howto-grid">
+          <li v-for="(step, i) in howto" :key="i" class="wiki-howto-step">
+            <span class="wiki-howto-num" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <strong>{{ step.title }}</strong>
+              <p v-html="step.text" />
+            </div>
           </li>
         </ol>
-      </div>
+      </section>
 
-      <!-- category tiles: filter the pages below -->
-      <template v-if="m.cats.length > 1">
-        <h3 class="wiki-sub">{{ t('wiki.categories') }}</h3>
-        <div class="wiki-tiles">
-          <NuxtLink :to="{ query: { mod: m.id } }" class="wiki-tile" :class="{ active: !activeCat }" replace>
-            <span class="wiki-tile-all" aria-hidden="true">✦</span>
-            <strong>{{ t('wiki.allPages') }}</strong>
-            <small>{{ m.count }}</small>
-          </NuxtLink>
-          <NuxtLink
-            v-for="c in m.cats"
-            :key="c.id"
-            :to="{ query: { mod: m.id, cat: c.id } }"
-            class="wiki-tile"
-            :class="{ active: activeCat === c.id }"
-            replace
-          >
-            <img v-if="c.icon" :src="wikiItemIcon(c.icon)!" alt="" width="40" height="40" loading="lazy">
-            <strong>{{ c.name }}</strong>
-            <small>{{ c.pages.length }}</small>
-          </NuxtLink>
-        </div>
-      </template>
-
-      <div
-        v-for="c in m.cats"
-        v-show="!activeCat || activeCat === c.id || m.cats.length === 1"
-        :id="c.id"
-        :key="c.id"
-        class="wiki-catblock"
-      >
-        <h3>
-          <img v-if="c.icon" :src="wikiItemIcon(c.icon)!" alt="" width="32" height="32" loading="lazy">
-          <span>{{ c.id === m.id ? t('wiki.allPages') : c.name }}</span>
-          <small>{{ t('wiki.pageCount', { n: c.pages.length }) }}</small>
-        </h3>
-        <p>{{ c.description }}</p>
-        <ul class="wiki-pagecards">
-          <li v-for="p in c.pages" :key="p.slug">
-            <NuxtLink :to="p.path" class="wiki-pagecard">
-              <img :src="wikiItemIcon(p.blockId)!" alt="" width="44" height="44" loading="lazy">
-              <span>
+      <section class="wiki-latest" aria-labelledby="wiki-latest-title">
+        <h2 id="wiki-latest-title" class="wiki-h2">{{ t('wiki.latest') }}</h2>
+        <ul class="wiki-latest-grid">
+          <li v-for="p in latest" :key="p.path">
+            <NuxtLink :to="p.path" class="wiki-feature">
+              <img :src="p.cover" :alt="t('wiki.posterAlt', { name: p.name })" width="720" height="720" loading="lazy" decoding="async">
+              <span class="wiki-feature-body">
+                <small>{{ p.category }}</small>
                 <strong>{{ p.name }}</strong>
-                <small>{{ p.description }}</small>
               </span>
             </NuxtLink>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- how the wiki is organised, in three steps -->
-    <section class="wiki-howto" aria-labelledby="wiki-howto-title">
-      <h2 id="wiki-howto-title" class="wiki-sub">{{ t('wiki.howto.title') }}</h2>
-      <div class="wiki-howto-grid">
-        <div v-for="(step, i) in howto" :key="i" class="wiki-card wiki-howto-step">
-          <span class="wiki-howto-num" aria-hidden="true">{{ i + 1 }}</span>
-          <div>
-            <strong>{{ step.title }}</strong>
-            <p v-html="step.text" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wiki-latest" aria-labelledby="wiki-latest-title">
-      <h2 id="wiki-latest-title">{{ t('wiki.latest') }}</h2>
-      <div class="wiki-latest-grid">
-        <NuxtLink v-for="p in latest" :key="p.path" :to="p.path" class="wiki-card wiki-feature">
-          <img :src="p.cover" :alt="t('wiki.posterAlt', { name: p.name })" width="720" height="720" loading="lazy" decoding="async">
-          <span class="wiki-feature-body">
-            <small>{{ p.category }}</small>
-            <strong>{{ p.name }}</strong>
-          </span>
-        </NuxtLink>
-      </div>
-    </section>
-
-    <WikiCta :lead="t('wiki.homeCtaLead')" />
+      <WikiCta :lead="t('wiki.homeCtaLead')" />
+    </div>
   </main>
 </template>
 
@@ -223,103 +238,134 @@ useHead({
 </script>
 
 <style scoped>
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.wiki-home { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 5.5rem 1rem 1rem; }
-.wiki-crumbs ol { list-style: none; display: flex; gap: 0.3rem; font-size: 0.78rem; color: var(--text-muted); }
-.wiki-crumbs li + li::before { content: '›'; margin-right: 0.3rem; }
-.wiki-crumbs a { color: var(--text-secondary); text-decoration: none; }
-.wiki-crumbs [aria-current] { color: var(--terre-cuite-light); }
+/* ---------- dark top band ---------- */
+.wiki-hero-inner { padding-top: var(--space-5); padding-bottom: var(--space-7); }
+.wiki-crumbs { margin-bottom: var(--space-6); }
+.wiki-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.wiki-crumbs li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.wiki-crumbs li + li::before { content: '/'; color: var(--color-dark-line-strong); }
+.wiki-crumbs a { color: var(--color-text-muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.wiki-crumbs a:hover { color: var(--color-brass); text-decoration: underline; }
+.wiki-crumbs [aria-current] { color: var(--color-text); font-weight: var(--fw-medium); }
+.wiki-hero h1 { font-size: var(--fs-3xl); text-transform: uppercase; letter-spacing: 0.01em; margin: var(--space-2) 0 var(--space-4); max-width: 18ch; }
+.wiki-lead { color: var(--color-text); font-size: var(--fs-md); line-height: var(--lh-body); max-width: var(--prose); }
+.wiki-lead :deep(strong) { color: var(--color-brass); font-weight: var(--fw-semibold); }
+.wiki-home-search { margin-top: var(--space-6); max-width: 720px; }
 
-.wiki-home-head { margin: 1.4rem 0 1.4rem; }
-.wiki-kicker { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sauge); margin-bottom: 0.4rem; }
-.wiki-home-head h1 { font-family: 'Orbitron', sans-serif; color: var(--terre-cuite); font-weight: 900; font-size: clamp(1.7rem, 6vw, 2.7rem); line-height: 1.15; margin-bottom: 0.9rem; }
-.wiki-lead { color: var(--text-primary); font-size: 1rem; line-height: 1.75; font-weight: 300; max-width: 780px; }
-.wiki-lead :deep(strong) { color: var(--mandarine-light); font-weight: 600; }
-.wiki-home-search { margin: 1rem 0 0; max-width: 720px; }
+/* ---------- body ---------- */
+.wiki-home-body { padding-top: var(--space-7); padding-bottom: var(--space-8); }
+.wiki-h2 { font-size: var(--fs-2xl); text-transform: uppercase; letter-spacing: 0.01em; margin-bottom: var(--space-5); }
+.wiki-sub {
+  font-size: var(--fs-md); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps);
+  color: var(--color-text-muted); margin: 0 0 var(--space-3);
+}
 
-.wiki-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-
-.wiki-sub { font-family: 'Orbitron', sans-serif; color: var(--terre-cuite-light); font-size: 0.85rem; letter-spacing: 0.6px; margin: 0 0 0.7rem; }
-
-.wiki-mod { scroll-margin-top: 8rem; margin: 1.6rem 0 2.6rem; }
+/* the sticky mod tabs (about 62px) sit under the header: anchors land below both */
+.wiki-mod, .wiki-catblock { scroll-margin-top: calc(var(--tap) + var(--space-6)); }
+.wiki-mod { margin-bottom: var(--space-8); }
 .wiki-mod-head {
-  display: flex; gap: 1.1rem; align-items: center; margin-bottom: 1.4rem; padding: 1.1rem 1.2rem; border-radius: 16px;
-  background: linear-gradient(135deg, rgba(212, 118, 78, 0.16), rgba(242, 166, 90, 0.04)); border: 1px solid rgba(212, 118, 78, 0.25);
+  display: flex; gap: var(--space-5); align-items: center; margin-bottom: var(--space-7); padding: var(--space-5);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-card);
 }
 .wiki-mod-head img { width: 72px; height: 72px; flex: none; }
-.wiki-mod-head h2 { font-family: 'Orbitron', sans-serif; color: var(--terre-cuite); font-size: clamp(1.25rem, 4vw, 1.7rem); }
-.wiki-mod-head h2 small { font-family: 'Poppins', sans-serif; font-size: 0.75rem; color: var(--text-muted); font-weight: 400; margin-left: 0.4rem; }
-.wiki-mod-head p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-top: 0.25rem; }
-
-.wiki-start { margin-bottom: 1.8rem; }
-.wiki-start ol { list-style: none; display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
-.wiki-start-step {
-  display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.7rem 0.45rem 0.5rem; border-radius: 11px; text-decoration: none;
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 118, 78, 0.22); transition: border-color 0.2s;
+.wiki-mod-head h2 { font-size: var(--fs-2xl); }
+.wiki-mod-head h2 small {
+  font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--color-text-muted);
+  margin-left: var(--space-2); letter-spacing: 0; vertical-align: middle;
 }
-.wiki-start-step:hover { border-color: rgba(212, 118, 78, 0.55); }
-.wiki-start-num { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--terre-cuite-light); width: 1.1rem; text-align: center; flex: none; }
+.wiki-mod-head p { color: var(--color-text); font-size: var(--fs-base); line-height: var(--lh-body); margin-top: var(--space-2); max-width: var(--prose); }
+
+/* beginner path */
+.wiki-start { margin-bottom: var(--space-7); }
+.wiki-start ol { list-style: none; display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+.wiki-start-step {
+  display: flex; align-items: center; gap: var(--space-3); height: 100%; min-height: 64px; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md); text-decoration: none; background: var(--color-surface); border: 1px solid var(--color-border);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wiki-start-step:hover { border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+.wiki-start-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-size: var(--fs-base); font-weight: var(--fw-bold); color: var(--c-white); background: var(--c-copper);
+}
 .wiki-start-step img { width: 40px; height: 40px; flex: none; }
 .wiki-start-txt { display: flex; flex-direction: column; min-width: 0; }
-.wiki-start-txt small { color: var(--text-muted); font-size: 0.7rem; }
-.wiki-start-txt strong { color: var(--text-primary); font-size: 0.86rem; font-weight: 600; }
+.wiki-start-txt small { color: var(--color-text-muted); font-size: var(--fs-xs); line-height: var(--lh-snug); }
+.wiki-start-txt strong { color: var(--color-heading); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
 
-.wiki-tiles { display: grid; gap: 0.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1.6rem; }
+/* category tiles (filters) */
+.wiki-tiles { display: grid; gap: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-7); }
 .wiki-tile {
-  display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.7rem; border-radius: 11px; text-decoration: none;
-  background: var(--glass); border: 1px solid var(--glass-border); transition: border-color 0.2s, background 0.2s;
+  display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm); text-decoration: none; background: var(--color-surface); border: 1px solid var(--color-border);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
-.wiki-tile:hover { border-color: rgba(212, 118, 78, 0.45); }
-.wiki-tile.active { background: rgba(212, 118, 78, 0.2); border-color: var(--terre-cuite); }
+.wiki-tile:hover { border-color: var(--color-text-muted); }
+.wiki-tile.active { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
 .wiki-tile img { width: 40px; height: 40px; flex: none; }
-.wiki-tile-all { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--mandarine); font-size: 1.3rem; }
-.wiki-tile strong { color: var(--text-primary); font-size: 0.84rem; font-weight: 600; line-height: 1.25; }
-.wiki-tile small { margin-left: auto; color: var(--text-muted); font-size: 0.72rem; }
-.wiki-tile.active strong { color: var(--mandarine-light); }
+.wiki-tile-all { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--c-copper); }
+.wiki-tile strong { color: var(--color-text); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.25; }
+.wiki-tile small { margin-left: auto; color: var(--color-text-muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.wiki-tile.active strong { color: var(--color-heading); }
 
-.wiki-catblock { scroll-margin-top: 8rem; margin-bottom: 2rem; }
+/* one block per category: its pages */
+.wiki-catblock { margin-bottom: var(--space-7); }
 .wiki-catblock h3 {
-  display: flex; align-items: center; gap: 0.55rem; font-family: 'Orbitron', sans-serif; color: var(--terre-cuite); font-size: 1rem;
-  padding-bottom: 0.45rem; border-bottom: 1px solid var(--border); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-xl);
+  padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-3);
 }
 .wiki-catblock h3 img { width: 32px; height: 32px; }
-.wiki-catblock h3 small { margin-left: auto; font-family: 'Poppins', sans-serif; font-size: 0.72rem; color: var(--text-muted); font-weight: 400; }
-.wiki-catblock > p { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.55; margin-bottom: 0.8rem; }
-.wiki-pagecards { list-style: none; display: grid; gap: 0.55rem; grid-template-columns: minmax(0, 1fr); }
-.wiki-pagecard {
-  display: flex; gap: 0.7rem; align-items: flex-start; height: 100%; padding: 0.65rem 0.75rem; border-radius: 12px; text-decoration: none;
-  background: var(--glass); border: 1px solid var(--glass-border); transition: border-color 0.2s, transform 0.2s;
+.wiki-catblock h3 small {
+  margin-left: auto; font-family: var(--font-body); font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--color-text-muted);
 }
-.wiki-pagecard:hover { border-color: rgba(212, 118, 78, 0.45); transform: translateY(-2px); }
+.wiki-catblock > p { color: var(--color-text-muted); font-size: var(--fs-base); line-height: var(--lh-body); margin-bottom: var(--space-4); max-width: var(--prose); }
+.wiki-pagecards { list-style: none; display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+.wiki-pagecard {
+  display: flex; gap: var(--space-3); align-items: flex-start; height: 100%; padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border-radius: var(--radius-md); text-decoration: none; background: var(--color-surface); border: 1px solid var(--color-border);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wiki-pagecard:hover { border-color: var(--color-accent); box-shadow: var(--shadow-card); }
 .wiki-pagecard img { width: 44px; height: 44px; flex: none; }
-.wiki-pagecard span { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.wiki-pagecard strong { color: var(--text-primary); font-size: 0.9rem; font-weight: 600; }
+.wiki-pagecard span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wiki-pagecard strong { color: var(--color-heading); font-size: var(--fs-base); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
 .wiki-pagecard small {
-  color: var(--text-muted); font-size: 0.74rem; line-height: 1.45;
+  color: var(--color-text-muted); font-size: var(--fs-sm); line-height: 1.45;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 
-.wiki-howto { margin: 1rem 0 2rem; }
-.wiki-howto-grid { display: grid; gap: 0.7rem; grid-template-columns: minmax(0, 1fr); }
-.wiki-howto-step { display: flex; gap: 0.8rem; padding: 0.85rem 1rem; align-items: flex-start; }
-.wiki-howto-num {
-  flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 700; color: #1C1816; background: var(--terre-cuite);
+/* how to use the wiki */
+.wiki-howto { margin: var(--space-8) 0 var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--color-border); }
+.wiki-howto-grid { list-style: none; display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.wiki-howto-step {
+  display: flex; gap: var(--space-4); padding: var(--space-5); align-items: flex-start;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
 }
-.wiki-howto-step strong { color: var(--text-primary); font-size: 0.9rem; }
-.wiki-howto-step p { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.55; margin-top: 0.15rem; }
-.wiki-howto-step :deep(kbd) { font-family: inherit; font-size: 0.72rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 4px; padding: 0 0.3rem; }
-.wiki-howto-step :deep(em) { color: var(--mandarine-light); font-style: normal; }
+.wiki-howto-num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--c-white); background: var(--c-copper);
+}
+.wiki-howto-step strong { display: block; font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--color-heading); text-transform: uppercase; letter-spacing: 0.02em; }
+.wiki-howto-step p { color: var(--color-text); font-size: var(--fs-sm); line-height: var(--lh-body); margin-top: var(--space-1); }
+.wiki-howto-step :deep(kbd) {
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--color-text); background: var(--color-bg);
+  border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 4px; padding: 0 var(--space-1);
+}
+.wiki-howto-step :deep(em) { font-style: normal; font-weight: var(--fw-semibold); color: var(--color-heading); }
 
-.wiki-latest { margin-top: 1rem; }
-.wiki-latest h2 { font-family: 'Orbitron', sans-serif; color: var(--terre-cuite-light); font-size: 0.85rem; letter-spacing: 0.6px; margin-bottom: 0.7rem; }
-.wiki-latest-grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.wiki-feature { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; transition: transform 0.2s, border-color 0.3s; }
-.wiki-feature:hover { transform: translateY(-3px); border-color: rgba(212, 118, 78, 0.35); }
-.wiki-feature img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
-.wiki-feature-body { padding: 0.6rem 0.8rem 0.8rem; display: flex; flex-direction: column; gap: 0.15rem; }
-.wiki-feature-body small { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 1px; color: var(--sauge); }
-.wiki-feature-body strong { font-family: 'Orbitron', sans-serif; color: var(--terre-cuite-light); font-size: 0.82rem; }
+/* latest updates */
+.wiki-latest-grid { list-style: none; display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wiki-feature {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wiki-feature:hover { border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+.wiki-feature img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--c-slate-900); }
+.wiki-feature-body { padding: var(--space-3) var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: 2px; }
+.wiki-feature-body small { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: var(--fw-semibold); color: var(--c-copper); }
+.wiki-feature-body strong { font-family: var(--font-heading); font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--color-heading); line-height: var(--lh-snug); }
 
 @media (min-width: 640px) {
   .wiki-howto-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -328,11 +374,15 @@ useHead({
   .wiki-pagecards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wiki-latest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (max-width: 639px) {
+  .wiki-mod-head { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .wiki-mod-head img { width: 56px; height: 56px; }
+}
 @media (min-width: 960px) {
-  .wiki-home { padding: 6.5rem 2rem 2rem; }
+  .wiki-hero-inner { padding-top: var(--space-6); padding-bottom: var(--space-8); }
   .wiki-start ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .wiki-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .wiki-tiles .wiki-tile { flex-direction: column; text-align: center; gap: 0.3rem; padding: 0.7rem 0.4rem; }
+  .wiki-tiles .wiki-tile { flex-direction: column; justify-content: center; text-align: center; gap: var(--space-1); padding: var(--space-3) var(--space-2); }
   .wiki-tiles .wiki-tile small { margin-left: 0; }
   .wiki-pagecards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wiki-latest-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }

@@ -19,12 +19,13 @@
         :aria-controls="listId"
         :aria-activedescendant="open && rows.length ? `${listId}-${active}` : undefined"
         :placeholder="t('wiki.search.placeholder')"
+        :aria-keyshortcuts="shortcut ? '/' : undefined"
         @focus="focused = true"
         @keydown.down.prevent="move(1)"
         @keydown.up.prevent="move(-1)"
         @keydown.esc="close"
       >
-      <kbd v-if="size === 'lg' && !q" class="wsearch-kbd" aria-hidden="true">/</kbd>
+      <kbd v-if="shortcut && !q" class="wsearch-kbd" aria-hidden="true">/</kbd>
       <button v-if="q" type="button" class="wsearch-clear" :aria-label="t('wiki.search.clear')" @click="clear">×</button>
     </form>
 
@@ -48,7 +49,7 @@
           @mousemove="active = i"
           @mousedown.prevent="go(i)"
         >
-          <img v-if="h.icon" :src="h.icon" alt="" width="40" height="40" loading="lazy">
+          <img v-if="h.icon" :src="h.icon" alt="" width="40" height="40" loading="lazy" decoding="async">
           <span class="wsearch-body">
             <strong>
               {{ h.name }}<template v-if="h.section"> <span class="wsearch-sep">›</span> {{ h.section }}</template>
@@ -166,7 +167,8 @@ function onKey(e: KeyboardEvent) {
   if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return
   e.preventDefault()
   // bring the field back into view (it may be under the sticky bars after scrolling), then focus it
-  root.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  root.value?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
   input.value?.focus({ preventScroll: true })
 }
 
@@ -181,51 +183,71 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.wsearch { position: relative; z-index: 30; }
+/* Theme D: the search is always a light field (white, ink text), so it reads the same on the dark wiki top bar and on
+   the light body. Fixed --c-* colours on purpose (it must not follow .surface-dark). */
+.wsearch { position: relative; z-index: var(--z-raised); }
 /* open: the results go over the sticky mod tabs (z 40), still under the site navbar (z 100) */
 .wsearch.open { z-index: 60; }
 .wsearch-form {
-  display: flex; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border-radius: 12px;
-  background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(212, 118, 78, 0.28); transition: border-color 0.2s, box-shadow 0.2s;
+  display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 0 var(--space-2) 0 var(--space-4);
+  border-radius: var(--radius-sm); background: var(--c-white); color: var(--c-ink);
+  border: 1px solid var(--c-sand-300); box-shadow: 0 1px 0 rgba(34, 40, 46, 0.04);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.wsearch.open .wsearch-form, .wsearch-form:focus-within { border-color: var(--terre-cuite); box-shadow: 0 0 0 3px rgba(212, 118, 78, 0.18); }
-.wsearch-ico { color: var(--terre-cuite-light); flex: none; }
+.wsearch-lg .wsearch-form { min-height: 56px; }
+.wsearch-form:hover { border-color: var(--c-ink-muted); }
+/* keyboard / click focus: the 2px brass ring of the theme, on the whole field */
+.wsearch-form:focus-within { border-color: var(--c-ink-muted); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.wsearch input:focus-visible { outline: none; }
+.wsearch-ico { color: var(--c-ink-muted); flex: none; }
 .wsearch input {
-  flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--text-primary);
-  font: inherit; font-size: 0.95rem; padding: 0.75rem 0;
+  flex: 1; min-width: 0; align-self: stretch; background: none; border: none; outline: none; color: var(--c-ink);
+  font-family: var(--font-body); font-size: var(--fs-base); padding: 0;
 }
-.wsearch input::placeholder { color: var(--text-muted); }
+.wsearch-lg input { font-size: var(--fs-md); }
+.wsearch input::placeholder { color: var(--c-ink-muted); opacity: 1; }
 .wsearch input::-webkit-search-cancel-button { display: none; }
-.wsearch-lg input { font-size: 1.05rem; padding: 1rem 0; }
 .wsearch-kbd {
-  font-family: inherit; font-size: 0.75rem; color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 5px; padding: 0.05rem 0.45rem;
+  flex: none; font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.5; color: var(--c-ink-muted);
+  background: var(--c-paper); border: 1px solid var(--c-sand-300); border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 var(--space-2); margin-right: var(--space-2);
 }
-.wsearch-clear { background: none; border: none; color: var(--text-secondary); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0.2rem; }
+.wsearch-clear {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: 40px;
+  background: none; border: none; border-radius: var(--radius-sm); color: var(--c-ink-muted); font-size: 1.5rem; line-height: 1;
+}
+.wsearch-clear:hover { color: var(--c-ink); background: var(--c-paper-200); }
 
 .wsearch-panel {
-  position: absolute; left: 0; right: 0; top: calc(100% + 6px); max-height: min(70vh, 560px); overflow-y: auto;
-  background: #241f1b; border: 1px solid rgba(212, 118, 78, 0.3); border-radius: 12px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); max-height: min(70vh, 560px); overflow-y: auto;
+  background: var(--c-white); color: var(--c-ink); border: 1px solid var(--c-sand-300); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised); text-align: left;
 }
-.wsearch-help { padding: 0.9rem 1rem; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.55; }
-.wsearch-examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.wsearch-help { padding: var(--space-4); color: var(--c-ink-muted); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.wsearch-examples { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 .wsearch-examples button {
-  font: inherit; font-size: 0.78rem; cursor: pointer; color: var(--mandarine-light); background: rgba(242, 166, 90, 0.08);
-  border: 1px solid rgba(242, 166, 90, 0.25); border-radius: 999px; padding: 0.2rem 0.7rem;
+  min-height: 36px; font-size: var(--fs-sm); color: var(--c-ink); background: var(--c-paper);
+  border: 1px solid var(--c-sand-300); border-radius: var(--radius-pill); padding: 0 var(--space-3);
 }
-.wsearch-list { list-style: none; padding: 0.35rem; }
-.wsearch-list li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.55rem 0.6rem; border-radius: 9px; cursor: pointer; }
-.wsearch-list li.active { background: rgba(212, 118, 78, 0.14); }
+.wsearch-examples button:hover { border-color: var(--c-copper); color: var(--c-copper-dark); }
+.wsearch-list { list-style: none; padding: var(--space-2); }
+.wsearch-list li {
+  display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm); cursor: pointer; border-left: 3px solid transparent;
+}
+.wsearch-list li.active { background: var(--c-paper); border-left-color: var(--c-copper); }
 .wsearch-list img { width: 40px; height: 40px; flex: none; }
-.wsearch-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-.wsearch-body strong { color: var(--text-primary); font-size: 0.92rem; font-weight: 600; }
-.wsearch-sep { color: var(--text-muted); }
-.wsearch-body small { color: var(--sauge); font-size: 0.72rem; }
-.wsearch-snip { color: var(--text-secondary); font-size: 0.78rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.wsearch-snip mark { background: rgba(242, 166, 90, 0.25); color: var(--mandarine-light); border-radius: 3px; padding: 0 1px; }
-.wsearch-none { padding: 1rem; color: var(--text-secondary); font-size: 0.88rem; }
-.wsearch-none-tip { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.35rem; }
-.wsearch-foot { border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 0.45rem 1rem; color: var(--text-muted); font-size: 0.7rem; }
+.wsearch-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wsearch-body strong { color: var(--c-ink); font-size: var(--fs-base); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.wsearch-sep { color: var(--c-ink-muted); }
+.wsearch-body small { color: var(--c-copper-dark); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.wsearch-snip {
+  color: var(--c-ink-muted); font-size: var(--fs-sm); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.wsearch-snip mark { background: rgba(227, 182, 90, 0.4); color: var(--c-ink); border-radius: 2px; padding: 0 1px; }
+.wsearch-none { padding: var(--space-4); color: var(--c-ink); font-size: var(--fs-sm); }
+.wsearch-none-tip { color: var(--c-ink-muted); margin-top: var(--space-1); }
+.wsearch-foot { border-top: 1px solid var(--c-paper-200); padding: var(--space-2) var(--space-4); color: var(--c-ink-muted); font-size: var(--fs-xs); }
 @media (hover: none) { .wsearch-foot, .wsearch-kbd { display: none; } }
 </style>
