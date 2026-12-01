@@ -82,7 +82,20 @@ export function syncTransactions(force = false): Promise<void> {
   return syncing
 }
 
-interface Pay { id: string; sub: string | null; time: string; gross: number; fee: number; currency: string; refund: boolean }
+interface Pay { id: string; sub: string | null; time: string; gross: number; fee: number; currency: string; refund: boolean; estimated?: boolean }
+
+/** PayPal's standard French rate, only for payments rebuilt from a subscription (no real amount known). */
+const estFee = (gross: number) => Math.round((gross * 0.029 + 0.35) * 100) / 100
+
+function addMonths(iso: string, n: number): string {
+  const d = new Date(iso)
+  const day = d.getUTCDate()
+  d.setUTCDate(1)
+  d.setUTCMonth(d.getUTCMonth() + n)
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()
+  d.setUTCDate(Math.min(day, last))
+  return d.toISOString()
+}
 
 /** Everything the dashboard shows, from the caches (no PayPal call here except missing subscription details). */
 export async function dashboard(force = false) {
@@ -119,6 +132,32 @@ export async function dashboard(force = false) {
     Object.assign(store.subs, await readStore((s) => JSON.parse(JSON.stringify(s.subs))))
   }
 
+  // payments PayPal counted (billing cycles) but that no history shows yet (Transaction Search off, subscriptions older
+  // than the webhook): rebuilt one per month from the start date at the plan price, flagged as estimated
+  {
+    const realBySub = new Map<string, Set<string>>()
+    for (const p of pays.values()) {
+      if (!p.sub || p.refund) continue
+      const set = realBySub.get(p.sub) ?? new Set<string>()
+      set.add(monthOf(p.time))
+      realBySub.set(p.sub, set)
+    }
+    for (const r of Object.values(store.subs)) {
+      const price = PLAN_TIERS[r.planId]?.price
+      const cycles = r.cycles ?? 0
+      if (!price || !r.startTime || cycles <= 0) continue
+      const real = realBySub.get(r.id) ?? new Set<string>()
+      let missing = cycles - real.size
+      for (let k = 0; k < cycles + 2 && missing > 0; k++) {
+        const t = addMonths(r.startTime, k)
+        if (Date.parse(t) > Date.now()) break
+        if (real.has(monthOf(t))) continue
+        pays.set(`est-${r.id}-${k}`, { id: `est-${r.id}-${k}`, sub: r.id, time: t, gross: price, fee: estFee(price), currency: 'EUR', refund: false, estimated: true })
+        missing--
+      }
+    }
+  }
+
   // money per month (Paris time), current month and the 11 before
   const nowKey = monthOf(Date.now())
   const keys: string[] = []
@@ -129,7 +168,7 @@ export async function dashboard(force = false) {
       keys.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`)
     }
   }
-  const months = Object.fromEntries(keys.map((k) => [k, { month: k, gross: 0, fee: 0, net: 0, payments: 0, refunds: 0 }]))
+  const months = Object.fromEntries(keys.map((k) => [k, { month: k, gross: 0, fee: 0, net: 0, payments: 0, refunds: 0, estimated: 0 }]))
   for (const p of pays.values()) {
     const k = monthOf(p.time)
     const m = months[k]
@@ -138,6 +177,7 @@ export async function dashboard(force = false) {
     m.fee += p.fee
     if (p.refund) m.refunds++
     else m.payments++
+    if (p.estimated) m.estimated++
   }
   for (const m of Object.values(months)) {
     m.gross = round(m.gross); m.fee = round(m.fee); m.net = round(m.gross - m.fee)

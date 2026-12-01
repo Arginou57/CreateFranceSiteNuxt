@@ -63,6 +63,7 @@
               <span class="label">Perçu ce mois-ci</span>
               <span class="value">{{ eur(data.thisMonth.net) }}</span>
               <span class="sub">{{ eur(data.thisMonth.gross) }} brut − {{ eur(data.thisMonth.fee) }} de frais PayPal · {{ data.thisMonth.payments }} paiement(s)</span>
+              <span v-if="data.thisMonth.estimated" class="sub est-note">dont {{ data.thisMonth.estimated }} reconstitué(s) d'après les abonnements (frais estimés)</span>
               <span class="sub" :class="delta >= 0 ? 'up' : 'down'">
                 {{ delta >= 0 ? '▲' : '▼' }} {{ eur(Math.abs(delta)) }} par rapport à {{ monthName(data.prevMonth.month) }} ({{ eur(data.prevMonth.net) }})
               </span>
@@ -93,24 +94,29 @@
               <div class="bars">
                 <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0"
                      @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null">
-                  <div class="bar" :class="{ current: m.month === data.thisMonth.month }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }" />
+                  <div class="bar" :class="{ current: m.month === data.thisMonth.month, est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }" />
                   <span class="bar-label">{{ monthShort(m.month) }}</span>
                   <div v-if="hover === m" class="tip">
                     <strong>{{ monthName(m.month) }}</strong>
                     <span>Net {{ eur(m.net) }}</span>
                     <span class="muted">Brut {{ eur(m.gross) }} · frais {{ eur(m.fee) }}</span>
                     <span class="muted">{{ m.payments }} paiement(s){{ m.refunds ? ' · ' + m.refunds + ' remboursement(s)' : '' }}</span>
+                    <span v-if="m.estimated" class="muted">dont {{ m.estimated }} reconstitué(s), frais estimés</span>
                   </div>
                 </div>
               </div>
             </div>
+            <p v-if="data.months.some((m: any) => m.estimated)" class="muted small est-legend">
+              <span class="swatch" /> Barres hachurées : mois reconstitués d'après les abonnements (prix du grade × mois payés comptés par PayPal ;
+              frais PayPal estimés à 2,9 % + 0,35 €). Les vrais montants les remplacent dès que l'historique PayPal est accessible.
+            </p>
             <details class="table-view">
               <summary>Voir le tableau</summary>
               <table>
-                <thead><tr><th>Mois</th><th>Paiements</th><th>Brut</th><th>Frais</th><th>Net</th></tr></thead>
+                <thead><tr><th>Mois</th><th>Paiements</th><th>dont estimés</th><th>Brut</th><th>Frais</th><th>Net</th></tr></thead>
                 <tbody>
                   <tr v-for="m in [...data.months].reverse()" :key="m.month">
-                    <td>{{ monthName(m.month) }}</td><td>{{ m.payments }}</td><td>{{ eur(m.gross) }}</td><td>{{ eur(m.fee) }}</td><td>{{ eur(m.net) }}</td>
+                    <td>{{ monthName(m.month) }}</td><td>{{ m.payments }}</td><td>{{ m.estimated || '' }}</td><td>{{ eur(m.gross) }}</td><td>{{ eur(m.fee) }}</td><td>{{ eur(m.net) }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -585,6 +591,12 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 .bar { width: 62%; max-width: 44px; background: var(--terre-cuite-dark); border-radius: 4px 4px 0 0; transition: background 0.15s; }
 .bar.current { background: var(--terre-cuite); }
 .bar-slot:hover .bar, .bar-slot:focus .bar { background: var(--terre-cuite-light); }
+/* rebuilt months: same hue, hatched at 45° (identity never by colour alone) */
+.bar.est, .swatch { background: repeating-linear-gradient(45deg, var(--terre-cuite-dark) 0 4px, rgba(176, 90, 53, 0.45) 4px 8px); }
+.bar-slot:hover .bar.est { background: repeating-linear-gradient(45deg, var(--terre-cuite-light) 0 4px, rgba(232, 146, 106, 0.5) 4px 8px); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 0.3rem; }
+.est-legend { margin: -0.8rem 0 0.8rem; }
+.est-note { color: var(--mandarine-light) !important; }
 .bar-label { position: absolute; bottom: -1.4rem; font-size: 0.7rem; color: var(--text-secondary); }
 .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 5; background: var(--bg-lighter); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.55rem 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; white-space: nowrap; box-shadow: 0 6px 20px var(--shadow-md); pointer-events: none; }
 .bar-slot:first-child .tip { left: 0; transform: none; }
