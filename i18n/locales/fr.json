@@ -480,5 +480,74 @@
       "cgv": "Conditions générales de vente",
       "privacy": "Politique de confidentialité"
     }
+  },
+  "home2": {
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · Saison V6",
+      "title": "Le serveur Minecraft Create français",
+      "lead": "Construis des usines automatisées, des réseaux de trains et des engins volants avec toute la communauté. Le launcher gratuit installe le modpack et te connecte au serveur en un clic.",
+      "cta": "Jouer gratuitement",
+      "imageAlt": "Locomotive à vapeur construite avec le mod Create dans une gare du serveur Create France"
+    },
+    "stats": {
+      "label": "Le serveur en chiffres",
+      "history": "Voir l'historique",
+      "historyAria": "Joueurs en ligne : {n}. Ouvrir le graphique de l'historique des joueurs",
+      "vote": "Voter",
+      "voteAria": "Votes : {n}. Voter pour le serveur sur Top Modded Servers (nouvel onglet)",
+      "versionValue": "Create 6",
+      "versionLabel": "Minecraft 1.21.1 · NeoForge",
+      "freeValue": "100 % gratuit",
+      "freeLabel": "Sans pay-to-win"
+    },
+    "steps": {
+      "eyebrow": "Démarrage rapide",
+      "title": "Rejoindre en 3 étapes",
+      "lead": "Pas besoin d'installer les mods à la main : le launcher Create France s'occupe de tout.",
+      "items": [
+        {
+          "title": "Télécharge le launcher",
+          "text": "Pour Windows. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack Create France."
+        },
+        {
+          "title": "Connecte ton compte Microsoft",
+          "text": "Il te faut un compte Minecraft Java Édition officiel, le même que pour le launcher de Mojang."
+        },
+        {
+          "title": "Clique sur Jouer",
+          "text": "Le jeu se lance avec le modpack à jour et te connecte directement au serveur play.createfrance.fr."
+        }
+      ],
+      "more": "Toutes les façons de jouer",
+      "curseforge": "Tu préfères CurseForge ? Le modpack Create France y compte {n} téléchargements.",
+      "curseforgeLink": "Voir le modpack sur CurseForge"
+    },
+    "features": {
+      "eyebrow": "Le serveur",
+      "title": "Un serveur Minecraft moddé autour de Create",
+      "imageAlt": "Village médiéval avec ses remparts au coucher du soleil, construit sur le serveur Create France"
+    },
+    "gallery": {
+      "eyebrow": "En images"
+    },
+    "support": {
+      "eyebrow": "Sans pub, sans pay-to-win",
+      "gradeLink": "Voir le grade {name} dans la boutique",
+      "portraitAlt": "Portrait du grade {name}"
+    },
+    "bombs": {
+      "eyebrow": "Achat unique",
+      "lead": "Lance une bombe et tout le serveur profite pendant 30 minutes de plus de poissons, de butin, d'XP ou de minerais. Tu choisis le type en jeu, au moment de la lancer.",
+      "cta": "Voir les bombes"
+    },
+    "discord": {
+      "eyebrow": "Communauté",
+      "title": "Rejoins-nous sur Discord",
+      "text": "Pose tes questions, montre tes machines, suis les annonces et les events du serveur.",
+      "community": "Découvrir la communauté"
+    },
+    "faq": {
+      "eyebrow": "Questions fréquentes"
+    }
   }
 }
