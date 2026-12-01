@@ -34,6 +34,11 @@ export default defineEventHandler(async (event) => {
   }
 
   if (type === 'PAYMENT.SALE.COMPLETED' && res.billing_agreement_id) {
+    await recordPayment({
+      id: res.id, sub: res.billing_agreement_id, time: res.create_time ?? new Date().toISOString(),
+      gross: Number(res.amount?.total ?? 0), fee: Math.abs(Number(res.transaction_fee?.value ?? 0)),
+      currency: res.amount?.currency ?? 'EUR', kind: 'payment',
+    })
     const out = await syncSubscription(res.billing_agreement_id, type, { sale: res.id })
     if (out.ok) await tell(type, out.rec, !!out.queued, res.amount?.total, res.amount?.currency)
     return { ok: true }
@@ -42,6 +47,11 @@ export default defineEventHandler(async (event) => {
   if (type === 'PAYMENT.SALE.REFUNDED' || type === 'PAYMENT.SALE.REVERSED') {
     // refund: resource = the refund (sale_id); reversal: resource = the sale itself
     const rec = await revokeForSale(res.sale_id ?? res.id, type)
+    await recordPayment({
+      id: res.id, sub: rec?.id ?? null, time: res.create_time ?? new Date().toISOString(),
+      gross: -Math.abs(Number(res.amount?.total ?? 0)), fee: 0, currency: res.amount?.currency ?? 'EUR',
+      kind: type === 'PAYMENT.SALE.REFUNDED' ? 'refund' : 'reversal',
+    })
     await notifyDiscord(rec
       ? `↩️ **${type === 'PAYMENT.SALE.REFUNDED' ? 'Remboursement' : 'Paiement annulé (litige)'}** : grade ${tierName(rec)} retiré à **${rec.pseudo}** (${rec.id}).`
       : `↩️ ${type} reçu pour un paiement inconnu (${res.sale_id ?? res.id}) : rien retiré, à vérifier dans PayPal.`)

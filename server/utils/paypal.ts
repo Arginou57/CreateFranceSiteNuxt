@@ -37,7 +37,13 @@ export interface PayPalSubscription {
   status: string // APPROVAL_PENDING, APPROVED, ACTIVE, SUSPENDED, CANCELLED, EXPIRED
   plan_id: string
   custom_id?: string
-  billing_info?: { next_billing_time?: string; last_payment?: { time?: string } }
+  start_time?: string
+  billing_info?: {
+    next_billing_time?: string
+    last_payment?: { time?: string; amount?: { value?: string } }
+    cycle_executions?: { tenure_type?: string; cycles_completed?: number }[]
+  }
+  subscriber?: { email_address?: string; name?: { given_name?: string; surname?: string } }
 }
 
 /** null when PayPal does not know this id. */
@@ -69,4 +75,59 @@ export async function verifyWebhook(headers: Record<string, string | undefined>,
   if (!res.ok) return false
   const j: any = await res.json()
   return j.verification_status === 'SUCCESS'
+}
+
+export interface PayPalTxn {
+  id: string
+  time: string
+  ref: string | null // subscription id (I-...) or the original transaction of a refund
+  refType: string | null // SUB, TXN...
+  event: string // T0002 = subscription payment, T11xx = refunds / reversals
+  status: string // S success, P pending, V reversed, D denied
+  gross: number
+  fee: number // positive amount taken by PayPal
+  currency: string
+  payer: string | null
+}
+
+/**
+ * Transaction Search API (the app needs the "Transaction search" feature on developer.paypal.com). One call covers at
+ * most 31 days; data can lag ~3 h behind. Throws with the HTTP status so the dashboard can explain a 403.
+ */
+export async function searchTransactions(start: Date, end: Date): Promise<PayPalTxn[]> {
+  const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, 'Z')
+  const out: PayPalTxn[] = []
+  for (let page = 1; page <= 20; page++) {
+    const q = new URLSearchParams({
+      start_date: iso(start),
+      end_date: iso(end),
+      fields: 'transaction_info,payer_info',
+      page_size: '500',
+      page: String(page),
+    })
+    const res = await fetch(`${cfg().base}/v1/reporting/transactions?${q}`, { headers: { Authorization: `Bearer ${await accessToken()}` } })
+    if (!res.ok) {
+      const err: any = new Error(`PayPal transactions: HTTP ${res.status}`)
+      err.status = res.status
+      throw err
+    }
+    const j: any = await res.json()
+    for (const d of j.transaction_details ?? []) {
+      const t = d.transaction_info ?? {}
+      out.push({
+        id: t.transaction_id,
+        time: t.transaction_initiation_date,
+        ref: t.paypal_reference_id ?? null,
+        refType: t.paypal_reference_id_type ?? null,
+        event: t.transaction_event_code ?? '',
+        status: t.transaction_status ?? '',
+        gross: Number(t.transaction_amount?.value ?? 0),
+        fee: Math.abs(Number(t.fee_amount?.value ?? 0)),
+        currency: t.transaction_amount?.currency_code ?? 'EUR',
+        payer: d.payer_info?.payer_name?.alternate_full_name ?? null,
+      })
+    }
+    if (page >= (j.total_pages ?? 1)) break
+  }
+  return out
 }

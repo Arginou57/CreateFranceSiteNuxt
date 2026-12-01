@@ -1,0 +1,603 @@
+<template>
+  <div class="adm">
+    <!-- login -->
+    <div v-if="state === 'login' || state === 'loading'" class="login-wrap">
+      <form class="login card" @submit.prevent="doLogin">
+        <img src="/favicon.png" alt="" class="login-logo">
+        <h1>Administration</h1>
+        <p class="muted">Create France</p>
+        <input v-model="password" type="password" placeholder="Mot de passe" autocomplete="current-password" :disabled="state === 'loading'" autofocus>
+        <input v-if="needCode" ref="codeInput" v-model="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7"
+               placeholder="Code à 6 chiffres (application 2FA)" :disabled="state === 'loading'">
+        <button class="btn primary" :disabled="state === 'loading' || !password || (needCode && code.replace(/\s/g, '').length !== 6)">{{ state === 'loading' ? '…' : 'Se connecter' }}</button>
+        <p v-if="loginError" class="error" role="alert">{{ loginError }}</p>
+      </form>
+    </div>
+
+    <template v-else>
+      <header class="top">
+        <div class="brand"><img src="/favicon.png" alt=""><span>Create France</span><small>Administration</small></div>
+        <nav class="tabs" role="tablist">
+          <button v-for="t in TABS" :key="t.id" role="tab" :aria-selected="tab === t.id" :class="{ on: tab === t.id }" @click="tab = t.id">
+            {{ t.label }}<span v-if="t.id === 'subs' && data?.unlinked" class="pill warn">{{ data.unlinked }}</span>
+          </button>
+        </nav>
+        <button class="btn ghost" @click="doLogout">Déconnexion</button>
+      </header>
+
+      <main class="body">
+        <p v-if="loadError" class="banner bad">{{ loadError }}</p>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section v-if="tab === 'dash'">
+          <div class="head-row">
+            <h2>Tableau de bord</h2>
+            <span class="muted small">{{ data ? 'Mis à jour ' + ago(data.generatedAt) : 'Chargement…' }}</span>
+            <button class="btn ghost small" :disabled="refreshing" @click="load(true)">{{ refreshing ? 'Actualisation…' : 'Actualiser depuis PayPal' }}</button>
+          </div>
+
+          <div v-if="data" class="alerts">
+            <p v-if="twoFactor === false" class="banner warn">
+              La double authentification n'est pas activée : avec le seul mot de passe, quelqu'un qui le devine voit tous les abonnés et leurs e-mails.
+              <a href="#" @click.prevent="tab = 'settings'">L'activer (QR code)</a>
+            </p>
+            <p v-if="data.paypal.error" class="banner warn">
+              Historique PayPal indisponible ({{ data.paypal.error.message }}).
+              <template v-if="data.paypal.error.status === 403">
+                Activez <strong>Transaction search</strong> dans developer.paypal.com → Live → Default App → Features, puis attendez quelques heures.
+                En attendant, seuls les paiements reçus depuis la mise en place du webhook sont comptés.
+              </template>
+            </p>
+            <p v-if="data.unlinked" class="banner warn">
+              {{ data.unlinked }} abonné(s) actif(s) sans pseudo : leur grade n'est pas renouvelé automatiquement.
+              <a href="#" @click.prevent="tab = 'subs'; filter = 'unlinked'">Les lier</a>
+            </p>
+            <p v-if="ranksDown" class="banner warn">
+              Le serveur Minecraft n'a pas contacté le site depuis {{ data.ranksLastPoll ? ago(data.ranksLastPoll) : 'le dernier redémarrage du site' }}
+              (config/ranks-boutique-web.json ou serveur éteint).
+            </p>
+          </div>
+
+          <div v-if="data" class="tiles">
+            <div class="tile hero">
+              <span class="label">Perçu ce mois-ci</span>
+              <span class="value">{{ eur(data.thisMonth.net) }}</span>
+              <span class="sub">{{ eur(data.thisMonth.gross) }} brut − {{ eur(data.thisMonth.fee) }} de frais PayPal · {{ data.thisMonth.payments }} paiement(s)</span>
+              <span class="sub" :class="delta >= 0 ? 'up' : 'down'">
+                {{ delta >= 0 ? '▲' : '▼' }} {{ eur(Math.abs(delta)) }} par rapport à {{ monthName(data.prevMonth.month) }} ({{ eur(data.prevMonth.net) }})
+              </span>
+            </div>
+            <div class="tile">
+              <span class="label">Abonnés actifs</span>
+              <span class="value">{{ data.activeCount }}</span>
+              <span class="sub">
+                <span v-for="(n, tier) in data.byTier" :key="tier" class="tier-chip" :data-tier="tier">{{ tier }} {{ n }}</span>
+              </span>
+            </div>
+            <div class="tile">
+              <span class="label">Revenu mensuel attendu</span>
+              <span class="value">{{ eur(data.mrr) }}</span>
+              <span class="sub">si tous les abonnés actifs renouvellent (brut)</span>
+            </div>
+            <div class="tile">
+              <span class="label">Joueurs en ligne</span>
+              <span class="value">{{ players ? players.players : '—' }}<small v-if="players">/{{ players.max }}</small></span>
+              <span class="sub">Serveur : {{ data.ranksLastPoll ? 'liaison boutique ' + ago(data.ranksLastPoll) : 'liaison boutique inconnue' }}</span>
+            </div>
+          </div>
+
+          <div v-if="data" class="card chart-card">
+            <h3>Argent perçu par mois <span class="muted small">(net, après frais PayPal)</span></h3>
+            <div class="chart" role="img" :aria-label="'Argent perçu net sur 12 mois, maximum ' + eur(chartMax)">
+              <div class="grid-line" v-for="g in gridLines" :key="g" :style="{ bottom: (g / chartMax) * 100 + '%' }"><span>{{ eurShort(g) }}</span></div>
+              <div class="bars">
+                <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0"
+                     @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null">
+                  <div class="bar" :class="{ current: m.month === data.thisMonth.month }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }" />
+                  <span class="bar-label">{{ monthShort(m.month) }}</span>
+                  <div v-if="hover === m" class="tip">
+                    <strong>{{ monthName(m.month) }}</strong>
+                    <span>Net {{ eur(m.net) }}</span>
+                    <span class="muted">Brut {{ eur(m.gross) }} · frais {{ eur(m.fee) }}</span>
+                    <span class="muted">{{ m.payments }} paiement(s){{ m.refunds ? ' · ' + m.refunds + ' remboursement(s)' : '' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="table-view">
+              <summary>Voir le tableau</summary>
+              <table>
+                <thead><tr><th>Mois</th><th>Paiements</th><th>Brut</th><th>Frais</th><th>Net</th></tr></thead>
+                <tbody>
+                  <tr v-for="m in [...data.months].reverse()" :key="m.month">
+                    <td>{{ monthName(m.month) }}</td><td>{{ m.payments }}</td><td>{{ eur(m.gross) }}</td><td>{{ eur(m.fee) }}</td><td>{{ eur(m.net) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+
+          <div v-if="data" class="card">
+            <h3>Prochains renouvellements <span class="muted small">(7 jours)</span></h3>
+            <p v-if="!upcoming.length" class="muted">Aucun dans les 7 prochains jours.</p>
+            <ul v-else class="plain">
+              <li v-for="s in upcoming" :key="s.id">
+                <strong>{{ s.pseudo || s.payerName || s.id }}</strong> — {{ s.tier }} {{ eur(s.price) }} le {{ date(s.nextBilling) }}
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ SUBSCRIBERS ============ -->
+        <section v-if="tab === 'subs'">
+          <div class="head-row">
+            <h2>Abonnés</h2>
+            <input v-model="search" class="search" type="search" placeholder="Pseudo, nom, e-mail, I-…">
+            <select v-model="filter">
+              <option value="active">Actifs</option>
+              <option value="unlinked">Actifs sans pseudo</option>
+              <option value="ended">Résiliés / suspendus</option>
+              <option value="all">Tous</option>
+            </select>
+          </div>
+          <p v-if="!data" class="muted">Chargement…</p>
+          <div v-else class="table-wrap">
+            <table class="subs">
+              <thead>
+                <tr><th>Joueur</th><th>Grade</th><th>Statut</th><th>Depuis</th><th>Mois payés</th><th>Total versé</th><th>Dernier paiement</th><th>Prochaine échéance</th><th>Compte PayPal (nom · e-mail)</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="s in shownSubs" :key="s.id">
+                  <td>
+                    <template v-if="s.pseudo"><strong>{{ s.pseudo }}</strong></template>
+                    <form v-else class="link-form" @submit.prevent="linkSub(s.id)">
+                      <input v-model="linkInput[s.id]" placeholder="Pseudo" maxlength="16" spellcheck="false">
+                      <button class="btn small primary" :disabled="linking === s.id">Lier</button>
+                    </form>
+                    <div class="id">{{ s.id }}</div>
+                  </td>
+                  <td><span class="tier-chip" :data-tier="s.tier">{{ s.tier }}</span> <span class="muted small">{{ eur(s.price) }}</span></td>
+                  <td><span class="status" :data-status="s.status">{{ STATUS[s.status] || s.status }}</span></td>
+                  <td>{{ date(s.since) }}</td>
+                  <td class="num">{{ s.months }}</td>
+                  <td class="num">{{ eur(s.total) }}</td>
+                  <td>{{ date(s.lastPayment) }}</td>
+                  <td>{{ s.nextBilling ? date(s.nextBilling) : '—' }}</td>
+                  <td class="small">{{ s.payerName || '—' }}<div class="muted">{{ s.payerEmail }}</div></td>
+                </tr>
+                <tr v-if="!shownSubs.length"><td colspan="9" class="muted">Aucun abonné dans ce filtre.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p v-if="linkMsg" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
+          <p class="muted small">« Lier » relie un abonnement à un pseudo Minecraft : si l'abonnement est actif, le grade part aussitôt vers le serveur (même joueur hors ligne).</p>
+        </section>
+
+        <!-- ============ SERVER / GRADES ============ -->
+        <section v-if="tab === 'server'">
+          <div class="head-row"><h2>Grades envoyés au serveur</h2></div>
+          <div v-if="data" class="tiles small-tiles">
+            <div class="tile"><span class="label">Dernier contact du serveur</span><span class="value sm">{{ data.ranksLastPoll ? ago(data.ranksLastPoll) : 'aucun depuis le redémarrage du site' }}</span></div>
+            <div class="tile"><span class="label">Grades en attente</span><span class="value sm">{{ data.pendingCommands }}</span><span class="sub">récupérés toutes les 90 s</span></div>
+          </div>
+          <div v-if="data" class="table-wrap card">
+            <table>
+              <thead><tr><th>Date</th><th>Joueur</th><th>Action</th><th>Origine</th><th>Résultat</th></tr></thead>
+              <tbody>
+                <tr v-for="c in data.commands" :key="c.id">
+                  <td>{{ dateTime(c.createdAt) }}</td>
+                  <td><strong>{{ c.pseudo }}</strong></td>
+                  <td>{{ c.action === 'set' ? `${c.tier} pour ${c.days} j` : 'retrait du grade' }}</td>
+                  <td class="small muted">{{ REASON[c.reason] || c.reason }}</td>
+                  <td>
+                    <span v-if="!c.doneAt" class="status" data-status="PENDING">En attente</span>
+                    <span v-else class="status" :data-status="c.ok ? 'ACTIVE' : 'CANCELLED'">{{ c.ok ? 'Appliqué' : 'Échec' }}</span>
+                    <div v-if="c.message" class="small muted">{{ c.message }}</div>
+                  </td>
+                </tr>
+                <tr v-if="!data.commands.length"><td colspan="5" class="muted">Aucun grade envoyé pour l'instant.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ MODPACK & LAUNCHER ============ -->
+        <section v-if="tab === 'modpack'">
+          <div class="head-row"><h2>Modpack &amp; launcher</h2></div>
+          <p v-if="!launcher" class="muted">Chargement…</p>
+          <div v-else class="tiles">
+            <div class="tile">
+              <span class="label">Modpack en ligne</span>
+              <template v-if="launcher.modpack">
+                <span class="value sm">Publié {{ dateTime(launcher.modpack.publishedAt) }}</span>
+                <span class="sub">Minecraft {{ launcher.modpack.minecraft }} · {{ launcher.modpack.loader }} {{ launcher.modpack.loaderVersion }}</span>
+                <span class="sub">{{ launcher.modpack.mods }} mods ({{ launcher.modpack.fromCurseForge }} depuis CurseForge) · {{ launcher.modpack.configs }} configs · {{ launcher.modpack.sizeMb }} Mo</span>
+              </template>
+              <span v-else class="sub">Manifest illisible</span>
+            </div>
+            <div class="tile">
+              <span class="label">Launcher Create France</span>
+              <template v-if="launcher.launcher">
+                <span class="value sm">Version {{ launcher.launcher.version }}</span>
+                <span class="sub">sortie le {{ date(launcher.launcher.releasedAt) }}</span>
+              </template>
+              <span v-else class="sub">latest.yml illisible</span>
+            </div>
+          </div>
+          <div v-if="launcher" class="card actions">
+            <a class="btn primary" :href="launcher.links.modpackAdmin" target="_blank" rel="noopener">Gérer le modpack (ajouter, retirer, publier) ↗</a>
+            <a class="btn ghost" :href="launcher.links.pterodactyl" target="_blank" rel="noopener">Panel du serveur (Pterodactyl) ↗</a>
+            <a class="btn ghost" :href="launcher.links.launcherDownload" target="_blank" rel="noopener">Télécharger le launcher ↗</a>
+            <p class="muted small">La gestion du modpack s'ouvre dans l'outil existant (son propre mot de passe). Rien ne change pour les joueurs avant « Publier ».</p>
+          </div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section v-if="tab === 'settings'">
+          <div class="head-row"><h2>Réglages</h2></div>
+          <div class="card narrow">
+            <h3>Double authentification (2FA) <span class="status" :data-status="twoFactor ? 'ACTIVE' : 'PENDING'">{{ twoFactor ? 'Activée' : 'Désactivée' }}</span></h3>
+            <template v-if="!twoFactor">
+              <p class="muted small">Après activation, la connexion demande le mot de passe <strong>et</strong> le code à 6 chiffres de votre application
+                (Google Authenticator, Microsoft Authenticator, Authy…).</p>
+              <button v-if="!totp" class="btn primary" @click="startTotp">Activer : afficher le QR code</button>
+              <template v-else>
+                <ol class="steps">
+                  <li>Dans l'application, ajoutez un compte et scannez ce QR code :</li>
+                </ol>
+                <img :src="totp.qr" alt="QR code à scanner avec l'application d'authentification" class="qr">
+                <p class="muted small">Impossible de scanner ? Saisissez cette clé à la main : <code class="key">{{ totp.secret }}</code></p>
+                <ol class="steps" start="2"><li>Entrez le code à 6 chiffres affiché par l'application :</li></ol>
+                <form class="row" @submit.prevent="enableTotp">
+                  <input v-model="totpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456">
+                  <button class="btn primary" :disabled="totpCode.replace(/\s/g, '').length !== 6">Valider et activer</button>
+                </form>
+              </template>
+            </template>
+            <form v-else class="col" @submit.prevent="disableTotp">
+              <p class="muted small">Pour la désactiver (changement de téléphone) : mot de passe + code actuel. Téléphone perdu : sur le VPS, retirer
+                « totp » de <code>.data/admin.json</code> puis redémarrer le site.</p>
+              <input v-model="off.password" type="password" placeholder="Mot de passe" autocomplete="current-password">
+              <input v-model="off.code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="Code 2FA actuel">
+              <button class="btn ghost" :disabled="!off.password || off.code.replace(/\s/g, '').length !== 6">Désactiver la 2FA</button>
+            </form>
+            <p v-if="totpMsg" :class="totpMsg.ok ? 'okText' : 'error'">{{ totpMsg.text }}</p>
+          </div>
+          <form class="card narrow" @submit.prevent="changePw">
+            <h3>Changer le mot de passe du panneau</h3>
+            <input v-model="pw.current" type="password" placeholder="Mot de passe actuel" autocomplete="current-password">
+            <input v-model="pw.next" type="password" placeholder="Nouveau mot de passe (10 caractères minimum)" autocomplete="new-password">
+            <input v-model="pw.again" type="password" placeholder="Nouveau mot de passe, encore" autocomplete="new-password">
+            <button class="btn primary" :disabled="!pw.current || pw.next.length < 10 || pw.next !== pw.again">Changer</button>
+            <p v-if="pwMsg" :class="pwMsg.ok ? 'okText' : 'error'">{{ pwMsg.text }}</p>
+            <p class="muted small">Les autres navigateurs connectés seront déconnectés.</p>
+          </form>
+        </section>
+      </main>
+    </template>
+  </div>
+</template>
+
+<script setup lang="ts">
+defineI18nRoute(false) // /admin only, no /en/admin
+useHead({ title: 'Administration — Create France', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
+
+const TABS = [
+  { id: 'dash', label: 'Tableau de bord' },
+  { id: 'subs', label: 'Abonnés' },
+  { id: 'server', label: 'Grades en jeu' },
+  { id: 'modpack', label: 'Modpack & launcher' },
+  { id: 'settings', label: 'Réglages' },
+]
+const STATUS: Record<string, string> = {
+  ACTIVE: 'Actif', CANCELLED: 'Résilié', SUSPENDED: 'Suspendu', EXPIRED: 'Expiré', APPROVED: 'Approuvé', APPROVAL_PENDING: 'En attente', UNKNOWN: 'Inconnu',
+}
+const REASON: Record<string, string> = {
+  BROWSER_CONFIRM: 'achat sur le site', 'BILLING.SUBSCRIPTION.ACTIVATED': 'abonnement activé', 'PAYMENT.SALE.COMPLETED': 'paiement mensuel',
+  'BILLING.SUBSCRIPTION.UPDATED': 'abonnement modifié', 'BILLING.SUBSCRIPTION.RE-ACTIVATED': 'abonnement réactivé',
+  'PAYMENT.SALE.REFUNDED': 'remboursement', 'PAYMENT.SALE.REVERSED': 'litige', STAFF_LINK: 'liaison en jeu', ADMIN_LINK: 'liaison depuis le panneau',
+}
+
+const state = ref<'loading' | 'login' | 'in'>('loading')
+const tab = ref('dash')
+const password = ref('')
+const loginError = ref('')
+const data = ref<any>(null)
+const loadError = ref('')
+const refreshing = ref(false)
+const players = ref<{ players: number; max: number } | null>(null)
+const launcher = ref<any>(null)
+const hover = ref<any>(null)
+const search = ref('')
+const filter = ref('active')
+const linkInput = reactive<Record<string, string>>({})
+const linking = ref('')
+const linkMsg = ref<{ ok: boolean; text: string } | null>(null)
+const pw = reactive({ current: '', next: '', again: '' })
+const pwMsg = ref<{ ok: boolean; text: string } | null>(null)
+const needCode = ref(false)
+const code = ref('')
+const codeInput = ref<HTMLInputElement | null>(null)
+const twoFactor = ref<boolean | undefined>(undefined)
+const totp = ref<{ qr: string; secret: string } | null>(null)
+const totpCode = ref('')
+const totpMsg = ref<{ ok: boolean; text: string } | null>(null)
+const off = reactive({ password: '', code: '' })
+
+const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
+
+onMounted(async () => {
+  try {
+    const me = await $fetch<{ admin: boolean; configured: boolean; twoFactor?: boolean }>('/api/admin/me')
+    if (me.admin) { twoFactor.value = me.twoFactor; return enter() }
+    if (!me.configured) loginError.value = 'Mot de passe admin pas encore configuré (secret NUXT_ADMIN_PASSWORD).'
+  } catch { /* site down: login form */ }
+  state.value = 'login'
+})
+
+async function doLogin() {
+  loginError.value = ''
+  state.value = 'loading'
+  try {
+    const r = await $fetch<{ ok: boolean; needCode?: boolean }>('/api/admin/login', {
+      method: 'POST', body: { password: password.value, code: needCode.value ? code.value : undefined },
+    })
+    if (r.needCode) {
+      needCode.value = true
+      state.value = 'login'
+      nextTick(() => codeInput.value?.focus())
+      return
+    }
+    password.value = ''
+    code.value = ''
+    const me = await $fetch<{ twoFactor?: boolean }>('/api/admin/me')
+    twoFactor.value = me.twoFactor
+    enter()
+  } catch (e) {
+    loginError.value = errText(e)
+    code.value = ''
+    state.value = 'login'
+  }
+}
+
+async function startTotp() {
+  totpMsg.value = null
+  try { totp.value = await $fetch('/api/admin/2fa/setup', { method: 'POST' }) } catch (e) { totpMsg.value = { ok: false, text: errText(e) } }
+}
+
+async function enableTotp() {
+  totpMsg.value = null
+  try {
+    await $fetch('/api/admin/2fa/enable', { method: 'POST', body: { code: totpCode.value } })
+    twoFactor.value = true
+    totp.value = null
+    totpCode.value = ''
+    totpMsg.value = { ok: true, text: 'Double authentification activée. La prochaine connexion demandera le code.' }
+  } catch (e) {
+    totpMsg.value = { ok: false, text: errText(e) }
+  }
+}
+
+async function disableTotp() {
+  totpMsg.value = null
+  try {
+    await $fetch('/api/admin/2fa/disable', { method: 'POST', body: { password: off.password, code: off.code } })
+    twoFactor.value = false
+    off.password = off.code = ''
+    totpMsg.value = { ok: true, text: 'Double authentification désactivée.' }
+  } catch (e) {
+    totpMsg.value = { ok: false, text: errText(e) }
+  }
+}
+
+async function doLogout() {
+  await $fetch('/api/admin/logout', { method: 'POST' }).catch(() => {})
+  data.value = null
+  needCode.value = false
+  state.value = 'login'
+}
+
+let timer: ReturnType<typeof setInterval> | undefined
+function enter() {
+  state.value = 'in'
+  load(false)
+  $fetch<any>('/api/server-status').then((r) => (players.value = r)).catch(() => {})
+  clearInterval(timer)
+  timer = setInterval(() => load(false), 60_000) // dashboard stays live while open
+}
+onBeforeUnmount(() => clearInterval(timer))
+
+async function load(force: boolean) {
+  if (force) refreshing.value = true
+  try {
+    data.value = await $fetch('/api/admin/dashboard', { query: force ? { refresh: '1' } : {} })
+    loadError.value = ''
+  } catch (e: any) {
+    if (e?.statusCode === 401 || e?.status === 401) { state.value = 'login'; return }
+    loadError.value = errText(e)
+  } finally {
+    refreshing.value = false
+  }
+}
+
+watch(tab, (t) => {
+  if (t === 'modpack' && !launcher.value) $fetch('/api/admin/launcher').then((r) => (launcher.value = r)).catch((e) => (loadError.value = errText(e)))
+})
+
+async function linkSub(id: string) {
+  const pseudo = (linkInput[id] || '').trim()
+  linkMsg.value = null
+  linking.value = id
+  try {
+    const r = await $fetch<any>('/api/admin/link', { method: 'POST', body: { sub: id, pseudo } })
+    linkMsg.value = { ok: true, text: `${id} lié à ${pseudo}` + (r.queued ? ` : grade envoyé pour ${r.days} jours (appliqué d'ici 90 s, ou à sa prochaine connexion).` : ' (abonnement non actif : pas de grade envoyé).') }
+    await load(false)
+  } catch (e) {
+    linkMsg.value = { ok: false, text: errText(e) }
+  } finally {
+    linking.value = ''
+  }
+}
+
+async function changePw() {
+  pwMsg.value = null
+  try {
+    await $fetch('/api/admin/password', { method: 'POST', body: { current: pw.current, next: pw.next } })
+    pw.current = pw.next = pw.again = ''
+    pwMsg.value = { ok: true, text: 'Mot de passe changé.' }
+  } catch (e) {
+    pwMsg.value = { ok: false, text: errText(e) }
+  }
+}
+
+// ---- derived
+const delta = computed(() => (data.value ? data.value.thisMonth.net - data.value.prevMonth.net : 0))
+const ranksDown = computed(() => data.value && (!data.value.ranksLastPoll || Date.now() - data.value.ranksLastPoll > 10 * 60_000))
+const chartMax = computed(() => {
+  const m = Math.max(10, ...(data.value?.months ?? []).map((x: any) => x.net))
+  const step = m > 200 ? 50 : m > 80 ? 20 : 10
+  return Math.ceil(m / step) * step
+})
+const gridLines = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(chartMax.value * f)))
+const upcoming = computed(() => (data.value?.subscribers ?? [])
+  .filter((s: any) => s.nextBilling && new Date(s.nextBilling).getTime() - Date.now() < 7 * 86_400_000)
+  .sort((a: any, b: any) => a.nextBilling.localeCompare(b.nextBilling)))
+const shownSubs = computed(() => {
+  const q = search.value.trim().toLowerCase()
+  return (data.value?.subscribers ?? []).filter((s: any) => {
+    if (filter.value === 'active' && s.status !== 'ACTIVE') return false
+    if (filter.value === 'unlinked' && (s.status !== 'ACTIVE' || s.pseudo)) return false
+    if (filter.value === 'ended' && s.status === 'ACTIVE') return false
+    return !q || [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q))
+  })
+})
+
+// ---- formatting (French, Paris time)
+const fmtEur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
+const eur = (n: number) => fmtEur.format(n || 0)
+const eurShort = (n: number) => `${n} €`
+const date = (d: any) => (d ? new Date(d).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', year: 'numeric' }) : '—')
+const dateTime = (d: any) => (d ? new Date(d).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—')
+const monthName = (k: string) => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) }
+const monthShort = (k: string) => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '') }
+function ago(t: number) {
+  const s = Math.round((Date.now() - t) / 1000)
+  if (s < 60) return `il y a ${s} s`
+  if (s < 3600) return `il y a ${Math.round(s / 60)} min`
+  if (s < 86400) return `il y a ${Math.round(s / 3600)} h`
+  return `il y a ${Math.round(s / 86400)} j`
+}
+</script>
+
+<style scoped>
+.adm { min-height: 100vh; background: var(--bg); color: var(--text-primary); font-family: 'Poppins', sans-serif; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 0.8rem; }
+.error { color: #ff8a80; font-size: 0.85rem; }
+.okText { color: var(--sauge); font-size: 0.85rem; }
+
+.card { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+.card h3 { font-size: 1rem; margin-bottom: 0.9rem; font-weight: 600; }
+.btn { font: inherit; font-size: 0.9rem; border-radius: 10px; padding: 0.6rem 1.1rem; cursor: pointer; border: 1px solid transparent; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+.btn.small { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
+.btn.primary { background: var(--terre-cuite); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--terre-cuite-light); }
+.btn.ghost { background: transparent; color: var(--text-primary); border-color: var(--glass-border); }
+.btn.ghost:hover:not(:disabled) { border-color: var(--terre-cuite); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+input, select { font: inherit; font-size: 0.9rem; background: var(--bg-lighter); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.6rem 0.8rem; outline: none; }
+input:focus, select:focus { border-color: var(--terre-cuite); }
+
+/* login */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 0.8rem; text-align: center; }
+.login-logo { width: 56px; height: 56px; margin: 0 auto; }
+.login h1 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; letter-spacing: 1px; }
+
+/* frame */
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1.4rem; background: rgba(28, 24, 22, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass-border); flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-family: 'Orbitron', sans-serif; font-weight: 700; }
+.brand img { width: 28px; height: 28px; }
+.brand small { font-family: 'Poppins', sans-serif; font-weight: 400; color: var(--text-secondary); font-size: 0.8rem; }
+.tabs { display: flex; gap: 0.3rem; flex: 1; overflow-x: auto; }
+.tabs button { font: inherit; font-size: 0.88rem; background: none; border: none; color: var(--text-secondary); padding: 0.5rem 0.8rem; border-radius: 8px; cursor: pointer; white-space: nowrap; display: inline-flex; gap: 0.35rem; align-items: center; }
+.tabs button.on { color: var(--text-primary); background: rgba(212, 118, 78, 0.14); }
+.tabs button:hover { color: var(--text-primary); }
+.pill { font-size: 0.7rem; padding: 0 0.45rem; border-radius: 10px; }
+.pill.warn { background: var(--mandarine); color: #1c1816; font-weight: 700; }
+.body { max-width: 1200px; margin: 0 auto; padding: 1.4rem; }
+.head-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.head-row h2 { font-size: 1.3rem; font-weight: 600; margin-right: auto; }
+.banner { border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.8rem; font-size: 0.88rem; line-height: 1.5; }
+.banner.warn { background: rgba(242, 166, 90, 0.1); border: 1px solid rgba(242, 166, 90, 0.35); }
+.banner.bad { background: rgba(255, 99, 71, 0.1); border: 1px solid rgba(255, 99, 71, 0.35); }
+.banner.ok { background: rgba(143, 174, 139, 0.12); border: 1px solid rgba(143, 174, 139, 0.4); }
+.banner a { color: var(--mandarine-light); }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.tile { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.1rem 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.tile.hero { grid-column: span 2; }
+.tile .label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+.tile .value { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; }
+.tile.hero .value { font-size: 2.6rem; color: var(--terre-cuite-light); }
+.tile .value small { font-size: 1rem; color: var(--text-secondary); }
+.tile .value.sm { font-size: 1.1rem; font-family: 'Poppins', sans-serif; font-weight: 600; }
+.tile .sub { font-size: 0.82rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tile .sub.up { color: var(--sauge); }
+.tile .sub.down { color: var(--mandarine); }
+.tier-chip { font-size: 0.78rem; padding: 0.1rem 0.5rem; border-radius: 6px; border: 1px solid var(--glass-border); color: var(--text-primary); }
+.tier-chip[data-tier='Patron'] { border-color: rgba(232, 160, 48, 0.6); }
+.tier-chip[data-tier='Bienfaiteur'] { border-color: rgba(85, 255, 255, 0.4); }
+.tier-chip[data-tier='Mecene'] { border-color: rgba(85, 255, 85, 0.4); }
+
+/* chart (single series: one hue, no legend; hover / focus tooltip; table view below) */
+.chart { position: relative; height: 240px; margin: 0.5rem 0 2rem 2.8rem; }
+.grid-line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--border-light); }
+.grid-line span { position: absolute; left: -2.8rem; top: -0.55rem; font-size: 0.7rem; color: var(--text-secondary); }
+.bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--glass-border); }
+.bar-slot { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+.bar { width: 62%; max-width: 44px; background: var(--terre-cuite-dark); border-radius: 4px 4px 0 0; transition: background 0.15s; }
+.bar.current { background: var(--terre-cuite); }
+.bar-slot:hover .bar, .bar-slot:focus .bar { background: var(--terre-cuite-light); }
+.bar-label { position: absolute; bottom: -1.4rem; font-size: 0.7rem; color: var(--text-secondary); }
+.tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 5; background: var(--bg-lighter); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.55rem 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; white-space: nowrap; box-shadow: 0 6px 20px var(--shadow-md); pointer-events: none; }
+.bar-slot:first-child .tip { left: 0; transform: none; }
+.bar-slot:last-child .tip { left: auto; right: 0; transform: none; }
+.table-view summary { cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); }
+
+/* tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th { text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.6rem; border-bottom: 1px solid var(--glass-border); white-space: nowrap; }
+td { padding: 0.6rem; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.id { font-size: 0.7rem; color: var(--text-secondary); font-family: monospace; }
+.status { font-size: 0.76rem; padding: 0.1rem 0.5rem; border-radius: 6px; white-space: nowrap; border: 1px solid var(--glass-border); }
+.status[data-status='ACTIVE'] { color: var(--sauge); border-color: rgba(143, 174, 139, 0.5); }
+.status[data-status='CANCELLED'], .status[data-status='EXPIRED'] { color: #ff8a80; border-color: rgba(255, 138, 128, 0.4); }
+.status[data-status='SUSPENDED'], .status[data-status='PENDING'] { color: var(--mandarine); border-color: rgba(242, 166, 90, 0.45); }
+.link-form { display: flex; gap: 0.3rem; }
+.link-form input { width: 9rem; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
+.search { min-width: 220px; }
+.plain { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+.actions p { flex-basis: 100%; }
+.narrow { max-width: 440px; display: flex; flex-direction: column; gap: 0.7rem; }
+.narrow h3 { display: flex; align-items: center; gap: 0.6rem; }
+.qr { width: 240px; height: 240px; border-radius: 10px; background: #fff; padding: 6px; image-rendering: pixelated; }
+.key { font-family: monospace; font-size: 0.85rem; background: var(--bg-lighter); padding: 0.15rem 0.4rem; border-radius: 6px; word-break: break-all; }
+.steps { padding-left: 1.2rem; font-size: 0.88rem; }
+.row { display: flex; gap: 0.5rem; }
+.row input { width: 8rem; letter-spacing: 0.2em; text-align: center; }
+.col { display: flex; flex-direction: column; gap: 0.6rem; }
+.code { letter-spacing: 0.25em; text-align: center; }
+.small-tiles .tile { min-height: 0; }
+
+@media (max-width: 720px) {
+  .tile.hero { grid-column: auto; }
+  .top { padding: 0.6rem 16px; }
+  .body { padding: 1rem 16px; }
+  .chart { margin-left: 2.4rem; }
+}
+</style>

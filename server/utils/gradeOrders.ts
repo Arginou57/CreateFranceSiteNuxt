@@ -1,3 +1,4 @@
+import type { PayPalSubscription } from './paypal'
 import { promises as fs } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import type { H3Event } from 'h3'
@@ -9,10 +10,10 @@ import type { H3Event } from 'h3'
 // Store: one JSON file on the VPS (runtimeConfig.gradesDataFile, default .data/grade-orders.json, outside git).
 
 // PayPal plan → in-game tier (same ids as components/GradesSection.vue)
-export const PLAN_TIERS: Record<string, { tier: string; name: string }> = {
-  'P-0MC85129CX493101DNHDRBOA': { tier: 'mecene', name: 'Mecene' },
-  'P-48M95932LE9502235NHDRDCY': { tier: 'bienfaiteur', name: 'Bienfaiteur' },
-  'P-3DT928258J300445TNHDRFMA': { tier: 'patron', name: 'Patron' },
+export const PLAN_TIERS: Record<string, { tier: string; name: string; price: number }> = {
+  'P-0MC85129CX493101DNHDRBOA': { tier: 'mecene', name: 'Mecene', price: 2.99 },
+  'P-48M95932LE9502235NHDRDCY': { tier: 'bienfaiteur', name: 'Bienfaiteur', price: 5.99 },
+  'P-3DT928258J300445TNHDRFMA': { tier: 'patron', name: 'Patron', price: 9.99 },
 }
 
 export const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/
@@ -34,6 +35,23 @@ export interface SubRecord {
   sales: string[]
   createdAt: number
   updatedAt: number
+  // details read from PayPal (admin dashboard)
+  startTime?: string | null
+  cycles?: number // billing cycles paid, as counted by PayPal
+  lastPayment?: string | null
+  payerName?: string | null
+  payerEmail?: string | null
+}
+
+/** A payment seen by the webhook (amounts in the plan currency; refunds negative). */
+export interface PaymentRecord {
+  id: string
+  sub: string | null
+  time: string
+  gross: number
+  fee: number
+  currency: string
+  kind: 'payment' | 'refund' | 'reversal'
 }
 
 export interface GradeCommand {
@@ -50,7 +68,7 @@ export interface GradeCommand {
   message?: string
 }
 
-interface Store { subs: Record<string, SubRecord>; commands: GradeCommand[] }
+export interface Store { subs: Record<string, SubRecord>; commands: GradeCommand[]; payments: Record<string, PaymentRecord> }
 
 let cache: Store | null = null
 let chain: Promise<unknown> = Promise.resolve()
@@ -63,10 +81,10 @@ async function load(): Promise<Store> {
   if (cache) return cache
   try {
     const s = JSON.parse(await fs.readFile(file(), 'utf8'))
-    cache = { subs: s.subs ?? {}, commands: s.commands ?? [] }
+    cache = { subs: s.subs ?? {}, commands: s.commands ?? [], payments: s.payments ?? {} }
   } catch (e: any) {
     if (e?.code !== 'ENOENT') throw e // an unreadable file must not be silently replaced by an empty one
-    cache = { subs: {}, commands: [] }
+    cache = { subs: {}, commands: [], payments: {} }
   }
   return cache
 }
@@ -110,6 +128,42 @@ function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>) {
   s.commands.push({ ...c, id: `${c.sub}-${Date.now().toString(36)}`, createdAt: Date.now() })
 }
 
+/** Merges what PayPal says about a subscription into its record (never queues anything). */
+function storeDetails(s: Store, sub: PayPalSubscription, opts: { pseudo?: string; sale?: string } = {}): { rec: SubRecord; prev?: SubRecord } {
+  const prev = s.subs[sub.id]
+  const fromPayPal = sub.custom_id && PSEUDO_RE.test(sub.custom_id) ? sub.custom_id : null
+  const name = sub.subscriber?.name
+  const rec: SubRecord = {
+    id: sub.id,
+    pseudo: opts.pseudo ?? prev?.pseudo ?? fromPayPal,
+    planId: sub.plan_id,
+    tier: PLAN_TIERS[sub.plan_id]?.tier ?? null,
+    status: sub.status,
+    nextBilling: sub.billing_info?.next_billing_time ?? null,
+    sales: [...new Set([...(prev?.sales ?? []), ...(opts.sale ? [opts.sale] : [])])].slice(-60),
+    createdAt: prev?.createdAt ?? Date.now(),
+    updatedAt: Date.now(),
+    startTime: sub.start_time ?? prev?.startTime ?? null,
+    cycles: (sub.billing_info?.cycle_executions ?? []).reduce((n, c) => n + (c.cycles_completed ?? 0), 0),
+    lastPayment: sub.billing_info?.last_payment?.time ?? prev?.lastPayment ?? null,
+    payerName: name ? [name.given_name, name.surname].filter(Boolean).join(' ') : prev?.payerName ?? null,
+    payerEmail: sub.subscriber?.email_address ?? prev?.payerEmail ?? null,
+  }
+  s.subs[sub.id] = rec
+  return { rec, prev }
+}
+
+/** Re-reads subscriptions from PayPal for the admin dashboard (no grade command). */
+export async function refreshDetails(ids: string[]) {
+  const subs: PayPalSubscription[] = []
+  for (let i = 0; i < ids.length; i += 4) { // a few at a time: PayPal rate limits
+    const got = await Promise.all(ids.slice(i, i + 4).map((id) => getSubscription(id).catch(() => null)))
+    for (const g of got) if (g) subs.push(g)
+  }
+  if (subs.length) await withStore((s) => { for (const sub of subs) storeDetails(s, sub) })
+  return subs.length
+}
+
 /**
  * Re-reads the subscription from PayPal and queues what Ranks must do. ACTIVE → grade until the next billing date
  * (+ grace); CANCELLED / SUSPENDED / EXPIRED → nothing (the grade already given ends by itself at the end of the paid
@@ -118,31 +172,21 @@ function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>) {
 export async function syncSubscription(subId: string, reason: string, opts: { pseudo?: string; sale?: string } = {}) {
   const sub = await getSubscription(subId)
   if (!sub) return { ok: false as const, error: 'unknown subscription' }
-  const plan = PLAN_TIERS[sub.plan_id]
-  const fromPayPal = sub.custom_id && PSEUDO_RE.test(sub.custom_id) ? sub.custom_id : null
 
   return withStore((s) => {
-    const prev = s.subs[subId]
-    const pseudo = opts.pseudo ?? prev?.pseudo ?? fromPayPal
-    const rec: SubRecord = {
-      id: subId,
-      pseudo,
-      planId: sub.plan_id,
-      tier: plan?.tier ?? null,
-      status: sub.status,
-      nextBilling: sub.billing_info?.next_billing_time ?? null,
-      sales: [...new Set([...(prev?.sales ?? []), ...(opts.sale ? [opts.sale] : [])])].slice(-60),
-      createdAt: prev?.createdAt ?? Date.now(),
-      updatedAt: Date.now(),
-    }
-    s.subs[subId] = rec
+    const { rec, prev } = storeDetails(s, sub, opts)
     let queued: GradeCommand | null = null
-    if (sub.status === 'ACTIVE' && pseudo && rec.tier) {
-      enqueue(s, { sub: subId, pseudo, action: 'set', tier: rec.tier, days: daysUntil(rec.nextBilling), reason })
+    if (sub.status === 'ACTIVE' && rec.pseudo && rec.tier) {
+      enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'set', tier: rec.tier, days: daysUntil(rec.nextBilling), reason })
       queued = s.commands[s.commands.length - 1]
     }
     return { ok: true as const, rec, isNew: !prev, statusChanged: prev?.status !== rec.status, queued }
   })
+}
+
+/** Keeps the amount of a payment / refund seen by the webhook (admin dashboard, even without Transaction Search). */
+export function recordPayment(p: PaymentRecord) {
+  return withStore((s) => { s.payments[p.id] = p })
 }
 
 /** Refund / reversal of a payment: the grade is taken back at once. */

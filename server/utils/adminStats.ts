@@ -1,0 +1,207 @@
+import { promises as fs } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import type { PayPalTxn } from './paypal'
+import type { Store } from './gradeOrders'
+
+// Admin dashboard figures: PayPal transaction history (Transaction Search API, cached month by month in
+// .data/paypal-transactions.json; closed months are never fetched again) + payments seen by the webhook + subscription
+// details (PayPal) + grade commands (Ranks).
+
+const MIN = 60_000
+const DAY = 86_400_000
+
+interface MonthCache { fetchedAt: number; final: boolean; txns: PayPalTxn[] }
+interface TxnCache { months: Record<string, MonthCache>; error?: { status: number; message: string; at: number } | null }
+
+let cache: TxnCache | null = null
+let syncing: Promise<void> | null = null
+let lastRanksPoll = 0
+
+export function markRanksPoll() { lastRanksPoll = Date.now() }
+
+function file() {
+  return resolve(process.cwd(), dirname(useRuntimeConfig().gradesDataFile as string), 'paypal-transactions.json')
+}
+
+async function load(): Promise<TxnCache> {
+  if (cache) return cache
+  try { cache = JSON.parse(await fs.readFile(file(), 'utf8')) } catch { cache = { months: {} } }
+  return cache!
+}
+
+async function save() {
+  await fs.mkdir(dirname(file()), { recursive: true })
+  await fs.writeFile(file() + '.tmp', JSON.stringify(cache))
+  await fs.rename(file() + '.tmp', file())
+}
+
+/** "2026-12" in Paris time (the month a French admin expects). */
+const parisMonth = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit' })
+export function monthOf(iso: string | number | Date): string {
+  return parisMonth.format(new Date(iso)).slice(0, 7)
+}
+
+function utcMonths(from: string, until: Date): string[] {
+  const out: string[] = []
+  let [y, m] = from.split('-').map(Number)
+  const endKey = until.getUTCFullYear() * 12 + until.getUTCMonth()
+  while (y * 12 + (m - 1) <= endKey) {
+    out.push(`${y}-${String(m).padStart(2, '0')}`)
+    m++
+    if (m > 12) { m = 1; y++ }
+  }
+  return out
+}
+
+/** Fetches the months not cached yet, and the recent ones when stale (15 min, or now when forced). */
+export function syncTransactions(force = false): Promise<void> {
+  if (syncing) return syncing
+  syncing = (async () => {
+    const c = await load()
+    const now = new Date()
+    const start = (useRuntimeConfig().paypalHistoryStart as string) || '2025-01'
+    for (const key of utcMonths(start, now)) {
+      const m = c.months[key]
+      if (m?.final) continue
+      if (m && !force && Date.now() - m.fetchedAt < 15 * MIN) continue
+      const [y, mo] = key.split('-').map(Number)
+      const from = new Date(Date.UTC(y, mo - 1, 1))
+      const monthEnd = new Date(Date.UTC(y, mo, 1) - 1000)
+      const to = monthEnd < now ? monthEnd : new Date(now.getTime() - MIN)
+      try {
+        const txns = await searchTransactions(from, to)
+        c.months[key] = { fetchedAt: Date.now(), final: monthEnd.getTime() < Date.now() - 4 * DAY, txns }
+        c.error = null
+      } catch (e: any) {
+        c.error = { status: e?.status ?? 0, message: String(e?.message ?? e), at: Date.now() }
+        break // 403 (feature off) or PayPal down: keep what we have
+      }
+    }
+    await save()
+  })().finally(() => { syncing = null })
+  return syncing
+}
+
+interface Pay { id: string; sub: string | null; time: string; gross: number; fee: number; currency: string; refund: boolean }
+
+/** Everything the dashboard shows, from the caches (no PayPal call here except missing subscription details). */
+export async function dashboard(force = false) {
+  // PayPal history: first load waits, later loads refresh in the background
+  const c = await load()
+  if (force || !Object.keys(c.months).length) await syncTransactions(force)
+  else syncTransactions().catch(() => {})
+
+  // payments: Transaction Search, completed by what the webhook saw
+  const txns = Object.values(c.months).flatMap((m) => m.txns)
+  const byId = new Map(txns.map((t) => [t.id, t]))
+  const pays = new Map<string, Pay>()
+  for (const t of txns) {
+    if (t.status !== 'S') continue
+    let sub: string | null = null
+    if (t.refType === 'SUB' && t.ref?.startsWith('I-')) sub = t.ref
+    else if (t.ref && byId.get(t.ref)?.refType === 'SUB') sub = byId.get(t.ref)!.ref // refund of a subscription payment
+    if (!sub && t.event !== 'T0002') continue // only subscription money here
+    pays.set(t.id, { id: t.id, sub, time: t.time, gross: t.gross, fee: t.fee, currency: t.currency, refund: t.gross < 0 })
+  }
+  const store = await readStore((s) => JSON.parse(JSON.stringify(s)) as Store)
+  for (const p of Object.values(store.payments)) {
+    if (!pays.has(p.id)) pays.set(p.id, { id: p.id, sub: p.sub, time: p.time, gross: p.gross, fee: p.fee, currency: p.currency, refund: p.gross < 0 })
+  }
+
+  // subscriptions known from payments but never read: details from PayPal (pseudo unknown until linked)
+  const subIds = new Set<string>([...Object.keys(store.subs), ...[...pays.values()].map((p) => p.sub).filter((x): x is string => !!x)])
+  const stale = [...subIds].filter((id) => {
+    const r = store.subs[id]
+    return !r || r.cycles === undefined || Date.now() - r.updatedAt > (force ? 5 * MIN : 6 * 3600_000)
+  }).slice(0, 40)
+  if (stale.length) {
+    await refreshDetails(stale)
+    Object.assign(store.subs, await readStore((s) => JSON.parse(JSON.stringify(s.subs))))
+  }
+
+  // money per month (Paris time), current month and the 11 before
+  const nowKey = monthOf(Date.now())
+  const keys: string[] = []
+  {
+    const [y, m] = nowKey.split('-').map(Number)
+    for (let i = 11; i >= 0; i--) {
+      const d = new Date(Date.UTC(y, m - 1 - i, 15))
+      keys.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`)
+    }
+  }
+  const months = Object.fromEntries(keys.map((k) => [k, { month: k, gross: 0, fee: 0, net: 0, payments: 0, refunds: 0 }]))
+  for (const p of pays.values()) {
+    const k = monthOf(p.time)
+    const m = months[k]
+    if (!m || p.currency !== 'EUR') continue
+    m.gross += p.gross
+    m.fee += p.fee
+    if (p.refund) m.refunds++
+    else m.payments++
+  }
+  for (const m of Object.values(months)) {
+    m.gross = round(m.gross); m.fee = round(m.fee); m.net = round(m.gross - m.fee)
+  }
+
+  // one row per subscription
+  const perSub = new Map<string, { paid: number; total: number; first: string | null; last: string | null }>()
+  for (const p of pays.values()) {
+    if (!p.sub) continue
+    const a = perSub.get(p.sub) ?? { paid: 0, total: 0, first: null, last: null }
+    a.total += p.gross
+    if (!p.refund) {
+      a.paid++
+      if (!a.first || p.time < a.first) a.first = p.time
+      if (!a.last || p.time > a.last) a.last = p.time
+    }
+    perSub.set(p.sub, a)
+  }
+  const rank: Record<string, number> = { ACTIVE: 0, SUSPENDED: 1, APPROVED: 2, APPROVAL_PENDING: 3, CANCELLED: 4, EXPIRED: 5 }
+  const subscribers = [...subIds].map((id) => {
+    const r = store.subs[id]
+    const a = perSub.get(id)
+    const plan = r ? PLAN_TIERS[r.planId] : undefined
+    return {
+      id,
+      pseudo: r?.pseudo ?? null,
+      tier: plan?.name ?? r?.planId ?? '?',
+      price: plan?.price ?? 0,
+      status: r?.status ?? 'UNKNOWN',
+      since: r?.startTime ?? a?.first ?? null,
+      months: Math.max(r?.cycles ?? 0, a?.paid ?? 0),
+      total: round(a?.total ?? 0),
+      lastPayment: a?.last ?? r?.lastPayment ?? null,
+      nextBilling: r?.status === 'ACTIVE' ? r?.nextBilling ?? null : null,
+      payerName: r?.payerName ?? null,
+      payerEmail: r?.payerEmail ?? null,
+    }
+  }).sort((x, y) => (rank[x.status] ?? 9) - (rank[y.status] ?? 9) || y.price - x.price || (x.since ?? '').localeCompare(y.since ?? ''))
+
+  const active = subscribers.filter((s) => s.status === 'ACTIVE')
+  const byTier: Record<string, number> = { Mecene: 0, Bienfaiteur: 0, Patron: 0 }
+  for (const s of active) byTier[s.tier] = (byTier[s.tier] ?? 0) + 1
+  const commands = [...store.commands].sort((a, b) => b.createdAt - a.createdAt)
+  const prevKey = keys[keys.length - 2]
+
+  return {
+    generatedAt: Date.now(),
+    thisMonth: months[nowKey],
+    prevMonth: months[prevKey],
+    months: keys.map((k) => months[k]),
+    mrr: round(active.reduce((n, s) => n + s.price, 0)),
+    activeCount: active.length,
+    byTier,
+    unlinked: active.filter((s) => !s.pseudo).length,
+    subscribers,
+    pendingCommands: commands.filter((x) => !x.doneAt).length,
+    commands: commands.slice(0, 30),
+    ranksLastPoll: lastRanksPoll || null,
+    paypal: {
+      syncedAt: Math.max(0, ...Object.values(c.months).map((m) => m.fetchedAt)) || null,
+      historyFrom: (useRuntimeConfig().paypalHistoryStart as string) || '2025-01',
+      error: c.error ?? null,
+    },
+  }
+}
+
+function round(n: number) { return Math.round(n * 100) / 100 }

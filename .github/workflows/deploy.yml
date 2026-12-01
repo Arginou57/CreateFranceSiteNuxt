@@ -24,4 +24,5 @@ jobs:
             export NUXT_PAYPAL_WEBHOOK_ID='${{ secrets.NUXT_PAYPAL_WEBHOOK_ID }}'
             export NUXT_RANKS_TOKEN='${{ secrets.NUXT_RANKS_TOKEN }}'
             export NUXT_DISCORD_GRADES_WEBHOOK='${{ secrets.NUXT_DISCORD_GRADES_WEBHOOK }}'
+            export NUXT_ADMIN_PASSWORD='${{ secrets.NUXT_ADMIN_PASSWORD }}'
             pm2 restart createfrance --update-env

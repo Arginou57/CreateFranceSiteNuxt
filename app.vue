@@ -1,5 +1,7 @@
 <template>
-  <div class="app-root">
+  <!-- the admin panel (pages/admin.vue) has its own frame: no site navbar, footer or background -->
+  <NuxtPage v-if="isAdminPage" />
+  <div v-else class="app-root">
     <GearCanvas />
     <Navbar />
     <NuxtPage />
@@ -10,6 +12,8 @@
 
 <script setup lang="ts">
 const { locale, t } = useI18n()
+const route = useRoute()
+const isAdminPage = computed(() => route.path === '/admin' || route.path.startsWith('/admin/'))
 const home = computed(() => (locale.value === 'en' ? 'https://create-france.com/en' : 'https://create-france.com/'))
 
 useHead({
