@@ -22,6 +22,7 @@ interface AdminFile {
   totp?: string // base32 secret, 2FA on
   totpPending?: string // shown as a QR code, waiting for a first valid code
   totpLast?: number // last accepted time step (a code works once)
+  monthlyCost?: number // server costs per month, the panel's "ligne rouge" (euros)
 }
 
 let state: AdminFile | null = null
@@ -60,6 +61,17 @@ async function passwordOk(pw: string): Promise<boolean> {
   if (s.hash && s.salt) return sameText(scryptSync(pw, s.salt, 64).toString('hex'), s.hash)
   const env = (useRuntimeConfig().adminPassword as string) || ''
   return env.length > 0 && sameText(pw, env)
+}
+
+/** Monthly server costs the subscriptions must cover (owner figure 2026-12-01: 135 €). */
+export async function getMonthlyCost(): Promise<number> {
+  return (await load()).monthlyCost ?? 135
+}
+
+export async function setMonthlyCost(n: number) {
+  const s = await load()
+  s.monthlyCost = Math.round(n * 100) / 100
+  await save()
 }
 
 export async function adminConfigured(): Promise<boolean> {

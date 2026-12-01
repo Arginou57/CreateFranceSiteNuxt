@@ -229,6 +229,7 @@ export async function dashboard(force = false) {
     prevMonth: months[prevKey],
     months: keys.map((k) => months[k]),
     mrr: round(active.reduce((n, s) => n + s.price, 0)),
+    mrrNet: round(active.reduce((n, s) => n + s.price - estFee(s.price), 0)), // after PayPal's standard fees
     activeCount: active.length,
     byTier,
     unlinked: active.filter((s) => !s.pseudo).length,

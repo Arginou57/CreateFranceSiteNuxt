@@ -68,6 +68,19 @@
                 {{ delta >= 0 ? '▲' : '▼' }} {{ eur(Math.abs(delta)) }} par rapport à {{ monthName(data.prevMonth.month) }} ({{ eur(data.prevMonth.net) }})
               </span>
             </div>
+            <div class="tile goal" :class="{ reached: goalPct >= 100 }">
+              <span class="label">Ligne rouge : frais du serveur</span>
+              <span class="value">{{ Math.floor(goalPct) }} %</span>
+              <div class="meter" role="meter" :aria-valuenow="Math.round(goalPct)" aria-valuemin="0" aria-valuemax="100" aria-label="Frais du serveur couverts ce mois-ci">
+                <div class="fill" :style="{ width: Math.min(100, goalPct) + '%' }" />
+              </div>
+              <span class="sub">{{ eur(data.thisMonth.net) }} perçus sur {{ eur(data.monthlyCost) }} ce mois-ci
+                {{ goalPct >= 100 ? '· couverts ✓' : '· il manque ' + eur(data.monthlyCost - data.thisMonth.net) }}</span>
+              <span class="sub" :class="data.mrrNet >= data.monthlyCost ? 'up' : 'down'">
+                Si tous les abonnés actifs renouvellent : {{ eur(data.mrrNet) }} net
+                ({{ data.mrrNet >= data.monthlyCost ? 'ligne rouge dépassée de ' + eur(data.mrrNet - data.monthlyCost) : 'il manquerait ' + eur(data.monthlyCost - data.mrrNet) }})
+              </span>
+            </div>
             <div class="tile">
               <span class="label">Abonnés actifs</span>
               <span class="value">{{ data.activeCount }}</span>
@@ -91,6 +104,9 @@
             <h3>Argent perçu par mois <span class="muted small">(net, après frais PayPal)</span></h3>
             <div class="chart" role="img" :aria-label="'Argent perçu net sur 12 mois, maximum ' + eur(chartMax)">
               <div class="grid-line" v-for="g in gridLines" :key="g" :style="{ bottom: (g / chartMax) * 100 + '%' }"><span>{{ eurShort(g) }}</span></div>
+              <div v-if="data.monthlyCost" class="goal-line" :style="{ bottom: (data.monthlyCost / chartMax) * 100 + '%' }">
+                <span>Ligne rouge {{ eur(data.monthlyCost) }}</span>
+              </div>
               <div class="bars">
                 <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0"
                      @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null">
@@ -102,6 +118,7 @@
                     <span class="muted">Brut {{ eur(m.gross) }} · frais {{ eur(m.fee) }}</span>
                     <span class="muted">{{ m.payments }} paiement(s){{ m.refunds ? ' · ' + m.refunds + ' remboursement(s)' : '' }}</span>
                     <span v-if="m.estimated" class="muted">dont {{ m.estimated }} reconstitué(s), frais estimés</span>
+                    <span :class="m.net >= data.monthlyCost ? 'okText' : 'error'">{{ m.net >= data.monthlyCost ? 'Frais du serveur couverts' : 'Il manquait ' + eur(data.monthlyCost - m.net) }}</span>
                   </div>
                 </div>
               </div>
@@ -276,6 +293,13 @@
             </form>
             <p v-if="totpMsg" :class="totpMsg.ok ? 'okText' : 'error'">{{ totpMsg.text }}</p>
           </div>
+          <form class="card narrow" @submit.prevent="saveCost">
+            <h3>Ligne rouge : frais mensuels du serveur</h3>
+            <p class="muted small">Ce que les abonnements doivent couvrir chaque mois (VPS, hébergement…). Affiché sur le tableau de bord et le graphique.</p>
+            <div class="row"><input v-model.number="costInput" type="number" min="0" step="0.01" class="cost-input"> <span class="muted">€ / mois</span></div>
+            <button class="btn primary" :disabled="!(costInput >= 0)">Enregistrer</button>
+            <p v-if="costMsg" :class="costMsg.ok ? 'okText' : 'error'">{{ costMsg.text }}</p>
+          </form>
           <form class="card narrow" @submit.prevent="changePw">
             <h3>Changer le mot de passe du panneau</h3>
             <input v-model="pw.current" type="password" placeholder="Mot de passe actuel" autocomplete="current-password">
@@ -337,6 +361,8 @@ const totpCode = ref('')
 const totpMsg = ref<{ ok: boolean; text: string } | null>(null)
 const off = reactive({ password: '', code: '' })
 const importText = ref('')
+const costInput = ref<number>(135)
+const costMsg = ref<{ ok: boolean; text: string } | null>(null)
 const importing = ref(false)
 
 const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
@@ -426,6 +452,7 @@ async function load(force: boolean) {
   if (force) refreshing.value = true
   try {
     data.value = await $fetch('/api/admin/dashboard', { query: force ? { refresh: '1' } : {} })
+    if (!costMsg.value) costInput.value = data.value.monthlyCost
     loadError.value = ''
   } catch (e: any) {
     if (e?.statusCode === 401 || e?.status === 401) { state.value = 'login'; return }
@@ -470,6 +497,17 @@ async function importSubs() {
   }
 }
 
+async function saveCost() {
+  costMsg.value = null
+  try {
+    const r = await $fetch<{ monthlyCost: number }>('/api/admin/settings', { method: 'POST', body: { monthlyCost: costInput.value } })
+    costMsg.value = { ok: true, text: `Ligne rouge : ${eur(r.monthlyCost)} par mois.` }
+    await load(false)
+  } catch (e) {
+    costMsg.value = { ok: false, text: errText(e) }
+  }
+}
+
 async function changePw() {
   pwMsg.value = null
   try {
@@ -484,8 +522,9 @@ async function changePw() {
 // ---- derived
 const delta = computed(() => (data.value ? data.value.thisMonth.net - data.value.prevMonth.net : 0))
 const ranksDown = computed(() => data.value && (!data.value.ranksLastPoll || Date.now() - data.value.ranksLastPoll > 10 * 60_000))
+const goalPct = computed(() => (data.value?.monthlyCost ? Math.max(0, data.value.thisMonth.net) / data.value.monthlyCost * 100 : 0))
 const chartMax = computed(() => {
-  const m = Math.max(10, ...(data.value?.months ?? []).map((x: any) => x.net))
+  const m = Math.max(10, (data.value?.monthlyCost ?? 0) * 1.1, ...(data.value?.months ?? []).map((x: any) => x.net))
   const step = m > 200 ? 50 : m > 80 ? 20 : 10
   return Math.ceil(m / step) * step
 })
@@ -596,6 +635,15 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 .bar-slot:hover .bar.est { background: repeating-linear-gradient(45deg, var(--terre-cuite-light) 0 4px, rgba(232, 146, 106, 0.5) 4px 8px); }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 0.3rem; }
 .est-legend { margin: -0.8rem 0 0.8rem; }
+/* ligne rouge: the one red element of the page, always labelled */
+.goal-line { position: absolute; left: 0; right: 0; border-top: 2px dashed #e5534b; z-index: 2; pointer-events: none; }
+.goal-line span { position: absolute; right: 0; top: -1.35rem; font-size: 0.72rem; font-weight: 600; color: #ff8a80; background: var(--bg); padding: 0 0.3rem; }
+.tile.goal .value { color: #ff8a80; }
+.tile.goal.reached .value { color: var(--sauge); }
+.meter { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.meter .fill { height: 100%; border-radius: 6px; background: #e5534b; transition: width 0.4s ease; }
+.tile.goal.reached .meter .fill { background: var(--sauge); }
+.cost-input { width: 8rem; }
 .est-note { color: var(--mandarine-light) !important; }
 .bar-label { position: absolute; bottom: -1.4rem; font-size: 0.7rem; color: var(--text-secondary); }
 .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 5; background: var(--bg-lighter); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.55rem 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; white-space: nowrap; box-shadow: 0 6px 20px var(--shadow-md); pointer-events: none; }
