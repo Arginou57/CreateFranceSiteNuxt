@@ -94,19 +94,11 @@
         },
         {
           "icon": "sparkles",
-          "text": "Tout le catalogue cosmétique débloqué : couleurs de pseudo, auras, traînées…"
-        },
-        {
-          "icon": "feather",
-          "text": "/fly dans les claims de votre équipe"
+          "text": "Tous les effets de progression débloqués d'avance : traînées, auras, effets de kill, couleurs de pseudo…"
         },
         {
           "icon": "star",
           "text": "Effet d'arrivée à chaque connexion"
-        },
-        {
-          "icon": "heart",
-          "text": "+2 likes par jour"
         },
         {
           "icon": "store",
@@ -125,10 +117,6 @@
         {
           "icon": "crown",
           "text": "Grade en jeu [Bienfaiteur]"
-        },
-        {
-          "icon": "heart",
-          "text": "+5 likes par jour"
         }
       ],
       "patron": [
@@ -145,8 +133,12 @@
           "text": "/spawn : retour au spawn, exclusif Patron"
         },
         {
+          "icon": "feather",
+          "text": "/fly dans les claims de votre équipe, exclusif Patron"
+        },
+        {
           "icon": "heart",
-          "text": "+10 likes par jour"
+          "text": "+2 likes par jour"
         },
         {
           "icon": "calendar",
@@ -159,9 +151,9 @@
       ]
     },
     "tagline": {
-      "mecene": "L'essentiel pour soutenir le serveur : tous les cosmétiques et le vol dans vos claims.",
-      "bienfaiteur": "Un soutien plus fort, et plus de likes pour faire briller la communauté.",
-      "patron": "Le soutien ultime : /spawn exclusif, events en avance, et un Mécène à offrir pendant les offres."
+      "mecene": "L'essentiel pour soutenir le serveur : votre grade affiché, tous les effets de progression d'avance et l'hôtel des ventes à distance.",
+      "bienfaiteur": "Un soutien plus fort, avec un grade qui se remarque dans le chat et le tab.",
+      "patron": "Le soutien ultime : /fly et /spawn exclusifs, events en avance, et un Mécène à offrir pendant les offres."
     },
     "gift": {
       "ribbon": "🎁 Offre en cours : 1 mois de Mécène offert",

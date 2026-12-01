@@ -94,19 +94,11 @@
         },
         {
           "icon": "sparkles",
-          "text": "The whole cosmetic catalogue unlocked: name colours, auras, trails…"
-        },
-        {
-          "icon": "feather",
-          "text": "/fly inside your team's claims"
+          "text": "Every progression effect unlocked early: trails, auras, kill effects, name colours…"
         },
         {
           "icon": "star",
           "text": "Arrival effect each time you log in"
-        },
-        {
-          "icon": "heart",
-          "text": "+2 likes a day"
         },
         {
           "icon": "store",
@@ -125,10 +117,6 @@
         {
           "icon": "crown",
           "text": "In-game rank [Bienfaiteur]"
-        },
-        {
-          "icon": "heart",
-          "text": "+5 likes a day"
         }
       ],
       "patron": [
@@ -145,8 +133,12 @@
           "text": "/spawn: back to spawn, Patron only"
         },
         {
+          "icon": "feather",
+          "text": "/fly inside your team's claims, Patron only"
+        },
+        {
           "icon": "heart",
-          "text": "+10 likes a day"
+          "text": "+2 likes a day"
         },
         {
           "icon": "calendar",
@@ -159,9 +151,9 @@
       ]
     },
     "tagline": {
-      "mecene": "The essentials to support the server: every cosmetic and flight in your claims.",
-      "bienfaiteur": "Stronger support, and more likes to make the community shine.",
-      "patron": "The ultimate support: exclusive /spawn, early events, and a Mecene to give during offers."
+      "mecene": "The essentials to support the server: your rank on show, every progression effect early and the auction house from anywhere.",
+      "bienfaiteur": "Stronger support, with a rank that stands out in chat and tab.",
+      "patron": "The ultimate support: exclusive /fly and /spawn, early events, and a Mecene to give during offers."
     },
     "gift": {
       "ribbon": "🎁 Current offer: 1 month of Mecene to give",
