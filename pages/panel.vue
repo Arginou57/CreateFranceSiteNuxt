@@ -322,60 +322,113 @@
         <!-- ============ SETTINGS ============ -->
         <section v-if="tab === 'settings'">
           <div class="head-row"><h2>Réglages</h2></div>
-          <div class="card narrow">
-            <h3>Double authentification (2FA) <span class="status" :data-status="twoFactor ? 'ACTIVE' : 'PENDING'">{{ twoFactor ? 'Activée' : 'Désactivée' }}</span></h3>
-            <template v-if="!twoFactor">
-              <p class="muted small">Après activation, la connexion demande le mot de passe <strong>et</strong> le code à 6 chiffres de votre application
-                (Google Authenticator, Microsoft Authenticator, Authy…).</p>
-              <button v-if="!totp" class="btn primary" @click="startTotp">Activer : afficher le QR code</button>
-              <template v-else>
-                <ol class="steps">
-                  <li>Dans l'application, ajoutez un compte et scannez ce QR code :</li>
-                </ol>
-                <img :src="totp.qr" alt="QR code à scanner avec l'application d'authentification" class="qr">
-                <p class="muted small">Impossible de scanner ? Saisissez cette clé à la main : <code class="key">{{ totp.secret }}</code></p>
-                <ol class="steps" start="2"><li>Entrez le code à 6 chiffres affiché par l'application :</li></ol>
-                <form class="row" @submit.prevent="enableTotp">
-                  <input v-model="totpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456">
-                  <button class="btn primary" :disabled="totpCode.replace(/\s/g, '').length !== 6">Valider et activer</button>
-                </form>
-              </template>
-            </template>
-            <form v-else class="col" @submit.prevent="disableTotp">
-              <p class="muted small">Pour la désactiver (changement de téléphone) : mot de passe + code actuel. Téléphone perdu : sur le VPS, retirer
-                « totp » de <code>.data/admin.json</code> puis redémarrer le site.</p>
-              <input v-model="off.password" type="password" placeholder="Mot de passe" autocomplete="current-password">
-              <input v-model="off.code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="Code 2FA actuel">
-              <button class="btn ghost" :disabled="!off.password || off.code.replace(/\s/g, '').length !== 6">Désactiver la 2FA</button>
+
+          <h3 class="group-title">Objectifs et offres</h3>
+          <div class="settings-grid">
+            <form class="card set-card" @submit.prevent="saveCost">
+              <header class="set-head">
+                <h3>Ligne rouge et objectif public</h3>
+              </header>
+              <p class="muted small">La ligne rouge (interne) est ce que les abonnements doivent couvrir chaque mois. L'objectif public est la jauge
+                affichée aux joueurs sur le site.</p>
+              <div class="fields two">
+                <label class="field">
+                  <span class="field-label">Frais réels du serveur</span>
+                  <span class="suffixed"><input v-model.number="costInput" type="number" min="0" step="0.01"><span>€ / mois</span></span>
+                  <span class="field-hint">Tableau de bord et graphique</span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Objectif public du site</span>
+                  <span class="suffixed"><input v-model.number="goalInput" type="number" min="0" step="1"><span>€ / mois</span></span>
+                  <span class="field-hint">Jauge de l'accueil et des grades</span>
+                </label>
+              </div>
+              <footer class="set-foot">
+                <p v-if="costMsg" :class="costMsg.ok ? 'okText' : 'error'">{{ costMsg.text }}</p>
+                <button class="btn primary" :disabled="!(costInput >= 0) || !(goalInput >= 0)">Enregistrer</button>
+              </footer>
             </form>
-            <p v-if="totpMsg" :class="totpMsg.ok ? 'okText' : 'error'">{{ totpMsg.text }}</p>
+
+            <form class="card set-card" @submit.prevent="savePromo">
+              <header class="set-head">
+                <h3>Offre de Noël</h3>
+                <span class="status" :data-status="promoForm.enabled ? 'ACTIVE' : 'PENDING'">{{ promoForm.enabled ? 'Activée' : 'Désactivée' }}</span>
+              </header>
+              <p class="muted small">Chaque paiement Patron (nouvel abonnement ou renouvellement) entre ces dates offre 1 mois de Mécène à un ami :
+                celui indiqué sur le site, sinon l'acheteur le choisit en jeu avec /rank parrain.</p>
+              <label class="switch">
+                <input v-model="promoForm.enabled" type="checkbox">
+                <span class="knob" aria-hidden="true" />
+                <span>Offre active (le champ « ami » apparaît sur la carte Patron)</span>
+              </label>
+              <div class="fields two">
+                <label class="field"><span class="field-label">Début</span><input v-model="promoForm.start" type="date"></label>
+                <label class="field"><span class="field-label">Fin (incluse)</span><input v-model="promoForm.end" type="date"></label>
+              </div>
+              <footer class="set-foot">
+                <p v-if="promoMsg" :class="promoMsg.ok ? 'okText' : 'error'">{{ promoMsg.text }}</p>
+                <button class="btn primary">Enregistrer l'offre</button>
+              </footer>
+            </form>
           </div>
-          <form class="card narrow" @submit.prevent="savePromo">
-            <h3>Offre de Noël <span class="status" :data-status="promoForm.enabled ? 'ACTIVE' : 'PENDING'">{{ promoForm.enabled ? 'Activée' : 'Désactivée' }}</span></h3>
-            <p class="muted small">Chaque paiement Patron (nouvel abonnement ou renouvellement) entre ces dates offre 1 mois de Mécène à un ami :
-              celui indiqué sur le site, sinon l'acheteur le choisit en jeu (/rank parrain). Le champ « ami » n'apparaît sur la carte Patron que pendant l'offre.</p>
-            <label class="row"><input v-model="promoForm.enabled" type="checkbox"> <span>Offre active</span></label>
-            <div class="row"><span class="muted small">Du</span> <input v-model="promoForm.start" type="date"> <span class="muted small">au</span> <input v-model="promoForm.end" type="date"></div>
-            <button class="btn primary">Enregistrer l'offre</button>
-            <p v-if="promoMsg" :class="promoMsg.ok ? 'okText' : 'error'">{{ promoMsg.text }}</p>
-          </form>
-          <form class="card narrow" @submit.prevent="saveCost">
-            <h3>Ligne rouge et objectif public</h3>
-            <p class="muted small">Ce que les abonnements doivent couvrir chaque mois (VPS, hébergement…). Affiché sur le tableau de bord et le graphique.</p>
-            <div class="row"><input v-model.number="costInput" type="number" min="0" step="0.01" class="cost-input"> <span class="muted">€ / mois (frais réels, interne)</span></div>
-            <div class="row"><input v-model.number="goalInput" type="number" min="0" step="1" class="cost-input"> <span class="muted">€ / mois (objectif public du site)</span></div>
-            <button class="btn primary" :disabled="!(costInput >= 0)">Enregistrer</button>
-            <p v-if="costMsg" :class="costMsg.ok ? 'okText' : 'error'">{{ costMsg.text }}</p>
-          </form>
-          <form class="card narrow" @submit.prevent="changePw">
-            <h3>Changer le mot de passe du panneau</h3>
-            <input v-model="pw.current" type="password" placeholder="Mot de passe actuel" autocomplete="current-password">
-            <input v-model="pw.next" type="password" placeholder="Nouveau mot de passe (10 caractères minimum)" autocomplete="new-password">
-            <input v-model="pw.again" type="password" placeholder="Nouveau mot de passe, encore" autocomplete="new-password">
-            <button class="btn primary" :disabled="!pw.current || pw.next.length < 10 || pw.next !== pw.again">Changer</button>
-            <p v-if="pwMsg" :class="pwMsg.ok ? 'okText' : 'error'">{{ pwMsg.text }}</p>
-            <p class="muted small">Les autres navigateurs connectés seront déconnectés.</p>
-          </form>
+
+          <h3 class="group-title">Sécurité</h3>
+          <div class="settings-grid">
+            <div class="card set-card">
+              <header class="set-head">
+                <h3>Double authentification (2FA)</h3>
+                <span class="status" :data-status="twoFactor ? 'ACTIVE' : 'PENDING'">{{ twoFactor ? 'Activée' : 'Désactivée' }}</span>
+              </header>
+              <template v-if="!twoFactor">
+                <p class="muted small">La connexion demandera le mot de passe <strong>et</strong> le code à 6 chiffres de votre application
+                  (Google Authenticator, Microsoft Authenticator, Authy…).</p>
+                <footer v-if="!totp" class="set-foot">
+                  <button class="btn primary" @click="startTotp">Activer : afficher le QR code</button>
+                </footer>
+                <div v-else class="totp-setup">
+                  <img :src="totp.qr" alt="QR code à scanner avec l'application d'authentification" class="qr">
+                  <div class="totp-steps">
+                    <p class="small"><strong>1.</strong> Dans l'application, ajoutez un compte et scannez le QR code.</p>
+                    <p class="muted small">Impossible de scanner ? Clé à saisir : <code class="key">{{ totp.secret }}</code></p>
+                    <p class="small"><strong>2.</strong> Entrez le code affiché :</p>
+                    <form class="row" @submit.prevent="enableTotp">
+                      <input v-model="totpCode" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456">
+                      <button class="btn primary" :disabled="totpCode.replace(/\s/g, '').length !== 6">Activer</button>
+                    </form>
+                  </div>
+                </div>
+              </template>
+              <form v-else @submit.prevent="disableTotp">
+                <p class="muted small">Pour changer de téléphone : désactivez avec le mot de passe et le code actuel, puis réactivez.
+                  Téléphone perdu : sur le VPS, retirer « totp » de <code>.data/admin.json</code> puis redémarrer le site.</p>
+                <div class="fields two">
+                  <label class="field"><span class="field-label">Mot de passe</span><input v-model="off.password" type="password" autocomplete="current-password"></label>
+                  <label class="field"><span class="field-label">Code 2FA actuel</span><input v-model="off.code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+                </div>
+                <footer class="set-foot">
+                  <button class="btn ghost" :disabled="!off.password || off.code.replace(/\s/g, '').length !== 6">Désactiver la 2FA</button>
+                </footer>
+              </form>
+              <p v-if="totpMsg" :class="totpMsg.ok ? 'okText' : 'error'">{{ totpMsg.text }}</p>
+            </div>
+
+            <form class="card set-card" @submit.prevent="changePw">
+              <header class="set-head"><h3>Mot de passe du panneau</h3></header>
+              <div class="fields">
+                <label class="field"><span class="field-label">Mot de passe actuel</span><input v-model="pw.current" type="password" autocomplete="current-password"></label>
+              </div>
+              <div class="fields two">
+                <label class="field"><span class="field-label">Nouveau (10 caractères min.)</span><input v-model="pw.next" type="password" autocomplete="new-password"></label>
+                <label class="field"><span class="field-label">Confirmation</span><input v-model="pw.again" type="password" autocomplete="new-password"></label>
+              </div>
+              <p v-if="pw.again && pw.next !== pw.again" class="error">Les deux nouveaux mots de passe sont différents.</p>
+              <footer class="set-foot">
+                <p class="muted small">Les autres navigateurs connectés seront déconnectés.</p>
+                <button class="btn primary" :disabled="!pw.current || pw.next.length < 10 || pw.next !== pw.again">Changer</button>
+              </footer>
+              <p v-if="pwMsg" :class="pwMsg.ok ? 'okText' : 'error'">{{ pwMsg.text }}</p>
+            </form>
+          </div>
         </section>
       </main>
     </template>
@@ -660,7 +713,7 @@ function ago(t: number) {
 </script>
 
 <style scoped>
-.adm { min-height: 100vh; background: var(--bg); color: var(--text-primary); font-family: 'Poppins', sans-serif; }
+.adm { color-scheme: dark; min-height: 100vh; background: var(--bg); color: var(--text-primary); font-family: 'Poppins', sans-serif; }
 .muted { color: var(--text-secondary); }
 .small { font-size: 0.8rem; }
 .error { color: #ff8a80; font-size: 0.85rem; }
@@ -744,6 +797,39 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 .meter .fill { height: 100%; border-radius: 6px; background: #e5534b; transition: width 0.4s ease; }
 .tile.goal.reached .meter .fill { background: var(--sauge); }
 .cost-input { width: 8rem; }
+
+/* settings: cards on a grid, grouped */
+.group-title { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin: 0.4rem 0 0.7rem; }
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.2rem; align-items: stretch; margin-bottom: 1.6rem; }
+.set-card { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 0; }
+.set-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.set-head h3 { margin: 0; }
+.set-foot { margin-top: auto; display: flex; align-items: center; justify-content: flex-end; gap: 0.8rem; flex-wrap: wrap; }
+.set-foot p { margin-right: auto; }
+.fields { display: grid; gap: 0.8rem; }
+.fields.two { grid-template-columns: 1fr 1fr; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.field-label { font-size: 0.76rem; color: var(--text-secondary); font-weight: 500; }
+.field-hint { font-size: 0.72rem; color: var(--text-secondary); opacity: 0.8; }
+.field input { width: 100%; }
+.suffixed { display: flex; align-items: center; border: 1px solid var(--glass-border); border-radius: 10px; background: var(--bg-lighter); overflow: hidden; }
+.suffixed:focus-within { border-color: var(--terre-cuite); }
+.suffixed input { border: none; background: transparent; min-width: 0; flex: 1; }
+.suffixed span { padding: 0 0.7rem; font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; }
+.switch { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; font-size: 0.88rem; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .knob { position: relative; width: 40px; height: 22px; flex-shrink: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.12); transition: background 0.2s; }
+.switch .knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-primary); transition: transform 0.2s; }
+.switch input:checked + .knob { background: var(--sauge-dark); }
+.switch input:checked + .knob::after { transform: translateX(18px); }
+.switch input:focus-visible + .knob { outline: 2px solid var(--terre-cuite); outline-offset: 2px; }
+.totp-setup { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.totp-steps { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 180px; }
+.code-input { letter-spacing: 0.25em; text-align: center; max-width: 9rem; }
+@media (max-width: 720px) {
+  .settings-grid { grid-template-columns: 1fr; }
+  .fields.two { grid-template-columns: 1fr; }
+}
 .est-note { color: var(--mandarine-light) !important; }
 .bar-label { position: absolute; bottom: -1.4rem; font-size: 0.7rem; color: var(--text-secondary); }
 .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 5; background: var(--bg-lighter); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.55rem 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; white-space: nowrap; box-shadow: 0 6px 20px var(--shadow-md); pointer-events: none; }
