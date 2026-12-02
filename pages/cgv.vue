@@ -1,25 +1,14 @@
-<!--
-  PLACEHOLDER (refonte-v2 foundation): keeps /cgv and /en/cgv from returning 404 while the area agent writes the page.
-  Replace the whole file. When the real page lands: remove the noindex, call useI18nSeo({ paths: { fr: '/cgv',
-  en: '/en/cgv' }, ... }) and add the route to server/routes/sitemap.xml.ts.
--->
+<!-- Conditions générales de vente (FR /cgv, EN /en/cgv): layout in components/LegalDocument.vue, texts in i18n legal.cgv.* -->
 <template>
-  <main>
-    <UiSection :title="t('layout.pages.cgv')" title-tag="h1" :eyebrow="t('layout.placeholder.wip')" width="narrow">
-      <p class="wip">{{ t('layout.placeholder.text') }}</p>
-    </UiSection>
-  </main>
+  <LegalDocument doc="cgv" />
 </template>
 
 <script setup lang="ts">
 const { t } = useI18n()
 
-useHead({
-  title: () => `${t('layout.pages.cgv')} · Create France`,
-  meta: [{ name: 'robots', content: 'noindex, follow' }],
+useI18nSeo({
+  paths: { fr: '/cgv', en: '/en/cgv' },
+  title: t('legal.cgv.seoTitle'),
+  description: t('legal.cgv.seoDescription'),
 })
 </script>
-
-<style scoped>
-.wip { color: var(--color-text-muted); font-size: var(--fs-md); min-height: 30vh; }
-</style>
