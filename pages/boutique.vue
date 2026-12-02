@@ -49,7 +49,7 @@
         <svg class="parents-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
         <p v-html="t('shop.parents')" />
       </aside>
-      <nav class="shop-legal" :aria-label="t('layout.footer.legalNav')">
+      <nav v-if="legalReady" class="shop-legal" :aria-label="t('layout.footer.legalNav')">
         <NuxtLink :to="localePath('cgv')">{{ t('layout.pages.cgv') }}</NuxtLink>
         <NuxtLink :to="localePath('confidentialite')">{{ t('layout.pages.privacy') }}</NuxtLink>
         <NuxtLink :to="localePath('mentions-legales')">{{ t('layout.pages.legal') }}</NuxtLink>
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+const legalReady = useRuntimeConfig().public.legalComplete
 // The shop (owner 2026-12-01): its own URL (shared on Discord, in game, in the launcher), the grades, the bomb packs
 // and their FAQ. The home page only shows a teaser (components/GradesTeaser.vue); old links to /#grades are sent here.
 const { t, tm, rt, locale } = useI18n()

@@ -1,4 +1,10 @@
 import { fileURLToPath } from 'node:url'
+import { readFileSync } from 'node:fs'
+
+// The legal pages are linked only once the owner's facts are all filled in (no <span class="legal-ph"> left in
+// fr.json and en.json, see scripts/check-legal.mjs). Same rule as the sitemap (server/routes/sitemap.xml.ts).
+const legalComplete = ['fr', 'en'].every((l) =>
+  !JSON.stringify(JSON.parse(readFileSync(new URL(`./i18n/locales/${l}.json`, import.meta.url), 'utf8')).legal ?? {}).includes('legal-ph'))
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-03-29',
@@ -41,6 +47,9 @@ export default defineNuxtConfig({
     // Admin panel /panel (server/utils/adminAuth.ts): first password; once changed from the panel, its hash wins
     adminPassword: '', // NUXT_ADMIN_PASSWORD
     paypalHistoryStart: '2025-01', // NUXT_PAYPAL_HISTORY_START: first month read from PayPal's transaction history
+    public: {
+      legalComplete, // false while a legal placeholder remains: footer and shop links to the legal pages are hidden
+    },
   },
 
   // admin panel /panel (/admin is the modpack tool, routed by the VPS nginx): client-only page, never indexed or cached

@@ -59,7 +59,7 @@
       </div>
 
       <div class="site-footer__bottom">
-        <nav :aria-label="t('layout.footer.legalNav')">
+        <nav v-if="legalReady" :aria-label="t('layout.footer.legalNav')">
           <ul class="site-footer__legal">
             <li><NuxtLink :to="localePath('mentions-legales')">{{ t('layout.footer.legal') }}</NuxtLink></li>
             <li><NuxtLink :to="localePath('cgv')">{{ t('layout.footer.cgv') }}</NuxtLink></li>
@@ -73,6 +73,7 @@
 </template>
 
 <script setup lang="ts">
+const legalReady = useRuntimeConfig().public.legalComplete
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const home = computed(() => (locale.value === 'en' ? '/en' : '/'))

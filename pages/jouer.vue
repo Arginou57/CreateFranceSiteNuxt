@@ -242,9 +242,6 @@
 
     <!-- 6. TROUBLESHOOTING -->
     <UiSection id="depannage" :eyebrow="t('play.help.eyebrow')" :title="t('play.help.title')" :lead="t('play.help.lead')">
-      <!-- TODO(owner): recommended RAM for the modpack (e.g. "6 Go minimum") and whether the Create France launcher has
-           its own memory setting; whether the launcher updates the modpack by itself at each start (then say so in the
-           "Version incompatible" answer); whether Windows SmartScreen warns on the unsigned .exe (then add an item). -->
       <div class="play-faq">
         <details v-for="(item, i) in helpItems" :key="i" class="ui-faq">
           <summary>{{ item.q }}</summary>

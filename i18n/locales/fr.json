@@ -605,7 +605,7 @@
       },
       "pc": {
         "title": "Un ordinateur",
-        "text": "Windows, macOS ou Linux. Le modpack pèse plusieurs centaines de Mo : prévois un peu de place et une connexion stable pour le premier lancement."
+        "text": "Windows, macOS ou Linux, avec au moins 4 Go de RAM à donner à Minecraft. Le modpack pèse plusieurs centaines de Mo : prévois un peu de place et une connexion stable pour le premier lancement."
       },
       "free": {
         "title": "0 € à payer",
@@ -625,7 +625,7 @@
       "seeSteps": "Voir les étapes",
       "launcher": {
         "title": "Launcher Create France",
-        "text": "Tout-en-un : connecte ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur.",
+        "text": "Tout-en-un : connecte ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, le garde à jour tout seul, puis te connecte directement au serveur.",
         "meta": "Windows uniquement · environ 120 Mo · gratuit",
         "cta": "Télécharger le launcher",
         "notWindows": "Le launcher n'existe que pour Windows pour l'instant. Sur {os}, utilise CurseForge : c'est le même modpack."
@@ -721,12 +721,16 @@
           "a": "Le launcher Create France existe seulement pour Windows pour l'instant. Sur macOS et Linux, installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.createfrance.fr</strong>."
         },
         {
+          "q": "Windows affiche un avertissement en ouvrant le launcher",
+          "a": "Le launcher est récent et Windows ne le reconnaît pas encore toujours : Windows SmartScreen ou ton antivirus peut afficher un avertissement en ouvrant <code>CreateFrance-Launcher-Setup.exe</code>. Si tu l'as bien téléchargé depuis ce site, clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>. En cas de doute, demande sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        },
+        {
           "q": "Quelle version de Java faut-il ?",
           "a": "Minecraft 1.21.1 fonctionne avec <strong>Java 21</strong>. Le launcher Create France installe Java tout seul, et CurseForge utilise le Java fourni avec Minecraft : tu n'as rien à installer. Seule l'installation manuelle dans un autre launcher peut te demander d'installer Java 21 toi-même."
         },
         {
           "q": "Le jeu manque de mémoire (RAM) ou rame beaucoup",
-          "a": "Un modpack Create avec des dizaines de mods demande plus de mémoire que Minecraft sans mods. Dans CurseForge, augmente la mémoire dans <strong>Paramètres › Minecraft › Paramètres Java › Mémoire allouée</strong> ; dans un autre launcher, dans les réglages de l'instance. Laisse toujours de la mémoire à ton système : ne donne pas toute ta RAM à Minecraft."
+          "a": "Compte <strong>au moins 4 Go de RAM</strong> pour Minecraft : un modpack Create avec des dizaines de mods demande plus de mémoire que Minecraft sans mods. Dans CurseForge, augmente la mémoire dans <strong>Paramètres › Minecraft › Paramètres Java › Mémoire allouée</strong> ; dans un autre launcher, dans les réglages de l'instance. Laisse toujours de la mémoire à ton système : ne donne pas toute ta RAM à Minecraft."
         },
         {
           "q": "Le jeu plante (crash) au lancement ou en jeu",
@@ -734,7 +738,7 @@
         },
         {
           "q": "« Version incompatible » ou mods manquants à la connexion",
-          "a": "Le serveur tourne en <strong>Minecraft Java 1.21.1</strong> avec NeoForge et le modpack Create France. Vérifie que tu lances bien le profil Create France (pas Minecraft sans mods ni une autre version) et que ton modpack est à jour : dans CurseForge, mets le profil à jour quand une nouvelle version est proposée."
+          "a": "Le serveur tourne en <strong>Minecraft Java 1.21.1</strong> avec NeoForge et le modpack Create France. Vérifie que tu lances bien le profil Create France (pas Minecraft sans mods ni une autre version) et que ton modpack est à jour. Avec le launcher Create France, tu n'as rien à faire : il met le modpack à jour tout seul. Dans CurseForge, mets le profil à jour quand une nouvelle version est proposée."
         },
         {
           "q": "Je joue sur Bedrock, console ou téléphone",

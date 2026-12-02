@@ -721,12 +721,16 @@
           "a": "The Create France launcher only exists for Windows for now. On macOS and Linux, install the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">Create France modpack with CurseForge</a> (it is the same modpack), then add the IP <strong>play.createfrance.fr</strong>."
         },
         {
+          "q": "Windows shows a warning when opening the launcher",
+          "a": "The launcher is new and Windows does not always recognise it yet: Windows SmartScreen or your antivirus may show a warning when you open <code>CreateFrance-Launcher-Setup.exe</code>. If you downloaded it from this site, click <strong>More info</strong> then <strong>Run anyway</strong>. If in doubt, ask on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        },
+        {
           "q": "Which Java version do I need?",
           "a": "Minecraft 1.21.1 runs on <strong>Java 21</strong>. The Create France launcher installs Java by itself, and CurseForge uses the Java bundled with Minecraft: you have nothing to install. Only a manual install in another launcher may ask you to install Java 21 yourself."
         },
         {
           "q": "The game runs out of memory (RAM) or lags a lot",
-          "a": "A Create modpack with dozens of mods needs more memory than unmodded Minecraft. In CurseForge, raise it under <strong>Settings › Minecraft › Java Settings › Allocated Memory</strong>; in another launcher, in the instance settings. Always leave some memory to your system: do not give all your RAM to Minecraft."
+          "a": "Plan for <strong>at least 4 GB of RAM</strong> for Minecraft: a Create modpack with dozens of mods needs more memory than unmodded Minecraft. In CurseForge, raise it under <strong>Settings › Minecraft › Java Settings › Allocated Memory</strong>; in another launcher, in the instance settings. Always leave some memory to your system: do not give all your RAM to Minecraft."
         },
         {
           "q": "The game crashes on launch or in game",
@@ -734,7 +738,7 @@
         },
         {
           "q": "\"Incompatible version\" or missing mods when joining",
-          "a": "The server runs <strong>Minecraft Java 1.21.1</strong> with NeoForge and the Create France modpack. Make sure you launch the Create France profile (not unmodded Minecraft or another version) and that your modpack is up to date: in CurseForge, update the profile when a new version is offered."
+          "a": "The server runs <strong>Minecraft Java 1.21.1</strong> with NeoForge and the Create France modpack. Make sure you launch the Create France profile (not unmodded Minecraft or another version) and that your modpack is up to date. With the Create France launcher there is nothing to do: it updates the modpack by itself. In CurseForge, update the profile when a new version is offered."
         },
         {
           "q": "I play on Bedrock, console or phone",
