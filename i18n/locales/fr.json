@@ -31,7 +31,7 @@
     "badge": "Serveur Minecraft",
     "tagline": "Construisez, automatisez, explorez — ensemble.",
     "launcherBtn": "Télécharger le launcher",
-    "launcherSub": "Windows · installe le modpack et rejoint le serveur en un clic",
+    "launcherSub": "Windows et Linux · installe le modpack et rejoint le serveur en un clic",
     "playersOnline": "Joueurs en ligne",
     "votesTotal": "Votes cette année",
     "votesToday": "{n} aujourd'hui",
@@ -345,7 +345,7 @@
       "launcher": "Télécharger le launcher",
       "discord": "Rejoindre le Discord",
       "support": "Soutenir le serveur",
-      "ip": "IP : <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows"
+      "ip": "IP : <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows et Linux"
     }
   },
   "shop": {
@@ -511,7 +511,7 @@
       "items": [
         {
           "title": "Télécharge le launcher",
-          "text": "Pour Windows. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack Create France."
+          "text": "Pour Windows et Linux. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack Create France."
         },
         {
           "title": "Connecte ton compte Microsoft",
@@ -562,7 +562,7 @@
   "play": {
     "seo": {
       "title": "Rejoindre le serveur Minecraft Create : launcher et IP",
-      "description": "Rejoins le serveur Minecraft Create en 3 étapes : launcher gratuit Windows, modpack CurseForge (Mac, Linux), IP play.createfrance.fr. NeoForge 1.21.1.",
+      "description": "Rejoins le serveur Minecraft Create en 3 étapes : launcher gratuit Windows et Linux, modpack CurseForge (Mac), IP play.createfrance.fr. NeoForge 1.21.1.",
       "howtoName": "Rejoindre le serveur Minecraft Create France avec le launcher",
       "howtoDescription": "Installer le launcher Create France, se connecter avec son compte Microsoft et rejoindre le serveur Minecraft Create 1.21.1 play.createfrance.fr."
     },
@@ -572,8 +572,9 @@
       "lead": "Le launcher Create France installe tout pour toi : Java, Minecraft 1.21.1, NeoForge et le modpack. Un clic sur Jouer et tu arrives sur le serveur.",
       "ctaLauncher": "Télécharger le launcher",
       "ctaLauncherMeta": "Windows · environ 120 Mo · gratuit",
+      "ctaLauncherMetaLinux": "Linux · AppImage, environ 130 Mo · gratuit",
       "ctaCurseforge": "Installer avec CurseForge",
-      "ctaCurseforgeMeta": "Le launcher est réservé à Windows pour l'instant : sur {os}, passe par CurseForge.",
+      "ctaCurseforgeMeta": "Le launcher existe pour Windows et Linux : sur {os}, passe par CurseForge.",
       "ctaDiscord": "Rejoins le Discord",
       "ctaDiscordMeta": "Minecraft Java se joue sur ordinateur : reviens sur cette page depuis ton PC pour l'installer.",
       "ctaSteps": "Voir les étapes",
@@ -618,7 +619,7 @@
     "method": {
       "eyebrow": "Étape 2",
       "title": "Choisis ta méthode",
-      "lead": "Le launcher est le plus simple. Sur Mac ou Linux, passe par CurseForge : c'est le même modpack.",
+      "lead": "Le launcher est le plus simple, sur Windows comme sur Linux. Sur Mac, passe par CurseForge : c'est le même modpack.",
       "detected": "Système détecté : {os}",
       "recommended": "Recommandé",
       "forYou": "Conseillé pour toi",
@@ -626,9 +627,11 @@
       "launcher": {
         "title": "Launcher Create France",
         "text": "Tout-en-un : connecte ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, le garde à jour tout seul, puis te connecte directement au serveur.",
-        "meta": "Windows uniquement · environ 120 Mo · gratuit",
+        "meta": "Windows et Linux · environ 120 Mo · gratuit",
+        "otherLinux": "Version Linux (AppImage)",
+          "otherWindows": "Version Windows (.exe)",
         "cta": "Télécharger le launcher",
-        "notWindows": "Le launcher n'existe que pour Windows pour l'instant. Sur {os}, utilise CurseForge : c'est le même modpack."
+        "notWindows": "Le launcher existe pour Windows et Linux. Sur {os}, utilise CurseForge : c'est le même modpack."
       },
       "curseforge": {
         "title": "Modpack CurseForge",
@@ -648,6 +651,7 @@
       "tabsLabel": "Méthode d'installation",
       "tabLauncher": "Launcher",
       "tabCurseforge": "CurseForge",
+      "launcherLinuxFirst": "Clique sur <strong>Télécharger le launcher</strong>, puis rends le fichier <code>CreateFrance-Launcher.AppImage</code> exécutable (clic droit › Propriétés › « Autoriser l'exécution », ou <code>chmod +x</code> dans un terminal) et lance-le.",
       "launcher": [
         {
           "title": "Télécharge le launcher",
@@ -717,8 +721,8 @@
       "lead": "Les problèmes les plus fréquents et quoi faire. Toujours bloqué ? Demande sur le Discord.",
       "items": [
         {
-          "q": "Le launcher ne s'installe pas sur Mac ou Linux",
-          "a": "Le launcher Create France existe seulement pour Windows pour l'instant. Sur macOS et Linux, installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.createfrance.fr</strong>."
+          "q": "Le launcher sur Linux ou sur Mac",
+          "a": "Sur <strong>Linux</strong>, télécharge la <a href=\"/launcher/CreateFrance-Launcher.AppImage\">version AppImage du launcher</a>, rends-la exécutable (clic droit › Propriétés › « Autoriser l'exécution », ou <code>chmod +x CreateFrance-Launcher.AppImage</code>) puis lance-la. Sur Ubuntu récent, installe aussi le paquet <code>libfuse2</code> s'il manque. Sur <strong>macOS</strong>, le launcher n'existe pas encore : installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.createfrance.fr</strong>."
         },
         {
           "q": "Windows affiche un avertissement en ouvrant le launcher",
@@ -802,7 +806,7 @@
     "cta": {
       "eyebrow": "Serveur Create France",
       "play": "Joue avec nous",
-      "meta": "Java 1.21.1 · NeoForge · launcher pour Windows"
+      "meta": "Java 1.21.1 · NeoForge · launcher pour Windows et Linux"
     }
   },
   "shop2": {

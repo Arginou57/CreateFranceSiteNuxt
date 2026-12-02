@@ -31,7 +31,7 @@
     "badge": "Minecraft Server",
     "tagline": "Build, automate, explore — together.",
     "launcherBtn": "Download the launcher",
-    "launcherSub": "Windows · installs the modpack and joins the server in one click",
+    "launcherSub": "Windows and Linux · installs the modpack and joins the server in one click",
     "playersOnline": "Players online",
     "votesTotal": "Votes this year",
     "votesToday": "{n} today",
@@ -345,7 +345,7 @@
       "launcher": "Download the launcher",
       "discord": "Join the Discord",
       "support": "Support the server",
-      "ip": "IP: <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows"
+      "ip": "IP: <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows and Linux"
     }
   },
   "shop": {
@@ -511,7 +511,7 @@
       "items": [
         {
           "title": "Download the launcher",
-          "text": "For Windows. It installs Java, Minecraft 1.21.1, NeoForge and the whole Create France modpack."
+          "text": "For Windows and Linux. It installs Java, Minecraft 1.21.1, NeoForge and the whole Create France modpack."
         },
         {
           "title": "Sign in with Microsoft",
@@ -562,7 +562,7 @@
   "play": {
     "seo": {
       "title": "Join the Minecraft Create server: launcher and IP",
-      "description": "Join the Minecraft Create server in 3 steps: free Windows launcher, CurseForge modpack (Mac, Linux), IP play.createfrance.fr. NeoForge 1.21.1.",
+      "description": "Join the Minecraft Create server in 3 steps: free Windows and Linux launcher, CurseForge modpack (Mac), IP play.createfrance.fr. NeoForge 1.21.1.",
       "howtoName": "Join the Create France Minecraft server with the launcher",
       "howtoDescription": "Install the Create France launcher, sign in with your Microsoft account and join the Create 1.21.1 Minecraft server play.createfrance.fr."
     },
@@ -572,8 +572,9 @@
       "lead": "The Create France launcher installs everything for you: Java, Minecraft 1.21.1, NeoForge and the modpack. One click on Play and you land on the server.",
       "ctaLauncher": "Download the launcher",
       "ctaLauncherMeta": "Windows · about 120 MB · free",
+      "ctaLauncherMetaLinux": "Linux · AppImage, about 130 MB · free",
       "ctaCurseforge": "Install with CurseForge",
-      "ctaCurseforgeMeta": "The launcher is Windows only for now: on {os}, use CurseForge.",
+      "ctaCurseforgeMeta": "The launcher exists for Windows and Linux: on {os}, use CurseForge.",
       "ctaDiscord": "Join the Discord",
       "ctaDiscordMeta": "Minecraft Java is played on a computer: come back to this page from your PC to install it.",
       "ctaSteps": "See the steps",
@@ -605,7 +606,7 @@
       },
       "pc": {
         "title": "A computer",
-        "text": "Windows, macOS or Linux. The modpack weighs several hundred MB: keep some free space and a stable connection for the first launch."
+        "text": "Windows, macOS or Linux, with at least 4 GB of RAM to give to Minecraft. The modpack weighs several hundred MB: keep some free space and a stable connection for the first launch."
       },
       "free": {
         "title": "Nothing to pay",
@@ -618,7 +619,7 @@
     "method": {
       "eyebrow": "Step 2",
       "title": "Pick your method",
-      "lead": "The launcher is the easiest. On Mac or Linux, use CurseForge: it is the same modpack.",
+      "lead": "The launcher is the easiest, on Windows and on Linux. On Mac, use CurseForge: it is the same modpack.",
       "detected": "Detected system: {os}",
       "recommended": "Recommended",
       "forYou": "Best for you",
@@ -626,9 +627,11 @@
       "launcher": {
         "title": "Create France launcher",
         "text": "All-in-one: sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server.",
-        "meta": "Windows only · about 120 MB · free",
+        "meta": "Windows and Linux · about 120 MB · free",
+        "otherLinux": "Linux version (AppImage)",
+          "otherWindows": "Windows version (.exe)",
         "cta": "Download the launcher",
-        "notWindows": "The launcher only exists for Windows for now. On {os}, use CurseForge: it is the same modpack."
+        "notWindows": "The launcher exists for Windows and Linux. On {os}, use CurseForge: it is the same modpack."
       },
       "curseforge": {
         "title": "CurseForge modpack",
@@ -648,6 +651,7 @@
       "tabsLabel": "Install method",
       "tabLauncher": "Launcher",
       "tabCurseforge": "CurseForge",
+      "launcherLinuxFirst": "Click <strong>Download the launcher</strong>, then make <code>CreateFrance-Launcher.AppImage</code> executable (right click › Properties › \"Allow executing\", or <code>chmod +x</code> in a terminal) and run it.",
       "launcher": [
         {
           "title": "Download the launcher",
@@ -717,8 +721,8 @@
       "lead": "The most common problems and what to do. Still stuck? Ask on the Discord.",
       "items": [
         {
-          "q": "The launcher does not install on Mac or Linux",
-          "a": "The Create France launcher only exists for Windows for now. On macOS and Linux, install the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">Create France modpack with CurseForge</a> (it is the same modpack), then add the IP <strong>play.createfrance.fr</strong>."
+          "q": "The launcher on Linux or Mac",
+          "a": "On <strong>Linux</strong>, download the <a href=\"/launcher/CreateFrance-Launcher.AppImage\">AppImage version of the launcher</a>, make it executable (right click › Properties › \"Allow executing\", or <code>chmod +x CreateFrance-Launcher.AppImage</code>) and run it. On recent Ubuntu, also install the <code>libfuse2</code> package if it is missing. On <strong>macOS</strong>, the launcher does not exist yet: install the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">Create France modpack with CurseForge</a> (it is the same modpack), then add the IP <strong>play.createfrance.fr</strong>."
         },
         {
           "q": "Windows shows a warning when opening the launcher",
@@ -802,7 +806,7 @@
     "cta": {
       "eyebrow": "Create France server",
       "play": "Play with us",
-      "meta": "Java 1.21.1 · NeoForge · Windows launcher"
+      "meta": "Java 1.21.1 · NeoForge · Windows and Linux launcher"
     }
   },
   "shop2": {

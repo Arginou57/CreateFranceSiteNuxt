@@ -20,7 +20,7 @@
             </template>
           </UiButton>
           <!-- Create France launcher: installs the modpack and connects to the server (served by create-france.com/launcher/) -->
-          <UiButton variant="secondary" size="lg" href="/launcher/CreateFrance-Launcher-Setup.exe" download>
+          <UiButton variant="secondary" size="lg" :href="launcherUrl" download>
             <template #icon>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
             </template>
@@ -106,6 +106,7 @@
 </template>
 
 <script setup lang="ts">
+const launcherUrl = useLauncherUrl() // .exe, or the AppImage on Linux
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { playersOnline, votesToday, votesMonth, totalVotes } = useServerStats()

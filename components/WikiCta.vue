@@ -32,7 +32,7 @@ const props = defineProps<{ lead?: string }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 const titleId = `wiki-cta-${useId()}`
-const launcher = WIKI_LAUNCHER
+const launcher = useLauncherUrl() // .exe, or the AppImage on Linux
 const discord = WIKI_DISCORD
 // the lead is plain text (page name inside): escape it, the rest of the message is our own HTML
 const safeLead = computed(() => (props.lead || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))

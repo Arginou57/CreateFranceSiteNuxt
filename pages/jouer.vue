@@ -47,7 +47,7 @@
               <UiButton variant="secondary" size="lg" href="#etapes" @click="method = 'curseforge'">{{ t('play.hero.ctaSteps') }}</UiButton>
             </template>
             <template v-else>
-              <UiButton variant="primary-dark" size="lg" :href="LAUNCHER" download>
+              <UiButton variant="primary-dark" size="lg" :href="launcherUrl" download>
                 <template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg></template>
                 {{ t('play.hero.ctaLauncher') }}
               </UiButton>
@@ -57,7 +57,8 @@
           <p class="play-hero__meta">
             <template v-if="os === 'mobile'">{{ t('play.hero.ctaDiscordMeta') }}</template>
             <template v-else-if="isNonWindowsDesktop">{{ t('play.hero.ctaCurseforgeMeta', { os: osName }) }}</template>
-            <!-- size of CreateFrance-Launcher-Setup.exe 0.4.4 (121.8 MB). TODO: update if a new launcher gets much bigger -->
+            <!-- sizes: CreateFrance-Launcher-Setup.exe 0.4.5 = 121.8 MB, CreateFrance-Launcher.AppImage 0.4.5 = 136.2 MB -->
+            <template v-else-if="os === 'linux'">{{ t('play.hero.ctaLauncherMetaLinux') }}</template>
             <template v-else>{{ t('play.hero.ctaLauncherMeta') }}</template>
           </p>
 
@@ -108,7 +109,7 @@
         <UiCard as="article" padding="lg" class="play-method" :class="{ 'is-dimmed': isNonWindowsDesktop }" aria-labelledby="methode-launcher">
           <p class="play-badges">
             <span v-if="!isNonWindowsDesktop" class="play-badge">{{ t('play.method.recommended') }}</span>
-            <span v-if="os === 'windows'" class="play-badge play-badge--you">{{ t('play.method.forYou') }}</span>
+            <span v-if="os === 'windows' || os === 'linux'" class="play-badge play-badge--you">{{ t('play.method.forYou') }}</span>
           </p>
           <h3 id="methode-launcher" class="play-card__title">{{ t('play.method.launcher.title') }}</h3>
           <p class="play-card__text">{{ t('play.method.launcher.text') }}</p>
@@ -118,12 +119,16 @@
             <span>{{ t('play.method.launcher.notWindows', { os: osName }) }}</span>
           </p>
           <div class="play-method__actions">
-            <UiButton :variant="isNonWindowsDesktop ? 'secondary' : 'primary-light'" :href="LAUNCHER" download>
+            <UiButton :variant="isNonWindowsDesktop ? 'secondary' : 'primary-light'" :href="launcherUrl" download>
               <template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg></template>
               {{ t('play.method.launcher.cta') }}
             </UiButton>
             <UiButton variant="ghost" href="#etapes" @click="method = 'launcher'">{{ t('play.method.seeSteps') }}</UiButton>
           </div>
+          <!-- the other system's file, for whoever downloads for another computer -->
+          <a class="play-method__alt" :href="os === 'linux' ? LAUNCHER : LAUNCHER_LINUX" download>
+            {{ os === 'linux' ? t('play.method.launcher.otherWindows') : t('play.method.launcher.otherLinux') }}
+          </a>
         </UiCard>
 
         <!-- CurseForge -->
@@ -189,7 +194,7 @@
           </li>
         </ol>
         <div class="play-tabpanel__cta">
-          <UiButton v-if="m === 'launcher'" variant="primary-light" :href="LAUNCHER" download>
+          <UiButton v-if="m === 'launcher'" variant="primary-light" :href="launcherUrl" download>
             <template #icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg></template>
             {{ t('play.method.launcher.cta') }}
           </UiButton>
@@ -298,6 +303,7 @@ type Os = 'windows' | 'mac' | 'linux' | 'chromeos' | 'mobile' | 'unknown'
 type Method = 'launcher' | 'curseforge'
 
 const LAUNCHER = WIKI_LAUNCHER
+const LAUNCHER_LINUX = WIKI_LAUNCHER_LINUX // since 0.4.5 (2026-12-03)
 const DISCORD = WIKI_DISCORD
 const CURSEFORGE = 'https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop'
 const METHODS: Method[] = ['launcher', 'curseforge']
@@ -316,7 +322,9 @@ const { lang } = useI18nSeo({
 // ---- visitor's system (client only: the server render shows the Windows / launcher version, the most common) ----
 const os = ref<Os>('unknown')
 const method = ref<Method>('launcher')
-const isNonWindowsDesktop = computed(() => os.value === 'mac' || os.value === 'linux' || os.value === 'chromeos')
+// the launcher exists for Windows and Linux: only macOS and ChromeOS go through CurseForge
+const isNonWindowsDesktop = computed(() => os.value === 'mac' || os.value === 'chromeos')
+const launcherUrl = computed(() => (os.value === 'linux' ? LAUNCHER_LINUX : LAUNCHER))
 const osName = computed(() => t(`play.os.${os.value}`))
 
 function detectOs(): Os {
@@ -378,7 +386,8 @@ const pairs = <K extends string>(key: string, a: K, b: K) =>
   (tm(key) as unknown as Record<K, unknown>[]).map((x) => ({ [a]: rt(x[a] as any), [b]: rt(x[b] as any) }) as Record<K, string>)
 
 const steps = computed<Record<Method, { title: string; text: string }[]>>(() => ({
-  launcher: pairs('play.steps.launcher', 'title', 'text'),
+  // on Linux the first step opens the AppImage instead of the Windows installer
+  launcher: pairs('play.steps.launcher', 'title', 'text').map((s, i) => (i === 0 && os.value === 'linux' ? { ...s, text: t('play.steps.launcherLinuxFirst') } : s)),
   curseforge: pairs('play.steps.curseforge', 'title', 'text'),
 }))
 const how = computed(() => list('play.server.how'))
@@ -542,6 +551,7 @@ useHead({
 .play-badge--you { background: var(--c-emerald-dark); }
 .play-method__meta { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-accent-text); }
 .play-method__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); }
+.play-method__alt { align-self: flex-start; font-size: var(--fs-sm); color: var(--color-link); }
 .play-note {
   display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3);
   border-radius: var(--radius-sm); border: 1px solid var(--c-brass); background: color-mix(in srgb, var(--c-brass) 14%, var(--c-white));

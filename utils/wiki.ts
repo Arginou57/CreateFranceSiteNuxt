@@ -199,6 +199,7 @@ export interface WikiSearchResult {
 // ---------------------------------------------------------------- small helpers (client and server)
 export const WIKI_SITE = 'https://create-france.com'
 export const WIKI_LAUNCHER = '/launcher/CreateFrance-Launcher-Setup.exe'
+export const WIKI_LAUNCHER_LINUX = '/launcher/CreateFrance-Launcher.AppImage'
 export const WIKI_DISCORD = 'https://discord.gg/JW7XQKPpVC'
 
 export function wikiHomePath(locale: WikiLocale): string {
