@@ -27,6 +27,8 @@ export function useServerStats() {
       const data = await res.json()
       votesToday.value = fmt(data.votesToday)
       votesMonth.value = fmt(data.votesMonth)
+      const total = await (await fetch('/api/server-votes')).json()
+      if (typeof total?.totalVotes === 'number') totalVotes.value = fmt(total.totalVotes)
     } catch {
       votesToday.value = '--'
       votesMonth.value = '--'
@@ -39,10 +41,10 @@ export function useServerStats() {
     lazy: true,
   })
 
+  // votes of the current year on every voting site (0 is a real value: early January)
   watch(votesData, (val) => {
-    if (val && (val as any).totalVotes) {
-      totalVotes.value = fmt((val as any).totalVotes)
-    }
+    const n = (val as any)?.totalVotes
+    if (typeof n === 'number') totalVotes.value = fmt(n)
   }, { immediate: true })
 
   let playerInterval: ReturnType<typeof setInterval> | null = null

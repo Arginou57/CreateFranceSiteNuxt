@@ -204,14 +204,33 @@ onMounted(() => {
       },
     }).render(selector)
   }).catch(() => { /* PayPal blocked or offline: the card stays without its button */ })
-  // the SDK is only fetched when the card gets close to the screen (composables/usePayPal.ts)
-  const el = document.querySelector(selector)
-  if (!el || !('IntersectionObserver' in window)) return renderPayPal()
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); renderPayPal() }
-  }, { rootMargin: '600px 0px' })
-  io.observe(el)
+  // The SDK is only fetched when the grades get close to the screen (composables/usePayPal.ts), and the buttons are
+  // drawn once this card is actually displayed: on phones only the chosen grade is shown (GradesSection.vue), and a
+  // card hidden with display:none never intersects the screen, so it would stay without its button once chosen.
+  const el = document.querySelector<HTMLElement>(selector)
+  if (!el) return renderPayPal()
+  let near = !('IntersectionObserver' in window)
+  let drawn = false
+  let ro: ResizeObserver | null = null
+  const tryRender = () => {
+    if (drawn || !near || el.offsetWidth === 0) return
+    drawn = true
+    ro?.disconnect()
+    renderPayPal()
+  }
+  if ('ResizeObserver' in window) { ro = new ResizeObserver(tryRender); ro.observe(el) }
+  if (!near) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); near = true; tryRender() }
+    }, { rootMargin: '600px 0px' })
+    // watch the whole grid: a hidden card never intersects by itself
+    io.observe(el.closest('.grades-container') ?? el)
+  }
+  tryRender()
+  stopObserving = () => ro?.disconnect()
 })
+let stopObserving = () => {}
+onBeforeUnmount(() => stopObserving())
 </script>
 
 <style scoped>
