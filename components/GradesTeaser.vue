@@ -55,9 +55,9 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const shop = computed(() => localePath('/boutique'))
 const price = (p: string) => (locale.value === 'en' ? p : p.replace('.', ','))
-// names = the in-game rank tags ([Mecene], [Bienfaiteur], [Patron]), same as the shop cards
+// display names (accented); the in-game tags stay [Mecene], [Bienfaiteur], [Patron]
 const GRADES = [
-  { slug: 'mecene', name: 'Mecene', price: '2.99' },
+  { slug: 'mecene', name: 'Mécène', price: '2.99' },
   { slug: 'bienfaiteur', name: 'Bienfaiteur', price: '5.99' },
   { slug: 'patron', name: 'Patron', price: '9.99', featured: true },
 ]

@@ -121,7 +121,7 @@ const gradeData = [
   {
     tier: 1,
     tierLabel: 'I',
-    name: 'Mecene',
+    name: 'Mécène',
     slug: 'mecene',
     price: '2.99',
     image: '/images/mecene-v3.webp',

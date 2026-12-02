@@ -11,7 +11,6 @@
       <NuxtPage />
     </div>
     <AppFooter />
-    <FloatingButtons />
     <MobileBottomBar />
   </div>
 </template>

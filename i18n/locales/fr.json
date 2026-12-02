@@ -77,23 +77,23 @@
   "grades": {
     "title": "Grades et soutien du serveur",
     "subtitle": "Le serveur vit grâce à ses joueurs : pas de pub, pas de pay-to-win. Un grade, c'est d'abord un merci.",
-    "notice": "Indiquez votre <strong>pseudo Minecraft</strong> avant de vous abonner : le grade est donné automatiquement en jeu, même si vous n'êtes pas connecté (il s'applique alors à votre prochaine connexion).",
+    "notice": "Indique ton <strong>pseudo Minecraft</strong> avant de t'abonner : le grade est donné automatiquement en jeu, même si tu n'es pas connecté (il s'applique alors à ta prochaine connexion).",
     "pseudoLabel": "Ton pseudo Minecraft",
     "pseudoPlaceholder": "Ex. : Steve_42",
-    "pseudoError": "Entrez votre pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
+    "pseudoError": "Entre ton pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
     "pseudoHint": "Le grade est donné en jeu automatiquement, même hors ligne. Pour offrir un grade, entrez le pseudo du joueur.",
     "buyerFound": "Compte trouvé : {name}",
     "buyerMissing": "Compte Minecraft introuvable : vérifiez l'orthographe.",
     "consent": "J'ai 18 ans ou plus, ou l'accord d'un parent pour cet abonnement.",
     "consentError": "Cochez la case ci-dessus avant de payer : un abonnement PayPal demande d'être majeur ou d'avoir l'accord d'un parent.",
-    "pick": "Choisissez votre grade",
-    "recurring": "Abonnement mensuel, renouvelé automatiquement et résiliable à tout moment depuis votre compte PayPal.",
+    "pick": "Choisis ton grade",
+    "recurring": "Abonnement mensuel, renouvelé automatiquement et résiliable à tout moment depuis ton compte PayPal.",
     "thanksTitle": "Merci {name} !",
     "popular": "Populaire",
     "price": "{price} €",
     "period": "/mois",
-    "thanks": "Merci pour votre soutien ! Votre grade arrive en jeu dans les 2 minutes, ou à votre prochaine connexion. Référence : {id}",
-    "thanksPending": "Merci pour votre soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
+    "thanks": "Merci pour ton soutien ! Ton grade arrive en jeu dans les 2 minutes, ou à ta prochaine connexion. Référence : {id}",
+    "thanksPending": "Merci pour ton soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
     "perks": {
       "mecene": [
         {
@@ -154,7 +154,7 @@
         },
         {
           "icon": "feather",
-          "text": "/fly dans les claims de votre équipe (débloqué aussi au dernier grade en jeu)"
+          "text": "/fly dans les claims de ton équipe (débloqué aussi au dernier grade en jeu)"
         },
         {
           "icon": "heart",
@@ -197,12 +197,12 @@
       "title": "Qui reçoit le Mécène offert ?",
       "friend": "Un ami",
       "later": "Je le choisirai plus tard en jeu",
-      "laterHint": "Vous aurez 7 jours pour le choisir avec /rank parrain <pseudo>.",
+      "laterHint": "Tu auras 7 jours pour le choisir avec /rank parrain <pseudo>.",
       "placeholder": "Pseudo Minecraft de l'ami",
       "checking": "Vérification du pseudo…",
       "found": "Compte Minecraft trouvé",
       "notFound": "Aucun compte Minecraft avec ce pseudo",
-      "self": "Choisissez un autre joueur que vous",
+      "self": "Choisis un autre joueur que toi",
       "choose": "Choisissez qui reçoit le Mécène offert avant de payer.",
       "summary": "Patron pour {buyer} · Mécène 1 mois offert à {friend}",
       "summaryLater": "Patron pour {buyer} · Mécène 1 mois à offrir (choix en jeu)",
@@ -233,7 +233,7 @@
       },
       {
         "q": "Faut-il connaître le mod Create pour jouer ?",
-        "a": "Non. Le serveur est ouvert aux débutants : les Ponders du mod (touche W au-dessus d'un bloc) montrent comment chaque machine fonctionne, <a href=\"/wiki\">le wiki Create en français</a> explique chaque bloc avec ses recettes, et la communauté aide volontiers sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        "a": "Non. Le serveur est ouvert aux débutants : les Ponders du mod (touche W en QWERTY, Z en AZERTY, au-dessus d'un bloc) montrent comment chaque machine fonctionne, <a href=\"/wiki\">le wiki Create en français</a> explique chaque bloc avec ses recettes, et la communauté aide volontiers sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
       }
     ]
   },
@@ -390,13 +390,13 @@
   },
   "bombs": {
     "title": "Bombes de ressources",
-    "lead": "Vous achetez une puissance ; le type se choisit en jeu au moment de lancer la bombe (/bombe lancer ou le HUD, onglet Boutique). Elle profite à tout le serveur pendant 30 minutes :",
+    "lead": "Tu achètes une puissance ; le type se choisit en jeu au moment de lancer la bombe (/bombe lancer ou le HUD, onglet Boutique). Elle profite à tout le serveur pendant 30 minutes :",
     "immediate": "Je demande la livraison immédiate de mes bombes en jeu, avant la fin du délai de rétractation de 14 jours.",
     "waiver": "Je reconnais perdre mon droit de rétractation dès cette livraison.",
     "waiverError": "Cochez les deux cases ci-dessus : les bombes sont livrées tout de suite en jeu.",
     "best": "Meilleur prix",
     "unit": "soit {price} € la bombe",
-    "thanks": "Merci {name} ! {n} bombe(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à votre prochaine connexion).",
+    "thanks": "Merci {name} ! {n} bombe(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à ta prochaine connexion).",
     "thanksPending": "Merci ! PayPal valide encore le paiement : les bombes arriveront en jeu dès sa confirmation. Référence : {id}",
     "note": "Achat unique, sans abonnement. Une bombe de chaque type peut tourner en même temps ; deux du même type s'enchaînent. Les grades en donnent chaque mois : Mécène 1 Petite, Bienfaiteur 1 Petite + 1 Moyenne, Patron 1 Petite + 1 Moyenne + 1 Grosse.",
     "powers": {
@@ -420,7 +420,7 @@
       {
         "icon": "⚔",
         "title": "Butin des monstres",
-        "text": "Les objets lâchés par les monstres hostiles que vous tuez : os, poudre à canon, perles de l'Ender… Les monstres de spawner ne comptent pas."
+        "text": "Les objets lâchés par les monstres hostiles que tu tues : os, poudre à canon, perles de l'Ender… Les monstres de spawner ne comptent pas."
       },
       {
         "icon": "✨",
@@ -487,7 +487,7 @@
   "home2": {
     "wiki": {"eyebrow": "Wiki Create en français", "title": "Apprendre Create", "lead": "Des guides en français pour chaque machine de Create et de ses extensions : recettes, réglages et vidéos. Commence par ces pages.", "cta": "Ouvrir le wiki", "linksLabel": "Pages populaires du wiki"},
     "hero": {
-      "eyebrow": "NeoForge 1.21.1 · Create 6 · Saison V6",
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100 % gratuit",
       "title": "Le serveur Minecraft Create français",
       "lead": "Construis des usines automatisées, des réseaux de trains et des engins volants avec toute la communauté. Le launcher gratuit installe le modpack et te connecte au serveur en un clic.",
       "cta": "Jouer gratuitement",
@@ -751,7 +751,7 @@
       "title": "Ta première heure sur Create",
       "lead": "Pas besoin de tout savoir avant de te connecter. Voici par quoi commencer, avec les guides du wiki.",
       "ponderTitle": "Le réflexe Ponder",
-      "ponderText": "Survole un bloc de Create et maintiens la touche <kbd>W</kbd> : une animation te montre comment la machine fonctionne.",
+      "ponderText": "Survole un bloc de Create et maintiens la touche <kbd>W</kbd> (<kbd>Z</kbd> sur un clavier AZERTY) : une animation te montre comment la machine fonctionne.",
       "cards": {
         "rotation": {
           "title": "Ta première rotation",
