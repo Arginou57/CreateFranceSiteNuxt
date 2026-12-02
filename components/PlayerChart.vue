@@ -1,21 +1,40 @@
+<!--
+  Players-online history (server/api/player-history.ts), opened from the home stats band. A modal dialog:
+  Escape or the backdrop closes it, the focus goes to the close button on open (the opener gets it back on close).
+-->
 <template>
   <Teleport to="body">
     <div class="chart-overlay" @click.self="$emit('close')">
-      <div class="chart-modal">
-        <button class="chart-close" :aria-label="t('chart.close')" @click="$emit('close')">&times;</button>
-        <h3 class="chart-title">{{ t('chart.title') }}</h3>
-        <div class="chart-range-bar">
+      <div
+        ref="dialogRef"
+        class="chart-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="player-chart-title"
+        @keydown="onKeydown"
+      >
+        <div class="chart-head">
+          <h2 id="player-chart-title" class="chart-title">{{ t('chart.title') }}</h2>
+          <button ref="closeRef" type="button" class="chart-close" :aria-label="t('chart.close')" @click="$emit('close')">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div class="chart-range-bar" role="group" :aria-label="t('chart.title')">
           <button
             v-for="r in ranges"
             :key="r.key"
+            type="button"
             class="chart-range-btn"
             :class="{ active: activeRange === r.key }"
+            :aria-pressed="activeRange === r.key"
             @click="setRange(r.key)"
           >{{ t(r.label) }}</button>
         </div>
         <div class="chart-container">
-          <canvas ref="canvasRef"></canvas>
+          <canvas ref="canvasRef" role="img" :aria-label="summary || t('chart.title')" :aria-describedby="summary ? 'player-chart-summary' : undefined"></canvas>
         </div>
+        <!-- the numbers of the drawn curve, for screen readers (the canvas itself is only a picture) -->
+        <p id="player-chart-summary" class="sr-only" aria-live="polite">{{ summary }}</p>
         <p v-if="noData" class="chart-empty">{{ t('chart.empty') }}</p>
       </div>
     </div>
@@ -23,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-defineEmits<{ close: [] }>()
+const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
 
 interface PlayerRecord {
@@ -39,8 +58,20 @@ const ranges = [
   { key: '30d' as RangeKey, label: 'chart.range30d', ms: 30 * 24 * 60 * 60 * 1000 },
 ]
 
+// theme D colours (white card): copper line, sand grid, muted ink labels
+const COLORS = {
+  line: '#B4552A',
+  area: 'rgba(180, 85, 42, 0.14)',
+  grid: '#ECE7DD',
+  label: '#5E6670',
+  pointRing: '#FFFFFF',
+}
+
 const canvasRef = ref<HTMLCanvasElement | null>(null)
+const dialogRef = ref<HTMLElement | null>(null)
+const closeRef = ref<HTMLButtonElement | null>(null)
 const noData = ref(false)
+const summary = ref('')
 const activeRange = ref<RangeKey>('24h')
 let allData: PlayerRecord[] = []
 
@@ -106,9 +137,19 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
 
   if (data.length < 2) {
     noData.value = true
+    summary.value = ''
     return
   }
   noData.value = false
+  {
+    const values = data.map((d) => d.players)
+    const range = ranges.find((r) => r.key === rangeKey)!
+    summary.value = t('chart.summary', {
+      range: t(range.label),
+      max: Math.max(...values),
+      avg: Math.round(values.reduce((a, b) => a + b, 0) / values.length),
+    })
+  }
 
   const maxPlayers = Math.max(...data.map(d => d.players), 1)
   const yMax = Math.ceil(maxPlayers * 1.2) || 1
@@ -120,7 +161,7 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
   const toY = (p: number) => pad.top + chartH - (p / yMax) * chartH
 
   // Grille horizontale
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)'
+  ctx.strokeStyle = COLORS.grid
   ctx.lineWidth = 1
   const ySteps = 4
   for (let i = 0; i <= ySteps; i++) {
@@ -132,8 +173,8 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
   }
 
   // Labels Y
-  ctx.fillStyle = 'rgba(255,255,255,0.4)'
-  ctx.font = '11px Poppins, sans-serif'
+  ctx.fillStyle = COLORS.label
+  ctx.font = '12px "IBM Plex Sans", system-ui, sans-serif'
   ctx.textAlign = 'right'
   ctx.textBaseline = 'middle'
   for (let i = 0; i <= ySteps; i++) {
@@ -164,16 +205,11 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
   const gapThreshold = getGapThreshold(rangeKey)
   const segments = splitSegments(data, gapThreshold)
 
-  // Area fill gradient
-  const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + chartH)
-  grad.addColorStop(0, 'rgba(212, 118, 78, 0.35)')
-  grad.addColorStop(1, 'rgba(212, 118, 78, 0.02)')
-
   // Dessiner chaque segment séparément (pas de trait diagonal entre segments)
   for (const seg of segments) {
     if (seg.length < 2) continue
 
-    // Area fill pour ce segment
+    // Aire sous la courbe (aplat léger)
     ctx.beginPath()
     ctx.moveTo(toX(seg[0].time), toY(0))
     for (const d of seg) {
@@ -181,7 +217,7 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
     }
     ctx.lineTo(toX(seg[seg.length - 1].time), toY(0))
     ctx.closePath()
-    ctx.fillStyle = grad
+    ctx.fillStyle = COLORS.area
     ctx.fill()
 
     // Ligne de la courbe pour ce segment
@@ -190,7 +226,7 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
     for (let i = 1; i < seg.length; i++) {
       ctx.lineTo(toX(seg[i].time), toY(seg[i].players))
     }
-    ctx.strokeStyle = '#D4764E'
+    ctx.strokeStyle = COLORS.line
     ctx.lineWidth = 2.5
     ctx.lineJoin = 'round'
     ctx.lineCap = 'round'
@@ -206,9 +242,9 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
       const d = data[i]
       ctx.beginPath()
       ctx.arc(toX(d.time), toY(d.players), 3, 0, Math.PI * 2)
-      ctx.fillStyle = '#D4764E'
+      ctx.fillStyle = COLORS.line
       ctx.fill()
-      ctx.strokeStyle = 'rgba(28, 24, 22, 0.8)'
+      ctx.strokeStyle = COLORS.pointRing
       ctx.lineWidth = 1.5
       ctx.stroke()
     }
@@ -235,132 +271,81 @@ async function loadAndDraw() {
   }
 }
 
+// Escape closes; Tab stays inside the dialog
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    emit('close')
+    return
+  }
+  if (e.key !== 'Tab' || !dialogRef.value) return
+  const items = Array.from(dialogRef.value.querySelectorAll<HTMLElement>('button:not([disabled])'))
+  if (!items.length) return
+  const first = items[0]
+  const last = items[items.length - 1]
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+}
+
 onMounted(() => {
+  document.body.style.overflow = 'hidden'
+  closeRef.value?.focus()
   loadAndDraw()
   window.addEventListener('resize', redraw)
 })
 
 onUnmounted(() => {
+  document.body.style.overflow = ''
   window.removeEventListener('resize', redraw)
 })
 </script>
 
 <style scoped>
 .chart-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: fadeIn 0.2s ease;
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  display: flex; align-items: center; justify-content: center; padding: var(--space-4);
+  background: rgba(29, 34, 40, 0.72);
+  animation: chart-fade var(--dur-base) var(--ease-out);
 }
 
 .chart-modal {
-  position: relative;
-  background: rgba(40, 35, 32, 0.92);
-  border: 1px solid rgba(212, 118, 78, 0.2);
-  border-radius: 16px;
-  backdrop-filter: blur(16px);
-  padding: 1.5rem;
-  width: 90%;
-  max-width: 600px;
-  animation: slideUp 0.25s ease;
+  position: relative; width: 100%; max-width: 640px;
+  padding: var(--space-5); border-radius: var(--radius-md);
+  background: var(--c-white); color: var(--c-ink); border: 1px solid var(--c-sand-300);
+  box-shadow: var(--shadow-raised);
 }
 
-.chart-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 1.5rem;
-  cursor: pointer;
-  line-height: 1;
-  transition: color 0.2s;
-}
-
-.chart-close:hover {
-  color: #fff;
-}
-
+.chart-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
 .chart-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--terre-cuite, #D4764E);
-  margin: 0 0 0.8rem 0;
+  font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: 0.02em; color: var(--c-ink);
 }
-
-.chart-range-bar {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 1rem;
+.chart-close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--tap); height: var(--tap); border-radius: var(--radius-sm);
+  background: none; border: 1px solid transparent; color: var(--c-ink-muted); cursor: pointer;
 }
+.chart-close:hover { color: var(--c-ink); background: var(--c-paper); }
+.chart-close:focus-visible, .chart-range-btn:focus-visible { outline: 2px solid var(--c-brass-dark); outline-offset: 2px; }
 
+.chart-range-bar { display: inline-flex; gap: var(--space-1); padding: var(--space-1); margin-bottom: var(--space-4); border-radius: var(--radius-sm); background: var(--c-paper); }
 .chart-range-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.5);
-  padding: 0.3rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
+  min-height: 36px; padding: 0 var(--space-4); border-radius: calc(var(--radius-sm) - 2px); border: 0;
+  background: none; color: var(--c-ink-muted); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semibold); cursor: pointer;
 }
+@media (pointer: coarse) { .chart-range-btn { min-height: var(--tap); } }
+.chart-range-btn:hover { color: var(--c-ink); }
+.chart-range-btn.active { background: var(--c-white); color: var(--c-copper-dark); box-shadow: 0 1px 3px rgba(34, 40, 46, 0.12); }
 
-.chart-range-btn:hover {
-  border-color: rgba(212, 118, 78, 0.3);
-  color: rgba(255, 255, 255, 0.7);
-}
+.chart-container { width: 100%; height: 260px; }
+.chart-container canvas { width: 100%; height: 100%; display: block; }
 
-.chart-range-btn.active {
-  background: rgba(212, 118, 78, 0.15);
-  border-color: rgba(212, 118, 78, 0.4);
-  color: #D4764E;
-}
+.chart-empty { text-align: center; color: var(--c-ink-muted); font-size: var(--fs-sm); margin-top: var(--space-2); }
 
-.chart-container {
-  width: 100%;
-  height: 250px;
-}
+@keyframes chart-fade { from { opacity: 0; } to { opacity: 1; } }
 
-.chart-container canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.chart-empty {
-  text-align: center;
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.85rem;
-  margin-top: 0.5rem;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 480px) {
-  .chart-modal {
-    width: 95%;
-    padding: 1rem;
-  }
-
-  .chart-container {
-    height: 200px;
-  }
+@media (max-width: 479px) {
+  .chart-modal { padding: var(--space-4); }
+  .chart-container { height: 210px; }
 }
 </style>

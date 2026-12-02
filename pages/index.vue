@@ -1,11 +1,15 @@
 <template>
-  <div>
-    <HeroBento />
+  <main class="home">
+    <HomeHero />
+    <HomeSteps />
     <ServerFeatures />
+    <HomeWiki />
     <GallerySection />
     <GradesTeaser />
+    <HomeBombs />
     <ServerFaq />
-  </div>
+    <HomeDiscord />
+  </main>
 </template>
 
 <script setup lang="ts">

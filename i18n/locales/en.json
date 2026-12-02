@@ -8,8 +8,8 @@
   },
   "seo": {
     "home": {
-      "title": "Create France — French Minecraft Create 1.21.1 server",
-      "description": "Join Create France, a French modded Minecraft server running Create 6 (1.21.1): trains, factories, Aeronautics. Free launcher · IP play.createfrance.fr"
+      "title": "Create France: French modded Minecraft Create 6 server",
+      "description": "French modded Minecraft server built on Create 6 (NeoForge 1.21.1): trains, factories, Aeronautics. Free launcher, wiki, IP play.createfrance.fr"
     },
     "ogImageAlt": "Create France, French Minecraft Create 1.21.1 server. IP play.createfrance.fr",
     "siteAlternateName": "Create France — Minecraft Create server",
@@ -217,7 +217,7 @@
     "items": [
       {
         "q": "How do I join the Create France server?",
-        "a": "The easiest way: download the <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server. You can also install the Create France modpack from CurseForge and join the IP <strong>play.createfrance.fr</strong>."
+        "a": "The easiest way: download the <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server. You can also install the Create France modpack from CurseForge and join the IP <strong>play.createfrance.fr</strong>. The <a href=\"/en/play\">step-by-step guide to join the server</a> covers each method."
       },
       {
         "q": "What is the server IP?",
@@ -225,7 +225,7 @@
       },
       {
         "q": "Which mods are on the server?",
-        "a": "The heart of the server is the <strong>Create</strong> mod (version 6) and its add-ons: Create Aeronautics for flying machines, Create Big Cannons, Railways Untold for trains, plus many decoration and quality-of-life mods. The full list is in the modpack on CurseForge."
+        "a": "The heart of the server is the <strong>Create</strong> mod (version 6) and its add-ons: <a href=\"/en/wiki/create-aeronautics-guide\">Create Aeronautics</a> for flying machines, <a href=\"/en/wiki/create-big-cannons-guide\">Create Big Cannons</a>, Railways Untold for trains, plus many decoration and quality-of-life mods. The full list is in the modpack on CurseForge."
       },
       {
         "q": "Is the server free?",
@@ -233,7 +233,7 @@
       },
       {
         "q": "Do I need to know the Create mod to play?",
-        "a": "No. The server welcomes beginners: the mod's Ponder scenes (hold W over a block) show how each machine works, and the community is happy to help on <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        "a": "No. The server welcomes beginners: the mod's Ponder scenes (hold W over a block) show how each machine works, <a href=\"/en/wiki\">the Create wiki</a> explains every block with its recipes, and the community is happy to help on <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
       }
     ]
   },
@@ -254,6 +254,7 @@
     "discord": "Join the Discord"
   },
   "chart": {
+    "summary": "Over {range}: at most {max} players online, {avg} on average.",
     "title": "Players online",
     "close": "Close",
     "range24h": "24h",
@@ -434,5 +435,714 @@
     ],
     "example": "Example: a Big Ores bomb means 30 minutes during which every ore mined by hand drops 3 times its loot, for every player on the server.",
     "free": "+ {n} free | + {n} free"
+  },
+  "layout": {
+    "error": {"eyebrow": "Error {code}", "title404": "Page not found", "titleOther": "Something went wrong", "lead404": "This page does not exist or has moved. Search the wiki or start again from one of the pages below.", "leadOther": "The site could not show this page. Try again in a moment or start again from one of the pages below.", "searchTitle": "Search the wiki", "linksTitle": "Useful pages", "home": "Home", "play": "Join the server", "wiki": "Create wiki", "shop": "Shop"},
+    "skip": "Skip to content",
+    "nav": {
+      "primary": "Main navigation",
+      "homeAria": "Create France, home",
+      "play": "Play",
+      "community": "Community",
+      "openMenu": "Open the menu",
+      "closeMenu": "Close the menu"
+    },
+    "bottomBar": {
+      "ipAria": "Copy IP {ip}",
+      "label": "Quick access",
+      "play": "Play",
+      "ip": "Copy IP",
+      "discord": "Discord"
+    },
+    "ip": {
+      "label": "IP",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "copyAria": "Copy the server address {ip}",
+      "failed": "Could not copy: type the address {ip} by hand."
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline",
+      "playersOnline": "Online · {n} players"
+    },
+    "footer": {
+      "legalNav": "Legal information",
+      "legal": "Legal notice",
+      "cgv": "Terms of sale",
+      "privacy": "Privacy"
+    },
+    "placeholder": {
+      "wip": "Under construction",
+      "text": "This page is coming very soon."
+    },
+    "pages": {
+      "play": "Play on Create France",
+      "community": "Community",
+      "legal": "Legal notice",
+      "cgv": "Terms and conditions of sale",
+      "privacy": "Privacy policy"
+    }
+  },
+  "home2": {
+    "wiki": {"eyebrow": "Create wiki", "title": "Learn Create", "lead": "Guides for every machine of Create and its add-ons: recipes, settings and videos. Start with these pages.", "cta": "Open the wiki", "linksLabel": "Popular wiki pages"},
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100% free",
+      "title": "The French Minecraft Create server",
+      "lead": "Build automated factories, train networks and flying machines with the whole community. The free launcher installs the modpack and connects you to the server in one click.",
+      "cta": "Play for free",
+      "imageAlt": "Steam locomotive built with the Create mod in a station of the Create France server"
+    },
+    "stats": {
+      "label": "The server in numbers",
+      "history": "See the history",
+      "historyAria": "See the history of players online ({n} right now)",
+      "vote": "Vote",
+      "voteAria": "Votes: {n}. Vote for the server on Top Modded Servers (new tab)",
+      "versionValue": "Create 6",
+      "versionLabel": "Minecraft 1.21.1 · NeoForge",
+      "freeValue": "100% free",
+      "freeLabel": "No pay-to-win"
+    },
+    "steps": {
+      "eyebrow": "Quick start",
+      "title": "Join in 3 steps",
+      "lead": "No need to install the mods by hand: the Create France launcher does everything.",
+      "items": [
+        {
+          "title": "Download the launcher",
+          "text": "For Windows. It installs Java, Minecraft 1.21.1, NeoForge and the whole Create France modpack."
+        },
+        {
+          "title": "Sign in with Microsoft",
+          "text": "You need an official Minecraft Java Edition account, the same one as for the Mojang launcher."
+        },
+        {
+          "title": "Click Play",
+          "text": "The game starts with the up-to-date modpack and connects you straight to play.createfrance.fr."
+        }
+      ],
+      "more": "All the ways to play",
+      "curseforge": "Prefer CurseForge? The Create France modpack has {n} downloads there.",
+      "curseforgeLink": "See the modpack on CurseForge"
+    },
+    "features": {
+      "tagline": "Build, automate, explore — together.",
+      "eyebrow": "The server",
+      "title": "A modded Minecraft server built around Create",
+      "imageAlt": "Walled medieval village at sunset, built on the Create France server"
+    },
+    "gallery": {
+      "showAll": "See the whole gallery ({n} pictures)",
+      "zoomTitle": "Enlarge: {title}",
+      "eyebrow": "In pictures"
+    },
+    "support": {
+      "eyebrow": "No ads, no pay-to-win",
+      "gradeLink": "See the {name} rank in the shop",
+      "portraitAlt": "Portrait of the {name} rank"
+    },
+    "bombs": {
+      "alt": "Minecraft resource bomb: {power}",
+      "eyebrow": "One-time purchase",
+      "lead": "Throw a bomb and the whole server gets more fish, loot, XP or ores for 30 minutes. You pick the type in game, when you throw it.",
+      "cta": "See the bombs"
+    },
+    "discord": {
+      "eyebrow": "Community",
+      "title": "Join us on Discord",
+      "text": "Ask your questions, show off your machines, follow the server news and events.",
+      "community": "Meet the community"
+    },
+    "faq": {
+      "title": "Create France server FAQ",
+      "eyebrow": "Frequently asked questions"
+    }
+  },
+  "play": {
+    "seo": {
+      "title": "Join the Minecraft Create server: launcher and IP",
+      "description": "Join the Minecraft Create server in 3 steps: free Windows launcher, CurseForge modpack (Mac, Linux), IP play.createfrance.fr. NeoForge 1.21.1.",
+      "howtoName": "Join the Create France Minecraft server with the launcher",
+      "howtoDescription": "Install the Create France launcher, sign in with your Microsoft account and join the Create 1.21.1 Minecraft server play.createfrance.fr."
+    },
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100% free",
+      "title": "Join the Create Minecraft server",
+      "lead": "The Create France launcher installs everything for you: Java, Minecraft 1.21.1, NeoForge and the modpack. One click on Play and you land on the server.",
+      "ctaLauncher": "Download the launcher",
+      "ctaLauncherMeta": "Windows · about 120 MB · free",
+      "ctaCurseforge": "Install with CurseForge",
+      "ctaCurseforgeMeta": "The launcher is Windows only for now: on {os}, use CurseForge.",
+      "ctaDiscord": "Join the Discord",
+      "ctaDiscordMeta": "Minecraft Java is played on a computer: come back to this page from your PC to install it.",
+      "ctaSteps": "See the steps",
+      "tocLabel": "On this page",
+      "toc": {
+        "prereq": "Requirements",
+        "method": "Method",
+        "steps": "Install",
+        "ip": "Server IP",
+        "help": "Troubleshooting",
+        "firstHour": "First hour"
+      }
+    },
+    "os": {
+      "windows": "Windows",
+      "mac": "macOS",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "mobile": "a phone or tablet",
+      "unknown": "your system"
+    },
+    "prereq": {
+      "eyebrow": "Step 1",
+      "title": "Before you start",
+      "lead": "Three things are enough. No need to know Create: you will learn as you play.",
+      "account": {
+        "title": "A Minecraft Java Edition account",
+        "text": "The official account, linked to your Microsoft account. The server is modded: Bedrock, consoles and phones cannot connect to it."
+      },
+      "pc": {
+        "title": "A computer",
+        "text": "Windows, macOS or Linux. The modpack weighs several hundred MB: keep some free space and a stable connection for the first launch."
+      },
+      "free": {
+        "title": "Nothing to pay",
+        "text": "Playing on Create France is free. The shop only exists to support the server."
+      },
+      "mobileTitle": "On your phone?",
+      "mobileText": "Minecraft Java Edition does not run on mobile. Join the Discord to chat with the community, then come back to this page from your computer to install the game.",
+      "mobileCta": "Join the Discord"
+    },
+    "method": {
+      "eyebrow": "Step 2",
+      "title": "Pick your method",
+      "lead": "The launcher is the easiest. On Mac or Linux, use CurseForge: it is the same modpack.",
+      "detected": "Detected system: {os}",
+      "recommended": "Recommended",
+      "forYou": "Best for you",
+      "seeSteps": "See the steps",
+      "launcher": {
+        "title": "Create France launcher",
+        "text": "All-in-one: sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server.",
+        "meta": "Windows only · about 120 MB · free",
+        "cta": "Download the launcher",
+        "notWindows": "The launcher only exists for Windows for now. On {os}, use CurseForge: it is the same modpack."
+      },
+      "curseforge": {
+        "title": "CurseForge modpack",
+        "text": "Install the Create France modpack with the CurseForge app, launch it, then add the server IP under Multiplayer.",
+        "meta": "Windows, macOS and Linux · free",
+        "cta": "Open the modpack on CurseForge"
+      },
+      "manual": {
+        "summary": "Manual install (another launcher)",
+        "html": "<p>Already using Prism Launcher or another launcher that can import CurseForge modpacks?</p><ol><li>Download the modpack archive from the <strong>Files</strong> tab of the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack's CurseForge page</a>.</li><li>Import it into your launcher: it creates a Minecraft 1.21.1 instance with NeoForge and downloads the mods.</li><li>Check that the instance uses <strong>Java 21</strong> and enough memory (see troubleshooting below).</li><li>Launch the instance and add the IP <strong>play.createfrance.fr</strong> under Multiplayer.</li></ol><p>Do not remove any mod from the modpack: the server expects the same mods as you.</p>"
+      }
+    },
+    "steps": {
+      "eyebrow": "Step 3",
+      "title": "Install and launch the game",
+      "lead": "Follow the steps of the method you picked.",
+      "tabsLabel": "Install method",
+      "tabLauncher": "Launcher",
+      "tabCurseforge": "CurseForge",
+      "launcher": [
+        {
+          "title": "Download the launcher",
+          "text": "Click <strong>Download the launcher</strong>, then open <code>CreateFrance-Launcher-Setup.exe</code> to install it."
+        },
+        {
+          "title": "Sign in with Microsoft",
+          "text": "Use the Microsoft account that owns Minecraft Java Edition."
+        },
+        {
+          "title": "Click Play",
+          "text": "The launcher installs Java, Minecraft 1.21.1, NeoForge and the whole modpack. The first launch takes longer: it downloads several hundred MB."
+        },
+        {
+          "title": "You are on the server",
+          "text": "The launcher connects you straight to <strong>play.createfrance.fr</strong>. Nothing else to set up."
+        }
+      ],
+      "curseforge": [
+        {
+          "title": "Install the CurseForge app",
+          "text": "Download it from <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com</a>: it exists for Windows, macOS and Linux."
+        },
+        {
+          "title": "Install the Create France modpack",
+          "text": "Open the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack page</a> and click <strong>Install</strong>: it is added to your Minecraft profiles in CurseForge."
+        },
+        {
+          "title": "Launch the profile",
+          "text": "Click <strong>Play</strong> in CurseForge. The official Minecraft launcher opens: sign in with your Microsoft account and start the game."
+        },
+        {
+          "title": "Add the server",
+          "text": "Under <strong>Multiplayer › Add Server</strong>, enter the IP <strong>play.createfrance.fr</strong> as on the screen below, then double-click the server."
+        }
+      ]
+    },
+    "server": {
+      "eyebrow": "Step 4",
+      "title": "Add the server IP",
+      "lead": "With CurseForge or another launcher, one thing is left to do in Minecraft. With the Create France launcher, it is already done.",
+      "howTitle": "In Minecraft",
+      "how": [
+        "Open <strong>Multiplayer</strong> from the main menu.",
+        "Click <strong>Add Server</strong>.",
+        "Paste the address <strong>play.createfrance.fr</strong> into \"Server Address\".",
+        "Click <strong>Done</strong>, then double-click Create France."
+      ],
+      "copyHint": "Copy the address here, then paste it into Minecraft with Ctrl+V (Cmd+V on Mac).",
+      "version": "Minecraft Java 1.21.1 · NeoForge · Create France modpack",
+      "screen": {
+        "caption": "A recreation of the Minecraft Java Edition \"Add Server\" screen, filled in with the Create France address.",
+        "title": "Edit Server Info",
+        "nameLabel": "Server Name",
+        "nameValue": "Create France",
+        "addrLabel": "Server Address",
+        "copy": "Copy",
+        "copied": "Copied!",
+        "packs": "Server Resource Packs: Prompt",
+        "done": "Done",
+        "cancel": "Cancel"
+      }
+    },
+    "help": {
+      "eyebrow": "Something wrong?",
+      "title": "Troubleshooting",
+      "lead": "The most common problems and what to do. Still stuck? Ask on the Discord.",
+      "items": [
+        {
+          "q": "The launcher does not install on Mac or Linux",
+          "a": "The Create France launcher only exists for Windows for now. On macOS and Linux, install the <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">Create France modpack with CurseForge</a> (it is the same modpack), then add the IP <strong>play.createfrance.fr</strong>."
+        },
+        {
+          "q": "Windows shows a warning when opening the launcher",
+          "a": "The launcher is new and Windows does not always recognise it yet: Windows SmartScreen or your antivirus may show a warning when you open <code>CreateFrance-Launcher-Setup.exe</code>. If you downloaded it from this site, click <strong>More info</strong> then <strong>Run anyway</strong>. If in doubt, ask on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        },
+        {
+          "q": "Which Java version do I need?",
+          "a": "Minecraft 1.21.1 runs on <strong>Java 21</strong>. The Create France launcher installs Java by itself, and CurseForge uses the Java bundled with Minecraft: you have nothing to install. Only a manual install in another launcher may ask you to install Java 21 yourself."
+        },
+        {
+          "q": "The game runs out of memory (RAM) or lags a lot",
+          "a": "Plan for <strong>at least 4 GB of RAM</strong> for Minecraft: a Create modpack with dozens of mods needs more memory than unmodded Minecraft. In CurseForge, raise it under <strong>Settings › Minecraft › Java Settings › Allocated Memory</strong>; in another launcher, in the instance settings. Always leave some memory to your system: do not give all your RAM to Minecraft."
+        },
+        {
+          "q": "The game crashes on launch or in game",
+          "a": "Do not add or remove any mod: the server expects exactly the Create France modpack. Restart the game; if the crash comes back, grab the report from the <code>crash-reports</code> folder (or the <code>logs/latest.log</code> file) of your game folder and post it on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>: we will help you find the cause."
+        },
+        {
+          "q": "\"Incompatible version\" or missing mods when joining",
+          "a": "The server runs <strong>Minecraft Java 1.21.1</strong> with NeoForge and the Create France modpack. Make sure you launch the Create France profile (not unmodded Minecraft or another version) and that your modpack is up to date. With the Create France launcher there is nothing to do: it updates the modpack by itself. In CurseForge, update the profile when a new version is offered."
+        },
+        {
+          "q": "I play on Bedrock, console or phone",
+          "a": "The server is modded: you need Minecraft <strong>Java Edition</strong> on a computer (Windows, macOS or Linux), with an official account. Bedrock, consoles and phones cannot connect to it."
+        },
+        {
+          "q": "I cannot connect to the server",
+          "a": "Check the address: <strong>play.createfrance.fr</strong>, with no typo or space. If it is right and it still fails, ask on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>: someone will check it with you."
+        }
+      ]
+    },
+    "firstHour": {
+      "eyebrow": "Once in game",
+      "title": "Your first hour on Create",
+      "lead": "No need to know everything before you join. Here is where to start, with the wiki guides.",
+      "ponderTitle": "The Ponder habit",
+      "ponderText": "Hover a Create block and hold the <kbd>W</kbd> key: an animation shows you how the machine works.",
+      "cards": {
+        "rotation": {
+          "title": "Your first rotation",
+          "text": "It all starts with turning a shaft: a hand crank first, then a water wheel that spins on its own."
+        },
+        "transmission": {
+          "title": "Carry the motion",
+          "text": "Cogwheels take rotation further and change its direction and speed."
+        },
+        "tools": {
+          "title": "Your two tools",
+          "text": "The wrench rotates and picks up blocks, the engineer's goggles show the stress and speed of machines."
+        },
+        "materials": {
+          "title": "Zinc and brass",
+          "text": "Find zinc, craft andesite alloy: these are the materials of your first machines."
+        },
+        "machine": {
+          "title": "Your first machine",
+          "text": "A mechanical press for iron sheets, a conveyor belt to move items: your factory starts."
+        }
+      },
+      "allWiki": "Browse the whole wiki"
+    },
+    "discord": {
+      "eyebrow": "Need help?",
+      "title": "The community helps you on Discord",
+      "lead": "A question about the install, a crash, a machine that will not turn? Ask it on the Create France Discord: players and the team will answer.",
+      "cta": "Join the Discord",
+      "wiki": "Open the wiki"
+    }
+  },
+  "wiki2": {
+    "showPages": "See all {n} pages",
+    "toc": {
+      "title": "On this page",
+      "count": "{n} sections",
+      "top": "Back to the top of the page"
+    },
+    "mods": {
+      "prev": "Show previous mods",
+      "next": "Show next mods"
+    },
+    "cta": {
+      "eyebrow": "Create France server",
+      "play": "Play with us",
+      "meta": "Java 1.21.1 · NeoForge · Windows launcher"
+    }
+  },
+  "shop2": {
+    "goalSoon": "This month's goal will be published soon",
+    "seo": {
+      "title": "Create France shop: ranks and resource bombs",
+      "description": "Ranks from €2.99/month and resource bombs from €0.99, delivered in game even offline. Cancel anytime and help keep the Create France server online."
+    },
+    "hero": {
+      "eyebrowSupport": "Support Create France · 100% optional",
+      "title": "Shop: ranks and resource bombs",
+      "eyebrow": "Shop · 100% optional",
+      "lead": "Monthly ranks from €2.99 and resource bombs that boost the whole server. Everything is delivered in game automatically, even when you're offline.",
+      "trust": {
+        "delivery": "Delivered in game within 2 minutes",
+        "cancel": "Cancel your subscription in one click",
+        "fair": "Never pay-to-win",
+        "secure": "Secure payment with PayPal"
+      },
+      "ctaGrades": "See the ranks",
+      "ctaBombs": "Resource bombs"
+    },
+    "grades": {
+      "eyebrow": "Monthly subscription",
+      "title": "Mecene, Bienfaiteur and Patron ranks",
+      "step1": "Your Minecraft username",
+      "step2": "Pick your rank",
+      "tier": "Rank {n} of 3",
+      "portraitAlt": "Character of the {name} rank on Create France",
+      "perksLabel": "Perks of the {name} rank"
+    },
+    "bombs": {
+      "eyebrow": "One-time purchase · no subscription",
+      "powersTitle": "Pick the power",
+      "deliverTo": "Delivered in game to",
+      "deliverMissing": "Enter your Minecraft username at the top of the page first.",
+      "setPseudo": "Enter my username",
+      "editPseudo": "Change",
+      "waiversTitle": "Before you pay"
+    },
+    "faq": {
+      "eyebrow": "Shop",
+      "parentsLabel": "Note for parents"
+    }
+  },
+  "community": {
+    "seo": {
+      "title": "Create France community: Discord, votes and events",
+      "description": "Join the community of the French Minecraft Create server: a helpful Discord, announced events, server votes, live player count and screenshots."
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "self": "Community"
+    },
+    "hero": {
+      "eyebrow": "Community · Minecraft Create server",
+      "title": "The Create France community",
+      "lead": "Discord, votes, events and screenshots: everything that keeps Create France alive is right here. Come and build with us.",
+      "discord": "Join the Discord",
+      "vote": "Vote for the server"
+    },
+    "stats": {
+      "eyebrow": "Live",
+      "title": "The server in numbers",
+      "lead": "These numbers update by themselves while you read this page.",
+      "players": "Players online",
+      "history": "See the history",
+      "historyAria": "See the history of players online over 24 h, 7 days and 1 month",
+      "votesTotal": "Total votes",
+      "votesMonth": "Votes this month",
+      "votesToday": "including {n} today",
+      "downloads": "Modpack downloads",
+      "downloadsLink": "See it on CurseForge"
+    },
+    "vote": {
+      "eyebrow": "Vote",
+      "title": "Vote for Create France",
+      "lead": "Every vote pushes the server up the rankings: that is often how new players find us. It takes a minute and it is free.",
+      "stepsTitle": "How to vote",
+      "steps": [
+        "Pick a ranking site from the list.",
+        "Enter your Minecraft username if the site asks for it, then confirm your vote.",
+        "Come back and vote again later: each site sets its own delay between two votes."
+      ],
+      "sitesTitle": "Where to vote",
+      "btn": "Vote",
+      "btnAria": "Vote for Create France on {site}",
+      "sites": {
+        "tms": "The modded Minecraft server ranking",
+        "sp": "French Minecraft server ranking",
+        "ts": "French Minecraft server ranking"
+      },
+      "counterNote": "The vote counter adds up serveur-prive.net, top-serveurs.net and liste-serveurs-minecraft.org."
+    },
+    "discord": {
+      "eyebrow": "Discord",
+      "title": "Discord, the heart of the community",
+      "lead": "This is where players help each other with Create and where the team announces what is new on the server.",
+      "items": [
+        "Help with the Create mod and the modpack",
+        "Server and update announcements",
+        "Your questions about ranks and the shop"
+      ],
+      "cta": "Join the Discord"
+    },
+    "events": {
+      "title": "Events",
+      "text": "Server events are announced on Discord. Join it and turn on notifications for the announcements so you never miss one.",
+      "patron": "Patron players get early access to them.",
+      "cta": "See the announcements on Discord"
+    },
+    "goal": {
+      "eyebrow": "Monthly goal",
+      "title": "Keeping the server online, together",
+      "lead": "The server costs about €135 a month (hosting, backups, domain). It runs without ads, thanks to the players who support it.",
+      "cta": "Support the server"
+    },
+    "gallery": {
+      "eyebrow": "Screenshots",
+      "title": "The server in pictures",
+      "lead": "A few screenshots of the Create France modpack, taken from its CurseForge page.",
+      "all": "See the full gallery",
+      "dialog": "Full-screen gallery"
+    },
+    "join": {
+      "title": "Ready to join the game?",
+      "lead": "Playing is free. Install the launcher, or add the IP in Minecraft Java 1.21.1 with the modpack.",
+      "cta": "Play for free"
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal information",
+    "updated": "Last updated: {date}",
+    "date": "December 2, 2026",
+    "toc": "Contents",
+    "related": "See also",
+    "versionNote": "This English version is provided for convenience. In case of any difference, the French version prevails.",
+    "mentions": {
+      "seoTitle": "Legal notice · Create France",
+      "seoDescription": "Legal notice of create-france.com and the Create France Minecraft server: publisher, host, contact and intellectual property.",
+      "title": "Legal notice",
+      "lead": "Who publishes and hosts create-france.com, and who to contact with any question.",
+      "sections": [
+        {
+          "id": "editeur",
+          "title": "Publisher",
+          "html": "<p>The <strong>create-france.com</strong> website and the Create France Minecraft server (play.createfrance.fr) are published by:</p><ul><li>Matthieu FUCHS, sole trader (entrepreneur individuel)</li><li>Address: <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN: <span class=\"legal-ph\">[SIREN]</span></li><li>Email: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>VAT not applicable, article 293 B of the French General Tax Code</li></ul>"
+        },
+        {
+          "id": "publication",
+          "title": "Publication director",
+          "html": "<p>Matthieu FUCHS, as publisher of the website.</p>"
+        },
+        {
+          "id": "hebergement",
+          "title": "Hosting",
+          "html": "<p>The website is hosted by: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany. Phone: +49 9831 505-0.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "html": "<p>For any question about the website, the server or an order: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. You can also write to the team on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Create France Discord</a>.</p>"
+        },
+        {
+          "id": "propriete",
+          "title": "Intellectual property",
+          "html": "<p>The texts, wiki articles, visuals and logo of Create France are protected by copyright. Any reproduction or reuse without permission is forbidden, except for the exceptions allowed by law (for example a short quotation with its source).</p><p>Minecraft is a trademark of Mojang AB. The Create mod and the other mods of the modpack belong to their respective authors. The gallery screenshots come from the CurseForge page of the Create France modpack.</p>"
+        },
+        {
+          "id": "mojang",
+          "title": "Not affiliated with Mojang",
+          "html": "<p>Create France is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.</p>"
+        },
+        {
+          "id": "liens",
+          "title": "Links to other websites",
+          "html": "<p>The website links to third-party services (Discord, CurseForge, PayPal, server ranking sites). Create France is not responsible for their content or practices: their own terms apply.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Personal data",
+          "html": "<p>How your data is used is described in the <a href=\"/en/privacy\">privacy policy</a>. Purchases are governed by the <a href=\"/en/terms\">terms of sale</a>.</p>"
+        }
+      ]
+    },
+    "cgv": {
+      "seoTitle": "Terms of sale · Create France",
+      "seoDescription": "Terms of sale of the Create France shop: cancellable rank subscriptions, resource bomb packs, PayPal payment, withdrawal and mediation.",
+      "title": "Terms and conditions of sale",
+      "lead": "The rules that apply when you buy a rank or resource bombs in the Create France shop.",
+      "sections": [
+        {
+          "id": "objet",
+          "title": "Purpose and scope",
+          "html": "<p>These terms of sale apply to every purchase made in the <a href=\"/en/boutique\">shop</a> of create-france.com: monthly rank subscriptions (Mécène, Bienfaiteur, Patron) and resource bomb packs. They are agreed between the seller named below and anyone who places an order (the \"buyer\").</p><p>Placing an order means accepting the terms of sale in force on the day of the order.</p>"
+        },
+        {
+          "id": "vendeur",
+          "title": "Seller",
+          "html": "<p>Matthieu FUCHS, sole trader (entrepreneur individuel), <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, email: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. See also the <a href=\"/en/legal-notice\">legal notice</a>.</p>"
+        },
+        {
+          "id": "produits",
+          "title": "Products",
+          "html": "<p>The products sold are <strong>digital content</strong> supplied without any physical medium, usable only on the Create France Minecraft server:</p><ul><li><strong>Ranks</strong> (monthly subscription): an in-game rank and the perks described on its card in the shop (cosmetics, comfort and monthly resource bombs). They never give anything to win against other players.</li><li><strong>Resource bombs</strong> (one-time purchase): a temporary 30-minute bonus (fishing, loot, XP or ores, chosen in game) that benefits every player on the server. There are three strengths: Small (+25 %), Medium (+75 %) and Big (+200 %).</li></ul><p>The main characteristics of each product are shown in the shop before ordering. The products have no monetary value, cannot be exchanged or resold, and are tied to the Minecraft account given when ordering.</p>"
+        },
+        {
+          "id": "prix",
+          "title": "Prices",
+          "html": "<p>Prices are shown in euros, all taxes included. <strong>VAT not applicable, article 293 B of the French General Tax Code.</strong></p><p>The applicable price is the one shown in the shop at the time of the order; a rank price is a monthly price. If the price of an ongoing subscription changes, the subscriber is told in advance and remains free to cancel before the new price applies.</p>"
+        },
+        {
+          "id": "commande",
+          "title": "Ordering",
+          "html": "<ol><li>The buyer picks a rank or a bomb pack in the shop.</li><li>They enter the Minecraft username of the account that will receive the product (their own, or the player they are giving it to). The account is checked.</li><li>For a rank, they confirm they are 18 or older, or have a parent's consent. For bombs, they tick the two boxes for immediate delivery and waiver of the right of withdrawal (see <a href=\"#retractation\">Right of withdrawal</a>).</li><li>They pay with PayPal. The order is final as soon as PayPal confirms the payment.</li></ol><p>A confirmation message with a reference is shown at the end of the payment, and PayPal sends a receipt to the PayPal account email. The buyer is responsible for the username they enter: in case of a mistake, they contact the seller (see <a href=\"#contact\">Customer service</a>) to fix the delivery.</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Minors",
+          "html": "<p>A PayPal account is for adults only. A minor can only order with the consent and under the responsibility of their legal guardian, who makes the payment.</p>"
+        },
+        {
+          "id": "paiement",
+          "title": "Payment",
+          "html": "<p>Payment is made only through PayPal, a secure payment provider (PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxembourg). The seller never has access to the buyer's bank details.</p><p>Ranks are paid with a <strong>PayPal subscription</strong> charged every month; bombs with a <strong>one-time payment</strong>, with no subscription.</p>"
+        },
+        {
+          "id": "abonnement",
+          "title": "Subscription term and cancellation",
+          "html": "<p>A rank is a monthly subscription with no minimum term, renewed automatically every month on the anniversary date of the subscription, until it is cancelled.</p><p>The subscriber can <strong>cancel at any time</strong>, at no cost and without giving a reason, from their PayPal account (<a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Automatic payments</a>, then \"Cancel\"), or by asking the seller. Cancelling stops the following payments; the rank stays active until the end of the month already paid, with no pro-rata refund for that month (subject to the <a href=\"#retractation\">right of withdrawal</a>).</p>"
+        },
+        {
+          "id": "livraison",
+          "title": "Delivery",
+          "html": "<p>The product is delivered in game automatically, usually within 2 minutes after the payment is confirmed. If the player is offline, they get it at their next login. The monthly bombs included in a rank are given every month while the subscription is active.</p><p>If nothing has arrived 48 hours after the payment, the buyer contacts the seller with the order reference (see <a href=\"#contact\">Customer service</a>).</p>"
+        },
+        {
+          "id": "retractation",
+          "title": "Right of withdrawal",
+          "html": "<h3>Bomb packs</h3><p>Bombs are digital content supplied immediately after payment. Under article L221-28, 13° of the French Consumer Code, <strong>the 14-day right of withdrawal cannot be exercised</strong>: before paying, the buyer gives their express consent to immediate delivery and expressly waives their right of withdrawal by ticking the two boxes provided for this (payment is impossible without them). A confirmation of this consent and waiver is sent to the buyer on a durable medium: <span class=\"legal-ph\">[MODE DE CONFIRMATION, par ex. e-mail]</span>.</p><h3>Ranks (subscriptions)</h3><p>The buyer of a rank has <strong>14 days</strong> from the subscription to withdraw, without giving any reason. They only need to send the seller a clear statement, for example by email to <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, using the model below or not. The seller then refunds the first payment through PayPal within 14 days of receiving the request, and removes the rank. The following monthly renewals do not open a new withdrawal period.</p><h3>Model withdrawal form</h3><p>(Fill in and return this form only if you wish to withdraw from the contract.)</p><blockquote><p>To Matthieu FUCHS, <span class=\"legal-ph\">[ADRESSE]</span>, <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>:</p><p>I hereby give notice that I withdraw from my contract for the digital content below:</p><ul><li>Rank and order reference:</li><li>Subscribed on:</li><li>Minecraft username:</li><li>Name of the buyer:</li><li>Address of the buyer:</li><li>Signature (only if this form is sent on paper):</li><li>Date:</li></ul></blockquote>"
+        },
+        {
+          "id": "garanties",
+          "title": "Legal guarantee of conformity",
+          "html": "<p>The buyer benefits from the legal guarantee of conformity for digital content and services (articles L224-25-1 and following of the French Consumer Code). If a product bought is not supplied or does not work as described, the seller brings it into conformity or, failing that, refunds it.</p>"
+        },
+        {
+          "id": "disponibilite",
+          "title": "Server availability and game rules",
+          "html": "<p>The server may be temporarily unavailable (maintenance, update, outage). The seller does their best to keep it online but cannot guarantee uninterrupted access.</p><p>The server rules apply to every player, with or without a rank: a rank does not protect against a sanction if those rules are broken. If the server closes for good, ongoing subscriptions are stopped and no further payment is taken.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Customer service and complaints",
+          "html": "<p>For any question or complaint: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, or on the <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Create France Discord</a>. Give the order reference and the Minecraft username concerned.</p>"
+        },
+        {
+          "id": "mediation",
+          "title": "Consumer mediation",
+          "html": "<p>If a dispute is not settled after a written complaint to the seller, the consumer buyer can use the following consumer mediator free of charge (articles L611-1 and following of the French Consumer Code): <span class=\"legal-ph\">[MÉDIATEUR DE LA CONSOMMATION]</span>.</p>"
+        },
+        {
+          "id": "droit",
+          "title": "Applicable law and disputes",
+          "html": "<p>These terms of sale are governed by French law. Failing an amicable solution, the dispute is brought before the competent French courts; the consumer may choose the court of the place where they lived when the contract was made or when the harmful event occurred.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Personal data",
+          "html": "<p>The data needed for the order is processed as described in the <a href=\"/en/privacy\">privacy policy</a>.</p>"
+        }
+      ]
+    },
+    "privacy": {
+      "seoTitle": "Privacy policy · Create France",
+      "seoDescription": "Data used by Create France: no ads or tracking, your Minecraft username and PayPal details to deliver your purchases, retention periods and your GDPR rights.",
+      "title": "Privacy policy",
+      "lead": "What data Create France uses, why, for how long, and how to exercise your rights. In short: no ads, no tracking, only what is needed to deliver your purchases.",
+      "sections": [
+        {
+          "id": "responsable",
+          "title": "Data controller",
+          "html": "<p>Matthieu FUCHS, sole trader (entrepreneur individuel), <span class=\"legal-ph\">[ADRESSE]</span>. Contact for any question about your data: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>.</p>"
+        },
+        {
+          "id": "visite",
+          "title": "When you visit the website",
+          "html": "<p>The website uses <strong>no audience measurement tool, no advertising and no tracking cookie</strong>. The fonts are hosted on the website itself.</p><p>Like any web server, the hosting keeps technical logs (IP address, date, page requested) for security and for the website to work properly. Legal basis: legitimate interest (website security). Retention: <span class=\"legal-ph\">[DURÉE DE CONSERVATION DES JOURNAUX]</span>. To limit abuse, the IP address is also used to slow down repeated requests to the shop; it then stays in memory and is not recorded.</p>"
+        },
+        {
+          "id": "achats",
+          "title": "When you buy in the shop",
+          "html": "<p>The following data is processed:</p><ul><li>the Minecraft username that receives the product;</li><li>the information sent by PayPal: payer name and email address, subscription or order ID, amount, date and status of the payments;</li><li>the product bought (rank or bomb pack).</li></ul><p><strong>Purposes:</strong> delivering the product in game, managing the subscription, answering customer service requests, bookkeeping. <strong>Legal bases:</strong> performance of the contract (article 6.1.b GDPR) and legal accounting obligations (article 6.1.c).</p><p><strong>Retention:</strong> for the whole subscription or until the bombs are delivered, then 5 years as evidence; accounting records are kept 10 years (article L123-22 of the French Commercial Code).</p>"
+        },
+        {
+          "id": "pseudo",
+          "title": "Username check",
+          "html": "<p>The username entered in the shop is sent to the public services of Mojang (Microsoft) and, as a fallback, to playerdb.co, to check that the Minecraft account exists. The character head is then shown from the mc-heads.net service. Only the username (or the account's public ID) is sent.</p>"
+        },
+        {
+          "id": "equipe",
+          "title": "Messages to the team",
+          "html": "<p>For each purchase, a message (username, product, reference) may be sent to the team in a private channel of the server Discord, to follow deliveries.</p>"
+        },
+        {
+          "id": "destinataires",
+          "title": "Who receives this data",
+          "html": "<ul><li>PayPal, for the payment;</li><li>the website host: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany;</li><li>Mojang (Microsoft), playerdb.co and mc-heads.net, to check and display the username;</li><li>Discord, for the internal team messages;</li><li>the Create France Minecraft server, which receives the username and the product for in-game delivery.</li></ul><p>The data is never sold or used for advertising.</p>"
+        },
+        {
+          "id": "transferts",
+          "title": "Transfers outside the European Union",
+          "html": "<p>Some of these services (Microsoft, Discord, PayPal for part of its processing) may process data outside the European Union, in particular in the United States. These transfers are covered by the safeguards of the GDPR: adequacy decision (EU-US Data Privacy Framework) or standard contractual clauses of the European Commission.</p>"
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies and third-party content",
+          "html": "<p>The website sets no audience measurement or advertising cookie: that is why there is no cookie banner. A strictly necessary session cookie is used only for the administration area reserved to the team.</p><p>On the <a href=\"/en/boutique\">Shop</a> page, the payment buttons are provided by PayPal, which may set its own cookies needed for payment and fraud prevention. Some images come from third-party services (CurseForge gallery, TopModdedServers badge, mc-heads.net heads): displaying them sends your IP address to those services.</p>"
+        },
+        {
+          "id": "droits",
+          "title": "Your rights",
+          "html": "<p>Under the GDPR and the French Data Protection Act, you have the right to access, rectify, erase, restrict, object to and port your data, and to set instructions about what happens to it after your death. Some data must however be kept as long as a legal obligation requires it (bookkeeping).</p><p>To exercise these rights, write to <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> with your Minecraft username: you will get an answer within one month. If you think your rights are not respected, you can file a complaint with the CNIL, the French data protection authority (<a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">cnil.fr</a>).</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Minors",
+          "html": "<p>Purchases require a PayPal account, which is for adults only: a minor can only buy with the consent of their legal guardian. The website collects no data about players apart from purchases.</p>"
+        },
+        {
+          "id": "securite",
+          "title": "Security",
+          "html": "<p>Order data is stored on the host's server, outside the website code, and the administration area is reserved to the team and protected by a password.</p>"
+        },
+        {
+          "id": "modifications",
+          "title": "Changes",
+          "html": "<p>This policy may change: the date of the last update is shown at the top of the page.</p>"
+        }
+      ]
+    }
   }
 }

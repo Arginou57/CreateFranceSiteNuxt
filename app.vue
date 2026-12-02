@@ -1,15 +1,19 @@
 <template>
-  <!-- the admin panel (pages/panel.vue) has its own frame: no site navbar, footer or background -->
-  <NuxtPage v-if="isAdminPage" />
-  <div v-else class="app-root">
-    <GearCanvas />
-    <Navbar />
+  <!-- the admin panel (pages/panel.vue) has its own frame: no site navbar, footer or background. It keeps the
+       pre-redesign dark theme through .theme-legacy-dark (assets/css/main.css). -->
+  <div v-if="isAdminPage" class="theme-legacy-dark">
     <NuxtPage />
-    <FloatingButtons />
+  </div>
+  <div v-else class="app-root">
+    <a class="skip-link" href="#contenu">{{ t('layout.skip') }}</a>
+    <Navbar />
+    <div id="contenu" class="app-main" tabindex="-1">
+      <NuxtPage />
+    </div>
     <AppFooter />
+    <MobileBottomBar />
   </div>
 </template>
-
 <script setup lang="ts">
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -56,6 +60,12 @@ useHead({
 
 <style>
 /* the full-width section backgrounds (e.g. .serveur-section::before, -50vw on each side) made phones lay the page out
-   wider than the screen (750 px at 500 px), pushing the burger and the language flag off-screen: clip them here */
-.app-root { overflow-x: clip; }
+   wider than the screen: clip them here (clip, not hidden, so the sticky header keeps working) */
+.app-root { overflow-x: clip; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.app-main { flex: 1 0 auto; }
+.app-main:focus { outline: none; }
+/* mobile: room for the fixed bottom bar (MobileBottomBar) so the footer is never hidden behind it */
+@media (max-width: 767px) {
+  .app-root { padding-bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px)); }
+}
 </style>

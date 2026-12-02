@@ -1,7 +1,16 @@
 // /sitemap.xml, built from content/wiki/*.json (bundled as server assets, see nitro.serverAssets in nuxt.config.ts):
 // every new wiki page appears here on the next build, in French and, when it has "en.slugEn", in English, with the
 // hreflang alternates (fr, en, x-default = fr). Same URLs as the canonicals: no trailing slash except the French home.
+import frMessages from '../../i18n/locales/fr.json'
+import enMessages from '../../i18n/locales/en.json'
+
 const SITE = 'https://create-france.com'
+// date of the redesign of the main pages (bump it when one of them changes a lot)
+const PAGES_LASTMOD = '2026-12-02'
+// The legal pages are listed only once the owner has filled every placeholder (<span class="legal-ph">) in both
+// languages; until then they are also noindex (components/LegalDocument.vue).
+const LEGAL_COMPLETE = !JSON.stringify((frMessages as any).legal ?? {}).includes('legal-ph')
+  && !JSON.stringify((enMessages as any).legal ?? {}).includes('legal-ph')
 
 interface Entry { fr: string; en: string | null; lastmod?: string }
 
@@ -37,10 +46,21 @@ export default defineEventHandler(async (event) => {
   const wikiLastmod = pages.map((p) => p.lastmod || '').sort().pop() || undefined
 
   const entries: Entry[] = [
-    { fr: '/', en: '/en' },
-    { fr: '/boutique', en: '/en/boutique' },
+    // English paths = i18n.customRoutes in nuxt.config.ts
+    { fr: '/', en: '/en', lastmod: PAGES_LASTMOD },
+    { fr: '/jouer', en: '/en/play', lastmod: PAGES_LASTMOD },
+    { fr: '/boutique', en: '/en/boutique', lastmod: PAGES_LASTMOD },
     { fr: '/wiki', en: '/en/wiki', lastmod: wikiLastmod },
+    { fr: '/communaute', en: '/en/community', lastmod: PAGES_LASTMOD },
     ...pages,
+    // legal pages last (low value for search, but indexable once complete: they must be easy to find)
+    ...(LEGAL_COMPLETE
+      ? [
+          { fr: '/mentions-legales', en: '/en/legal-notice', lastmod: PAGES_LASTMOD },
+          { fr: '/cgv', en: '/en/terms', lastmod: PAGES_LASTMOD },
+          { fr: '/confidentialite', en: '/en/privacy', lastmod: PAGES_LASTMOD },
+        ]
+      : []),
   ]
 
   const lines: string[] = []

@@ -1,19 +1,29 @@
 <template>
-  <div class="grade-card" :class="{ featured, offer: giftOffer }" :data-tier="tier">
-    <div v-if="featured" class="popular-badge">{{ t('grades.popular') }}</div>
-    <div v-if="giftOffer" class="offer-ribbon">{{ t('grades.gift.ribbon') }}<span v-if="promo?.end"> · {{ t('grades.gift.until', { date: endDate }) }}</span></div>
-    <div class="card-header">
-      <div class="tier-badge">{{ tierLabel }}</div>
-      <h3 class="grade-name">{{ name }}</h3>
-      <div class="price">{{ t('grades.price', { price: displayPrice }) }}<span>{{ t('grades.period') }}</span></div>
-      <p v-if="impact" class="impact">{{ impact }}</p>
+  <!-- four parts (header, portrait, perks, payment): GradesSection lays them on a shared grid so the three cards line up -->
+  <article class="grade-card surface-card" :class="{ featured, offer: giftOffer }" :data-tier="tier" :aria-labelledby="`grade-name-${slug}`">
+    <header class="card-header">
+      <p v-if="giftOffer" class="offer-ribbon">{{ t('grades.gift.ribbon') }}<span v-if="promo?.end"> · {{ t('grades.gift.until', { date: endDate }) }}</span></p>
+      <div class="title-row">
+        <span class="tier-badge" :title="t('shop2.grades.tier', { n: tier })"><span class="sr-only">{{ t('shop2.grades.tier', { n: tier }) }}</span><span aria-hidden="true">{{ tierLabel }}</span></span>
+        <h3 :id="`grade-name-${slug}`" class="grade-name">{{ name }}</h3>
+        <span v-if="featured" class="popular-badge">{{ t('grades.popular') }}</span>
+      </div>
+      <p class="price">
+        <span class="price-amount">{{ t('grades.price', { price: displayPrice }) }}</span><span class="price-period">{{ t('grades.period') }}</span>
+      </p>
+      <p v-if="impact" class="impact">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
+        <span>{{ impact }}</span>
+      </p>
       <p class="tagline">{{ tagline }}</p>
-    </div>
+    </header>
+
+    <!-- the cut-out portrait stands on a dark slate panel (theme D) -->
     <div class="card-scene" :class="`scene-${slug}`">
-      <div class="scene-bg"></div>
-      <img :src="image" :alt="name" class="grade-img">
+      <img :src="image" :srcset="`${image.replace(/\.webp$/, '-300.webp')} 300w, ${image} 600w`" sizes="220px" :alt="t('shop2.grades.portraitAlt', { name })" width="600" height="900" loading="lazy" decoding="async" class="grade-img">
     </div>
-    <ul class="perks-list">
+
+    <ul class="perks-list" :aria-label="t('shop2.grades.perksLabel', { name })">
       <li v-for="perk in shownPerks" :key="perk.text" :class="{ 'perk-gift': perk.icon === 'gift' }">
         <svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path :d="ICONS[perk.icon] || ICONS.sparkles" />
@@ -22,47 +32,50 @@
       </li>
     </ul>
 
-    <!-- gift step (Patron, only while an offer runs: server/api/promo.get.ts): who receives the month of Mecene -->
-    <div v-if="giftOffer" class="gift" :class="{ invalid: giftError }" role="radiogroup" :aria-labelledby="`gift-title-${slug}`">
-      <p :id="`gift-title-${slug}`" class="gift-title">🎁 {{ t('grades.gift.title') }}</p>
-      <label class="gift-option">
-        <input v-model="giftMode" type="radio" value="friend" @change="giftError = ''">
-        <span>{{ t('grades.gift.friend') }}</span>
-      </label>
-      <div v-if="giftMode === 'friend'" class="gift-friend">
-        <input v-model.trim="friend" type="text" maxlength="16" spellcheck="false" autocomplete="off" :placeholder="t('grades.gift.placeholder')" @input="onFriendInput">
-        <div class="gift-check" aria-live="polite">
-          <template v-if="friendState === 'checking'">{{ t('grades.gift.checking') }}</template>
-          <template v-else-if="friendState === 'self'"><span class="bad">{{ t('grades.gift.self') }}</span></template>
-          <template v-else-if="friendState === 'found'">
-            <img :src="`https://mc-heads.net/avatar/${friendId}/32`" alt="" width="32" height="32" class="head">
-            <span class="ok">✓ {{ friendName }} — {{ t('grades.gift.found') }}</span>
-          </template>
-          <template v-else-if="friendState === 'missing'"><span class="bad">{{ t('grades.gift.notFound') }}</span></template>
+    <div class="card-foot">
+      <!-- gift step (Patron, only while an offer runs: server/api/promo.get.ts): who receives the month of Mecene -->
+      <div v-if="giftOffer" class="gift" :class="{ invalid: giftError }" role="radiogroup" :aria-labelledby="`gift-title-${slug}`">
+        <p :id="`gift-title-${slug}`" class="gift-title"><span aria-hidden="true">🎁 </span>{{ t('grades.gift.title') }}</p>
+        <label class="gift-option">
+          <input v-model="giftMode" type="radio" value="friend" @change="giftError = ''">
+          <span>{{ t('grades.gift.friend') }}</span>
+        </label>
+        <div v-if="giftMode === 'friend'" class="gift-friend">
+          <input v-model.trim="friend" type="text" maxlength="16" spellcheck="false" autocomplete="off" :aria-label="t('grades.gift.placeholder')" :placeholder="t('grades.gift.placeholder')" @input="onFriendInput">
+          <div class="gift-check" aria-live="polite">
+            <template v-if="friendState === 'checking'">{{ t('grades.gift.checking') }}</template>
+            <template v-else-if="friendState === 'self'"><span class="bad">{{ t('grades.gift.self') }}</span></template>
+            <template v-else-if="friendState === 'found'">
+              <img :src="`https://mc-heads.net/avatar/${friendId}/32`" alt="" width="32" height="32" class="head">
+              <span class="ok">✓ {{ friendName }} — {{ t('grades.gift.found') }}</span>
+            </template>
+            <template v-else-if="friendState === 'missing'"><span class="bad">{{ t('grades.gift.notFound') }}</span></template>
+          </div>
         </div>
+        <label class="gift-option">
+          <input v-model="giftMode" type="radio" value="later" @change="giftError = ''">
+          <span>{{ t('grades.gift.later') }}</span>
+        </label>
+        <p v-if="giftMode === 'later'" class="gift-hint">{{ t('grades.gift.laterHint') }}</p>
+        <p v-if="giftError" class="gift-error" role="alert">{{ giftError }}</p>
       </div>
-      <label class="gift-option">
-        <input v-model="giftMode" type="radio" value="later" @change="giftError = ''">
-        <span>{{ t('grades.gift.later') }}</span>
-      </label>
-      <p v-if="giftMode === 'later'" class="gift-hint">{{ t('grades.gift.laterHint') }}</p>
-      <p v-if="giftError" class="gift-error" role="alert">{{ giftError }}</p>
-    </div>
 
-    <p v-if="giftOffer && giftMode && pseudoOk" class="gift-summary">
-      {{ giftMode === 'friend' && friendState === 'found'
-        ? t('grades.gift.summary', { buyer: pseudo, friend: friendName })
-        : t('grades.gift.summaryLater', { buyer: pseudo }) }}
-    </p>
-    <div v-if="thanks" class="thanks-box" role="status">
-      <p class="thanks-title">{{ t('grades.thanksTitle', { name: thanksName }) }}</p>
-      <p>{{ thanks }}</p>
+      <p v-if="giftOffer && giftMode && pseudoOk" class="gift-summary">
+        {{ giftMode === 'friend' && friendState === 'found'
+          ? t('grades.gift.summary', { buyer: pseudo, friend: friendName })
+          : t('grades.gift.summaryLater', { buyer: pseudo }) }}
+      </p>
+      <div v-if="thanks" class="thanks-box" role="status">
+        <p class="thanks-title">{{ t('grades.thanksTitle', { name: thanksName }) }}</p>
+        <p>{{ thanks }}</p>
+      </div>
+      <template v-else>
+        <!-- the PayPal SDK draws its buttons here: the height is reserved so nothing jumps when they appear -->
+        <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
+        <p class="recurring">{{ t('grades.recurring') }}</p>
+      </template>
     </div>
-    <template v-else>
-      <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
-      <p class="recurring">{{ t('grades.recurring') }}</p>
-    </template>
-  </div>
+  </article>
 </template>
 
 <script setup lang="ts">
@@ -202,115 +215,157 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* ---- card: white, sand border; its 4 parts sit on the 4 rows of GradesSection's grid (subgrid) ---- */
 .grade-card {
-    position: relative; border-radius: 16px; padding: 2rem; display: flex; flex-direction: column;
-    background: var(--glass); border: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px); transition: all 0.4s ease;
-    opacity: 0; transform: translateY(20px); overflow: hidden;
+    position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0;
+    background: var(--c-white); color: var(--color-text);
+    border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-card);
+    overflow: hidden; transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.grade-card:hover { border-color: var(--c-ink-muted); }
+/* browsers without subgrid: plain column, the header keeps a fixed height so the cards still line up */
+@supports not (grid-template-rows: subgrid) {
+    .grade-card { display: flex; flex-direction: column; }
+    .perks-list { flex: 1 1 auto; }
+    @media (min-width: 960px) { .card-header { min-height: 15rem; } }
 }
 
-.grade-card.visible { opacity: 1; transform: translateY(0); }
-.grade-card:hover { border-color: rgba(212, 118, 78, 0.18); }
+/* Patron: "featured" treatment shared with GradesTeaser and BombPacks: 2px copper frame (4.91:1 on white, where brass
+   only reached 1.89:1) + the brass "Populaire" badge */
+.grade-card.featured { border: 2px solid var(--c-copper); }
+.grade-card.featured:hover { border-color: var(--c-copper-dark); }
 
-.grade-card.featured { border-color: rgba(212, 118, 78, 0.2); box-shadow: 0 0 30px rgba(212, 118, 78, 0.06); }
-/* same size as the others (aligned row): the glow, the border and the badge make it stand out */
-.grade-card.featured { border-color: rgba(212, 118, 78, 0.45); box-shadow: 0 0 34px rgba(212, 118, 78, 0.12); }
-.grade-card:hover { transform: translateY(-3px); }
-
-.popular-badge {
-    position: absolute; top: 1rem; right: 1rem;
-    background: linear-gradient(135deg, var(--terre-cuite), var(--mandarine));
-    color: #fff; font-size: 0.65rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1px;
-    padding: 0.25rem 0.7rem; border-radius: 20px; z-index: 3;
-}
-
-.card-header { text-align: center; margin-bottom: 1.5rem; }
-/* side by side: headers of one height so the portraits and the perk lists start on the same line */
-@media (min-width: 769px) { .card-header { min-height: 15.5rem; } }
-
+/* ---- header ---- */
+.card-header { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); }
+.title-row { display: flex; align-items: center; gap: var(--space-3); min-height: 36px; }
 .tier-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 2px solid var(--terre-cuite); color: var(--terre-cuite);
-    font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.8rem; margin-bottom: 0.6rem;
+    flex: none; display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 var(--space-2);
+    border-radius: var(--radius-sm); background: var(--c-slate-900); color: var(--c-brass);
+    font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-base); letter-spacing: 0.04em;
 }
-
 .grade-name {
-    font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700;
-    color: var(--text-primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.4rem;
+    margin: 0; font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: var(--fw-black);
+    line-height: 1; text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-heading);
 }
-
-.price { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; color: var(--terre-cuite); }
-.price span { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
-
-/* Scenes */
-.card-scene {
-    position: relative; width: 100%; height: 340px; border-radius: 12px; overflow: hidden;
-    margin-bottom: 1.5rem; background: rgba(212, 118, 78, 0.03); border: 1px solid var(--border);
+.popular-badge {
+    margin-left: auto; flex: none; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+    background: var(--c-brass); color: var(--c-brass-ink);
+    font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps);
 }
-
-.scene-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 80%, rgba(212, 118, 78, 0.06) 0%, transparent 60%); }
-
-/* cut-out portraits (transparent background): whole character, soft shadow */
-.grade-img {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    height: 96%; width: auto; max-width: 100%; object-fit: contain;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-    transition: transform 0.4s ease;
+.price { display: flex; align-items: baseline; gap: var(--space-1); margin-top: var(--space-2); }
+.price-amount {
+    font-family: var(--font-heading); font-size: clamp(2.25rem, 1.9rem + 1vw, 2.75rem); font-weight: var(--fw-black);
+    line-height: 1; color: var(--c-copper);
 }
+.price-period { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.impact {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-success);
+}
+.impact svg { flex: none; }
+.tagline { font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--color-text-muted); }
 
-.grade-card:hover .grade-img { transform: translate(-50%, -50%) scale(1.05); }
-
-/* Perks */
-.perks-list { list-style: none; margin-bottom: 1.5rem; flex: 1 1 auto; }
-.perks-list li { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem; border-bottom: 1px solid var(--border-light); font-weight: 300; }
-.perks-list li:last-child { border-bottom: none; }
-.perk-icon { color: var(--terre-cuite); font-size: 0.7rem; flex-shrink: 0; }
-
-.paypal-container { position: relative; z-index: 3; margin-top: 0.5rem; }
-.impact { margin-top: 0.35rem; font-size: 0.8rem; font-weight: 600; color: var(--sauge-dark); }
-.impact::before { content: '\23F1\FE0E\00A0'; }
-.recurring { margin-top: 0.6rem; font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); text-align: center; }
-.thanks-box { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 12px; background: rgba(127, 178, 127, 0.1); border: 1px solid rgba(127, 178, 127, 0.4); }
-.thanks-box p { font-size: 0.85rem; line-height: 1.55; color: var(--text-secondary); margin: 0; }
-.thanks-box .thanks-title { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--sauge-dark, #7fb27f); margin-bottom: 0.4rem; }
-.tagline { margin-top: 0.6rem; font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); font-weight: 300; }
-.perks-list .perk-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--terre-cuite); }
-.perks-list li.perk-gift { color: var(--text-primary); font-weight: 500; }
-.perks-list li.perk-gift .perk-icon { color: var(--sauge); }
+/* offer ribbon (Patron during an offer): full width on top of the card */
 .offer-ribbon {
-    position: relative; z-index: 3; margin: -2rem -2rem 1.2rem; padding: 0.55rem 1rem; text-align: center;
-    font-size: 0.8rem; font-weight: 600; color: #fff; background: linear-gradient(90deg, var(--sauge-dark), var(--sauge));
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2); padding: var(--space-2) var(--space-4);
+    text-align: center; font-size: var(--fs-sm); font-weight: var(--fw-semibold);
+    color: var(--c-white); background: var(--c-emerald-dark);
 }
-.grade-card.offer { border-color: rgba(143, 174, 139, 0.45); }
-.grade-card.offer .popular-badge { top: 3.6rem; }
-.gift { position: relative; z-index: 3; border: 1px solid rgba(143, 174, 139, 0.45); border-radius: 12px; padding: 0.9rem 1rem; margin: 0 0 0.8rem;
-    background: rgba(143, 174, 139, 0.07); display: flex; flex-direction: column; gap: 0.5rem; }
-.gift.invalid { border-color: #d9534f; }
-.gift-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
-.gift-option { display: flex; align-items: center; gap: 0.55rem; font-size: 0.88rem; color: var(--text-primary); cursor: pointer; }
-.gift-option input { accent-color: var(--sauge); width: 16px; height: 16px; }
-.gift-friend { display: flex; flex-direction: column; gap: 0.4rem; padding-left: 1.6rem; }
-.gift-friend input { font: inherit; font-size: 0.9rem; padding: 0.5rem 0.7rem; border-radius: 8px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); outline: none; }
-.gift-friend input:focus { border-color: var(--sauge); }
-.gift-check { display: flex; align-items: center; gap: 0.5rem; min-height: 32px; font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ---- portrait panel on dark slate ---- */
+.card-scene {
+    position: relative; height: 320px; overflow: hidden;
+    background: var(--c-slate-900); border-block: 1px solid var(--c-slate-700);
+}
+/* a floor and a soft contact shadow under the feet: the character stands, it does not float */
+.card-scene::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 20%;
+    background: var(--c-slate-800); border-top: 1px solid var(--c-slate-700);
+}
+.card-scene::after {
+    content: ''; position: absolute; left: 50%; bottom: 7%; width: 44%; height: 14px; transform: translateX(-50%);
+    border-radius: 50%; background: rgba(0, 0, 0, 0.35); filter: blur(6px);
+}
+.grade-img {
+    position: absolute; z-index: 1; left: 50%; bottom: 5%; transform: translateX(-50%);
+    height: 92%; width: auto; max-width: none; object-fit: contain;
+    transition: transform var(--dur-slow) var(--ease-out);
+}
+.grade-card:hover .grade-img { transform: translateX(-50%) translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .grade-card:hover .grade-img { transform: translateX(-50%); } }
+
+/* ---- perks ---- */
+.perks-list { list-style: none; margin: 0; padding: var(--space-4) var(--space-5) var(--space-2); }
+.perks-list li {
+    display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) 0;
+    font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--color-text);
+    border-bottom: 1px solid var(--color-divider);
+}
+.perks-list li:last-child { border-bottom: none; }
+.perks-list .perk-icon { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; color: var(--c-copper); }
+.perks-list li.perk-gift { font-weight: var(--fw-semibold); }
+.perks-list li.perk-gift .perk-icon { color: var(--color-success); }
+
+/* ---- payment (bottom of the card: the buttons sit on one line across the cards) ---- */
+.card-foot {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); padding: var(--space-4) var(--space-5) var(--space-5);
+    container-type: inline-size;
+}
+/* PayPal's two vertical subscription buttons (PayPal + card) are 114 px high, 140 px once the container is 300 px wide
+   or more (measured): reserved so the page does not jump when they load */
+.paypal-container { position: relative; z-index: 1; min-height: 114px; }
+@container (min-width: 300px) { .paypal-container { min-height: 140px; } }
+.recurring { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--color-text-muted); text-align: center; }
+.thanks-box {
+    padding: var(--space-4); border-radius: var(--radius-sm);
+    background: var(--c-emerald-50); border: 1px solid var(--color-success); border-left-width: 4px;
+}
+.thanks-box p { font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--color-text); margin: 0; }
+.thanks-box .thanks-title {
+    font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-bold); text-transform: uppercase;
+    color: var(--color-success); margin-bottom: var(--space-1);
+}
+
+/* ---- gift step (Patron during an offer) ---- */
+.gift {
+    display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border); border-left: 4px solid var(--color-success); border-radius: var(--radius-sm);
+    background: var(--c-paper);
+}
+.gift.invalid { border-color: var(--color-danger); }
+.gift-title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text); margin-bottom: var(--space-1); }
+.gift-option { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); font-size: var(--fs-sm); color: var(--color-text); cursor: pointer; }
+.gift-option input { accent-color: var(--c-copper); width: 20px; height: 20px; flex: none; cursor: pointer; }
+.gift-friend { display: flex; flex-direction: column; gap: var(--space-2); padding-left: var(--space-6); }
+.gift-friend input {
+    min-height: var(--tap); padding: 0 var(--space-3); font-size: var(--fs-base); border-radius: var(--radius-sm);
+    background: var(--c-white); border: 1px solid var(--color-text-muted); color: var(--color-text);
+}
+.gift-friend input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.gift-check { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; font-size: var(--fs-sm); color: var(--color-text-muted); }
 .gift-check .head { border-radius: 4px; image-rendering: pixelated; }
-.gift-check .ok { color: var(--sauge); font-weight: 500; }
-.gift-check .bad, .gift-error { color: #e57373; }
-.gift-hint { font-size: 0.76rem; color: var(--text-secondary); padding-left: 1.6rem; }
-.gift-error { font-size: 0.8rem; }
-.gift-summary { position: relative; z-index: 3; font-size: 0.82rem; text-align: center; color: var(--text-primary); margin: 0 0 0.6rem;
-    padding: 0.5rem; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.gift-check .ok { color: var(--color-success); font-weight: var(--fw-medium); }
+.gift-check .bad, .gift-error { color: var(--color-danger); }
+.gift-hint { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--color-text-muted); padding-left: var(--space-6); }
+.gift-error { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.gift-summary {
+    font-size: var(--fs-sm); text-align: center; color: var(--color-text); margin: 0;
+    padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--c-paper-200);
+}
 
-/* Patron - accent sauge */
-.grade-card[data-tier="3"] .tier-badge { border-color: var(--sauge); color: var(--sauge); }
-.grade-card[data-tier="3"] .grade-name { color: var(--sauge-dark); }
-.grade-card[data-tier="3"] .price { color: var(--sauge-dark); }
-.grade-card[data-tier="3"] .perk-icon { color: var(--sauge); }
-
-@media (max-width: 768px) {
-    .grade-card.featured.visible { transform: scale(1); }
-    .grade-card.featured:hover { transform: translateY(-4px); }
+@media (max-width: 1199px) and (min-width: 960px) {
+    .card-header, .perks-list, .card-foot { padding-inline: var(--space-4); }
+    .offer-ribbon { margin-inline: calc(-1 * var(--space-4)); }
+    .card-scene { height: 280px; }
+    .popular-badge { padding-inline: var(--space-2); }
+}
+@media (max-width: 479px) {
+    .card-header, .perks-list, .card-foot { padding-inline: var(--space-4); }
+    .offer-ribbon { margin-inline: calc(-1 * var(--space-4)); }
+}
+@media (max-width: 1023px) and (min-width: 960px) {
+    /* three narrow cards: the badge goes under the name instead of squeezing it */
+    .title-row { flex-wrap: wrap; }
+    .popular-badge { margin-left: 0; order: 3; }
 }
 </style>

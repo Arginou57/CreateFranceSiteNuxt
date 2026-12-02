@@ -8,8 +8,8 @@
   },
   "seo": {
     "home": {
-      "title": "Create France — Serveur Minecraft Create 1.21.1 français",
-      "description": "Rejoins Create France, le serveur Minecraft français moddé Create 6 (1.21.1) : trains, usines, Aeronautics. Launcher gratuit · IP play.createfrance.fr"
+      "title": "Create France : serveur Minecraft Create 6 moddé en 1.21.1",
+      "description": "Serveur Minecraft moddé français autour de Create 6 (NeoForge 1.21.1) : trains, usines, Aeronautics. Launcher gratuit, wiki FR, IP play.createfrance.fr"
     },
     "ogImageAlt": "Create France, serveur Minecraft Create 1.21.1 français. IP play.createfrance.fr",
     "siteAlternateName": "Create France — serveur Minecraft Create",
@@ -52,9 +52,9 @@
     "title": "Le serveur Create",
     "subtitle": "Un univers de créativité infinie propulsé par le mod Create",
     "items": [
-      { "title": "Construisez", "description": "Machines complexes, systèmes automatisés et structures spectaculaires." },
-      { "title": "Explorez", "description": "Découvrez de nouveaux mondes et trouvez des ressources rares." },
-      { "title": "Communauté", "description": "Participez aux events et collaborez sur des projets ambitieux." }
+      { "title": "Construis", "description": "Machines complexes, systèmes automatisés et structures spectaculaires." },
+      { "title": "Explore", "description": "Découvre de nouveaux mondes et trouve des ressources rares." },
+      { "title": "Communauté", "description": "Participe aux events et collabore sur des projets ambitieux." }
     ]
   },
   "gallery": {
@@ -77,23 +77,23 @@
   "grades": {
     "title": "Grades et soutien du serveur",
     "subtitle": "Le serveur vit grâce à ses joueurs : pas de pub, pas de pay-to-win. Un grade, c'est d'abord un merci.",
-    "notice": "Indiquez votre <strong>pseudo Minecraft</strong> avant de vous abonner : le grade est donné automatiquement en jeu, même si vous n'êtes pas connecté (il s'applique alors à votre prochaine connexion).",
-    "pseudoLabel": "Votre pseudo Minecraft",
+    "notice": "Indique ton <strong>pseudo Minecraft</strong> avant de t'abonner : le grade est donné automatiquement en jeu, même si tu n'es pas connecté (il s'applique alors à ta prochaine connexion).",
+    "pseudoLabel": "Ton pseudo Minecraft",
     "pseudoPlaceholder": "Ex. : Steve_42",
-    "pseudoError": "Entrez votre pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
+    "pseudoError": "Entre ton pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
     "pseudoHint": "Le grade est donné en jeu automatiquement, même hors ligne. Pour offrir un grade, entrez le pseudo du joueur.",
     "buyerFound": "Compte trouvé : {name}",
     "buyerMissing": "Compte Minecraft introuvable : vérifiez l'orthographe.",
     "consent": "J'ai 18 ans ou plus, ou l'accord d'un parent pour cet abonnement.",
     "consentError": "Cochez la case ci-dessus avant de payer : un abonnement PayPal demande d'être majeur ou d'avoir l'accord d'un parent.",
-    "pick": "Choisissez votre grade",
-    "recurring": "Abonnement mensuel, renouvelé automatiquement et résiliable à tout moment depuis votre compte PayPal.",
+    "pick": "Choisis ton grade",
+    "recurring": "Abonnement mensuel, renouvelé automatiquement et résiliable à tout moment depuis ton compte PayPal.",
     "thanksTitle": "Merci {name} !",
     "popular": "Populaire",
     "price": "{price} €",
     "period": "/mois",
-    "thanks": "Merci pour votre soutien ! Votre grade arrive en jeu dans les 2 minutes, ou à votre prochaine connexion. Référence : {id}",
-    "thanksPending": "Merci pour votre soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
+    "thanks": "Merci pour ton soutien ! Ton grade arrive en jeu dans les 2 minutes, ou à ta prochaine connexion. Référence : {id}",
+    "thanksPending": "Merci pour ton soutien ! PayPal valide encore le paiement : le grade arrivera en jeu dès sa confirmation. Référence : {id}",
     "perks": {
       "mecene": [
         {
@@ -154,7 +154,7 @@
         },
         {
           "icon": "feather",
-          "text": "/fly dans les claims de votre équipe (débloqué aussi au dernier grade en jeu)"
+          "text": "/fly dans les claims de ton équipe (débloqué aussi au dernier grade en jeu)"
         },
         {
           "icon": "heart",
@@ -197,12 +197,12 @@
       "title": "Qui reçoit le Mécène offert ?",
       "friend": "Un ami",
       "later": "Je le choisirai plus tard en jeu",
-      "laterHint": "Vous aurez 7 jours pour le choisir avec /rank parrain <pseudo>.",
+      "laterHint": "Tu auras 7 jours pour le choisir avec /rank parrain <pseudo>.",
       "placeholder": "Pseudo Minecraft de l'ami",
       "checking": "Vérification du pseudo…",
       "found": "Compte Minecraft trouvé",
       "notFound": "Aucun compte Minecraft avec ce pseudo",
-      "self": "Choisissez un autre joueur que vous",
+      "self": "Choisis un autre joueur que toi",
       "choose": "Choisissez qui reçoit le Mécène offert avant de payer.",
       "summary": "Patron pour {buyer} · Mécène 1 mois offert à {friend}",
       "summaryLater": "Patron pour {buyer} · Mécène 1 mois à offrir (choix en jeu)",
@@ -217,7 +217,7 @@
     "items": [
       {
         "q": "Comment rejoindre le serveur Create France ?",
-        "a": "Le plus simple : télécharge le <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, connecte-toi avec ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur. Tu peux aussi installer le modpack Create France depuis CurseForge et rejoindre l'IP <strong>play.createfrance.fr</strong>."
+        "a": "Le plus simple : télécharge le <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, connecte-toi avec ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur. Tu peux aussi installer le modpack Create France depuis CurseForge et rejoindre l'IP <strong>play.createfrance.fr</strong>. Le <a href=\"/jouer\">guide pour rejoindre le serveur</a> détaille chaque méthode, étape par étape."
       },
       {
         "q": "Quelle est l'IP du serveur ?",
@@ -225,7 +225,7 @@
       },
       {
         "q": "Quels mods sont sur le serveur ?",
-        "a": "Le cœur du serveur est le mod <strong>Create</strong> (version 6), avec ses extensions : Create Aeronautics pour les engins volants, Create Big Cannons, Railways Untold pour les trains, et de nombreux mods de décoration et de confort. La liste complète est dans le modpack sur CurseForge."
+        "a": "Le cœur du serveur est le mod <strong>Create</strong> (version 6), avec ses extensions : <a href=\"/wiki/create-aeronautics\">Create Aeronautics</a> pour les engins volants, <a href=\"/wiki/create-big-cannons\">Create Big Cannons</a>, Railways Untold pour les trains, et de nombreux mods de décoration et de confort. La liste complète est dans le modpack sur CurseForge."
       },
       {
         "q": "Le serveur est-il gratuit ?",
@@ -233,7 +233,7 @@
       },
       {
         "q": "Faut-il connaître le mod Create pour jouer ?",
-        "a": "Non. Le serveur est ouvert aux débutants : les Ponders du mod (touche W au-dessus d'un bloc) montrent comment chaque machine fonctionne, et la communauté aide volontiers sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        "a": "Non. Le serveur est ouvert aux débutants : les Ponders du mod (touche W en QWERTY, Z en AZERTY, au-dessus d'un bloc) montrent comment chaque machine fonctionne, <a href=\"/wiki\">le wiki Create en français</a> explique chaque bloc avec ses recettes, et la communauté aide volontiers sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
       }
     ]
   },
@@ -254,6 +254,7 @@
     "discord": "Rejoindre le Discord"
   },
   "chart": {
+    "summary": "Sur {range} : au maximum {max} joueurs en ligne, {avg} en moyenne.",
     "title": "Joueurs en ligne",
     "close": "Fermer",
     "range24h": "24h",
@@ -354,11 +355,11 @@
     "faq": [
       {
         "q": "Quand est-ce que je reçois mon grade ?",
-        "a": "Dans les 2 minutes après le paiement, automatiquement. Si vous n'êtes pas connecté, il s'applique à votre prochaine connexion."
+        "a": "Dans les 2 minutes après le paiement, automatiquement. Si tu n'es pas connecté, il s'applique à ta prochaine connexion."
       },
       {
         "q": "Comment arrêter mon abonnement ?",
-        "a": "À tout moment, depuis votre compte PayPal : <a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler ». Vous gardez votre grade jusqu'à la fin du mois déjà payé."
+        "a": "À tout moment, depuis ton compte PayPal : <a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler ». Tu gardes ton grade jusqu'à la fin du mois déjà payé."
       },
       {
         "q": "À quoi sert l'argent ?",
@@ -370,7 +371,7 @@
       },
       {
         "q": "Puis-je offrir un grade ?",
-        "a": "Oui : entrez simplement le pseudo du joueur à qui vous l'offrez dans le champ pseudo. Pendant les offres, un Patron peut aussi offrir un mois de Mécène à un ami."
+        "a": "Oui : entre simplement le pseudo du joueur à qui tu l'offres dans le champ pseudo. Pendant les offres, un Patron peut aussi offrir un mois de Mécène à un ami."
       },
       {
         "q": "J'ai moins de 18 ans, comment faire ?",
@@ -389,13 +390,13 @@
   },
   "bombs": {
     "title": "Bombes de ressources",
-    "lead": "Vous achetez une puissance ; le type se choisit en jeu au moment de lancer la bombe (/bombe lancer ou le HUD, onglet Boutique). Elle profite à tout le serveur pendant 30 minutes :",
+    "lead": "Tu achètes une puissance ; le type se choisit en jeu au moment de lancer la bombe (/bombe lancer ou le HUD, onglet Boutique). Elle profite à tout le serveur pendant 30 minutes :",
     "immediate": "Je demande la livraison immédiate de mes bombes en jeu, avant la fin du délai de rétractation de 14 jours.",
     "waiver": "Je reconnais perdre mon droit de rétractation dès cette livraison.",
     "waiverError": "Cochez les deux cases ci-dessus : les bombes sont livrées tout de suite en jeu.",
     "best": "Meilleur prix",
     "unit": "soit {price} € la bombe",
-    "thanks": "Merci {name} ! {n} bombe(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à votre prochaine connexion).",
+    "thanks": "Merci {name} ! {n} bombe(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à ta prochaine connexion).",
     "thanksPending": "Merci ! PayPal valide encore le paiement : les bombes arriveront en jeu dès sa confirmation. Référence : {id}",
     "note": "Achat unique, sans abonnement. Une bombe de chaque type peut tourner en même temps ; deux du même type s'enchaînent. Les grades en donnent chaque mois : Mécène 1 Petite, Bienfaiteur 1 Petite + 1 Moyenne, Patron 1 Petite + 1 Moyenne + 1 Grosse.",
     "powers": {
@@ -419,7 +420,7 @@
       {
         "icon": "⚔",
         "title": "Butin des monstres",
-        "text": "Les objets lâchés par les monstres hostiles que vous tuez : os, poudre à canon, perles de l'Ender… Les monstres de spawner ne comptent pas."
+        "text": "Les objets lâchés par les monstres hostiles que tu tues : os, poudre à canon, perles de l'Ender… Les monstres de spawner ne comptent pas."
       },
       {
         "icon": "✨",
@@ -434,5 +435,714 @@
     ],
     "example": "Exemple : une Grosse bombe Minerais, c'est 30 minutes pendant lesquelles chaque minerai miné à la main donne 3 fois son butin, pour tous les joueurs du serveur.",
     "free": "+ {n} offerte | + {n} offertes"
+  },
+  "layout": {
+    "error": {"eyebrow": "Erreur {code}", "title404": "Page introuvable", "titleOther": "Une erreur est survenue", "lead404": "Cette page n'existe pas ou a changé d'adresse. Cherche dans le wiki ou repars d'une des pages ci-dessous.", "leadOther": "Le site n'a pas pu afficher cette page. Réessaie dans un instant ou repars d'une des pages ci-dessous.", "searchTitle": "Chercher dans le wiki", "linksTitle": "Pages utiles", "home": "Accueil", "play": "Rejoindre le serveur", "wiki": "Wiki Create en français", "shop": "Boutique"},
+    "skip": "Aller au contenu",
+    "nav": {
+      "primary": "Navigation principale",
+      "homeAria": "Create France, accueil",
+      "play": "Jouer",
+      "community": "Communauté",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu"
+    },
+    "bottomBar": {
+      "ipAria": "Copier l'IP {ip}",
+      "label": "Accès rapide",
+      "play": "Jouer",
+      "ip": "Copier l'IP",
+      "discord": "Discord"
+    },
+    "ip": {
+      "label": "IP",
+      "copy": "Copier",
+      "copied": "Copiée !",
+      "copyAria": "Copier l'adresse du serveur {ip}",
+      "failed": "Copie impossible : tape l'adresse {ip} à la main."
+    },
+    "status": {
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "playersOnline": "En ligne · {n} joueurs"
+    },
+    "footer": {
+      "legalNav": "Informations légales",
+      "legal": "Mentions légales",
+      "cgv": "CGV",
+      "privacy": "Confidentialité"
+    },
+    "placeholder": {
+      "wip": "En construction",
+      "text": "Cette page arrive très bientôt."
+    },
+    "pages": {
+      "play": "Jouer sur Create France",
+      "community": "Communauté",
+      "legal": "Mentions légales",
+      "cgv": "Conditions générales de vente",
+      "privacy": "Politique de confidentialité"
+    }
+  },
+  "home2": {
+    "wiki": {"eyebrow": "Wiki Create en français", "title": "Apprendre Create", "lead": "Des guides en français pour chaque machine de Create et de ses extensions : recettes, réglages et vidéos. Commence par ces pages.", "cta": "Ouvrir le wiki", "linksLabel": "Pages populaires du wiki"},
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100 % gratuit",
+      "title": "Le serveur Minecraft Create français",
+      "lead": "Construis des usines automatisées, des réseaux de trains et des engins volants avec toute la communauté. Le launcher gratuit installe le modpack et te connecte au serveur en un clic.",
+      "cta": "Jouer gratuitement",
+      "imageAlt": "Locomotive à vapeur construite avec le mod Create dans une gare du serveur Create France"
+    },
+    "stats": {
+      "label": "Le serveur en chiffres",
+      "history": "Voir l'historique",
+      "historyAria": "Voir l'historique des joueurs en ligne ({n} en ce moment)",
+      "vote": "Voter",
+      "voteAria": "Votes : {n}. Voter pour le serveur sur Top Modded Servers (nouvel onglet)",
+      "versionValue": "Create 6",
+      "versionLabel": "Minecraft 1.21.1 · NeoForge",
+      "freeValue": "100 % gratuit",
+      "freeLabel": "Sans pay-to-win"
+    },
+    "steps": {
+      "eyebrow": "Démarrage rapide",
+      "title": "Rejoindre en 3 étapes",
+      "lead": "Pas besoin d'installer les mods à la main : le launcher Create France s'occupe de tout.",
+      "items": [
+        {
+          "title": "Télécharge le launcher",
+          "text": "Pour Windows. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack Create France."
+        },
+        {
+          "title": "Connecte ton compte Microsoft",
+          "text": "Il te faut un compte Minecraft Java Édition officiel, le même que pour le launcher de Mojang."
+        },
+        {
+          "title": "Clique sur Jouer",
+          "text": "Le jeu se lance avec le modpack à jour et te connecte directement au serveur play.createfrance.fr."
+        }
+      ],
+      "more": "Toutes les façons de jouer",
+      "curseforge": "Tu préfères CurseForge ? Le modpack Create France y compte {n} téléchargements.",
+      "curseforgeLink": "Voir le modpack sur CurseForge"
+    },
+    "features": {
+      "tagline": "Construis, automatise, explore — ensemble.",
+      "eyebrow": "Le serveur",
+      "title": "Un serveur Minecraft moddé autour de Create",
+      "imageAlt": "Village médiéval avec ses remparts au coucher du soleil, construit sur le serveur Create France"
+    },
+    "gallery": {
+      "showAll": "Voir toute la galerie ({n} images)",
+      "zoomTitle": "Agrandir : {title}",
+      "eyebrow": "En images"
+    },
+    "support": {
+      "eyebrow": "Sans pub, sans pay-to-win",
+      "gradeLink": "Voir le grade {name} dans la boutique",
+      "portraitAlt": "Portrait du grade {name}"
+    },
+    "bombs": {
+      "alt": "Bombe de ressources Minecraft {power}",
+      "eyebrow": "Achat unique",
+      "lead": "Lance une bombe et tout le serveur profite pendant 30 minutes de plus de poissons, de butin, d'XP ou de minerais. Tu choisis le type en jeu, au moment de la lancer.",
+      "cta": "Voir les bombes"
+    },
+    "discord": {
+      "eyebrow": "Communauté",
+      "title": "Rejoins-nous sur Discord",
+      "text": "Pose tes questions, montre tes machines, suis les annonces et les events du serveur.",
+      "community": "Découvrir la communauté"
+    },
+    "faq": {
+      "title": "Questions fréquentes sur le serveur Create France",
+      "eyebrow": "Questions fréquentes"
+    }
+  },
+  "play": {
+    "seo": {
+      "title": "Rejoindre le serveur Minecraft Create : launcher et IP",
+      "description": "Rejoins le serveur Minecraft Create en 3 étapes : launcher gratuit Windows, modpack CurseForge (Mac, Linux), IP play.createfrance.fr. NeoForge 1.21.1.",
+      "howtoName": "Rejoindre le serveur Minecraft Create France avec le launcher",
+      "howtoDescription": "Installer le launcher Create France, se connecter avec son compte Microsoft et rejoindre le serveur Minecraft Create 1.21.1 play.createfrance.fr."
+    },
+    "hero": {
+      "eyebrow": "NeoForge 1.21.1 · Create 6 · 100 % gratuit",
+      "title": "Rejoindre le serveur Minecraft Create",
+      "lead": "Le launcher Create France installe tout pour toi : Java, Minecraft 1.21.1, NeoForge et le modpack. Un clic sur Jouer et tu arrives sur le serveur.",
+      "ctaLauncher": "Télécharger le launcher",
+      "ctaLauncherMeta": "Windows · environ 120 Mo · gratuit",
+      "ctaCurseforge": "Installer avec CurseForge",
+      "ctaCurseforgeMeta": "Le launcher est réservé à Windows pour l'instant : sur {os}, passe par CurseForge.",
+      "ctaDiscord": "Rejoins le Discord",
+      "ctaDiscordMeta": "Minecraft Java se joue sur ordinateur : reviens sur cette page depuis ton PC pour l'installer.",
+      "ctaSteps": "Voir les étapes",
+      "tocLabel": "Sur cette page",
+      "toc": {
+        "prereq": "Prérequis",
+        "method": "Méthode",
+        "steps": "Installation",
+        "ip": "IP du serveur",
+        "help": "Dépannage",
+        "firstHour": "Première heure"
+      }
+    },
+    "os": {
+      "windows": "Windows",
+      "mac": "macOS",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "mobile": "téléphone ou tablette",
+      "unknown": "ton système"
+    },
+    "prereq": {
+      "eyebrow": "Étape 1",
+      "title": "Avant de commencer",
+      "lead": "Trois choses suffisent. Pas besoin de connaître Create : tu apprendras en jouant.",
+      "account": {
+        "title": "Un compte Minecraft Java Edition",
+        "text": "Le compte officiel, relié à ton compte Microsoft. Le serveur est moddé : Bedrock, les consoles et les téléphones ne peuvent pas s'y connecter."
+      },
+      "pc": {
+        "title": "Un ordinateur",
+        "text": "Windows, macOS ou Linux, avec au moins 4 Go de RAM à donner à Minecraft. Le modpack pèse plusieurs centaines de Mo : prévois un peu de place et une connexion stable pour le premier lancement."
+      },
+      "free": {
+        "title": "0 € à payer",
+        "text": "Jouer sur Create France est gratuit. La boutique sert seulement à soutenir le serveur."
+      },
+      "mobileTitle": "Tu es sur téléphone ?",
+      "mobileText": "Minecraft Java Edition ne tourne pas sur mobile. Rejoins le Discord pour discuter avec la communauté, puis reviens sur cette page depuis ton ordinateur pour installer le jeu.",
+      "mobileCta": "Rejoins le Discord"
+    },
+    "method": {
+      "eyebrow": "Étape 2",
+      "title": "Choisis ta méthode",
+      "lead": "Le launcher est le plus simple. Sur Mac ou Linux, passe par CurseForge : c'est le même modpack.",
+      "detected": "Système détecté : {os}",
+      "recommended": "Recommandé",
+      "forYou": "Conseillé pour toi",
+      "seeSteps": "Voir les étapes",
+      "launcher": {
+        "title": "Launcher Create France",
+        "text": "Tout-en-un : connecte ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, le garde à jour tout seul, puis te connecte directement au serveur.",
+        "meta": "Windows uniquement · environ 120 Mo · gratuit",
+        "cta": "Télécharger le launcher",
+        "notWindows": "Le launcher n'existe que pour Windows pour l'instant. Sur {os}, utilise CurseForge : c'est le même modpack."
+      },
+      "curseforge": {
+        "title": "Modpack CurseForge",
+        "text": "Installe le modpack Create France avec l'application CurseForge, lance-le, puis ajoute l'IP du serveur dans Multijoueur.",
+        "meta": "Windows, macOS et Linux · gratuit",
+        "cta": "Ouvrir le modpack sur CurseForge"
+      },
+      "manual": {
+        "summary": "Installation manuelle (autre launcher)",
+        "html": "<p>Tu utilises déjà Prism Launcher ou un autre launcher qui sait importer les modpacks CurseForge ?</p><ol><li>Télécharge l'archive du modpack dans l'onglet <strong>Files</strong> de la <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">page CurseForge du modpack</a>.</li><li>Importe-la dans ton launcher : il crée une instance Minecraft 1.21.1 avec NeoForge et télécharge les mods.</li><li>Vérifie que l'instance utilise <strong>Java 21</strong> et assez de mémoire (voir le dépannage plus bas).</li><li>Lance l'instance et ajoute l'IP <strong>play.createfrance.fr</strong> dans Multijoueur.</li></ol><p>Ne retire aucun mod du modpack : le serveur demande les mêmes mods que toi.</p>"
+      }
+    },
+    "steps": {
+      "eyebrow": "Étape 3",
+      "title": "Installe et lance le jeu",
+      "lead": "Suis les étapes de la méthode que tu as choisie.",
+      "tabsLabel": "Méthode d'installation",
+      "tabLauncher": "Launcher",
+      "tabCurseforge": "CurseForge",
+      "launcher": [
+        {
+          "title": "Télécharge le launcher",
+          "text": "Clique sur <strong>Télécharger le launcher</strong>, puis ouvre le fichier <code>CreateFrance-Launcher-Setup.exe</code> pour l'installer."
+        },
+        {
+          "title": "Connecte ton compte Microsoft",
+          "text": "Utilise le compte Microsoft qui possède Minecraft Java Edition."
+        },
+        {
+          "title": "Clique sur Jouer",
+          "text": "Le launcher installe Java, Minecraft 1.21.1, NeoForge et tout le modpack. Le premier lancement est plus long : il télécharge plusieurs centaines de Mo."
+        },
+        {
+          "title": "Tu es sur le serveur",
+          "text": "Le launcher te connecte directement à <strong>play.createfrance.fr</strong>. Rien d'autre à régler."
+        }
+      ],
+      "curseforge": [
+        {
+          "title": "Installe l'application CurseForge",
+          "text": "Télécharge-la sur <a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">curseforge.com</a> : elle existe pour Windows, macOS et Linux."
+        },
+        {
+          "title": "Installe le modpack Create France",
+          "text": "Ouvre la <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">page du modpack</a> et clique sur <strong>Install</strong> : il s'ajoute à tes profils Minecraft dans CurseForge."
+        },
+        {
+          "title": "Lance le profil",
+          "text": "Clique sur <strong>Jouer</strong> dans CurseForge. Le launcher officiel de Minecraft s'ouvre : connecte ton compte Microsoft et lance le jeu."
+        },
+        {
+          "title": "Ajoute le serveur",
+          "text": "Dans <strong>Multijoueur › Ajouter un serveur</strong>, entre l'IP <strong>play.createfrance.fr</strong>, comme sur l'écran ci-dessous, puis double-clique sur le serveur."
+        }
+      ]
+    },
+    "server": {
+      "eyebrow": "Étape 4",
+      "title": "Ajoute l'IP du serveur",
+      "lead": "Avec CurseForge ou un autre launcher, il reste une chose à faire dans Minecraft. Avec le launcher Create France, c'est déjà fait.",
+      "howTitle": "Dans Minecraft",
+      "how": [
+        "Ouvre <strong>Multijoueur</strong> depuis le menu principal.",
+        "Clique sur <strong>Ajouter un serveur</strong>.",
+        "Colle l'adresse <strong>play.createfrance.fr</strong> dans « Adresse du serveur ».",
+        "Clique sur <strong>Terminé</strong>, puis double-clique sur Create France."
+      ],
+      "copyHint": "Copie l'adresse ici, puis colle-la dans Minecraft avec Ctrl+V (Cmd+V sur Mac).",
+      "version": "Minecraft Java 1.21.1 · NeoForge · modpack Create France",
+      "screen": {
+        "caption": "Reproduction de l'écran « Ajouter un serveur » de Minecraft Java Edition, avec l'adresse de Create France.",
+        "title": "Modifier les infos du serveur",
+        "nameLabel": "Nom du serveur",
+        "nameValue": "Create France",
+        "addrLabel": "Adresse du serveur",
+        "copy": "Copier",
+        "copied": "Copiée !",
+        "packs": "Packs de ressources : Demander",
+        "done": "Terminé",
+        "cancel": "Annuler"
+      }
+    },
+    "help": {
+      "eyebrow": "En cas de souci",
+      "title": "Dépannage",
+      "lead": "Les problèmes les plus fréquents et quoi faire. Toujours bloqué ? Demande sur le Discord.",
+      "items": [
+        {
+          "q": "Le launcher ne s'installe pas sur Mac ou Linux",
+          "a": "Le launcher Create France existe seulement pour Windows pour l'instant. Sur macOS et Linux, installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.createfrance.fr</strong>."
+        },
+        {
+          "q": "Windows affiche un avertissement en ouvrant le launcher",
+          "a": "Le launcher est récent et Windows ne le reconnaît pas encore toujours : Windows SmartScreen ou ton antivirus peut afficher un avertissement en ouvrant <code>CreateFrance-Launcher-Setup.exe</code>. Si tu l'as bien téléchargé depuis ce site, clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>. En cas de doute, demande sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        },
+        {
+          "q": "Quelle version de Java faut-il ?",
+          "a": "Minecraft 1.21.1 fonctionne avec <strong>Java 21</strong>. Le launcher Create France installe Java tout seul, et CurseForge utilise le Java fourni avec Minecraft : tu n'as rien à installer. Seule l'installation manuelle dans un autre launcher peut te demander d'installer Java 21 toi-même."
+        },
+        {
+          "q": "Le jeu manque de mémoire (RAM) ou rame beaucoup",
+          "a": "Compte <strong>au moins 4 Go de RAM</strong> pour Minecraft : un modpack Create avec des dizaines de mods demande plus de mémoire que Minecraft sans mods. Dans CurseForge, augmente la mémoire dans <strong>Paramètres › Minecraft › Paramètres Java › Mémoire allouée</strong> ; dans un autre launcher, dans les réglages de l'instance. Laisse toujours de la mémoire à ton système : ne donne pas toute ta RAM à Minecraft."
+        },
+        {
+          "q": "Le jeu plante (crash) au lancement ou en jeu",
+          "a": "N'ajoute et ne retire aucun mod : le serveur demande exactement le modpack Create France. Relance le jeu ; si le crash revient, récupère le rapport dans le dossier <code>crash-reports</code> (ou le fichier <code>logs/latest.log</code>) de ton dossier de jeu et envoie-le sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a> : on t'aide à trouver la cause."
+        },
+        {
+          "q": "« Version incompatible » ou mods manquants à la connexion",
+          "a": "Le serveur tourne en <strong>Minecraft Java 1.21.1</strong> avec NeoForge et le modpack Create France. Vérifie que tu lances bien le profil Create France (pas Minecraft sans mods ni une autre version) et que ton modpack est à jour. Avec le launcher Create France, tu n'as rien à faire : il met le modpack à jour tout seul. Dans CurseForge, mets le profil à jour quand une nouvelle version est proposée."
+        },
+        {
+          "q": "Je joue sur Bedrock, console ou téléphone",
+          "a": "Le serveur est moddé : il faut Minecraft <strong>Java Edition</strong> sur ordinateur (Windows, macOS ou Linux), avec un compte officiel. Bedrock, les consoles et les téléphones ne peuvent pas s'y connecter."
+        },
+        {
+          "q": "Je n'arrive pas à me connecter au serveur",
+          "a": "Vérifie l'adresse : <strong>play.createfrance.fr</strong>, sans faute de frappe ni espace. Si elle est juste et que ça ne passe toujours pas, demande sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a> : quelqu'un vérifiera avec toi."
+        }
+      ]
+    },
+    "firstHour": {
+      "eyebrow": "Une fois en jeu",
+      "title": "Ta première heure sur Create",
+      "lead": "Pas besoin de tout savoir avant de te connecter. Voici par quoi commencer, avec les guides du wiki.",
+      "ponderTitle": "Le réflexe Ponder",
+      "ponderText": "Survole un bloc de Create et maintiens la touche <kbd>W</kbd> (<kbd>Z</kbd> sur un clavier AZERTY) : une animation te montre comment la machine fonctionne.",
+      "cards": {
+        "rotation": {
+          "title": "Ta première rotation",
+          "text": "Tout commence par faire tourner un arbre : une manivelle à la main, puis une roue à eau qui tourne toute seule."
+        },
+        "transmission": {
+          "title": "Transmettre le mouvement",
+          "text": "Les roues dentées emmènent la rotation plus loin, changent son sens et sa vitesse."
+        },
+        "tools": {
+          "title": "Tes deux outils",
+          "text": "La clé tourne et ramasse les blocs, les lunettes d'ingénieur affichent le stress et la vitesse des machines."
+        },
+        "materials": {
+          "title": "Zinc et laiton",
+          "text": "Trouve du zinc, fabrique de l'alliage d'andésite : ce sont les matériaux de tes premières machines."
+        },
+        "machine": {
+          "title": "Ta première machine",
+          "text": "Une presse mécanique pour les plaques de fer, un tapis roulant pour déplacer les objets : ton usine démarre."
+        }
+      },
+      "allWiki": "Voir tout le wiki"
+    },
+    "discord": {
+      "eyebrow": "Besoin d'aide ?",
+      "title": "La communauté t'aide sur Discord",
+      "lead": "Une question sur l'installation, un crash, une machine qui ne tourne pas ? Pose-la sur le Discord Create France : des joueurs et l'équipe te répondent.",
+      "cta": "Rejoindre le Discord",
+      "wiki": "Ouvrir le wiki"
+    }
+  },
+  "wiki2": {
+    "showPages": "Voir les {n} pages",
+    "toc": {
+      "title": "Sur cette page",
+      "count": "{n} parties",
+      "top": "Revenir en haut de la page"
+    },
+    "mods": {
+      "prev": "Voir les mods précédents",
+      "next": "Voir les mods suivants"
+    },
+    "cta": {
+      "eyebrow": "Serveur Create France",
+      "play": "Joue avec nous",
+      "meta": "Java 1.21.1 · NeoForge · launcher pour Windows"
+    }
+  },
+  "shop2": {
+    "goalSoon": "Objectif du mois bientôt publié",
+    "seo": {
+      "title": "Boutique Create France : grades et bombes de ressources",
+      "description": "Grades dès 2,99 €/mois et bombes de ressources dès 0,99 €, livrés en jeu même hors ligne. Résiliable à tout moment : soutiens le serveur Create France."
+    },
+    "hero": {
+      "eyebrowSupport": "Soutenir Create France · 100 % facultatif",
+      "title": "Boutique : grades et bombes de ressources",
+      "eyebrow": "Boutique · 100 % facultatif",
+      "lead": "Des grades mensuels dès 2,99 € et des bombes de ressources qui profitent à tout le serveur. Tout est livré en jeu automatiquement, même si tu n'es pas connecté.",
+      "trust": {
+        "delivery": "Livré en jeu en 2 minutes",
+        "cancel": "Abonnement résiliable en un clic",
+        "fair": "Jamais de pay-to-win",
+        "secure": "Paiement sécurisé par PayPal"
+      },
+      "ctaGrades": "Voir les grades",
+      "ctaBombs": "Bombes de ressources"
+    },
+    "grades": {
+      "eyebrow": "Abonnement mensuel",
+      "title": "Grades Mécène, Bienfaiteur et Patron",
+      "step1": "Ton pseudo Minecraft",
+      "step2": "Choisis ton grade",
+      "tier": "Grade {n} sur 3",
+      "portraitAlt": "Personnage du grade {name} sur Create France",
+      "perksLabel": "Avantages du grade {name}"
+    },
+    "bombs": {
+      "eyebrow": "Achat unique · sans abonnement",
+      "powersTitle": "Choisis la puissance",
+      "deliverTo": "Livraison en jeu à",
+      "deliverMissing": "Indique d'abord ton pseudo Minecraft en haut de la page.",
+      "setPseudo": "Indiquer mon pseudo",
+      "editPseudo": "Modifier",
+      "waiversTitle": "Avant de payer"
+    },
+    "faq": {
+      "eyebrow": "Boutique",
+      "parentsLabel": "Note aux parents"
+    }
+  },
+  "community": {
+    "seo": {
+      "title": "Communauté Create France : Discord, votes et events",
+      "description": "Rejoins la communauté du serveur Minecraft Create français : Discord d'entraide, events annoncés, votes, joueurs en ligne en direct et captures du serveur."
+    },
+    "breadcrumb": {
+      "home": "Accueil",
+      "self": "Communauté"
+    },
+    "hero": {
+      "eyebrow": "Communauté · Serveur Minecraft Create",
+      "title": "La communauté Create France",
+      "lead": "Discord, votes, events et captures du serveur : tout ce qui fait vivre Create France est ici. Viens construire avec nous.",
+      "discord": "Rejoindre le Discord",
+      "vote": "Voter pour le serveur"
+    },
+    "stats": {
+      "eyebrow": "En direct",
+      "title": "Le serveur en chiffres",
+      "lead": "Ces chiffres se mettent à jour tout seuls pendant que tu lis cette page.",
+      "players": "Joueurs en ligne",
+      "history": "Voir l'historique",
+      "historyAria": "Voir l'historique des joueurs en ligne sur 24 h, 7 jours et 1 mois",
+      "votesTotal": "Votes au total",
+      "votesMonth": "Votes ce mois-ci",
+      "votesToday": "dont {n} aujourd'hui",
+      "downloads": "Téléchargements du modpack",
+      "downloadsLink": "Voir sur CurseForge"
+    },
+    "vote": {
+      "eyebrow": "Voter",
+      "title": "Vote pour Create France",
+      "lead": "Chaque vote fait monter le serveur dans les classements : c'est souvent comme ça que de nouveaux joueurs nous découvrent. Ça prend une minute et c'est gratuit.",
+      "stepsTitle": "Comment voter",
+      "steps": [
+        "Choisis un site de classement dans la liste.",
+        "Entre ton pseudo Minecraft si le site le demande, puis valide ton vote.",
+        "Reviens voter plus tard : chaque site fixe son propre délai entre deux votes."
+      ],
+      "sitesTitle": "Où voter",
+      "btn": "Voter",
+      "btnAria": "Voter pour Create France sur {site}",
+      "sites": {
+        "tms": "Le classement des serveurs Minecraft moddés",
+        "sp": "Classement des serveurs Minecraft français",
+        "ts": "Classement des serveurs Minecraft français"
+      },
+      "counterNote": "Le compteur de votes additionne serveur-prive.net, top-serveurs.net et liste-serveurs-minecraft.org."
+    },
+    "discord": {
+      "eyebrow": "Discord",
+      "title": "Le Discord, cœur de la communauté",
+      "lead": "C'est là que les joueurs s'entraident sur Create et que l'équipe annonce les nouveautés du serveur.",
+      "items": [
+        "De l'aide sur le mod Create et sur le modpack",
+        "Les annonces du serveur et des mises à jour",
+        "Tes questions sur les grades et la boutique"
+      ],
+      "cta": "Rejoindre le Discord"
+    },
+    "events": {
+      "title": "Événements",
+      "text": "Les events du serveur sont annoncés sur le Discord. Rejoins-le et active les notifications des annonces pour ne rien rater.",
+      "patron": "Les joueurs Patron y ont un accès anticipé.",
+      "cta": "Voir les annonces sur Discord"
+    },
+    "goal": {
+      "eyebrow": "Objectif du mois",
+      "title": "Garder le serveur en ligne, ensemble",
+      "lead": "Le serveur coûte environ 135 € par mois (hébergement, sauvegardes, domaine). Il vit sans pub, grâce aux joueurs qui le soutiennent.",
+      "cta": "Soutenir le serveur"
+    },
+    "gallery": {
+      "eyebrow": "Captures",
+      "title": "Le serveur en images",
+      "lead": "Quelques captures du modpack Create France, tirées de sa page CurseForge.",
+      "all": "Voir toute la galerie",
+      "dialog": "Galerie en plein écran"
+    },
+    "join": {
+      "title": "Prêt à rejoindre la partie ?",
+      "lead": "Jouer est gratuit. Installe le launcher, ou ajoute l'IP dans Minecraft Java 1.21.1 avec le modpack.",
+      "cta": "Jouer gratuitement"
+    }
+  },
+  "legal": {
+    "eyebrow": "Informations légales",
+    "updated": "Dernière mise à jour : {date}",
+    "date": "2 décembre 2026",
+    "toc": "Sommaire",
+    "related": "Voir aussi",
+    "versionNote": "En cas de différence entre les versions française et anglaise, la version française fait foi.",
+    "mentions": {
+      "seoTitle": "Mentions légales · Create France",
+      "seoDescription": "Mentions légales du site create-france.com et du serveur Minecraft Create France : éditeur, hébergeur, contact et propriété intellectuelle.",
+      "title": "Mentions légales",
+      "lead": "Qui édite et héberge create-france.com, et à qui t'adresser pour toute question.",
+      "sections": [
+        {
+          "id": "editeur",
+          "title": "Éditeur du site",
+          "html": "<p>Le site <strong>create-france.com</strong> et le serveur Minecraft Create France (play.createfrance.fr) sont édités par :</p><ul><li>Matthieu FUCHS, entrepreneur individuel</li><li>Adresse : <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN : <span class=\"legal-ph\">[SIREN]</span></li><li>E-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>TVA non applicable, article 293 B du Code général des impôts</li></ul>"
+        },
+        {
+          "id": "publication",
+          "title": "Directeur de la publication",
+          "html": "<p>Matthieu FUCHS, en qualité d'éditeur du site.</p>"
+        },
+        {
+          "id": "hebergement",
+          "title": "Hébergement",
+          "html": "<p>Le site est hébergé par : Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Téléphone : +49 9831 505-0.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Contact",
+          "html": "<p>Pour toute question sur le site, le serveur ou une commande : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. Tu peux aussi écrire à l'équipe sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord de Create France</a>.</p>"
+        },
+        {
+          "id": "propriete",
+          "title": "Propriété intellectuelle",
+          "html": "<p>Les textes, les articles du wiki, les visuels et le logo de Create France sont protégés par le droit d'auteur. Toute reproduction ou réutilisation sans autorisation est interdite, en dehors des exceptions prévues par la loi (par exemple une courte citation avec la source).</p><p>Minecraft est une marque de Mojang AB. Le mod Create et les autres mods du modpack appartiennent à leurs auteurs respectifs. Les captures de la galerie proviennent de la page CurseForge du modpack Create France.</p>"
+        },
+        {
+          "id": "mojang",
+          "title": "Non affilié à Mojang",
+          "html": "<p>Create France n'est pas un produit officiel Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à ces sociétés.</p>"
+        },
+        {
+          "id": "liens",
+          "title": "Liens vers d'autres sites",
+          "html": "<p>Le site renvoie vers des services tiers (Discord, CurseForge, PayPal, sites de classement de serveurs). Create France n'est pas responsable de leur contenu ni de leurs pratiques : leurs propres conditions s'appliquent.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Données personnelles",
+          "html": "<p>La façon dont tes données sont utilisées est décrite dans la <a href=\"/confidentialite\">politique de confidentialité</a>. Les achats sont régis par les <a href=\"/cgv\">conditions générales de vente</a>.</p>"
+        }
+      ]
+    },
+    "cgv": {
+      "seoTitle": "Conditions générales de vente · Create France",
+      "seoDescription": "CGV de la boutique Create France : grades en abonnement résiliable, packs de bombes, paiement PayPal, rétractation et médiation.",
+      "title": "Conditions générales de vente",
+      "lead": "Les règles qui s'appliquent quand tu achètes un grade ou des bombes de ressources sur la boutique Create France.",
+      "sections": [
+        {
+          "id": "objet",
+          "title": "Objet et champ d'application",
+          "html": "<p>Les présentes conditions générales de vente (CGV) s'appliquent à tous les achats faits sur la <a href=\"/boutique\">boutique</a> du site create-france.com : abonnements mensuels aux grades (Mécène, Bienfaiteur, Patron) et packs de bombes de ressources. Elles sont conclues entre le vendeur désigné ci-dessous et toute personne qui passe commande (l'« acheteur »).</p><p>Passer une commande implique l'acceptation des CGV en vigueur au jour de la commande.</p>"
+        },
+        {
+          "id": "vendeur",
+          "title": "Vendeur",
+          "html": "<p>Matthieu FUCHS, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, e-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. Voir aussi les <a href=\"/mentions-legales\">mentions légales</a>.</p>"
+        },
+        {
+          "id": "produits",
+          "title": "Produits proposés",
+          "html": "<p>Les produits vendus sont des <strong>contenus numériques</strong> fournis sans support matériel et utilisables uniquement sur le serveur Minecraft Create France :</p><ul><li><strong>Grades</strong> (abonnement mensuel) : un grade en jeu et les avantages décrits sur sa carte dans la boutique (cosmétiques, confort et bombes de ressources mensuelles). Ils n'apportent jamais de quoi gagner contre les autres joueurs.</li><li><strong>Bombes de ressources</strong> (achat unique) : un bonus temporaire de 30 minutes (pêche, butin, XP ou minerais, au choix en jeu) qui profite à tous les joueurs du serveur. Trois puissances existent : Petite (+25 %), Moyenne (+75 %) et Grosse (+200 %).</li></ul><p>Les caractéristiques essentielles de chaque produit sont présentées sur la boutique avant la commande. Les produits n'ont aucune valeur monétaire, ne peuvent être ni échangés ni revendus, et sont liés au compte Minecraft indiqué lors de la commande.</p>"
+        },
+        {
+          "id": "prix",
+          "title": "Prix",
+          "html": "<p>Les prix sont indiqués en euros, toutes taxes comprises. <strong>TVA non applicable, article 293 B du Code général des impôts.</strong></p><p>Le prix applicable est celui affiché sur la boutique au moment de la commande ; le prix d'un grade est un prix mensuel. Si le prix d'un abonnement en cours change, l'abonné en est informé à l'avance et reste libre de résilier avant que le nouveau prix s'applique.</p>"
+        },
+        {
+          "id": "commande",
+          "title": "Commande",
+          "html": "<ol><li>L'acheteur choisit un grade ou un pack de bombes sur la boutique.</li><li>Il indique le pseudo Minecraft du compte qui recevra le produit (le sien, ou celui du joueur à qui il l'offre). L'existence du compte est vérifiée.</li><li>Pour un grade, il confirme avoir 18 ans ou plus, ou l'accord d'un parent. Pour des bombes, il coche les deux cases de livraison immédiate et de renonciation au droit de rétractation (voir <a href=\"#retractation\">Droit de rétractation</a>).</li><li>Il paie avec PayPal. La commande est ferme dès que PayPal confirme le paiement.</li></ol><p>Un message de confirmation avec une référence s'affiche à la fin du paiement, et PayPal envoie un reçu à l'adresse e-mail du compte PayPal. L'acheteur est responsable du pseudo indiqué : en cas d'erreur, il contacte le vendeur (voir <a href=\"#contact\">Service client</a>) pour corriger la livraison.</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Mineurs",
+          "html": "<p>Un compte PayPal est réservé aux personnes majeures. Un mineur ne peut commander qu'avec l'accord et sous la responsabilité de son représentant légal, qui effectue le paiement.</p>"
+        },
+        {
+          "id": "paiement",
+          "title": "Paiement",
+          "html": "<p>Le paiement se fait uniquement par PayPal, prestataire de paiement sécurisé (PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxembourg). Le vendeur n'a jamais accès aux coordonnées bancaires de l'acheteur.</p><p>Les grades sont payés par un <strong>abonnement PayPal</strong> prélevé chaque mois ; les bombes par un <strong>paiement unique</strong>, sans abonnement.</p>"
+        },
+        {
+          "id": "abonnement",
+          "title": "Durée de l'abonnement et résiliation",
+          "html": "<p>Un grade est un abonnement mensuel sans durée minimale, renouvelé automatiquement chaque mois à la date anniversaire de la souscription, jusqu'à sa résiliation.</p><p>L'abonné peut <strong>résilier à tout moment</strong>, sans frais ni justification, depuis son compte PayPal (<a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler »), ou en le demandant au vendeur. La résiliation arrête les prélèvements suivants ; le grade reste actif jusqu'à la fin du mois déjà payé, sans remboursement au prorata de ce mois (sous réserve du <a href=\"#retractation\">droit de rétractation</a>).</p>"
+        },
+        {
+          "id": "livraison",
+          "title": "Livraison",
+          "html": "<p>Le produit est livré automatiquement en jeu, en général dans les 2 minutes qui suivent la confirmation du paiement. Si le joueur n'est pas connecté, il le reçoit à sa prochaine connexion. Les bombes mensuelles comprises dans un grade sont données chaque mois tant que l'abonnement est actif.</p><p>Si rien n'est arrivé 48 heures après le paiement, l'acheteur contacte le vendeur avec la référence de sa commande (voir <a href=\"#contact\">Service client</a>).</p>"
+        },
+        {
+          "id": "retractation",
+          "title": "Droit de rétractation",
+          "html": "<h3>Packs de bombes</h3><p>Les bombes sont des contenus numériques fournis immédiatement après le paiement. Conformément à l'article L221-28, 13° du Code de la consommation, <strong>le droit de rétractation de 14 jours ne peut pas être exercé</strong> : avant de payer, l'acheteur donne son accord exprès à la livraison immédiate et renonce expressément à son droit de rétractation, en cochant les deux cases prévues à cet effet (le paiement est impossible sans elles). Une confirmation de cet accord et de cette renonciation est transmise à l'acheteur sur un support durable : <span class=\"legal-ph\">[MODE DE CONFIRMATION, par ex. e-mail]</span>.</p><h3>Grades (abonnements)</h3><p>L'acheteur d'un grade dispose d'un délai de <strong>14 jours</strong> à compter de la souscription pour se rétracter, sans avoir à se justifier. Il suffit d'adresser au vendeur une déclaration claire, par exemple par e-mail à <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, en utilisant ou non le modèle ci-dessous. Le vendeur rembourse alors le premier paiement, par PayPal, au plus tard 14 jours après avoir reçu la demande, et retire le grade. Les renouvellements mensuels suivants n'ouvrent pas de nouveau délai de rétractation.</p><h3>Modèle de formulaire de rétractation</h3><p>(À compléter et renvoyer uniquement si tu souhaites te rétracter du contrat.)</p><blockquote><p>À l'attention de Matthieu FUCHS, <span class=\"legal-ph\">[ADRESSE]</span>, <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> :</p><p>Je vous notifie par la présente ma rétractation du contrat portant sur le contenu numérique ci-dessous :</p><ul><li>Grade et référence de la commande :</li><li>Souscrit le :</li><li>Pseudo Minecraft :</li><li>Nom de l'acheteur :</li><li>Adresse de l'acheteur :</li><li>Signature (uniquement en cas d'envoi sur papier) :</li><li>Date :</li></ul></blockquote>"
+        },
+        {
+          "id": "garanties",
+          "title": "Garantie légale de conformité",
+          "html": "<p>L'acheteur bénéficie de la garantie légale de conformité des contenus et services numériques (articles L224-25-1 et suivants du Code de la consommation). Si un produit acheté n'est pas fourni ou ne fonctionne pas comme décrit, le vendeur le met en conformité ou, à défaut, le rembourse.</p>"
+        },
+        {
+          "id": "disponibilite",
+          "title": "Disponibilité du serveur et règles du jeu",
+          "html": "<p>Le serveur peut être momentanément indisponible (maintenance, mise à jour, panne). Le vendeur fait de son mieux pour le garder en ligne, sans pouvoir garantir un accès sans interruption.</p><p>Les règles du serveur s'appliquent à tous les joueurs, avec ou sans grade : un grade ne protège pas d'une sanction en cas de non-respect de ces règles. En cas de fermeture définitive du serveur, les abonnements en cours sont arrêtés et plus aucun prélèvement n'a lieu.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "Service client et réclamations",
+          "html": "<p>Pour toute question ou réclamation : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, ou sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord de Create France</a>. Indique la référence de la commande et le pseudo Minecraft concerné.</p>"
+        },
+        {
+          "id": "mediation",
+          "title": "Médiation de la consommation",
+          "html": "<p>Si un litige n'est pas résolu après une réclamation écrite auprès du vendeur, l'acheteur consommateur peut recourir gratuitement au médiateur de la consommation suivant (articles L611-1 et suivants du Code de la consommation) : <span class=\"legal-ph\">[MÉDIATEUR DE LA CONSOMMATION]</span>.</p>"
+        },
+        {
+          "id": "droit",
+          "title": "Droit applicable et litiges",
+          "html": "<p>Les présentes CGV sont soumises au droit français. À défaut de solution amiable, le litige est porté devant les tribunaux français compétents ; le consommateur peut saisir, à son choix, la juridiction du lieu où il demeurait au moment de la conclusion du contrat ou de la survenance du fait dommageable.</p>"
+        },
+        {
+          "id": "donnees",
+          "title": "Données personnelles",
+          "html": "<p>Les données nécessaires à la commande sont traitées comme décrit dans la <a href=\"/confidentialite\">politique de confidentialité</a>.</p>"
+        }
+      ]
+    },
+    "privacy": {
+      "seoTitle": "Politique de confidentialité · Create France",
+      "seoDescription": "Données utilisées par Create France : pas de pub ni de pistage, pseudo Minecraft et infos PayPal pour livrer tes achats, durées de conservation et droits RGPD.",
+      "title": "Politique de confidentialité",
+      "lead": "Quelles données Create France utilise, pourquoi, combien de temps, et comment exercer tes droits. En bref : pas de pub, pas de pistage, seulement le nécessaire pour livrer tes achats.",
+      "sections": [
+        {
+          "id": "responsable",
+          "title": "Responsable du traitement",
+          "html": "<p>Matthieu FUCHS, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>. Contact pour toute question sur tes données : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>.</p>"
+        },
+        {
+          "id": "visite",
+          "title": "Quand tu visites le site",
+          "html": "<p>Le site n'utilise <strong>aucun outil de mesure d'audience, aucune publicité et aucun cookie de pistage</strong>. Les polices d'écriture sont hébergées sur le site lui-même.</p><p>Comme tout serveur web, l'hébergement enregistre des journaux techniques (adresse IP, date, page demandée) pour la sécurité et le bon fonctionnement du site. Base légale : intérêt légitime (sécurité du site). Durée de conservation : <span class=\"legal-ph\">[DURÉE DE CONSERVATION DES JOURNAUX]</span>. Pour limiter les abus, l'adresse IP sert aussi à freiner les requêtes répétées vers la boutique ; elle reste alors en mémoire, sans être enregistrée.</p>"
+        },
+        {
+          "id": "achats",
+          "title": "Quand tu achètes sur la boutique",
+          "html": "<p>Les données suivantes sont traitées :</p><ul><li>le pseudo Minecraft qui reçoit le produit ;</li><li>les informations transmises par PayPal : nom et adresse e-mail du payeur, identifiant de l'abonnement ou de la commande, montant, date et statut des paiements ;</li><li>le produit acheté (grade ou pack de bombes).</li></ul><p><strong>Finalités :</strong> livrer le produit en jeu, gérer l'abonnement, répondre au service client, tenir la comptabilité. <strong>Bases légales :</strong> exécution du contrat (article 6.1.b du RGPD) et obligations légales comptables (article 6.1.c).</p><p><strong>Durée de conservation :</strong> pendant toute la durée de l'abonnement ou jusqu'à la livraison des bombes, puis 5 ans à titre de preuve ; les pièces comptables sont conservées 10 ans (article L123-22 du Code de commerce).</p>"
+        },
+        {
+          "id": "pseudo",
+          "title": "Vérification du pseudo",
+          "html": "<p>Le pseudo saisi sur la boutique est envoyé aux services publics de Mojang (Microsoft) et, en secours, au service playerdb.co, pour vérifier que le compte Minecraft existe. La tête du personnage est ensuite affichée depuis le service mc-heads.net. Seul le pseudo (ou l'identifiant public du compte) est transmis.</p>"
+        },
+        {
+          "id": "equipe",
+          "title": "Messages à l'équipe",
+          "html": "<p>À chaque achat, un message (pseudo, produit, référence) peut être envoyé à l'équipe dans un salon privé du Discord du serveur, pour suivre les livraisons.</p>"
+        },
+        {
+          "id": "destinataires",
+          "title": "Qui reçoit ces données",
+          "html": "<ul><li>PayPal, pour le paiement ;</li><li>l'hébergeur du site : Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne ;</li><li>Mojang (Microsoft), playerdb.co et mc-heads.net, pour la vérification et l'affichage du pseudo ;</li><li>Discord, pour les messages internes à l'équipe ;</li><li>le serveur Minecraft Create France, qui reçoit le pseudo et le produit pour la livraison en jeu.</li></ul><p>Les données ne sont jamais vendues ni utilisées pour de la publicité.</p>"
+        },
+        {
+          "id": "transferts",
+          "title": "Transferts hors de l'Union européenne",
+          "html": "<p>Certains de ces services (Microsoft, Discord, PayPal pour une partie de ses traitements) peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD : décision d'adéquation (EU-US Data Privacy Framework) ou clauses contractuelles types de la Commission européenne.</p>"
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies et contenus tiers",
+          "html": "<p>Le site ne dépose aucun cookie de mesure d'audience ou de publicité : c'est pour ça qu'il n'y a pas de bandeau cookies. Un cookie de session, strictement nécessaire, sert uniquement à l'espace d'administration réservé à l'équipe.</p><p>Sur la page <a href=\"/boutique\">Boutique</a>, les boutons de paiement sont fournis par PayPal, qui peut déposer ses propres cookies nécessaires au paiement et à la lutte contre la fraude. Certaines images viennent de services tiers (galerie CurseForge, badge TopModdedServers, têtes mc-heads.net) : les afficher transmet ton adresse IP à ces services.</p>"
+        },
+        {
+          "id": "droits",
+          "title": "Tes droits",
+          "html": "<p>Conformément au RGPD et à la loi Informatique et Libertés, tu disposes d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de tes données, ainsi que du droit de définir des directives sur leur sort après ton décès. Certaines données doivent toutefois être gardées tant qu'une obligation légale l'exige (comptabilité).</p><p>Pour exercer ces droits, écris à <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> en précisant ton pseudo Minecraft : une réponse t'est apportée dans un délai d'un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (<a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">cnil.fr</a>).</p>"
+        },
+        {
+          "id": "mineurs",
+          "title": "Mineurs",
+          "html": "<p>Les achats demandent un compte PayPal, réservé aux majeurs : un mineur ne peut acheter qu'avec l'accord de son représentant légal. Le site ne collecte aucune donnée sur les joueurs en dehors des achats.</p>"
+        },
+        {
+          "id": "securite",
+          "title": "Sécurité",
+          "html": "<p>Les données des commandes sont stockées sur le serveur de l'hébergeur, hors du code du site, et l'espace d'administration est réservé à l'équipe et protégé par mot de passe.</p>"
+        },
+        {
+          "id": "modifications",
+          "title": "Modifications",
+          "html": "<p>Cette politique peut évoluer : la date de la dernière mise à jour figure en haut de la page.</p>"
+        }
+      ]
+    }
   }
 }
