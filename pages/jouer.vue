@@ -1,5 +1,5 @@
 <!--
-  /jouer (and /en/jouer): the onboarding funnel, "how to join the server".
+  /jouer (and /en/play): the onboarding funnel, "how to join the server".
   1. hero (dark band): h1, live players, the CTA that fits the visitor's system (launcher on Windows, CurseForge on
      macOS / Linux / ChromeOS, Discord on a phone), the IP chip and an in-page table of contents;
   2. #prerequis   requirements (Java account, computer, free) + the phone notice;
@@ -21,7 +21,7 @@
       <div class="container play-hero__inner">
         <div class="play-hero__text">
           <p class="eyebrow">{{ t('play.hero.eyebrow') }}</p>
-          <h1 id="jouer-titre" class="play-hero__title">{{ t('play.hero.title') }}</h1>
+          <h1 id="jouer-titre" class="play-hero__title page-hero__title">{{ t('play.hero.title') }}</h1>
           <p class="play-hero__lead">{{ t('play.hero.lead') }}</p>
 
           <div class="play-hero__status">
@@ -69,7 +69,7 @@
           <ol class="play-toc__list">
             <li v-for="(item, i) in toc" :key="item.id">
               <a :href="`#${item.id}`" class="play-toc__link">
-                <span class="play-toc__num" aria-hidden="true">{{ i < 4 ? i + 1 : '·' }}</span>
+                <span class="step-num step-num--sm" aria-hidden="true">{{ i < 4 ? i + 1 : '·' }}</span>
                 <span>{{ item.label }}</span>
               </a>
             </li>
@@ -144,9 +144,9 @@
         </UiCard>
       </div>
 
-      <details class="play-details">
+      <details class="play-details ui-faq">
         <summary>{{ t('play.method.manual.summary') }}</summary>
-        <div class="play-details__body play-rich" v-html="t('play.method.manual.html')" />
+        <div class="ui-faq__body play-details__body play-rich" v-html="t('play.method.manual.html')" />
       </details>
     </UiSection>
 
@@ -181,7 +181,7 @@
       >
         <ol class="play-steps">
           <li v-for="(s, i) in steps[m]" :key="i" class="play-step">
-            <span class="play-step__num" aria-hidden="true">{{ i + 1 }}</span>
+            <span class="step-num" aria-hidden="true">{{ i + 1 }}</span>
             <div class="play-step__body">
               <h3 class="play-step__title">{{ s.title }}</h3>
               <p class="play-step__text play-rich" v-html="s.text" />
@@ -241,17 +241,14 @@
     </UiSection>
 
     <!-- 6. TROUBLESHOOTING -->
-    <UiSection id="depannage" width="narrow" :eyebrow="t('play.help.eyebrow')" :title="t('play.help.title')" :lead="t('play.help.lead')">
+    <UiSection id="depannage" :eyebrow="t('play.help.eyebrow')" :title="t('play.help.title')" :lead="t('play.help.lead')">
       <!-- TODO(owner): recommended RAM for the modpack (e.g. "6 Go minimum") and whether the Create France launcher has
            its own memory setting; whether the launcher updates the modpack by itself at each start (then say so in the
            "Version incompatible" answer); whether Windows SmartScreen warns on the unsigned .exe (then add an item). -->
       <div class="play-faq">
-        <details v-for="(item, i) in helpItems" :key="i" class="play-faq__item">
-          <summary class="play-faq__q">
-            <span>{{ item.q }}</span>
-            <svg class="play-faq__chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </summary>
-          <p class="play-faq__a play-rich" v-html="item.a" />
+        <details v-for="(item, i) in helpItems" :key="i" class="ui-faq">
+          <summary>{{ item.q }}</summary>
+          <div class="ui-faq__body play-rich"><p v-html="item.a" /></div>
         </details>
       </div>
     </UiSection>
@@ -270,6 +267,7 @@
       </div>
       <ol class="play-grid play-grid--3 play-first">
         <UiCard v-for="(c, i) in firstHour" :key="c.key" as="li" interactive>
+          <!-- deliberate text-only variant of the step number (cards of tips, not a strict sequence) -->
           <span class="play-first__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
           <h3 class="play-card__title">{{ t(`play.firstHour.cards.${c.key}.title`) }}</h3>
           <p class="play-card__text">{{ t(`play.firstHour.cards.${c.key}.text`) }}</p>
@@ -313,7 +311,7 @@ const { playersOnline } = useServerStats()
 const { ip, copied, failed, copy } = useCopyIp()
 
 const { lang } = useI18nSeo({
-  paths: { fr: '/jouer', en: '/en/jouer' },
+  paths: { fr: '/jouer', en: '/en/play' },
   title: t('play.seo.title'),
   description: t('play.seo.description'),
 })
@@ -414,7 +412,8 @@ const firstHour = [
 
 // ---- structured data: HowTo (launcher method) + FAQPage (troubleshooting), in the page language ----
 const strip = (s: string) => s.replace(/<[^>]+>/g, '')
-const pageUrl = `https://create-france.com${lang === 'en' ? '/en/jouer' : '/jouer'}`
+const SITE = 'https://create-france.com'
+const pageUrl = `${SITE}${lang === 'en' ? '/en/play' : '/jouer'}`
 useHead({
   script: [{
     key: 'ld-jouer',
@@ -447,6 +446,22 @@ useHead({
             acceptedAnswer: { '@type': 'Answer', text: strip(f.a) },
           })),
         },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${pageUrl}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t('community.breadcrumb.home'), item: SITE + (lang === 'en' ? '/en' : '/') },
+            { '@type': 'ListItem', position: 2, name: t('layout.nav.play'), item: pageUrl },
+          ],
+        },
+        {
+          '@type': 'GameServer',
+          '@id': `${SITE}/#gameserver`,
+          name: 'Create France',
+          url: pageUrl,
+          game: { '@type': 'VideoGame', name: 'Minecraft' },
+          serverStatus: 'https://schema.org/OnlineServerStatus',
+        },
       ],
     })),
   }],
@@ -458,7 +473,7 @@ useHead({
 .play-hero {
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--color-bg); color: var(--color-text);
-  padding-block: clamp(40px, 6vw, 80px);
+  padding-block: var(--hero-pad);
   border-bottom: 1px solid var(--color-dark-line);
 }
 .play-hero :deep(.gear-deco) { z-index: -1; }
@@ -466,10 +481,7 @@ useHead({
   display: grid; gap: var(--space-7);
   grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); align-items: start;
 }
-.play-hero__title {
-  margin-top: var(--space-2); font-size: var(--fs-3xl); font-weight: var(--fw-black);
-  line-height: var(--lh-tight); text-transform: uppercase; letter-spacing: 0.01em;
-}
+.play-hero__title { margin-top: var(--space-2); }
 .play-hero__lead { margin-top: var(--space-4); max-width: 60ch; font-size: var(--fs-md); color: var(--color-text-muted); }
 .play-hero__status { margin-top: var(--space-5); }
 .play-hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
@@ -492,11 +504,6 @@ useHead({
   color: var(--color-text); text-decoration: none; font-weight: var(--fw-medium);
 }
 .play-toc__link:hover { background: var(--color-dark-line); color: var(--color-text); }
-.play-toc__num {
-  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
-  border-radius: 50%; border: 1px solid var(--color-brass); color: var(--color-brass);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-sm);
-}
 
 /* ---------- shared bits ---------- */
 .play-grid { display: grid; gap: var(--space-5); list-style: none; }
@@ -545,19 +552,7 @@ useHead({
 }
 .play-note svg { flex: none; color: var(--c-brass-dark); margin-top: 1px; }
 
-.play-details {
-  margin-top: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md);
-  background: var(--color-bg);
-}
-.play-details summary, .play-faq__q {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  min-height: var(--tap); padding: var(--space-3) var(--space-5); cursor: pointer; list-style: none;
-  font-weight: var(--fw-semibold);
-}
-.play-details summary::-webkit-details-marker, .play-faq__q::-webkit-details-marker { display: none; }
-.play-details summary::after { content: '+'; font-size: var(--fs-lg); color: var(--color-accent-text); line-height: 1; }
-.play-details[open] summary::after { content: '−'; }
-.play-details__body { padding: 0 var(--space-5) var(--space-5); max-width: var(--prose); }
+.play-details { margin-top: var(--space-5); }
 .play-details__body :deep(> * + *) { margin-top: var(--space-3); }
 .play-details__body :deep(ol) { padding-left: 1.4em; display: grid; gap: var(--space-2); }
 
@@ -578,10 +573,6 @@ useHead({
   display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5);
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-}
-.play-step__num {
-  font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight: var(--fw-black); line-height: 1;
-  color: var(--color-accent);
 }
 .play-step__title { font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.02em; }
 .play-step__text { margin-top: var(--space-2); color: var(--color-text-muted); }
@@ -623,26 +614,17 @@ useHead({
   text-shadow: 2px 2px 0 var(--mc-shadow); user-select: none; white-space: nowrap;
 }
 .mc-btn--wide { width: 100%; }
-.mc-btn--copy { flex: none; cursor: pointer; background: #7E7E7E; }
-.mc-btn--copy:hover { background: #8B8BC8; box-shadow: inset 2px 2px 0 #BDBDF0, inset -2px -2px 0 #5A5A9A; }
+.mc-btn--copy { flex: none; cursor: pointer; background: #6F6F6F; } /* white on it 5.02:1 */
+.mc-btn--copy:hover { background: #4F4F8F; box-shadow: inset 2px 2px 0 #8B8BC8, inset -2px -2px 0 #34345F; } /* white >= 7:1 */
 .mc-btn--copy.is-done { background: #2B7549; box-shadow: inset 2px 2px 0 #5AB885, inset -2px -2px 0 #1E5434; }
 .mc-btn--copy:focus-visible { outline: 2px solid var(--c-brass); outline-offset: 2px; border-radius: 0; }
 .mc-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .mc-btn--hint { outline: 2px solid #FFFFFF; outline-offset: -2px; }
 .mc-caption { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--color-text-muted); }
 
-/* ---------- troubleshooting ---------- */
-.play-faq { display: grid; gap: var(--space-3); }
-.play-faq__item {
-  border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface);
-  transition: border-color var(--dur-base) var(--ease-out);
-}
-.play-faq__item[open] { border-color: var(--color-accent); }
-.play-faq__q { font-family: var(--font-body); font-size: var(--fs-base); color: var(--color-heading); }
-.play-faq__q:hover { color: var(--color-accent-text); }
-.play-faq__chev { flex: none; color: var(--color-accent-text); transition: transform var(--dur-base) var(--ease-out); }
-.play-faq__item[open] .play-faq__chev { transform: rotate(180deg); }
-.play-faq__a { padding: 0 var(--space-5) var(--space-5); color: var(--color-text-muted); max-width: var(--prose); }
+/* ---------- troubleshooting (accordion: global .ui-faq) ---------- */
+/* the section keeps the 1200px grid (title aligned with the other sections), only the list is narrower */
+.play-faq { display: grid; gap: var(--space-3); max-width: var(--container-narrow); }
 
 /* ---------- first hour ---------- */
 .play-ponder {
@@ -688,11 +670,8 @@ useHead({
   .play-tabs { display: flex; }
   .play-tab { flex: 1; }
   .play-step { flex-direction: row; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); }
-  .play-step__num { font-size: var(--fs-xl); min-width: 1.2em; }
   .play-ponder { align-items: flex-start; padding: var(--space-4); gap: var(--space-4); }
   .play-ponder__key { width: 52px; height: 52px; font-size: var(--fs-xl); }
-  .play-details summary, .play-faq__q { padding-inline: var(--space-4); }
-  .play-details__body, .play-faq__a { padding-inline: var(--space-4); }
   .mc-screen { padding: var(--space-5) var(--space-4); }
   .mc-addr { flex-direction: column; }
   .play-help-cta > * { flex: 1 1 100%; }

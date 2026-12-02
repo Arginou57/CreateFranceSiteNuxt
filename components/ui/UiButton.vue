@@ -9,7 +9,7 @@
               'ghost'         no border, link colour (tertiary actions)
               'discord'       Discord blue #5865F2, white text
     size      'sm' | 'md' (default) | 'lg'          (md/lg >= 44px high; sm is 36px, 44px on touch screens)
-    to        string | route object  -> NuxtLink. Pass a localised path: :to="localePath('/jouer')"
+    to        string | route object  -> NuxtLink. Pass a localised path: :to="localePath('jouer')"
     href      string                 -> <a>. External (http...) links open in a new tab with rel="noopener"
     external  boolean                -> force new tab / no new tab for href (default: auto, true when href starts with http)
     download  boolean | string       -> <a download> (e.g. the launcher .exe)
@@ -22,7 +22,7 @@
     icon      leading icon (an inline <svg>, aria-hidden is added by the wrapper)
     icon-end  trailing icon (e.g. an arrow)
   Example
-    <UiButton variant="primary-dark" size="lg" :to="localePath('/jouer')">{{ t('home2.hero.cta') }}</UiButton>
+    <UiButton variant="primary-dark" size="lg" :to="localePath('jouer')">{{ t('home2.hero.cta') }}</UiButton>
     <UiButton variant="discord" href="https://discord.gg/JW7XQKPpVC"><template #icon><svg .../></template>Discord</UiButton>
 -->
 <template>
@@ -133,7 +133,7 @@ function onClick(e: MouseEvent) {
 /* sizes */
 .ui-btn--sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--fs-sm); }
 .ui-btn--lg { min-height: 52px; padding: 0 var(--space-6); font-size: var(--fs-md); }
-@media (pointer: coarse) { .ui-btn--sm { min-height: var(--tap); } }
+@media (pointer: coarse), (max-width: 767px) { .ui-btn--sm { min-height: var(--tap); } }
 .ui-btn--block { display: flex; width: 100%; }
 
 /* variants */

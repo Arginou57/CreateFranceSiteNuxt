@@ -28,6 +28,8 @@
             <div class="teaser-media" :class="`teaser-media--${g.slug}`">
               <img
                 :src="`/images/${g.slug}-v3.webp`"
+                :srcset="`/images/${g.slug}-v3-300.webp 300w, /images/${g.slug}-v3.webp 600w`"
+                sizes="180px"
                 :alt="t('home2.support.portraitAlt', { name: g.name })"
                 width="600"
                 height="900"
@@ -66,7 +68,7 @@ const GRADES = [
 .teaser-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
 .teaser-item { display: flex; }
 .teaser-card { flex: 1; }
-.teaser-card.featured { border-color: var(--c-copper); }
+.teaser-card.featured { border: 2px solid var(--c-copper); } /* same "featured" frame as GradeCard / BombPacks */
 
 .teaser-media {
   display: flex; align-items: flex-end; justify-content: center; height: 260px; padding-top: var(--space-4);

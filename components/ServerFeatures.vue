@@ -20,7 +20,7 @@
       </figure>
       <ul class="features__list">
         <li v-for="feature in features" :key="feature.title" class="feature">
-          <img :src="feature.icon" alt="" width="240" height="240" class="feature__icon" loading="lazy" decoding="async">
+          <img :src="feature.icon" alt="" width="128" height="128" class="feature__icon" loading="lazy" decoding="async">
           <div class="feature__body">
             <h3 class="feature__title">{{ feature.title }}</h3>
             <p class="feature__text">{{ feature.description }}</p>
@@ -28,12 +28,14 @@
         </li>
       </ul>
     </div>
+    <p class="features__tagline">{{ t('home2.features.tagline') }}</p>
   </UiSection>
 </template>
 
 <script setup lang="ts">
 const { t, tm, rt } = useI18n()
-const icons = ['/images/icon-construisez.webp', '/images/icon-explorez.webp', '/images/icon-communaute.webp']
+// 128px variants of the 240px icons (shown at 52-64px)
+const icons = ['/images/icon-construisez-128.webp', '/images/icon-explorez-128.webp', '/images/icon-communaute-128.webp']
 const features = computed(() =>
   (tm('features.items') as unknown as { title: unknown; description: unknown }[]).map((f, i) => ({
     title: rt(f.title as any),
@@ -58,6 +60,10 @@ const features = computed(() =>
   display: flex; align-items: flex-start; gap: var(--space-4);
   padding: var(--space-4) var(--space-5); border-radius: var(--radius-md);
   background: var(--c-paper); border: 1px solid var(--c-paper-200);
+}
+.features__tagline {
+  margin-top: var(--space-6); font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: 0.02em; color: var(--c-copper-dark); text-align: center;
 }
 .feature__icon { width: 64px; height: 64px; flex: none; object-fit: contain; }
 .feature__body { min-width: 0; }

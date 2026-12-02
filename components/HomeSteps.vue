@@ -7,7 +7,7 @@
     :lead="t('home2.steps.lead')"
   >
     <template #actions>
-      <UiButton variant="secondary" :to="localePath('/jouer')">
+      <UiButton variant="secondary" :to="localePath('jouer')">
         {{ t('home2.steps.more') }}
         <template #icon-end>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
@@ -18,7 +18,7 @@
     <ol class="steps">
       <li v-for="(step, i) in steps" :key="i" class="step">
         <UiCard as="div" accent>
-          <span class="step__num" aria-hidden="true">{{ i + 1 }}</span>
+          <span class="step-num" aria-hidden="true">{{ i + 1 }}</span>
           <h3 class="step__title">{{ step.title }}</h3>
           <p class="step__text">{{ step.text }}</p>
           <UiButton
@@ -68,12 +68,6 @@ const steps = computed(() =>
 }
 .step { display: flex; }
 .step > :deep(.ui-card) { flex: 1; }
-.step__num {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border-radius: var(--radius-sm);
-  background: var(--c-slate-900); color: var(--c-brass);
-  font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-black);
-}
 .step__title { font-size: var(--fs-lg); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.02em; }
 .step__text { color: var(--color-text-muted); line-height: var(--lh-body); flex: 1; }
 .steps__alt { margin-top: var(--space-5); color: var(--color-text-muted); }

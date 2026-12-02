@@ -78,7 +78,7 @@ async function onCopy() {
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 .ui-ip--lg .ui-ip__btn { min-height: 44px; padding: 0 var(--space-4); }
-@media (pointer: coarse) { .ui-ip__btn { min-height: 44px; } }
+@media (pointer: coarse), (max-width: 767px) { .ui-ip__btn { min-height: 44px; } }
 .ui-ip--dark .ui-ip__btn { background: var(--c-brass); color: var(--c-brass-ink); }
 .ui-ip--dark .ui-ip__btn:hover { background: var(--c-brass-hover); }
 .ui-ip--light .ui-ip__btn { background: var(--c-copper); color: var(--c-white); }

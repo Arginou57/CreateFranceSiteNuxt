@@ -10,7 +10,7 @@
           </ol>
         </nav>
         <p class="eyebrow">{{ t('wiki.kicker') }}</p>
-        <h1>{{ t('wiki.h1') }}</h1>
+        <h1 class="page-hero__title">{{ t('wiki.h1') }}</h1>
         <p class="wiki-lead" v-html="t('wiki.lead', { count: home.count })" />
         <WikiSearch class="wiki-home-search" size="lg" :initial="initialQ" shortcut />
       </div>
@@ -31,7 +31,7 @@
         <header class="wiki-mod-head">
           <img :src="wikiItemIcon(m.icon)!" alt="" width="72" height="72" loading="lazy">
           <div>
-            <h2 :id="`mod-${m.id}-title`">{{ m.name }} <small>v{{ m.version }}</small></h2>
+            <h2 :id="`mod-${m.id}-title`">{{ m.name }}<span class="sr-only">,</span> <small>v{{ m.version }}</small></h2>
             <p>{{ m.description }}</p>
           </div>
         </header>
@@ -41,7 +41,7 @@
           <ol>
             <li v-for="(s, i) in startOf(m)" :key="s.page.slug">
               <NuxtLink :to="s.page.path" class="wiki-start-step">
-                <span class="wiki-start-num">{{ i + 1 }}</span>
+                <span class="step-num step-num--sm" aria-hidden="true">{{ i + 1 }}</span>
                 <img :src="wikiItemIcon(s.page.blockId)!" alt="" width="40" height="40" loading="lazy">
                 <span class="wiki-start-txt">
                   <small>{{ s.label }}</small>
@@ -94,12 +94,13 @@
         >
           <h3>
             <img v-if="c.icon" :src="wikiItemIcon(c.icon)!" alt="" width="32" height="32" loading="lazy">
-            <span>{{ c.id === m.id ? t('wiki.allPages') : c.name }}</span>
+            <span>{{ c.id === m.id ? t('wiki.allPages') : c.name }}</span><span class="sr-only">, </span>
             <small>{{ t('wiki.pageCount', { n: c.pages.length }) }}</small>
           </h3>
           <p>{{ c.description }}</p>
-          <ul class="wiki-pagecards">
-            <li v-for="p in c.pages" :key="p.slug">
+          <!-- phones: the first MOBILE_PAGES pages, the others behind a button (all of them stay in the HTML) -->
+          <ul :id="`pages-${m.id}-${c.id}`" class="wiki-pagecards" :class="{ 'is-expanded': expanded.has(`${m.id}/${c.id}`) }">
+            <li v-for="(p, i) in c.pages" :key="p.slug" :class="{ 'is-extra': i >= MOBILE_PAGES }">
               <NuxtLink :to="p.path" class="wiki-pagecard">
                 <img :src="wikiItemIcon(p.blockId)!" alt="" width="44" height="44" loading="lazy">
                 <span>
@@ -109,6 +110,16 @@
               </NuxtLink>
             </li>
           </ul>
+          <button
+            v-if="c.pages.length > MOBILE_PAGES && !expanded.has(`${m.id}/${c.id}`)"
+            type="button"
+            class="wiki-more"
+            :aria-controls="`pages-${m.id}-${c.id}`"
+            aria-expanded="false"
+            @click="expanded.add(`${m.id}/${c.id}`)"
+          >
+            {{ t('wiki2.showPages', { n: c.pages.length }) }}
+          </button>
         </div>
       </section>
 
@@ -117,7 +128,7 @@
         <h2 id="wiki-howto-title" class="wiki-h2">{{ t('wiki.howto.title') }}</h2>
         <ol class="wiki-howto-grid">
           <li v-for="(step, i) in howto" :key="i" class="wiki-howto-step">
-            <span class="wiki-howto-num" aria-hidden="true">{{ i + 1 }}</span>
+            <span class="step-num" aria-hidden="true">{{ i + 1 }}</span>
             <div>
               <strong>{{ step.title }}</strong>
               <p v-html="step.text" />
@@ -154,8 +165,19 @@ const localePath = useLocalePath()
 const route = useRoute()
 const lang: WikiLocale = locale.value === 'en' ? 'en' : 'fr'
 
-// built on the server (/api/wiki/home): mods > categories > pages of this language, latest updates
-const { data } = await useFetch<WikiHomeView>('/api/wiki/home', { query: { lang }, key: `wiki-home-${lang}` })
+// built on the server (/api/wiki/home): mods > categories > pages of this language, latest updates.
+// The page summaries are shown clamped to 2 lines: cut them at ~140 characters to lighten the page payload.
+const clip = (s?: string) => (s && s.length > 140 ? `${s.slice(0, 140).replace(/\s+\S*$/, '')}…` : s)
+const { data } = await useFetch<WikiHomeView>('/api/wiki/home', {
+  query: { lang },
+  key: `wiki-home-${lang}`,
+  transform: (v) => ({
+    ...v,
+    mods: v.mods.map((m) => ({ ...m, cats: m.cats.map((c) => ({ ...c, pages: c.pages.map((p) => ({ ...p, description: clip(p.description) })) })) })),
+  }),
+})
+const MOBILE_PAGES = 5
+const expanded = reactive(new Set<string>())
 const home = computed(() => data.value || { count: 0, mods: [], latest: [], parts: [], ogImage: '/images/fond.png' })
 const tree = computed(() => home.value.mods)
 const latest = computed(() => home.value.latest)
@@ -239,15 +261,19 @@ useHead({
 
 <style scoped>
 /* ---------- dark top band ---------- */
-.wiki-hero-inner { padding-top: var(--space-5); padding-bottom: var(--space-7); }
+.wiki-hero-inner { padding-top: var(--space-5); padding-bottom: var(--hero-pad); }
 .wiki-crumbs { margin-bottom: var(--space-6); }
 .wiki-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-muted); }
 .wiki-crumbs li { display: inline-flex; align-items: center; gap: var(--space-2); }
 .wiki-crumbs li + li::before { content: '/'; color: var(--color-dark-line-strong); }
 .wiki-crumbs a { color: var(--color-text-muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .wiki-crumbs a:hover { color: var(--color-brass); text-decoration: underline; }
+/* touch: the text stays small, only the tap area grows to 44px */
+@media (pointer: coarse), (max-width: 767px) {
+  .wiki-crumbs a { min-height: var(--tap); }
+}
 .wiki-crumbs [aria-current] { color: var(--color-text); font-weight: var(--fw-medium); }
-.wiki-hero h1 { font-size: var(--fs-3xl); text-transform: uppercase; letter-spacing: 0.01em; margin: var(--space-2) 0 var(--space-4); max-width: 18ch; }
+.wiki-hero h1 { margin: var(--space-2) 0 var(--space-4); max-width: 18ch; }
 .wiki-lead { color: var(--color-text); font-size: var(--fs-md); line-height: var(--lh-body); max-width: var(--prose); }
 .wiki-lead :deep(strong) { color: var(--color-brass); font-weight: var(--fw-semibold); }
 .wiki-home-search { margin-top: var(--space-6); max-width: 720px; }
@@ -285,10 +311,6 @@ useHead({
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .wiki-start-step:hover { border-color: var(--color-accent); box-shadow: var(--shadow-card); }
-.wiki-start-num {
-  flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-heading); font-size: var(--fs-base); font-weight: var(--fw-bold); color: var(--c-white); background: var(--c-copper);
-}
 .wiki-start-step img { width: 40px; height: 40px; flex: none; }
 .wiki-start-txt { display: flex; flex-direction: column; min-width: 0; }
 .wiki-start-txt small { color: var(--color-text-muted); font-size: var(--fs-xs); line-height: var(--lh-snug); }
@@ -328,6 +350,16 @@ useHead({
 }
 .wiki-pagecard:hover { border-color: var(--color-accent); box-shadow: var(--shadow-card); }
 .wiki-pagecard img { width: 44px; height: 44px; flex: none; }
+.wiki-more { display: none; }
+@media (max-width: 767px) {
+  .wiki-pagecards:not(.is-expanded) > .is-extra { display: none; }
+  .wiki-more {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--tap); margin-top: var(--space-3);
+    padding: 0 var(--space-4); border-radius: var(--radius-sm); background: var(--c-white); border: 1px solid var(--c-sand-300);
+    color: var(--c-copper-dark); font-weight: var(--fw-semibold);
+  }
+  .wiki-more:hover { border-color: var(--c-copper); }
+}
 .wiki-pagecard span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .wiki-pagecard strong { color: var(--color-heading); font-size: var(--fs-base); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
 .wiki-pagecard small {
@@ -341,10 +373,6 @@ useHead({
 .wiki-howto-step {
   display: flex; gap: var(--space-4); padding: var(--space-5); align-items: flex-start;
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
-}
-.wiki-howto-num {
-  flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-heading); font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--c-white); background: var(--c-copper);
 }
 .wiki-howto-step strong { display: block; font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--color-heading); text-transform: uppercase; letter-spacing: 0.02em; }
 .wiki-howto-step p { color: var(--color-text); font-size: var(--fs-sm); line-height: var(--lh-body); margin-top: var(--space-1); }

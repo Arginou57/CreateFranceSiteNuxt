@@ -8,8 +8,8 @@
   },
   "seo": {
     "home": {
-      "title": "Create France — Serveur Minecraft Create 1.21.1 français",
-      "description": "Rejoins Create France, le serveur Minecraft français moddé Create 6 (1.21.1) : trains, usines, Aeronautics. Launcher gratuit · IP play.createfrance.fr"
+      "title": "Create France : serveur Minecraft Create 6 moddé en 1.21.1",
+      "description": "Serveur Minecraft moddé français autour de Create 6 (NeoForge 1.21.1) : trains, usines, Aeronautics. Launcher gratuit, wiki FR, IP play.createfrance.fr"
     },
     "ogImageAlt": "Create France, serveur Minecraft Create 1.21.1 français. IP play.createfrance.fr",
     "siteAlternateName": "Create France — serveur Minecraft Create",
@@ -52,9 +52,9 @@
     "title": "Le serveur Create",
     "subtitle": "Un univers de créativité infinie propulsé par le mod Create",
     "items": [
-      { "title": "Construisez", "description": "Machines complexes, systèmes automatisés et structures spectaculaires." },
-      { "title": "Explorez", "description": "Découvrez de nouveaux mondes et trouvez des ressources rares." },
-      { "title": "Communauté", "description": "Participez aux events et collaborez sur des projets ambitieux." }
+      { "title": "Construis", "description": "Machines complexes, systèmes automatisés et structures spectaculaires." },
+      { "title": "Explore", "description": "Découvre de nouveaux mondes et trouve des ressources rares." },
+      { "title": "Communauté", "description": "Participe aux events et collabore sur des projets ambitieux." }
     ]
   },
   "gallery": {
@@ -78,7 +78,7 @@
     "title": "Grades et soutien du serveur",
     "subtitle": "Le serveur vit grâce à ses joueurs : pas de pub, pas de pay-to-win. Un grade, c'est d'abord un merci.",
     "notice": "Indiquez votre <strong>pseudo Minecraft</strong> avant de vous abonner : le grade est donné automatiquement en jeu, même si vous n'êtes pas connecté (il s'applique alors à votre prochaine connexion).",
-    "pseudoLabel": "Votre pseudo Minecraft",
+    "pseudoLabel": "Ton pseudo Minecraft",
     "pseudoPlaceholder": "Ex. : Steve_42",
     "pseudoError": "Entrez votre pseudo Minecraft (3 à 16 caractères : lettres, chiffres ou _) avant de payer.",
     "pseudoHint": "Le grade est donné en jeu automatiquement, même hors ligne. Pour offrir un grade, entrez le pseudo du joueur.",
@@ -217,7 +217,7 @@
     "items": [
       {
         "q": "Comment rejoindre le serveur Create France ?",
-        "a": "Le plus simple : télécharge le <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, connecte-toi avec ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur. Tu peux aussi installer le modpack Create France depuis CurseForge et rejoindre l'IP <strong>play.createfrance.fr</strong>."
+        "a": "Le plus simple : télécharge le <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, connecte-toi avec ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur. Tu peux aussi installer le modpack Create France depuis CurseForge et rejoindre l'IP <strong>play.createfrance.fr</strong>. Le <a href=\"/jouer\">guide pour rejoindre le serveur</a> détaille chaque méthode, étape par étape."
       },
       {
         "q": "Quelle est l'IP du serveur ?",
@@ -225,7 +225,7 @@
       },
       {
         "q": "Quels mods sont sur le serveur ?",
-        "a": "Le cœur du serveur est le mod <strong>Create</strong> (version 6), avec ses extensions : Create Aeronautics pour les engins volants, Create Big Cannons, Railways Untold pour les trains, et de nombreux mods de décoration et de confort. La liste complète est dans le modpack sur CurseForge."
+        "a": "Le cœur du serveur est le mod <strong>Create</strong> (version 6), avec ses extensions : <a href=\"/wiki/create-aeronautics\">Create Aeronautics</a> pour les engins volants, <a href=\"/wiki/create-big-cannons\">Create Big Cannons</a>, Railways Untold pour les trains, et de nombreux mods de décoration et de confort. La liste complète est dans le modpack sur CurseForge."
       },
       {
         "q": "Le serveur est-il gratuit ?",
@@ -233,7 +233,7 @@
       },
       {
         "q": "Faut-il connaître le mod Create pour jouer ?",
-        "a": "Non. Le serveur est ouvert aux débutants : les Ponders du mod (touche W au-dessus d'un bloc) montrent comment chaque machine fonctionne, et la communauté aide volontiers sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        "a": "Non. Le serveur est ouvert aux débutants : les Ponders du mod (touche W au-dessus d'un bloc) montrent comment chaque machine fonctionne, <a href=\"/wiki\">le wiki Create en français</a> explique chaque bloc avec ses recettes, et la communauté aide volontiers sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
       }
     ]
   },
@@ -254,6 +254,7 @@
     "discord": "Rejoindre le Discord"
   },
   "chart": {
+    "summary": "Sur {range} : au maximum {max} joueurs en ligne, {avg} en moyenne.",
     "title": "Joueurs en ligne",
     "close": "Fermer",
     "range24h": "24h",
@@ -354,11 +355,11 @@
     "faq": [
       {
         "q": "Quand est-ce que je reçois mon grade ?",
-        "a": "Dans les 2 minutes après le paiement, automatiquement. Si vous n'êtes pas connecté, il s'applique à votre prochaine connexion."
+        "a": "Dans les 2 minutes après le paiement, automatiquement. Si tu n'es pas connecté, il s'applique à ta prochaine connexion."
       },
       {
         "q": "Comment arrêter mon abonnement ?",
-        "a": "À tout moment, depuis votre compte PayPal : <a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler ». Vous gardez votre grade jusqu'à la fin du mois déjà payé."
+        "a": "À tout moment, depuis ton compte PayPal : <a href=\"https://www.paypal.com/myaccount/autopay/\" target=\"_blank\" rel=\"noopener\">Paiements automatiques</a>, puis « Annuler ». Tu gardes ton grade jusqu'à la fin du mois déjà payé."
       },
       {
         "q": "À quoi sert l'argent ?",
@@ -370,7 +371,7 @@
       },
       {
         "q": "Puis-je offrir un grade ?",
-        "a": "Oui : entrez simplement le pseudo du joueur à qui vous l'offrez dans le champ pseudo. Pendant les offres, un Patron peut aussi offrir un mois de Mécène à un ami."
+        "a": "Oui : entre simplement le pseudo du joueur à qui tu l'offres dans le champ pseudo. Pendant les offres, un Patron peut aussi offrir un mois de Mécène à un ami."
       },
       {
         "q": "J'ai moins de 18 ans, comment faire ?",
@@ -436,6 +437,7 @@
     "free": "+ {n} offerte | + {n} offertes"
   },
   "layout": {
+    "error": {"eyebrow": "Erreur {code}", "title404": "Page introuvable", "titleOther": "Une erreur est survenue", "lead404": "Cette page n'existe pas ou a changé d'adresse. Cherche dans le wiki ou repars d'une des pages ci-dessous.", "leadOther": "Le site n'a pas pu afficher cette page. Réessaie dans un instant ou repars d'une des pages ci-dessous.", "searchTitle": "Chercher dans le wiki", "linksTitle": "Pages utiles", "home": "Accueil", "play": "Rejoindre le serveur", "wiki": "Wiki Create en français", "shop": "Boutique"},
     "skip": "Aller au contenu",
     "nav": {
       "primary": "Navigation principale",
@@ -446,6 +448,7 @@
       "closeMenu": "Fermer le menu"
     },
     "bottomBar": {
+      "ipAria": "Copier l'IP {ip}",
       "label": "Accès rapide",
       "play": "Jouer",
       "ip": "Copier l'IP",
@@ -482,6 +485,7 @@
     }
   },
   "home2": {
+    "wiki": {"eyebrow": "Wiki Create en français", "title": "Apprendre Create", "lead": "Des guides en français pour chaque machine de Create et de ses extensions : recettes, réglages et vidéos. Commence par ces pages.", "cta": "Ouvrir le wiki", "linksLabel": "Pages populaires du wiki"},
     "hero": {
       "eyebrow": "NeoForge 1.21.1 · Create 6 · Saison V6",
       "title": "Le serveur Minecraft Create français",
@@ -492,7 +496,7 @@
     "stats": {
       "label": "Le serveur en chiffres",
       "history": "Voir l'historique",
-      "historyAria": "Joueurs en ligne : {n}. Ouvrir le graphique de l'historique des joueurs",
+      "historyAria": "Voir l'historique des joueurs en ligne ({n} en ce moment)",
       "vote": "Voter",
       "voteAria": "Votes : {n}. Voter pour le serveur sur Top Modded Servers (nouvel onglet)",
       "versionValue": "Create 6",
@@ -523,11 +527,14 @@
       "curseforgeLink": "Voir le modpack sur CurseForge"
     },
     "features": {
+      "tagline": "Construis, automatise, explore — ensemble.",
       "eyebrow": "Le serveur",
       "title": "Un serveur Minecraft moddé autour de Create",
       "imageAlt": "Village médiéval avec ses remparts au coucher du soleil, construit sur le serveur Create France"
     },
     "gallery": {
+      "showAll": "Voir toute la galerie ({n} images)",
+      "zoomTitle": "Agrandir : {title}",
       "eyebrow": "En images"
     },
     "support": {
@@ -536,6 +543,7 @@
       "portraitAlt": "Portrait du grade {name}"
     },
     "bombs": {
+      "alt": "Bombe de ressources Minecraft {power}",
       "eyebrow": "Achat unique",
       "lead": "Lance une bombe et tout le serveur profite pendant 30 minutes de plus de poissons, de butin, d'XP ou de minerais. Tu choisis le type en jeu, au moment de la lancer.",
       "cta": "Voir les bombes"
@@ -547,13 +555,14 @@
       "community": "Découvrir la communauté"
     },
     "faq": {
+      "title": "Questions fréquentes sur le serveur Create France",
       "eyebrow": "Questions fréquentes"
     }
   },
   "play": {
     "seo": {
-      "title": "Rejoindre le serveur Minecraft Create : launcher et IP · Create France",
-      "description": "Rejoins Create France, le serveur Minecraft Create 6 en 1.21.1 : launcher gratuit pour Windows, modpack CurseForge pour Mac et Linux, IP play.createfrance.fr, aide pas à pas.",
+      "title": "Rejoindre le serveur Minecraft Create : launcher et IP",
+      "description": "Rejoins le serveur Minecraft Create en 3 étapes : launcher gratuit Windows, modpack CurseForge (Mac, Linux), IP play.createfrance.fr. NeoForge 1.21.1.",
       "howtoName": "Rejoindre le serveur Minecraft Create France avec le launcher",
       "howtoDescription": "Installer le launcher Create France, se connecter avec son compte Microsoft et rejoindre le serveur Minecraft Create 1.21.1 play.createfrance.fr."
     },
@@ -776,6 +785,7 @@
     }
   },
   "wiki2": {
+    "showPages": "Voir les {n} pages",
     "toc": {
       "title": "Sur cette page",
       "count": "{n} parties",
@@ -792,11 +802,14 @@
     }
   },
   "shop2": {
+    "goalSoon": "Objectif du mois bientôt publié",
     "seo": {
-      "title": "Boutique Create France : grades Minecraft et bombes de ressources",
-      "description": "Grades Minecraft dès 2,99 €/mois et bombes de ressources dès 0,99 € sur Create France, livrés en jeu même hors ligne. Sans pub ni pay-to-win, résiliable à tout moment."
+      "title": "Boutique Create France : grades et bombes de ressources",
+      "description": "Grades dès 2,99 €/mois et bombes de ressources dès 0,99 €, livrés en jeu même hors ligne. Résiliable à tout moment : soutiens le serveur Create France."
     },
     "hero": {
+      "eyebrowSupport": "Soutenir Create France · 100 % facultatif",
+      "title": "Boutique : grades et bombes de ressources",
       "eyebrow": "Boutique · 100 % facultatif",
       "lead": "Des grades mensuels dès 2,99 € et des bombes de ressources qui profitent à tout le serveur. Tout est livré en jeu automatiquement, même si tu n'es pas connecté.",
       "trust": {
@@ -973,7 +986,7 @@
     },
     "cgv": {
       "seoTitle": "Conditions générales de vente · Create France",
-      "seoDescription": "CGV de la boutique Create France : grades en abonnement mensuel résiliable à tout moment, packs de bombes de ressources, paiement PayPal, rétractation et médiation.",
+      "seoDescription": "CGV de la boutique Create France : grades en abonnement résiliable, packs de bombes, paiement PayPal, rétractation et médiation.",
       "title": "Conditions générales de vente",
       "lead": "Les règles qui s'appliquent quand tu achètes un grade ou des bombes de ressources sur la boutique Create France.",
       "sections": [

@@ -9,11 +9,11 @@
     <div class="container home-hero__grid">
       <div class="home-hero__text">
         <p class="eyebrow home-hero__eyebrow">{{ t('home2.hero.eyebrow') }}</p>
-        <h1 id="accueil-titre" class="home-hero__title">{{ t('home2.hero.title') }}</h1>
+        <h1 id="accueil-titre" class="home-hero__title page-hero__title">{{ t('home2.hero.title') }}</h1>
         <p class="home-hero__lead">{{ t('home2.hero.lead') }}</p>
 
         <div class="home-hero__ctas">
-          <UiButton variant="primary-dark" size="lg" :to="localePath('/jouer')">
+          <UiButton variant="primary-dark" size="lg" :to="localePath('jouer')">
             {{ t('home2.hero.cta') }}
             <template #icon-end>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
@@ -39,12 +39,15 @@
       </div>
 
       <figure class="home-hero__media">
+        <!-- 800 / 1280 / 1920px variants: a phone (image under the buttons, not the LCP) no longer gets the 1920px file,
+             and only desktops preload it (see useHead below) -->
         <img
           src="/images/fond.webp"
+          srcset="/images/fond-800.webp 800w, /images/fond-1280.webp 1280w, /images/fond.webp 1920w"
+          sizes="(max-width: 959px) 100vw, 560px"
           :alt="t('home2.hero.imageAlt')"
           width="1920"
           height="1080"
-          fetchpriority="high"
           decoding="async"
         >
       </figure>
@@ -99,7 +102,7 @@
     </div>
   </div>
 
-  <PlayerChart v-if="showPlayerChart" @close="closeChart" />
+  <LazyPlayerChart v-if="showPlayerChart" @close="closeChart" />
 </template>
 
 <script setup lang="ts">
@@ -116,9 +119,19 @@ function closeChart() {
   nextTick(() => chartOpener.value?.focus())
 }
 
-// the LCP element is the locomotive: let the browser fetch it with the HTML
+// on desktop the LCP element is the locomotive: let the browser fetch it with the HTML (same srcset / sizes as the
+// <img>). Not on phones, where the image sits under the buttons and the LCP is the text.
 useHead({
-  link: [{ key: 'preload-hero', rel: 'preload', as: 'image', href: '/images/fond.webp', fetchpriority: 'high' }],
+  link: [{
+    key: 'preload-hero',
+    rel: 'preload',
+    as: 'image',
+    href: '/images/fond.webp',
+    imagesrcset: '/images/fond-800.webp 800w, /images/fond-1280.webp 1280w, /images/fond.webp 1920w',
+    imagesizes: '(max-width: 959px) 100vw, 560px',
+    media: '(min-width: 960px)',
+    fetchpriority: 'high',
+  }],
 })
 </script>
 
@@ -126,7 +139,7 @@ useHead({
 /* ---------- hero ---------- */
 .home-hero {
   /* room under the content for the stats band that overlaps the bottom of the hero */
-  padding-block: clamp(40px, 6vw, 80px) calc(clamp(40px, 6vw, 80px) + 56px);
+  padding-block: var(--hero-pad) calc(var(--hero-pad) + 56px);
   overflow: hidden;
 }
 .home-hero__grid {
@@ -135,10 +148,7 @@ useHead({
 }
 .home-hero__text { min-width: 0; }
 .home-hero__eyebrow { color: var(--c-brass); margin-bottom: var(--space-3); }
-.home-hero__title {
-  font-size: var(--fs-3xl); font-weight: var(--fw-black); line-height: var(--lh-tight);
-  text-transform: uppercase; letter-spacing: 0.01em; color: var(--c-paper); text-wrap: balance;
-}
+.home-hero__title { color: var(--c-paper); text-wrap: balance; }
 .home-hero__lead {
   margin-top: var(--space-4); max-width: 54ch;
   font-size: var(--fs-md); line-height: var(--lh-body); color: var(--c-mist);

@@ -18,7 +18,7 @@
 
     <ul class="bombs-powers">
       <li v-for="p in POWERS" :key="p" class="bomb">
-        <img :src="`/images/bombes/bombe-${p}-1.webp`" alt="" width="512" height="512" class="bomb__img" loading="lazy" decoding="async">
+        <img :src="`/images/bombes/bombe-${p}-1-192.webp`" :alt="t('home2.bombs.alt', { power: t(`bombs.powers.${p}`) })" width="192" height="192" class="bomb__img" loading="lazy" decoding="async">
         <div class="bomb__body">
           <h3 class="bomb__name">{{ t(`bombs.powers.${p}`) }}</h3>
           <p class="bomb__hint">{{ t(`bombs.powerHint.${p}`) }}</p>

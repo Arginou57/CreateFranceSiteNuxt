@@ -37,7 +37,7 @@
         @click="power = p"
         @keydown="onTabKey"
       >
-        <img :src="`/images/bombes/bombe-${p}-1.webp`" alt="" width="32" height="32" class="power-icon">
+        <img :src="`/images/bombes/bombe-${p}-1-64.webp`" alt="" width="32" height="32" class="power-icon" loading="lazy" decoding="async">
         <span>{{ t(`bombs.powers.${p}`) }}</span>
       </button>
     </div>
@@ -59,9 +59,9 @@
 
     <fieldset class="waivers" :class="{ invalid: waiverError }">
       <legend class="waivers-title">{{ t('shop2.bombs.waiversTitle') }}</legend>
-      <label><input v-model="immediate" type="checkbox" @change="waiverError = false"> <span>{{ t('bombs.immediate') }}</span></label>
-      <label><input v-model="waiver" type="checkbox" @change="waiverError = false"> <span>{{ t('bombs.waiver') }}</span></label>
-      <span v-if="waiverError" class="err" role="alert">{{ t('bombs.waiverError') }}</span>
+      <label><input v-model="immediate" type="checkbox" :aria-invalid="(waiverError && !immediate) || undefined" :aria-describedby="waiverError ? 'waiver-err' : undefined" @change="waiverError = false"> <span>{{ t('bombs.immediate') }}</span></label>
+      <label><input v-model="waiver" type="checkbox" :aria-invalid="(waiverError && !waiver) || undefined" :aria-describedby="waiverError ? 'waiver-err' : undefined" @change="waiverError = false"> <span>{{ t('bombs.waiver') }}</span></label>
+      <span v-if="waiverError" id="waiver-err" class="err" role="alert">{{ t('bombs.waiverError') }}</span>
     </fieldset>
 
     <template v-for="p in POWERS" :key="p">
@@ -69,7 +69,8 @@
         <article v-for="k in packsOf(p)" :key="k.id" class="pack" :class="{ best: k.best }">
           <span v-if="k.best" class="pack-badge">{{ t('bombs.best') }}</span>
           <div class="pack-scene">
-            <img :src="`/images/bombes/bombe-${p}-${k.level}.webp`" :alt="t(`bombs.powers.${p}`)" width="150" height="150" class="pack-img" loading="lazy" decoding="async">
+            <!-- decorative: the power is already in the tab and the pack title -->
+            <img :src="`/images/bombes/bombe-${p}-${k.level}.webp`" alt="" width="150" height="150" class="pack-img" loading="lazy" decoding="async">
           </div>
           <div class="pack-body">
             <h4 class="pack-name">{{ t('bombs.packName', { n: k.paid }, k.paid) }}</h4>
@@ -291,7 +292,8 @@ onMounted(() => {
     transition: border-color var(--dur-base) var(--ease-out);
 }
 .pack:hover { border-color: var(--c-ink-muted); }
-.pack.best { border-color: var(--c-brass); box-shadow: 0 0 0 1px var(--c-brass), var(--shadow-card); }
+/* "featured" offer, same treatment everywhere (GradeCard, GradesTeaser): 2px copper frame + brass badge */
+.pack.best { border: 2px solid var(--c-copper); }
 .pack-badge {
     position: absolute; z-index: 2; top: var(--space-3); right: var(--space-3);
     padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--c-brass); color: var(--c-brass-ink);
@@ -317,7 +319,7 @@ onMounted(() => {
 .pack-free {
     padding: 2px var(--space-3); border-radius: var(--radius-pill);
     font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--color-success);
-    background: #EEF6F1; border: 1px solid #B9DCC7;
+    background: var(--c-emerald-50); border: 1px solid var(--c-emerald-200);
 }
 .pack-price {
     font-family: var(--font-heading); font-size: 2.25rem; font-weight: var(--fw-black); line-height: 1.1; color: var(--c-copper);
@@ -328,7 +330,7 @@ onMounted(() => {
 .pack-thanks {
     width: 100%; margin-top: auto; padding: var(--space-3); border-radius: var(--radius-sm); text-align: left;
     font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--color-text);
-    background: #EEF6F1; border: 1px solid var(--color-success); border-left-width: 4px;
+    background: var(--c-emerald-50); border: 1px solid var(--color-success); border-left-width: 4px;
 }
 .bombs-note {
     max-width: var(--prose); margin: var(--space-6) auto 0;
@@ -354,6 +356,9 @@ onMounted(() => {
     .pack-img { width: 120px; height: 120px; }
 }
 @media (max-width: 479px) {
+    /* the link goes under the message instead of squeezing it into a narrow column */
+    .deliver { flex-wrap: wrap; }
+    .deliver-link { flex-basis: 100%; }
     .kinds { grid-template-columns: minmax(0, 1fr); }
     .kind { padding: var(--space-4); }
 }

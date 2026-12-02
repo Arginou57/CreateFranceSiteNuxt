@@ -479,6 +479,8 @@ onUnmounted(() => observer?.disconnect())
   background: var(--c-paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 .wv-mark.done::after { background: var(--c-brass); }
+/* larger invisible hit area (the visible notch stays 4px wide): easier to hit with a finger */
+.wv-mark::before { content: ''; position: absolute; inset: -10px -8px; }
 .wv-mark:hover::after, .wv-mark:focus-visible::after { transform: scaleY(1.2); background: var(--c-brass-hover); }
 .wv-mark:focus-visible { outline: none; }
 .wv-time { flex: none; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-paper); font-variant-numeric: tabular-nums; padding: 0 var(--space-1); }
@@ -495,18 +497,18 @@ onUnmounted(() => observer?.disconnect())
 /* Ponder overlays (the in-game look: dark violet bubbles, kept on purpose) */
 .wv-bubble {
   position: absolute; max-width: 46%; padding: 0.45rem 0.65rem; border-radius: 4px; pointer-events: none; z-index: 3;
-  background: rgba(16, 12, 24, 0.9); border: 2px solid #3a2f6a; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
+  background: rgba(16, 12, 24, 0.9); border: 2px solid var(--c-ponder); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
 }
-.wv-bubble p { margin: 0; color: #fff; font-size: clamp(0.66rem, 1.9vw, 0.82rem); line-height: 1.4; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.wv-bubble p { margin: 0; color: #fff; font-size: clamp(0.75rem, 1.9vw, 0.875rem); line-height: 1.4; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
 .wv-bubble-enter-active, .wv-bubble-leave-active { transition: opacity var(--dur-base), transform var(--dur-base); }
 .wv-bubble-enter-from, .wv-bubble-leave-to { opacity: 0; transform: translateY(4px); }
 .wv-ctrl {
   position: absolute; transform: translate(-50%, -100%); display: flex; gap: 0.3rem; align-items: center; padding: 0.25rem 0.4rem;
   border-radius: var(--radius-sm); background: rgba(16, 12, 24, 0.88); border: 1px solid rgba(255, 255, 255, 0.25); pointer-events: none; z-index: 3;
 }
-.wv-ctrl-chip { display: inline-flex; align-items: center; gap: 0.25rem; color: #fff; font-size: 0.7rem; white-space: nowrap; }
+.wv-ctrl-chip { display: inline-flex; align-items: center; gap: 0.25rem; color: #fff; font-size: 0.75rem; white-space: nowrap; }
 .wv-ctrl-chip kbd {
-  font-family: var(--font-mono); font-size: 0.72rem; color: var(--c-ink); background: var(--c-paper); border-radius: 4px; padding: 0.05rem 0.4rem;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--c-ink); background: var(--c-paper); border-radius: 4px; padding: 0.05rem 0.4rem;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
 }
 .wv-ctrl-arrow {

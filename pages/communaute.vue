@@ -1,5 +1,5 @@
 <!--
-  /communaute (EN /en/communaute): the community hub, built only from features that already exist on the site:
+  /communaute (EN /en/community): the community hub, built only from features that already exist on the site:
   live stats (useServerStats, PlayerChart history, CurseForge downloads), vote links, Discord, events (announced on
   Discord, nothing invented), the monthly goal (GoalBar) and a compact gallery (CommunityGallery).
   Texts: i18n community.* (+ shared layout.*, gallery.*, hero.votes*). Anchors: #direct, #voter, #discord, #objectif, #captures.
@@ -11,7 +11,7 @@
       <GearCanvas side="right" :opacity="0.1" />
       <div class="container c-hero__inner">
         <p class="eyebrow">{{ t('community.hero.eyebrow') }}</p>
-        <h1 id="communaute-titre" class="c-hero__title">{{ t('community.hero.title') }}</h1>
+        <h1 id="communaute-titre" class="c-hero__title page-hero__title">{{ t('community.hero.title') }}</h1>
         <p class="c-hero__lead">{{ t('community.hero.lead') }}</p>
         <div class="c-hero__actions">
           <UiButton variant="discord" size="lg" :href="DISCORD">
@@ -67,7 +67,7 @@
           <h3 class="c-h3">{{ t('community.vote.stepsTitle') }}</h3>
           <ol class="c-steps">
             <li v-for="(s, i) in voteSteps" :key="i" class="c-steps__item">
-              <span class="c-steps__num" aria-hidden="true">{{ i + 1 }}</span>
+              <span class="step-num step-num--sm" aria-hidden="true">{{ i + 1 }}</span>
               <span>{{ s }}</span>
             </li>
           </ol>
@@ -141,13 +141,13 @@
           <p class="c-join__lead">{{ t('community.join.lead') }}</p>
         </div>
         <div class="c-join__actions">
-          <UiButton variant="primary-dark" size="lg" :to="localePath('/jouer')">{{ t('community.join.cta') }}</UiButton>
+          <UiButton variant="primary-dark" size="lg" :to="localePath('jouer')">{{ t('community.join.cta') }}</UiButton>
           <UiIpChip tone="dark" />
         </div>
       </div>
     </section>
 
-    <PlayerChart v-if="showChart" @close="showChart = false" />
+    <LazyPlayerChart v-if="showChart" @close="showChart = false" />
   </main>
 </template>
 
@@ -177,7 +177,7 @@ const voteSteps = computed(() => list('community.vote.steps'))
 const discordItems = computed(() => list('community.discord.items'))
 
 useI18nSeo({
-  paths: { fr: '/communaute', en: '/en/communaute' },
+  paths: { fr: '/communaute', en: '/en/community' },
   title: t('community.seo.title'),
   description: t('community.seo.description'),
 })
@@ -192,7 +192,7 @@ useHead({
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t('community.breadcrumb.home'), item: SITE + (locale.value === 'en' ? '/en' : '/') },
-        { '@type': 'ListItem', position: 2, name: t('community.breadcrumb.self'), item: SITE + (locale.value === 'en' ? '/en/communaute' : '/communaute') },
+        { '@type': 'ListItem', position: 2, name: t('community.breadcrumb.self'), item: SITE + (locale.value === 'en' ? '/en/community' : '/communaute') },
       ],
     }),
   }],
@@ -201,12 +201,9 @@ useHead({
 
 <style scoped>
 /* 1. title band */
-.c-hero { position: relative; overflow: hidden; background: var(--color-dark-bg); color: var(--color-text); padding-block: clamp(48px, 7vw, 96px); }
+.c-hero { position: relative; overflow: hidden; background: var(--color-dark-bg); color: var(--color-text); padding-block: var(--hero-pad); }
 .c-hero__inner { position: relative; z-index: 1; }
-.c-hero__title {
-  max-width: 18ch; margin-top: var(--space-2); font-size: var(--fs-3xl); font-weight: var(--fw-black);
-  line-height: var(--lh-heading); text-transform: uppercase; letter-spacing: 0.01em; color: var(--color-heading);
-}
+.c-hero__title { max-width: 18ch; margin-top: var(--space-2); color: var(--color-heading); }
 .c-hero__lead { max-width: 56ch; margin-top: var(--space-4); font-size: var(--fs-md); line-height: var(--lh-body); color: var(--color-text-muted); }
 .c-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 .c-hero__pill { margin-top: var(--space-5); }
@@ -234,11 +231,6 @@ useHead({
 .c-vote { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
 .c-steps { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
 .c-steps__item { display: flex; gap: var(--space-3); align-items: flex-start; line-height: var(--lh-body); }
-.c-steps__num {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
-  border-radius: 50%; background: var(--color-accent); color: var(--color-accent-contrast);
-  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-md);
-}
 .c-sites { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
 .c-site {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);

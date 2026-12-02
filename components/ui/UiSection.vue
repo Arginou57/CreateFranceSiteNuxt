@@ -12,7 +12,8 @@
     tone        'light' (default: paper background) | 'white' (white band) | 'dark' (slate band, .surface-dark)
     align       'left' (default) | 'center'   (header alignment)
     width       'default' (1200px) | 'narrow' (880px) | 'prose' (70ch)
-    spacing     'default' (fluid 48-96px) | 'compact' (32-48px) | 'none'
+    spacing     'default' (fluid 48-96px) | 'compact' (32-48px) | 'hero' (var(--hero-pad), 40-80px: the dark title
+                band at the top of a page, with titleTag="h1") | 'none'
     as          wrapper tag, default 'section'
   Slots
     title / lead     replace the title / lead text
@@ -59,7 +60,7 @@ const props = withDefaults(defineProps<{
   tone?: 'light' | 'white' | 'dark'
   align?: 'left' | 'center'
   width?: 'default' | 'narrow' | 'prose'
-  spacing?: 'default' | 'compact' | 'none'
+  spacing?: 'default' | 'compact' | 'hero' | 'none'
   as?: string
 }>(), {
   id: undefined,
@@ -86,6 +87,7 @@ const hasHeader = computed(() => hasTitle.value || !!props.eyebrow || !!props.le
 .ui-section--white { background: var(--c-white); }
 .ui-section--space-default { padding-block: var(--section-pad); }
 .ui-section--space-compact { padding-block: clamp(32px, 4vw, 48px); }
+.ui-section--space-hero { padding-block: var(--hero-pad); }
 .ui-section--space-none { padding-block: 0; }
 
 .ui-section__head {
@@ -102,7 +104,8 @@ const hasHeader = computed(() => hasTitle.value || !!props.eyebrow || !!props.le
   font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight: var(--fw-bold);
   line-height: var(--lh-heading); text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-heading);
 }
-h1.ui-section__title { font-size: var(--fs-3xl); font-weight: var(--fw-black); }
+/* same as the global .page-hero__title (assets/css/main.css): every page h1 looks the same */
+h1.ui-section__title { font-size: var(--fs-3xl); font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: 0.01em; }
 h3.ui-section__title { font-size: var(--fs-xl); }
 .ui-section__lead { max-width: 60ch; margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--fs-md); line-height: var(--lh-body); }
 .ui-section__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }

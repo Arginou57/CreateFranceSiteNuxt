@@ -20,7 +20,7 @@
 
     <!-- the cut-out portrait stands on a dark slate panel (theme D) -->
     <div class="card-scene" :class="`scene-${slug}`">
-      <img :src="image" :alt="t('shop2.grades.portraitAlt', { name })" width="600" height="900" loading="lazy" decoding="async" class="grade-img">
+      <img :src="image" :srcset="`${image.replace(/\.webp$/, '-300.webp')} 300w, ${image} 600w`" sizes="220px" :alt="t('shop2.grades.portraitAlt', { name })" width="600" height="900" loading="lazy" decoding="async" class="grade-img">
     </div>
 
     <ul class="perks-list" :aria-label="t('shop2.grades.perksLabel', { name })">
@@ -230,9 +230,10 @@ onMounted(() => {
     @media (min-width: 960px) { .card-header { min-height: 15rem; } }
 }
 
-/* Patron: brass frame + "Populaire" badge (same size as the others: the row stays aligned) */
-.grade-card.featured { border-color: var(--c-brass); box-shadow: 0 0 0 1px var(--c-brass), var(--shadow-card); }
-.grade-card.featured:hover { border-color: var(--c-brass); }
+/* Patron: "featured" treatment shared with GradesTeaser and BombPacks: 2px copper frame (4.91:1 on white, where brass
+   only reached 1.89:1) + the brass "Populaire" badge */
+.grade-card.featured { border: 2px solid var(--c-copper); }
+.grade-card.featured:hover { border-color: var(--c-copper-dark); }
 
 /* ---- header ---- */
 .card-header { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); }
@@ -317,7 +318,7 @@ onMounted(() => {
 .recurring { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--color-text-muted); text-align: center; }
 .thanks-box {
     padding: var(--space-4); border-radius: var(--radius-sm);
-    background: #EEF6F1; border: 1px solid var(--color-success); border-left-width: 4px;
+    background: var(--c-emerald-50); border: 1px solid var(--color-success); border-left-width: 4px;
 }
 .thanks-box p { font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--color-text); margin: 0; }
 .thanks-box .thanks-title {

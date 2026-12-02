@@ -34,7 +34,8 @@
       <div v-if="!q.trim()" class="wsearch-help">
         <p>{{ t('wiki.search.help') }}</p>
         <div class="wsearch-examples">
-          <button v-for="ex in examples" :key="ex" type="button" @mousedown.prevent="q = ex">{{ ex }}</button>
+          <!-- mousedown.prevent keeps the focus in the field for a mouse click; @click also works with Enter / Space -->
+          <button v-for="ex in examples" :key="ex" type="button" @mousedown.prevent @click="q = ex; input?.focus()">{{ ex }}</button>
         </div>
       </div>
 
@@ -219,7 +220,7 @@ onUnmounted(() => {
 .wsearch-clear:hover { color: var(--c-ink); background: var(--c-paper-200); }
 
 .wsearch-panel {
-  position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); max-height: min(70vh, 560px); overflow-y: auto;
+  position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); max-height: min(70vh, 560px); max-height: min(70dvh, 560px); overflow-y: auto;
   background: var(--c-white); color: var(--c-ink); border: 1px solid var(--c-sand-300); border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised); text-align: left;
 }
@@ -230,6 +231,9 @@ onUnmounted(() => {
   border: 1px solid var(--c-sand-300); border-radius: var(--radius-pill); padding: 0 var(--space-3);
 }
 .wsearch-examples button:hover { border-color: var(--c-copper); color: var(--c-copper-dark); }
+@media (pointer: coarse), (max-width: 767px) {
+  .wsearch-examples button { min-height: var(--tap); }
+}
 .wsearch-list { list-style: none; padding: var(--space-2); }
 .wsearch-list li {
   display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-2) var(--space-3);

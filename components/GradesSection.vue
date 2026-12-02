@@ -12,17 +12,20 @@
 
     <!-- one pseudo for the three cards (and the bomb packs): sent to PayPal with the subscription (custom_id), then to the Ranks mod -->
     <div id="pseudo" class="buy-box">
-      <p class="step"><span class="step-n" aria-hidden="true">1</span>{{ t('shop2.grades.step1') }}</p>
-      <label class="pseudo-field" :class="{ invalid: pseudoError }">
-        <span class="pseudo-label">{{ t('grades.pseudoLabel') }}</span>
+      <p class="step"><span class="step-num step-num--sm" aria-hidden="true">1</span>{{ t('shop2.grades.step1') }}</p>
+      <!-- the label only names the field; the help / error / account messages are linked by aria-describedby -->
+      <div class="pseudo-field" :class="{ invalid: pseudoError }">
+        <label for="pseudo-input" class="pseudo-label">{{ t('grades.pseudoLabel') }}</label>
         <span class="pseudo-row">
           <span class="head-slot" aria-hidden="true">
             <img v-if="buyerState === 'found'" :src="`https://mc-heads.net/avatar/${buyerId}/32`" alt="" width="32" height="32" class="head">
             <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
           </span>
           <input
+            id="pseudo-input"
             v-model.trim="pseudo"
             type="text"
+            :aria-describedby="pseudoError ? 'pseudo-err' : 'pseudo-msg'"
             maxlength="16"
             autocomplete="nickname"
             spellcheck="false"
@@ -31,20 +34,20 @@
             @input="onPseudoInput"
           >
         </span>
-        <span v-if="pseudoError" class="pseudo-msg pseudo-error" role="alert">{{ t('grades.pseudoError') }}</span>
-        <span v-else-if="buyerState === 'found'" class="pseudo-msg pseudo-ok">✓ {{ t('grades.buyerFound', { name: buyerName }) }}</span>
-        <span v-else-if="buyerState === 'missing'" class="pseudo-msg pseudo-warn"><span aria-hidden="true">⚠ </span>{{ t('grades.buyerMissing') }}</span>
-        <span v-else class="pseudo-msg pseudo-hint">{{ t('grades.pseudoHint') }}</span>
-      </label>
+        <p v-if="pseudoError" id="pseudo-err" class="pseudo-msg pseudo-error" role="alert">{{ t('grades.pseudoError') }}</p>
+        <p v-else-if="buyerState === 'found'" id="pseudo-msg" class="pseudo-msg pseudo-ok">✓ {{ t('grades.buyerFound', { name: buyerName }) }}</p>
+        <p v-else-if="buyerState === 'missing'" id="pseudo-msg" class="pseudo-msg pseudo-warn"><span aria-hidden="true">⚠ </span>{{ t('grades.buyerMissing') }}</p>
+        <p v-else id="pseudo-msg" class="pseudo-msg pseudo-hint">{{ t('grades.pseudoHint') }}</p>
+      </div>
       <!-- a PayPal subscription needs a PayPal account (adults): asked before the PayPal window opens -->
       <label class="consent" :class="{ invalid: consentError }">
-        <input v-model="consent" type="checkbox" @change="consentError = false">
+        <input v-model="consent" type="checkbox" :aria-invalid="consentError || undefined" :aria-describedby="consentError ? 'consent-err' : undefined" @change="consentError = false">
         <span>{{ t('grades.consent') }}</span>
       </label>
-      <span v-if="consentError" class="pseudo-msg pseudo-error consent-error" role="alert">{{ t('grades.consentError') }}</span>
+      <span v-if="consentError" id="consent-err" class="pseudo-msg pseudo-error consent-error" role="alert">{{ t('grades.consentError') }}</span>
     </div>
 
-    <p class="step step--grades"><span class="step-n" aria-hidden="true">2</span>{{ t('shop2.grades.step2') }}</p>
+    <p class="step step--grades"><span class="step-num step-num--sm" aria-hidden="true">2</span>{{ t('shop2.grades.step2') }}</p>
 
     <!-- mobile: the three grades as compact rows (prices visible at once), only the chosen card below -->
     <div class="tier-pick" role="radiogroup" :aria-label="t('grades.pick')">
@@ -164,10 +167,6 @@ onMounted(() => {
   display: flex; align-items: center; justify-content: center; gap: var(--space-2);
   font-family: var(--font-heading); font-size: var(--fs-md); font-weight: var(--fw-bold);
   text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-heading);
-}
-.step-n {
-  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm);
-  background: var(--c-slate-900); color: var(--c-brass); font-size: var(--fs-sm);
 }
 .step--grades { margin: var(--space-7) 0 var(--space-5); }
 

@@ -7,7 +7,7 @@
         <p class="wiki-cta-lead" v-html="t('wiki.cta.text', { lead: safeLead })" />
       </div>
       <div class="wiki-cta-side">
-        <UiButton variant="primary-light" size="lg" block :to="localePath('/jouer')">
+        <UiButton variant="primary-light" size="lg" block :to="localePath('jouer')">
           {{ t('wiki2.cta.play') }}
           <template #icon-end>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

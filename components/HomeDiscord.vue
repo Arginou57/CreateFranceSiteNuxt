@@ -8,7 +8,7 @@
         </template>
         {{ t('hero.discordSub') }}
       </UiButton>
-      <UiButton variant="secondary" size="lg" :to="localePath('/communaute')">{{ t('home2.discord.community') }}</UiButton>
+      <UiButton variant="secondary" size="lg" :to="localePath('communaute')">{{ t('home2.discord.community') }}</UiButton>
     </template>
   </UiSection>
 </template>

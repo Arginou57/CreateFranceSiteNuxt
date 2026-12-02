@@ -109,7 +109,7 @@
               <ul class="wiki-related-grid">
                 <li v-for="r in related" :key="r.slug">
                   <NuxtLink :to="r.path" class="wiki-related-card">
-                    <img :src="r.cover" :alt="r.name" width="96" height="96" loading="lazy" decoding="async">
+                    <img :src="r.cover" alt="" width="96" height="96" loading="lazy" decoding="async">
                     <span>
                       <strong>{{ r.name }}</strong>
                       <small>{{ r.category }}</small>
@@ -189,6 +189,20 @@ function formatDate(d: string) {
 .wiki-crumbs a:hover { color: var(--color-brass); text-decoration: underline; }
 .wiki-crumbs [aria-current] { color: var(--color-text); font-weight: var(--fw-medium); }
 .wiki-topbar-search { width: 100%; }
+/* touch: the text stays small, only the tap area grows to 44px */
+@media (pointer: coarse), (max-width: 767px) {
+  .wiki-crumbs a { min-height: var(--tap); }
+  .wiki-usedin a { min-height: var(--tap); }
+}
+/* phones: the h1 must show in the first screen. The breadcrumb keeps one line (scrolls sideways) and the mod tabs are
+   hidden (the « Parcourir le wiki » panel below gives the same links) */
+@media (max-width: 767px) {
+  .wiki-topbar-inner { gap: var(--space-2); padding-top: var(--space-2); padding-bottom: var(--space-3); }
+  .wiki-crumbs ol { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .wiki-crumbs ol::-webkit-scrollbar { display: none; }
+  .wiki-crumbs li { flex: none; }
+  .wiki-page .wmodbar { display: none; }
+}
 @media (min-width: 960px) {
   .wiki-topbar-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-6); }
   .wiki-topbar-search { flex: 0 1 440px; }
@@ -234,6 +248,8 @@ function formatDate(d: string) {
 }
 
 /* ---------- article head ---------- */
+/* deliberate exception to .page-hero__title: the article h1 sits on the light body, is smaller and keeps its case
+   (long item names such as « Lunettes d'ingénieur » would wrap on 3-4 lines in uppercase fs-3xl) */
 .wiki-head { margin-bottom: var(--space-6); }
 .wiki-head h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); margin: var(--space-2) 0 var(--space-4); }
 .wiki-lead { max-width: var(--prose); font-size: var(--fs-md); line-height: var(--lh-body); color: var(--color-text); }

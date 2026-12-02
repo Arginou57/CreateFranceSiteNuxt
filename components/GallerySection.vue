@@ -2,6 +2,9 @@
   Home gallery: CurseForge pictures of the modpack (server/api/curseforge-images.ts, server-rendered for SEO).
   Keeps the #galerie anchor (footer link /#galerie). Thumbnails are lazy-loaded inside fixed-ratio cells (no layout
   shift); a click opens the full picture in a lightbox (Escape, arrows, focus kept inside).
+  Animated GIFs (often 1 MB each) are never loaded in the grid: a static tile stands for them (or a still thumbnail
+  when CurseForge gives one) and the GIF itself only loads in the lightbox, when the visitor asks for it. Below 768px
+  only the first MOBILE_LIMIT pictures show, the others are revealed by a button (they stay in the HTML for SEO).
 -->
 <template>
   <UiSection
@@ -11,23 +14,27 @@
     :title="t('gallery.title')"
     :lead="t('gallery.subtitle')"
   >
-    <ul class="gallery-grid">
-      <li v-for="(img, i) in images" :key="img.url" class="gallery-cell" :class="{ wide: i % 5 === 0 }">
+    <ul id="galerie-grille" class="gallery-grid" :class="{ 'is-expanded': expanded }">
+      <li v-for="(img, i) in images" :key="img.url" class="gallery-cell" :class="{ wide: i % 5 === 0, 'is-extra': i >= MOBILE_LIMIT }">
         <button
           type="button"
           class="gallery-item"
-          :aria-label="t('gallery.zoom', { n: i + 1 })"
+          :aria-label="img.title ? t('home2.gallery.zoomTitle', { title: img.title }) : t('gallery.zoom', { n: i + 1 })"
           aria-haspopup="dialog"
           @click="openLightbox(i, $event)"
         >
           <img
-            :src="img.thumbnail || img.url"
+            v-if="stillOf(img)"
+            :src="stillOf(img)!"
             :alt="img.title || t('gallery.alt', { n: i + 1 })"
             width="640"
             height="360"
-            :loading="i < 2 ? 'eager' : 'lazy'"
+            loading="lazy"
             decoding="async"
           >
+          <span v-else class="gif-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+          </span>
           <span v-if="img.type === 'gif'" class="gif-badge">GIF</span>
           <span v-if="img.title" class="gallery-caption">{{ img.title }}</span>
           <span class="gallery-zoom" aria-hidden="true">
@@ -36,6 +43,11 @@
         </button>
       </li>
     </ul>
+    <div v-if="images.length > MOBILE_LIMIT && !expanded" class="gallery-more">
+      <UiButton variant="secondary" block aria-controls="galerie-grille" :aria-expanded="expanded ? 'true' : 'false'" @click="expanded = true">
+        {{ t('home2.gallery.showAll', { n: images.length }) }}
+      </UiButton>
+    </div>
 
     <!-- Lightbox -->
     <Teleport to="body">
@@ -77,8 +89,19 @@
 </template>
 
 <script setup lang="ts">
+import type { GalleryImage } from '~/composables/useCurseForgeImages'
+
 const { t } = useI18n()
 const { images } = useCurseForgeImages()
+
+const MOBILE_LIMIT = 6
+const expanded = ref(false)
+const isGif = (u?: string) => !!u && /\.gif(\?|$)/i.test(u)
+// picture shown in the grid: never an animated GIF (null = draw the static GIF tile instead)
+function stillOf(img: GalleryImage): string | null {
+  if (img.type !== 'gif') return img.thumbnail || img.url
+  return img.thumbnail && !isGif(img.thumbnail) ? img.thumbnail : null
+}
 
 const lightboxIndex = ref<number | null>(null)
 const lightboxRef = ref<HTMLElement | null>(null)
@@ -196,6 +219,13 @@ onUnmounted(() => {
 }
 .wide .gallery-caption { font-size: var(--fs-sm); }
 
+.gif-tile {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  background: var(--c-slate-900); color: var(--c-brass);
+}
+.gallery-item:hover .gif-tile { background: var(--c-slate-800); }
+.gallery-more { display: none; }
+
 .gif-badge {
   position: absolute; top: var(--space-2); right: var(--space-2); z-index: 1;
   font-family: var(--font-heading); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: var(--tracking-caps);
@@ -237,6 +267,8 @@ onUnmounted(() => {
 .lightbox-fade-enter-from, .lightbox-fade-leave-to { opacity: 0; }
 
 @media (max-width: 767px) {
+  .gallery-grid:not(.is-expanded) .is-extra { display: none; }
+  .gallery-more { display: block; margin-top: var(--space-4); }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 120px; gap: var(--space-2); }
   .gallery-cell.wide { grid-column: span 2; grid-row: span 2; }
   .gallery-zoom { display: none; }

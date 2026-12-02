@@ -4,7 +4,7 @@
     <div class="wrecipe-craft">
       <div class="wrecipe-grid" role="table" :aria-label="t('wiki.recipeAria', { result: recipe.result })">
         <div v-for="(row, i) in cells" :key="i" class="wrecipe-row" role="row">
-          <span v-for="(c, j) in row" :key="j" class="wrecipe-slot" :class="{ empty: !c.name }" role="cell" :title="c.name || undefined">
+          <span v-for="(c, j) in row" :key="j" class="wrecipe-slot" :class="{ empty: !c.name, 'has-txt': c.name && !c.icon }" role="cell" :title="c.name || undefined">
             <img v-if="c.icon" :src="c.icon" :alt="c.name || ''" width="64" height="64" loading="lazy" decoding="async">
             <span v-else-if="c.name" class="wrecipe-txt">{{ c.name }}</span>
           </span>
@@ -62,7 +62,12 @@ const ingredients = computed(() => props.recipe.ingredients)
   background: #8b8b8b; box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff; margin: 1px;
 }
 .wrecipe-slot img { width: 42px; height: 42px; }
-.wrecipe-txt { font-size: 0.55rem; line-height: 1.1; color: var(--c-ink); text-align: center; padding: 2px; }
+/* item without an icon: its name in white on a darker slot (5:1), cut after 3 lines (full name in the title) */
+.wrecipe-slot.has-txt { background: #6f6f6f; }
+.wrecipe-txt {
+  font-size: 0.6875rem; line-height: 1.1; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; text-align: center; padding: 2px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
 .wrecipe-arrow { color: #6f6f6f; display: flex; flex: none; }
 .wrecipe-out { width: 64px; height: 64px; }
 .wrecipe-out img { width: 52px; height: 52px; }
@@ -77,6 +82,11 @@ const ingredients = computed(() => props.recipe.ingredients)
 .wrecipe-qty { color: var(--color-text-muted); min-width: 2rem; font-variant-numeric: tabular-nums; }
 .wrecipe-legend a { color: var(--color-link); }
 .wrecipe-legend a:hover { color: var(--color-link-hover); }
+/* the Minecraft greys of .wrecipe-craft / .wrecipe-slot are deliberate (game GUI), kept local on purpose */
+@media (pointer: coarse), (max-width: 767px) {
+  .wrecipe-legend li { min-height: var(--tap); }
+  .wrecipe-legend a { display: inline-flex; align-items: center; min-height: var(--tap); }
+}
 /* narrow "Fiche technique" card (its own size container, see WikiArticle): smaller slots so the grid never overflows */
 @container (max-width: 330px) {
   .wrecipe-craft { gap: var(--space-2); padding: var(--space-2); }

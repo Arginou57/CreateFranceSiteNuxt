@@ -1,4 +1,11 @@
 export function useServerStats() {
+  // numbers formatted for the page language: "13 421" in French, "13,421" in English ("--" = not loaded yet)
+  const { locale } = useI18n()
+  const fmt = (n: unknown) => {
+    const v = Number(n ?? 0)
+    return Number.isFinite(v) ? new Intl.NumberFormat(locale.value === 'en' ? 'en' : 'fr-FR').format(v) : String(n)
+  }
+
   const playersOnline = ref('--')
   const votesToday = ref('--')
   const votesMonth = ref('--')
@@ -8,7 +15,7 @@ export function useServerStats() {
     try {
       const res = await fetch('/api/server-status')
       const data = await res.json()
-      playersOnline.value = String(data.players ?? 0)
+      playersOnline.value = fmt(data.players)
     } catch {
       playersOnline.value = '--'
     }
@@ -18,8 +25,8 @@ export function useServerStats() {
     try {
       const res = await fetch('/api/daily-votes')
       const data = await res.json()
-      votesToday.value = String(data.votesToday ?? 0)
-      votesMonth.value = String(data.votesMonth ?? 0)
+      votesToday.value = fmt(data.votesToday)
+      votesMonth.value = fmt(data.votesMonth)
     } catch {
       votesToday.value = '--'
       votesMonth.value = '--'
@@ -34,7 +41,7 @@ export function useServerStats() {
 
   watch(votesData, (val) => {
     if (val && (val as any).totalVotes) {
-      totalVotes.value = String((val as any).totalVotes)
+      totalVotes.value = fmt((val as any).totalVotes)
     }
   }, { immediate: true })
 

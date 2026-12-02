@@ -31,8 +31,10 @@
           >{{ t(r.label) }}</button>
         </div>
         <div class="chart-container">
-          <canvas ref="canvasRef" role="img" :aria-label="t('chart.title')"></canvas>
+          <canvas ref="canvasRef" role="img" :aria-label="summary || t('chart.title')" :aria-describedby="summary ? 'player-chart-summary' : undefined"></canvas>
         </div>
+        <!-- the numbers of the drawn curve, for screen readers (the canvas itself is only a picture) -->
+        <p id="player-chart-summary" class="sr-only" aria-live="polite">{{ summary }}</p>
         <p v-if="noData" class="chart-empty">{{ t('chart.empty') }}</p>
       </div>
     </div>
@@ -69,6 +71,7 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 const dialogRef = ref<HTMLElement | null>(null)
 const closeRef = ref<HTMLButtonElement | null>(null)
 const noData = ref(false)
+const summary = ref('')
 const activeRange = ref<RangeKey>('24h')
 let allData: PlayerRecord[] = []
 
@@ -134,9 +137,19 @@ function drawChart(canvas: HTMLCanvasElement, data: PlayerRecord[], rangeKey: Ra
 
   if (data.length < 2) {
     noData.value = true
+    summary.value = ''
     return
   }
   noData.value = false
+  {
+    const values = data.map((d) => d.players)
+    const range = ranges.find((r) => r.key === rangeKey)!
+    summary.value = t('chart.summary', {
+      range: t(range.label),
+      max: Math.max(...values),
+      avg: Math.round(values.reduce((a, b) => a + b, 0) / values.length),
+    })
+  }
 
   const maxPlayers = Math.max(...data.map(d => d.players), 1)
   const yMax = Math.ceil(maxPlayers * 1.2) || 1

@@ -11,8 +11,12 @@
   <div v-if="shown.length" class="cgal">
     <ul class="cgal__grid">
       <li v-for="(img, i) in shown" :key="img.url" class="cgal__cell">
-        <button type="button" class="cgal__item" :aria-label="t('gallery.zoom', { n: i + 1 })" @click="open(i, $event)">
-          <img :src="img.thumbnail || img.url" :alt="img.title || t('gallery.alt', { n: i + 1 })" loading="lazy" decoding="async" width="400" height="250">
+        <button type="button" class="cgal__item" :aria-label="img.title ? t('home2.gallery.zoomTitle', { title: img.title }) : t('gallery.zoom', { n: i + 1 })" @click="open(i, $event)">
+          <!-- never an animated GIF in the grid (heavy, endless animation): a still thumbnail or a static tile -->
+          <img v-if="stillOf(img)" :src="stillOf(img)!" :alt="img.title || t('gallery.alt', { n: i + 1 })" loading="lazy" decoding="async" width="400" height="250">
+          <span v-else class="cgal__tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+          </span>
           <span v-if="img.type === 'gif'" class="cgal__badge" aria-hidden="true">GIF</span>
           <span v-if="img.title" class="cgal__caption" aria-hidden="true">{{ img.title }}</span>
         </button>
@@ -52,11 +56,18 @@
 </template>
 
 <script setup lang="ts">
+import type { GalleryImage } from '~/composables/useCurseForgeImages'
+
 const props = withDefaults(defineProps<{ limit?: number }>(), { limit: 6 })
 
 const { t } = useI18n()
 const { images } = useCurseForgeImages()
 const shown = computed(() => images.value.slice(0, props.limit))
+// picture shown in the grid: never an animated GIF (null = static tile; the GIF only loads in the lightbox)
+function stillOf(img: GalleryImage): string | null {
+  if (img.type !== 'gif') return img.thumbnail || img.url
+  return img.thumbnail && !/\.gif(\?|$)/i.test(img.thumbnail) ? img.thumbnail : null
+}
 
 const current = ref<number | null>(null)
 const dialogRef = ref<HTMLElement | null>(null)
@@ -114,6 +125,7 @@ onUnmounted(() => { if (current.value !== null) document.body.style.overflow = '
 .cgal__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-slow) var(--ease-out); }
 .cgal__item:hover { border-color: var(--color-accent); box-shadow: var(--shadow-raised); }
 .cgal__item:hover img { transform: scale(1.03); }
+.cgal__tile { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: var(--c-slate-900); color: var(--c-brass); }
 .cgal__badge {
   position: absolute; top: var(--space-2); right: var(--space-2);
   font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-xs); letter-spacing: var(--tracking-caps);

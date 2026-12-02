@@ -8,8 +8,8 @@
   },
   "seo": {
     "home": {
-      "title": "Create France — French Minecraft Create 1.21.1 server",
-      "description": "Join Create France, a French modded Minecraft server running Create 6 (1.21.1): trains, factories, Aeronautics. Free launcher · IP play.createfrance.fr"
+      "title": "Create France: French modded Minecraft Create 6 server",
+      "description": "French modded Minecraft server built on Create 6 (NeoForge 1.21.1): trains, factories, Aeronautics. Free launcher, wiki, IP play.createfrance.fr"
     },
     "ogImageAlt": "Create France, French Minecraft Create 1.21.1 server. IP play.createfrance.fr",
     "siteAlternateName": "Create France — Minecraft Create server",
@@ -217,7 +217,7 @@
     "items": [
       {
         "q": "How do I join the Create France server?",
-        "a": "The easiest way: download the <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server. You can also install the Create France modpack from CurseForge and join the IP <strong>play.createfrance.fr</strong>."
+        "a": "The easiest way: download the <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, sign in with your Microsoft account and click Play. It installs Java, Minecraft 1.21.1, NeoForge and the whole modpack, then connects you straight to the server. You can also install the Create France modpack from CurseForge and join the IP <strong>play.createfrance.fr</strong>. The <a href=\"/en/play\">step-by-step guide to join the server</a> covers each method."
       },
       {
         "q": "What is the server IP?",
@@ -225,7 +225,7 @@
       },
       {
         "q": "Which mods are on the server?",
-        "a": "The heart of the server is the <strong>Create</strong> mod (version 6) and its add-ons: Create Aeronautics for flying machines, Create Big Cannons, Railways Untold for trains, plus many decoration and quality-of-life mods. The full list is in the modpack on CurseForge."
+        "a": "The heart of the server is the <strong>Create</strong> mod (version 6) and its add-ons: <a href=\"/en/wiki/create-aeronautics-guide\">Create Aeronautics</a> for flying machines, <a href=\"/en/wiki/create-big-cannons-guide\">Create Big Cannons</a>, Railways Untold for trains, plus many decoration and quality-of-life mods. The full list is in the modpack on CurseForge."
       },
       {
         "q": "Is the server free?",
@@ -233,7 +233,7 @@
       },
       {
         "q": "Do I need to know the Create mod to play?",
-        "a": "No. The server welcomes beginners: the mod's Ponder scenes (hold W over a block) show how each machine works, and the community is happy to help on <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
+        "a": "No. The server welcomes beginners: the mod's Ponder scenes (hold W over a block) show how each machine works, <a href=\"/en/wiki\">the Create wiki</a> explains every block with its recipes, and the community is happy to help on <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a>."
       }
     ]
   },
@@ -254,6 +254,7 @@
     "discord": "Join the Discord"
   },
   "chart": {
+    "summary": "Over {range}: at most {max} players online, {avg} on average.",
     "title": "Players online",
     "close": "Close",
     "range24h": "24h",
@@ -436,6 +437,7 @@
     "free": "+ {n} free | + {n} free"
   },
   "layout": {
+    "error": {"eyebrow": "Error {code}", "title404": "Page not found", "titleOther": "Something went wrong", "lead404": "This page does not exist or has moved. Search the wiki or start again from one of the pages below.", "leadOther": "The site could not show this page. Try again in a moment or start again from one of the pages below.", "searchTitle": "Search the wiki", "linksTitle": "Useful pages", "home": "Home", "play": "Join the server", "wiki": "Create wiki", "shop": "Shop"},
     "skip": "Skip to content",
     "nav": {
       "primary": "Main navigation",
@@ -446,6 +448,7 @@
       "closeMenu": "Close the menu"
     },
     "bottomBar": {
+      "ipAria": "Copy IP {ip}",
       "label": "Quick access",
       "play": "Play",
       "ip": "Copy IP",
@@ -482,6 +485,7 @@
     }
   },
   "home2": {
+    "wiki": {"eyebrow": "Create wiki", "title": "Learn Create", "lead": "Guides for every machine of Create and its add-ons: recipes, settings and videos. Start with these pages.", "cta": "Open the wiki", "linksLabel": "Popular wiki pages"},
     "hero": {
       "eyebrow": "NeoForge 1.21.1 · Create 6 · Season V6",
       "title": "The French Minecraft Create server",
@@ -492,7 +496,7 @@
     "stats": {
       "label": "The server in numbers",
       "history": "See the history",
-      "historyAria": "Players online: {n}. Open the player history chart",
+      "historyAria": "See the history of players online ({n} right now)",
       "vote": "Vote",
       "voteAria": "Votes: {n}. Vote for the server on Top Modded Servers (new tab)",
       "versionValue": "Create 6",
@@ -523,11 +527,14 @@
       "curseforgeLink": "See the modpack on CurseForge"
     },
     "features": {
+      "tagline": "Build, automate, explore — together.",
       "eyebrow": "The server",
       "title": "A modded Minecraft server built around Create",
       "imageAlt": "Walled medieval village at sunset, built on the Create France server"
     },
     "gallery": {
+      "showAll": "See the whole gallery ({n} pictures)",
+      "zoomTitle": "Enlarge: {title}",
       "eyebrow": "In pictures"
     },
     "support": {
@@ -536,6 +543,7 @@
       "portraitAlt": "Portrait of the {name} rank"
     },
     "bombs": {
+      "alt": "Minecraft resource bomb: {power}",
       "eyebrow": "One-time purchase",
       "lead": "Throw a bomb and the whole server gets more fish, loot, XP or ores for 30 minutes. You pick the type in game, when you throw it.",
       "cta": "See the bombs"
@@ -547,13 +555,14 @@
       "community": "Meet the community"
     },
     "faq": {
+      "title": "Create France server FAQ",
       "eyebrow": "Frequently asked questions"
     }
   },
   "play": {
     "seo": {
-      "title": "Join the Create Minecraft server: launcher and IP · Create France",
-      "description": "Join Create France, the Create 6 Minecraft server on 1.21.1: free Windows launcher, CurseForge modpack for Mac and Linux, IP play.createfrance.fr, step-by-step help.",
+      "title": "Join the Minecraft Create server: launcher and IP",
+      "description": "Join the Minecraft Create server in 3 steps: free Windows launcher, CurseForge modpack (Mac, Linux), IP play.createfrance.fr. NeoForge 1.21.1.",
       "howtoName": "Join the Create France Minecraft server with the launcher",
       "howtoDescription": "Install the Create France launcher, sign in with your Microsoft account and join the Create 1.21.1 Minecraft server play.createfrance.fr."
     },
@@ -776,6 +785,7 @@
     }
   },
   "wiki2": {
+    "showPages": "See all {n} pages",
     "toc": {
       "title": "On this page",
       "count": "{n} sections",
@@ -792,11 +802,14 @@
     }
   },
   "shop2": {
+    "goalSoon": "This month's goal will be published soon",
     "seo": {
-      "title": "Create France shop: Minecraft ranks and resource bombs",
-      "description": "Minecraft ranks from €2.99/month and resource bombs from €0.99 on Create France, delivered in game even when offline. No ads, no pay-to-win, cancel anytime."
+      "title": "Create France shop: ranks and resource bombs",
+      "description": "Ranks from €2.99/month and resource bombs from €0.99, delivered in game even offline. Cancel anytime and help keep the Create France server online."
     },
     "hero": {
+      "eyebrowSupport": "Support Create France · 100% optional",
+      "title": "Shop: ranks and resource bombs",
       "eyebrow": "Shop · 100% optional",
       "lead": "Monthly ranks from €2.99 and resource bombs that boost the whole server. Everything is delivered in game automatically, even when you're offline.",
       "trust": {
@@ -967,13 +980,13 @@
         {
           "id": "donnees",
           "title": "Personal data",
-          "html": "<p>How your data is used is described in the <a href=\"/en/confidentialite\">privacy policy</a>. Purchases are governed by the <a href=\"/en/cgv\">terms of sale</a>.</p>"
+          "html": "<p>How your data is used is described in the <a href=\"/en/privacy\">privacy policy</a>. Purchases are governed by the <a href=\"/en/terms\">terms of sale</a>.</p>"
         }
       ]
     },
     "cgv": {
       "seoTitle": "Terms of sale · Create France",
-      "seoDescription": "Terms of sale of the Create France shop: monthly rank subscriptions you can cancel at any time, resource bomb packs, PayPal payment, withdrawal and mediation.",
+      "seoDescription": "Terms of sale of the Create France shop: cancellable rank subscriptions, resource bomb packs, PayPal payment, withdrawal and mediation.",
       "title": "Terms and conditions of sale",
       "lead": "The rules that apply when you buy a rank or resource bombs in the Create France shop.",
       "sections": [
@@ -985,7 +998,7 @@
         {
           "id": "vendeur",
           "title": "Seller",
-          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, sole trader (entrepreneur individuel), <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, email: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. See also the <a href=\"/en/mentions-legales\">legal notice</a>.</p>"
+          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, sole trader (entrepreneur individuel), <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, email: <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. See also the <a href=\"/en/legal-notice\">legal notice</a>.</p>"
         },
         {
           "id": "produits",
@@ -1055,7 +1068,7 @@
         {
           "id": "donnees",
           "title": "Personal data",
-          "html": "<p>The data needed for the order is processed as described in the <a href=\"/en/confidentialite\">privacy policy</a>.</p>"
+          "html": "<p>The data needed for the order is processed as described in the <a href=\"/en/privacy\">privacy policy</a>.</p>"
         }
       ]
     },

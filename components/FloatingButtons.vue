@@ -32,8 +32,8 @@ const { t } = useI18n()
 .discord-float svg, .curseforge-float svg { width: 22px; height: 22px; }
 .discord-float { background: var(--c-discord); }
 .discord-float:hover { background: var(--c-discord-hover); transform: translateY(-2px); }
-.curseforge-float { background: #C2451F; } /* CurseForge orange, darkened for the white icon */
-.curseforge-float:hover { background: #A63A1A; transform: translateY(-2px); }
+.curseforge-float { background: var(--c-curseforge); } /* CurseForge orange, darkened for the white icon */
+.curseforge-float:hover { background: var(--c-curseforge-hover); transform: translateY(-2px); }
 
 /* mobile: the bottom bar (MobileBottomBar) takes over */
 @media (max-width: 767px) {

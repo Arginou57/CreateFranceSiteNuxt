@@ -5,11 +5,11 @@
 -->
 <template>
   <nav class="bottom-bar surface-dark" :aria-label="t('layout.bottomBar.label')">
-    <NuxtLink :to="localePath('/jouer')" class="bottom-bar__item bottom-bar__item--play">
+    <NuxtLink :to="localePath('jouer')" class="bottom-bar__item bottom-bar__item--play">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z" /></svg>
       <span>{{ t('layout.bottomBar.play') }}</span>
     </NuxtLink>
-    <button type="button" class="bottom-bar__item bottom-bar__item--ip" :class="{ 'is-done': copied }" :aria-label="t('layout.ip.copyAria', { ip })" @click="copy()">
+    <button type="button" class="bottom-bar__item bottom-bar__item--ip" :class="{ 'is-done': copied }" :aria-label="t('layout.bottomBar.ipAria', { ip })" @click="copy()">
       <svg v-if="!copied" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
       <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
       <span>{{ copied ? t('layout.ip.copied') : t('layout.bottomBar.ip') }}</span>
@@ -56,5 +56,10 @@ const { ip, copied, failed, copy } = useCopyIp()
 .bottom-bar__item--play { color: var(--c-brass); }
 .bottom-bar__item--play:hover { color: var(--c-brass-hover); }
 .bottom-bar__item--ip.is-done { color: var(--c-emerald); }
-.bottom-bar__item--discord svg { color: #8D96F6; }
+.bottom-bar__item--discord svg { color: var(--c-discord-light); }
+/* while a field is being typed in (the virtual keyboard is open), the bar would cover the end of the page or of the
+   wiki search results: hide it */
+@media (max-width: 767px) {
+  body:has(input:focus, textarea:focus, select:focus) .bottom-bar { display: none; }
+}
 </style>

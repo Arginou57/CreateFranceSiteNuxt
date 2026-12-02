@@ -9,7 +9,7 @@
       <div class="site-footer__grid">
         <div class="site-footer__brand">
           <NuxtLink :to="localePath('/')" class="site-footer__logo">
-            <img src="/favicon.png" alt="" width="40" height="40" loading="lazy">
+            <img src="/images/logo-72.webp" alt="" width="40" height="40" loading="lazy">
             <span>Create France</span>
           </NuxtLink>
           <p class="site-footer__tagline">{{ t('footer.tagline') }}</p>
@@ -37,7 +37,7 @@
         <nav class="site-footer__col" aria-labelledby="footer-server">
           <h2 id="footer-server" class="site-footer__heading">{{ t('footer.links') }}</h2>
           <ul>
-            <li><NuxtLink :to="localePath('/jouer')">{{ t('layout.nav.play') }}</NuxtLink></li>
+            <li><NuxtLink :to="localePath('jouer')">{{ t('layout.nav.play') }}</NuxtLink></li>
             <li><a :href="`${home}#serveur`">{{ t('footer.server') }}</a></li>
             <li><a :href="`${home}#galerie`">{{ t('nav.gallery') }}</a></li>
             <li><NuxtLink :to="localePath('/wiki')">{{ t('footer.wiki') }}</NuxtLink></li>
@@ -49,7 +49,7 @@
         <nav class="site-footer__col" aria-labelledby="footer-community">
           <h2 id="footer-community" class="site-footer__heading">{{ t('footer.community') }}</h2>
           <ul>
-            <li><NuxtLink :to="localePath('/communaute')">{{ t('layout.nav.community') }}</NuxtLink></li>
+            <li><NuxtLink :to="localePath('communaute')">{{ t('layout.nav.community') }}</NuxtLink></li>
             <li><a href="https://discord.gg/JW7XQKPpVC" target="_blank" rel="noopener">Discord</a></li>
             <li><a href="https://topmoddedservers.com/serveur/create-france/vote" target="_blank" rel="noopener">{{ t('footer.vote') }}</a></li>
             <li><a href="https://topmoddedservers.com/serveurs/create" target="_blank" rel="noopener">{{ t('footer.ranking') }}</a></li>
@@ -61,9 +61,9 @@
       <div class="site-footer__bottom">
         <nav :aria-label="t('layout.footer.legalNav')">
           <ul class="site-footer__legal">
-            <li><NuxtLink :to="localePath('/mentions-legales')">{{ t('layout.footer.legal') }}</NuxtLink></li>
-            <li><NuxtLink :to="localePath('/cgv')">{{ t('layout.footer.cgv') }}</NuxtLink></li>
-            <li><NuxtLink :to="localePath('/confidentialite')">{{ t('layout.footer.privacy') }}</NuxtLink></li>
+            <li><NuxtLink :to="localePath('mentions-legales')">{{ t('layout.footer.legal') }}</NuxtLink></li>
+            <li><NuxtLink :to="localePath('cgv')">{{ t('layout.footer.cgv') }}</NuxtLink></li>
+            <li><NuxtLink :to="localePath('confidentialite')">{{ t('layout.footer.privacy') }}</NuxtLink></li>
           </ul>
         </nav>
         <p class="site-footer__rights">{{ t('footer.rights', { year: currentYear }) }}</p>
@@ -123,7 +123,7 @@ const currentYear = new Date().getFullYear()
 .site-footer__legal a:hover { color: var(--c-brass); text-decoration: underline; }
 .site-footer__rights { color: var(--c-mist); font-size: var(--fs-xs); }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .site-footer__col a, .site-footer__legal a { min-height: var(--tap); }
 }
 

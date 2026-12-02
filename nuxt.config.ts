@@ -8,15 +8,15 @@ export default defineNuxtConfig({
 
   // Fonts are downloaded at build time and served from the site itself (download: true, no request to Google at runtime).
   // Theme D: Saira Condensed (headings, var(--font-heading)) + IBM Plex Sans (body, var(--font-body)).
-  // DEPRECATED: Orbitron / Poppins stay only for the components not redone yet and the admin panel (pages/panel.vue);
-  // browsers download a font file only when text uses it. Remove them once `grep -r "Orbitron\|Poppins" components pages`
-  // only finds panel.vue (then keep Poppins 400/600 + Orbitron 700 for the panel, or move the panel to the new fonts).
+  // Orbitron 700 / Poppins 400-700 are only used by the admin panel (pages/panel.vue, old dark theme); the public pages
+  // never download them (a browser fetches a font file only when some text uses it).
+  // The CLS of the font swap is limited by the calibrated "… Fallback" faces at the end of assets/css/main.css.
   googleFonts: {
     families: {
       'Saira Condensed': [600, 700, 800],
       'IBM Plex Sans': [400, 500, 600, 700],
-      Orbitron: [400, 700, 900],
-      Poppins: [300, 400, 500, 600, 700],
+      Orbitron: [700],
+      Poppins: [400, 500, 600, 700],
     },
     display: 'swap',
     download: true,
@@ -47,6 +47,13 @@ export default defineNuxtConfig({
   routeRules: {
     '/panel': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' } },
     '/api/admin/**': { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } },
+    // English URLs of the redesigned pages now use English words (i18n.customRoutes below): the first French-slug
+    // versions, never indexed, redirect permanently
+    '/en/jouer': { redirect: { to: '/en/play', statusCode: 301 } },
+    '/en/communaute': { redirect: { to: '/en/community', statusCode: 301 } },
+    '/en/cgv': { redirect: { to: '/en/terms', statusCode: 301 } },
+    '/en/mentions-legales': { redirect: { to: '/en/legal-notice', statusCode: 301 } },
+    '/en/confidentialite': { redirect: { to: '/en/privacy', statusCode: 301 } },
   },
 
   // Bilingue : français par défaut sans préfixe (/, /wiki/presse-mecanique), anglais sous /en (/en, /en/wiki/mechanical-press).
@@ -62,6 +69,18 @@ export default defineNuxtConfig({
       { code: 'en', language: 'en', name: 'English', file: 'en.json' },
     ],
     langDir: 'locales',
+    // one chunk per language, loaded only for the active locale (a French visitor no longer downloads the English texts)
+    lazy: true,
+    // English URLs in English (the French ones stay as they are). Use localePath('jouer') (route name) for these pages.
+    // Keep server/routes/sitemap.xml.ts and the `paths` of useI18nSeo in each page in sync.
+    customRoutes: 'config',
+    pages: {
+      jouer: { fr: '/jouer', en: '/play' },
+      communaute: { fr: '/communaute', en: '/community' },
+      cgv: { fr: '/cgv', en: '/terms' },
+      'mentions-legales': { fr: '/mentions-legales', en: '/legal-notice' },
+      confidentialite: { fr: '/confidentialite', en: '/privacy' },
+    },
     detectBrowserLanguage: false,
     trailingSlash: false,
     vueI18n: './i18n.config.ts',

@@ -1,4 +1,4 @@
-<!-- Politique de confidentialité (FR /confidentialite, EN /en/confidentialite): layout in components/LegalDocument.vue, texts in i18n legal.privacy.* -->
+<!-- Politique de confidentialité (FR /confidentialite, EN /en/privacy): layout in components/LegalDocument.vue, texts in i18n legal.privacy.* -->
 <template>
   <LegalDocument doc="privacy" />
 </template>
@@ -7,7 +7,7 @@
 const { t } = useI18n()
 
 useI18nSeo({
-  paths: { fr: '/confidentialite', en: '/en/confidentialite' },
+  paths: { fr: '/confidentialite', en: '/en/privacy' },
   title: t('legal.privacy.seoTitle'),
   description: t('legal.privacy.seoDescription'),
 })

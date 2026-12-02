@@ -3,13 +3,15 @@
   Dark title band (h1, lead, last update), then a table of contents (sticky on desktop, folded on mobile) and the
   sections, read from i18n `legal.<doc>.sections` ({ id, title, html }). The texts are ours (trusted HTML in the locale
   files). Facts the owner must supply are wrapped in <span class="legal-ph">[...]</span> and highlighted in brass.
+  While a page still holds one, it is noindex (here) and left out of the sitemap (server/routes/sitemap.xml.ts), and
+  `node scripts/check-legal.mjs` fails: fill every placeholder in fr.json AND en.json before merging to main.
 
   Props
     doc   'mentions' | 'cgv' | 'privacy'
 -->
 <template>
   <main class="legal">
-    <UiSection tone="dark" title-tag="h1" spacing="compact" :eyebrow="t('legal.eyebrow')" :title="t(`legal.${doc}.title`)" :lead="t(`legal.${doc}.lead`)">
+    <UiSection tone="dark" title-tag="h1" spacing="hero" :eyebrow="t('legal.eyebrow')" :title="t(`legal.${doc}.title`)" :lead="t(`legal.${doc}.lead`)">
       <p class="legal__updated">{{ t('legal.updated', { date: t('legal.date') }) }}</p>
     </UiSection>
 
@@ -21,7 +23,7 @@
             <li v-for="s in sections" :key="s.id"><a :href="`#${s.id}`">{{ s.title }}</a></li>
           </ol>
         </nav>
-        <details class="legal__toc legal__toc--mobile">
+        <details class="legal__toc legal__toc--mobile ui-faq">
           <summary>{{ t('legal.toc') }}</summary>
           <nav :aria-label="t('legal.toc')">
             <ol>
@@ -57,7 +59,7 @@
 type Doc = 'mentions' | 'cgv' | 'privacy'
 const props = defineProps<{ doc: Doc }>()
 
-const { t, tm, rt } = useI18n()
+const { t, tm, rt, locale } = useI18n()
 const localePath = useLocalePath()
 
 const sections = computed(() =>
@@ -68,14 +70,35 @@ const sections = computed(() =>
   })),
 )
 
-const PAGES: { doc: Doc; path: string; key: string }[] = [
-  { doc: 'mentions', path: '/mentions-legales', key: 'layout.footer.legal' },
-  { doc: 'cgv', path: '/cgv', key: 'layout.pages.cgv' },
-  { doc: 'privacy', path: '/confidentialite', key: 'layout.pages.privacy' },
+// route names (the English URLs differ: /en/legal-notice, /en/terms, /en/privacy, see i18n.customRoutes)
+const PAGES: { doc: Doc; route: string; key: string }[] = [
+  { doc: 'mentions', route: 'mentions-legales', key: 'layout.footer.legal' },
+  { doc: 'cgv', route: 'cgv', key: 'layout.pages.cgv' },
+  { doc: 'privacy', route: 'confidentialite', key: 'layout.pages.privacy' },
 ]
 const related = computed(() =>
-  PAGES.filter((p) => p.doc !== props.doc).map((p) => ({ to: localePath(p.path), label: t(p.key) })),
+  PAGES.filter((p) => p.doc !== props.doc).map((p) => ({ to: localePath(p.route), label: t(p.key) })),
 )
+
+// unfinished page (owner's facts still missing): keep it out of search results until it is complete
+const hasPlaceholders = computed(() => sections.value.some((s) => s.html.includes('legal-ph')))
+const SITE = 'https://create-france.com'
+const self = PAGES.find((p) => p.doc === props.doc)!
+useHead({
+  meta: computed(() => (hasPlaceholders.value ? [{ name: 'robots', content: 'noindex, follow', key: 'robots' }] : [])),
+  script: [{
+    key: 'ld-breadcrumb',
+    type: 'application/ld+json',
+    innerHTML: computed(() => JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('community.breadcrumb.home'), item: SITE + (locale.value === 'en' ? '/en' : '/') },
+        { '@type': 'ListItem', position: 2, name: t(self.key), item: SITE + localePath(self.route) },
+      ],
+    })),
+  }],
+})
 
 function onBodyClick(e: MouseEvent) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -104,7 +127,7 @@ function onBodyClick(e: MouseEvent) {
 }
 .legal__toc a::before { content: counter(toc) '.'; color: var(--color-accent-text); font-variant-numeric: tabular-nums; min-width: 1.6em; }
 .legal__toc a:hover { color: var(--color-text); background: var(--color-surface-muted); }
-.legal__toc-title, .legal__toc summary {
+.legal__toc-title {
   font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-md);
   text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-heading);
 }
@@ -159,16 +182,8 @@ function onBodyClick(e: MouseEvent) {
 @media (max-width: 959px) {
   .legal__layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-top: var(--space-6); }
   .legal__toc--desktop { display: none; }
-  .legal__toc--mobile {
-    display: block; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
-  }
-  .legal__toc--mobile summary {
-    display: flex; align-items: center; justify-content: space-between; min-height: var(--tap);
-    padding: var(--space-2) var(--space-4); cursor: pointer; list-style: none;
-  }
-  .legal__toc--mobile summary::-webkit-details-marker { display: none; }
-  .legal__toc--mobile summary::after { content: '+'; font-size: var(--fs-lg); color: var(--color-accent-text); }
-  .legal__toc--mobile[open] summary::after { content: '\2212'; }
+  /* accordion look: global .ui-faq */
+  .legal__toc--mobile { display: block; }
   .legal__toc--mobile nav { padding: 0 var(--space-2) var(--space-3); }
   .legal__toc--mobile a { min-height: var(--tap); align-items: center; }
 }

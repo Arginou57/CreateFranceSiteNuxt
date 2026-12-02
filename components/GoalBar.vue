@@ -2,7 +2,8 @@
   Public monthly goal (server/api/goal.get.ts): percentage of the month's goal, fetched once the page is shown.
   Used on the home (support section, with `showRaised`: also the amount received), on /boutique (with `reserve`)
   and on /communaute. Capped: past the goal the bar stays full and only says "reached" (owner rule).
-  Hidden when no goal is set.
+  Hidden when no goal is set, except with `reserve` (/boutique): the reserved block stays, with a neutral line, so the
+  content below never jumps (CLS).
   Theme D: works on the light body (copper bar) and inside a .surface-dark band (brass bar).
 -->
 <template>
@@ -20,6 +21,10 @@
       {{ t('hero.fundingRaised', { amount: money(goal.raised) }) }} · {{ t('hero.fundingGoal', { amount: goal.goal }) }}
     </p>
     <p class="goal-text">{{ goal.reached ? t('goal.thanks') : t('goal.text') }}</p>
+  </div>
+  <div v-else-if="reserve" class="goal-bar goal-bar--none">
+    <p class="goal-title">{{ t('shop2.goalSoon') }}</p>
+    <p class="goal-text">{{ t('goal.text') }}</p>
   </div>
 </template>
 

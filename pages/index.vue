@@ -3,6 +3,7 @@
     <HomeHero />
     <HomeSteps />
     <ServerFeatures />
+    <HomeWiki />
     <GallerySection />
     <GradesTeaser />
     <HomeBombs />
