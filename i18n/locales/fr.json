@@ -945,17 +945,17 @@
         {
           "id": "editeur",
           "title": "Éditeur du site",
-          "html": "<p>Le site <strong>create-france.com</strong> et le serveur Minecraft Create France (play.createfrance.fr) sont édités par :</p><ul><li><span class=\"legal-ph\">[NOM PRÉNOM]</span>, entrepreneur individuel</li><li>Adresse : <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN : <span class=\"legal-ph\">[SIREN]</span></li><li>E-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>TVA non applicable, article 293 B du Code général des impôts</li></ul>"
+          "html": "<p>Le site <strong>create-france.com</strong> et le serveur Minecraft Create France (play.createfrance.fr) sont édités par :</p><ul><li>Matthieu FUCHS, entrepreneur individuel</li><li>Adresse : <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN : <span class=\"legal-ph\">[SIREN]</span></li><li>E-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>TVA non applicable, article 293 B du Code général des impôts</li></ul>"
         },
         {
           "id": "publication",
           "title": "Directeur de la publication",
-          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, en qualité d'éditeur du site.</p>"
+          "html": "<p>Matthieu FUCHS, en qualité d'éditeur du site.</p>"
         },
         {
           "id": "hebergement",
           "title": "Hébergement",
-          "html": "<p>Le site est hébergé par : <span class=\"legal-ph\">[HÉBERGEUR ET ADRESSE]</span>. Téléphone : <span class=\"legal-ph\">[TÉLÉPHONE DE L'HÉBERGEUR]</span>.</p>"
+          "html": "<p>Le site est hébergé par : Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Téléphone : +49 9831 505-0.</p>"
         },
         {
           "id": "contact",
@@ -998,7 +998,7 @@
         {
           "id": "vendeur",
           "title": "Vendeur",
-          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, e-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. Voir aussi les <a href=\"/mentions-legales\">mentions légales</a>.</p>"
+          "html": "<p>Matthieu FUCHS, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>, SIREN <span class=\"legal-ph\">[SIREN]</span>, e-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>. Voir aussi les <a href=\"/mentions-legales\">mentions légales</a>.</p>"
         },
         {
           "id": "produits",
@@ -1038,7 +1038,7 @@
         {
           "id": "retractation",
           "title": "Droit de rétractation",
-          "html": "<h3>Packs de bombes</h3><p>Les bombes sont des contenus numériques fournis immédiatement après le paiement. Conformément à l'article L221-28, 13° du Code de la consommation, <strong>le droit de rétractation de 14 jours ne peut pas être exercé</strong> : avant de payer, l'acheteur donne son accord exprès à la livraison immédiate et renonce expressément à son droit de rétractation, en cochant les deux cases prévues à cet effet (le paiement est impossible sans elles). Une confirmation de cet accord et de cette renonciation est transmise à l'acheteur sur un support durable : <span class=\"legal-ph\">[MODE DE CONFIRMATION, par ex. e-mail]</span>.</p><h3>Grades (abonnements)</h3><p>L'acheteur d'un grade dispose d'un délai de <strong>14 jours</strong> à compter de la souscription pour se rétracter, sans avoir à se justifier. Il suffit d'adresser au vendeur une déclaration claire, par exemple par e-mail à <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, en utilisant ou non le modèle ci-dessous. Le vendeur rembourse alors le premier paiement, par PayPal, au plus tard 14 jours après avoir reçu la demande, et retire le grade. Les renouvellements mensuels suivants n'ouvrent pas de nouveau délai de rétractation.</p><h3>Modèle de formulaire de rétractation</h3><p>(À compléter et renvoyer uniquement si tu souhaites te rétracter du contrat.)</p><blockquote><p>À l'attention de <span class=\"legal-ph\">[NOM PRÉNOM]</span>, <span class=\"legal-ph\">[ADRESSE]</span>, <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> :</p><p>Je vous notifie par la présente ma rétractation du contrat portant sur le contenu numérique ci-dessous :</p><ul><li>Grade et référence de la commande :</li><li>Souscrit le :</li><li>Pseudo Minecraft :</li><li>Nom de l'acheteur :</li><li>Adresse de l'acheteur :</li><li>Signature (uniquement en cas d'envoi sur papier) :</li><li>Date :</li></ul></blockquote>"
+          "html": "<h3>Packs de bombes</h3><p>Les bombes sont des contenus numériques fournis immédiatement après le paiement. Conformément à l'article L221-28, 13° du Code de la consommation, <strong>le droit de rétractation de 14 jours ne peut pas être exercé</strong> : avant de payer, l'acheteur donne son accord exprès à la livraison immédiate et renonce expressément à son droit de rétractation, en cochant les deux cases prévues à cet effet (le paiement est impossible sans elles). Une confirmation de cet accord et de cette renonciation est transmise à l'acheteur sur un support durable : <span class=\"legal-ph\">[MODE DE CONFIRMATION, par ex. e-mail]</span>.</p><h3>Grades (abonnements)</h3><p>L'acheteur d'un grade dispose d'un délai de <strong>14 jours</strong> à compter de la souscription pour se rétracter, sans avoir à se justifier. Il suffit d'adresser au vendeur une déclaration claire, par exemple par e-mail à <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>, en utilisant ou non le modèle ci-dessous. Le vendeur rembourse alors le premier paiement, par PayPal, au plus tard 14 jours après avoir reçu la demande, et retire le grade. Les renouvellements mensuels suivants n'ouvrent pas de nouveau délai de rétractation.</p><h3>Modèle de formulaire de rétractation</h3><p>(À compléter et renvoyer uniquement si tu souhaites te rétracter du contrat.)</p><blockquote><p>À l'attention de Matthieu FUCHS, <span class=\"legal-ph\">[ADRESSE]</span>, <span class=\"legal-ph\">[EMAIL DE CONTACT]</span> :</p><p>Je vous notifie par la présente ma rétractation du contrat portant sur le contenu numérique ci-dessous :</p><ul><li>Grade et référence de la commande :</li><li>Souscrit le :</li><li>Pseudo Minecraft :</li><li>Nom de l'acheteur :</li><li>Adresse de l'acheteur :</li><li>Signature (uniquement en cas d'envoi sur papier) :</li><li>Date :</li></ul></blockquote>"
         },
         {
           "id": "garanties",
@@ -1081,7 +1081,7 @@
         {
           "id": "responsable",
           "title": "Responsable du traitement",
-          "html": "<p><span class=\"legal-ph\">[NOM PRÉNOM]</span>, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>. Contact pour toute question sur tes données : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>.</p>"
+          "html": "<p>Matthieu FUCHS, entrepreneur individuel, <span class=\"legal-ph\">[ADRESSE]</span>. Contact pour toute question sur tes données : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span>.</p>"
         },
         {
           "id": "visite",
@@ -1106,7 +1106,7 @@
         {
           "id": "destinataires",
           "title": "Qui reçoit ces données",
-          "html": "<ul><li>PayPal, pour le paiement ;</li><li>l'hébergeur du site : <span class=\"legal-ph\">[HÉBERGEUR ET ADRESSE]</span> ;</li><li>Mojang (Microsoft), playerdb.co et mc-heads.net, pour la vérification et l'affichage du pseudo ;</li><li>Discord, pour les messages internes à l'équipe ;</li><li>le serveur Minecraft Create France, qui reçoit le pseudo et le produit pour la livraison en jeu.</li></ul><p>Les données ne sont jamais vendues ni utilisées pour de la publicité.</p>"
+          "html": "<ul><li>PayPal, pour le paiement ;</li><li>l'hébergeur du site : Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne ;</li><li>Mojang (Microsoft), playerdb.co et mc-heads.net, pour la vérification et l'affichage du pseudo ;</li><li>Discord, pour les messages internes à l'équipe ;</li><li>le serveur Minecraft Create France, qui reçoit le pseudo et le produit pour la livraison en jeu.</li></ul><p>Les données ne sont jamais vendues ni utilisées pour de la publicité.</p>"
         },
         {
           "id": "transferts",
