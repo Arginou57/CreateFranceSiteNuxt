@@ -62,7 +62,7 @@ const GRADES = [
 </script>
 
 <style scoped>
-.teaser-goal { margin-bottom: var(--space-6); }
+.teaser-goal { margin: 0 auto var(--space-6); box-shadow: var(--shadow-card); }
 .teaser-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
 .teaser-item { display: flex; }
 .teaser-card { flex: 1; }

@@ -1,38 +1,51 @@
 <template>
-  <section id="grades" class="grades-section">
-    <template v-if="!page">
-      <h2 class="section-title">{{ t('grades.title') }}</h2>
-      <p class="section-subtitle">{{ t('grades.subtitle') }}</p>
-      <GoalBar />
-    </template>
-    <!-- one pseudo for the three cards: sent to PayPal with the subscription (custom_id), then to the Ranks mod -->
-    <div class="buy-box">
+  <UiSection
+    id="grades"
+    class="grades-section"
+    tone="light"
+    align="center"
+    :eyebrow="page ? t('shop2.grades.eyebrow') : undefined"
+    :title="page ? t('shop2.grades.title') : t('grades.title')"
+    :lead="t('grades.subtitle')"
+  >
+    <GoalBar v-if="!page" class="grades-goal" />
+
+    <!-- one pseudo for the three cards (and the bomb packs): sent to PayPal with the subscription (custom_id), then to the Ranks mod -->
+    <div id="pseudo" class="buy-box">
+      <p class="step"><span class="step-n" aria-hidden="true">1</span>{{ t('shop2.grades.step1') }}</p>
       <label class="pseudo-field" :class="{ invalid: pseudoError }">
         <span class="pseudo-label">{{ t('grades.pseudoLabel') }}</span>
         <span class="pseudo-row">
-          <img v-if="buyerState === 'found'" :src="`https://mc-heads.net/avatar/${buyerId}/32`" alt="" width="32" height="32" class="head">
+          <span class="head-slot" aria-hidden="true">
+            <img v-if="buyerState === 'found'" :src="`https://mc-heads.net/avatar/${buyerId}/32`" alt="" width="32" height="32" class="head">
+            <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+          </span>
           <input
             v-model.trim="pseudo"
             type="text"
             maxlength="16"
             autocomplete="nickname"
             spellcheck="false"
+            :aria-invalid="pseudoError || undefined"
             :placeholder="t('grades.pseudoPlaceholder')"
             @input="onPseudoInput"
           >
         </span>
-        <span v-if="pseudoError" class="pseudo-error" role="alert">{{ t('grades.pseudoError') }}</span>
-        <span v-else-if="buyerState === 'found'" class="pseudo-ok">✓ {{ t('grades.buyerFound', { name: buyerName }) }}</span>
-        <span v-else-if="buyerState === 'missing'" class="pseudo-warn">{{ t('grades.buyerMissing') }}</span>
-        <span v-else class="pseudo-hint">{{ t('grades.pseudoHint') }}</span>
+        <span v-if="pseudoError" class="pseudo-msg pseudo-error" role="alert">{{ t('grades.pseudoError') }}</span>
+        <span v-else-if="buyerState === 'found'" class="pseudo-msg pseudo-ok">✓ {{ t('grades.buyerFound', { name: buyerName }) }}</span>
+        <span v-else-if="buyerState === 'missing'" class="pseudo-msg pseudo-warn"><span aria-hidden="true">⚠ </span>{{ t('grades.buyerMissing') }}</span>
+        <span v-else class="pseudo-msg pseudo-hint">{{ t('grades.pseudoHint') }}</span>
       </label>
       <!-- a PayPal subscription needs a PayPal account (adults): asked before the PayPal window opens -->
       <label class="consent" :class="{ invalid: consentError }">
         <input v-model="consent" type="checkbox" @change="consentError = false">
         <span>{{ t('grades.consent') }}</span>
       </label>
-      <span v-if="consentError" class="pseudo-error consent-error" role="alert">{{ t('grades.consentError') }}</span>
+      <span v-if="consentError" class="pseudo-msg pseudo-error consent-error" role="alert">{{ t('grades.consentError') }}</span>
     </div>
+
+    <p class="step step--grades"><span class="step-n" aria-hidden="true">2</span>{{ t('shop2.grades.step2') }}</p>
+
     <!-- mobile: the three grades as compact rows (prices visible at once), only the chosen card below -->
     <div class="tier-pick" role="radiogroup" :aria-label="t('grades.pick')">
       <button
@@ -58,11 +71,11 @@
         :class="{ 'not-chosen': chosen !== grade.slug }"
       />
     </div>
-  </section>
+  </UiSection>
 </template>
 
 <script setup lang="ts">
-// page: the /boutique page draws its own heading and goal (no section title here)
+// page: the /boutique page draws its own monthly goal (in its header band); the section keeps its h2 either way
 defineProps<{ page?: boolean }>()
 // shared with GradeCard.vue (PayPal buttons read them when clicked)
 const pseudo = useState('grade-pseudo', () => '')
@@ -140,78 +153,104 @@ onMounted(() => {
   if (!pseudo.value && PSEUDO_RE.test(q)) { pseudo.value = q; onPseudoInput() }
   const g = String(route.query.grade ?? '')
   if (gradeData.some((d) => d.slug === g)) chosen.value = g
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 100)
-      }
-    })
-  }, { threshold: 0.1 })
-
-  document.querySelectorAll('.grade-card').forEach(c => observer.observe(c))
-
 })
 </script>
 
 <style scoped>
-.grades-section { position: relative; z-index: 2; padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+.grades-goal { margin: 0 auto var(--space-7); }
 
-.grades-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: stretch; }
-
-.donate-notice {
-    display: flex; align-items: center; gap: 0.6rem;
-    background: rgba(242, 166, 90, 0.08); border: 1px solid rgba(242, 166, 90, 0.25);
-    border-radius: 10px; padding: 0.8rem 1.2rem; margin-bottom: 2rem;
-    font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;
-    text-align: left;
+/* step labels: 1 = pseudo + consent, 2 = grade + PayPal */
+.step {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  font-family: var(--font-heading); font-size: var(--fs-md); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-heading);
 }
-.donate-notice .notice-icon { color: var(--mandarine); font-size: 1.2rem; flex-shrink: 0; }
-.donate-notice :deep(strong) { color: var(--terre-cuite); }
+.step-n {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm);
+  background: var(--c-slate-900); color: var(--c-brass); font-size: var(--fs-sm);
+}
+.step--grades { margin: var(--space-7) 0 var(--space-5); }
 
-.buy-box { max-width: 420px; margin: 0 auto 2rem; display: flex; flex-direction: column; gap: 0.7rem; text-align: left; }
-.pseudo-field { display: flex; flex-direction: column; gap: 0.4rem; }
-.pseudo-label { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
-.pseudo-row { display: flex; align-items: center; gap: 0.6rem; }
-.pseudo-row .head { border-radius: 6px; image-rendering: pixelated; flex-shrink: 0; }
+/* ---- pseudo + consent ---- */
+.buy-box {
+  max-width: 520px; margin: 0 auto; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3);
+  text-align: left; background: var(--c-white); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card); scroll-margin-top: calc(var(--nav-h) + var(--space-4));
+}
+.buy-box > .step { justify-content: flex-start; margin-bottom: var(--space-1); }
+.pseudo-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.pseudo-label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text); }
+.pseudo-row { display: flex; align-items: center; gap: var(--space-3); }
+/* the head's place is kept, so the field does not move when the account is found */
+.head-slot {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius-sm);
+  background: var(--c-slate-900); color: var(--c-mist);
+}
+.head-slot .head { border-radius: 4px; image-rendering: pixelated; }
 .pseudo-field input {
-    flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 0.7rem 0.9rem; border-radius: 10px;
-    background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary);
-    outline: none; transition: border-color 0.2s ease;
+  flex: 1; min-width: 0; min-height: var(--tap); padding: 0 var(--space-3); font-size: var(--fs-base);
+  border-radius: var(--radius-sm); background: var(--c-white); border: 1px solid var(--color-text-muted); color: var(--color-text);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
-.pseudo-field input:focus { border-color: var(--terre-cuite); }
-.pseudo-field.invalid input { border-color: #d9534f; }
-.pseudo-error { font-size: 0.8rem; color: #d9534f; }
-.pseudo-ok { font-size: 0.8rem; color: var(--sauge-dark, #7fb27f); }
-.pseudo-warn { font-size: 0.8rem; color: var(--mandarine); }
-.pseudo-hint { font-size: 0.78rem; color: var(--text-muted); }
-.consent { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); cursor: pointer; }
-.consent input { margin-top: 0.15rem; accent-color: var(--terre-cuite); width: 16px; height: 16px; flex-shrink: 0; }
-.consent.invalid span { color: #d9534f; }
-.consent-error { margin-top: -0.3rem; }
+.pseudo-field input::placeholder { color: var(--color-text-muted); }
+.pseudo-field input:hover { border-color: var(--color-text); }
+.pseudo-field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-text); }
+.pseudo-field.invalid input { border-color: var(--color-danger); border-width: 2px; }
+.pseudo-msg { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.pseudo-error { color: var(--color-danger); font-weight: var(--fw-medium); }
+.pseudo-ok { color: var(--color-success); font-weight: var(--fw-medium); }
+.pseudo-warn { color: var(--color-warning); font-weight: var(--fw-medium); }
+.pseudo-hint { color: var(--color-text-muted); }
+.consent {
+  display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap); padding: var(--space-2) 0;
+  font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--color-text); cursor: pointer;
+}
+.consent input { margin-top: 1px; accent-color: var(--c-copper); width: 20px; height: 20px; flex-shrink: 0; cursor: pointer; }
+.consent.invalid span { color: var(--color-danger); }
+.consent-error { margin-top: calc(-1 * var(--space-2)); }
 
-/* compact picker: mobile only (desktop shows the three cards side by side) */
+/* ---- compact picker: mobile only (desktop shows the three cards side by side) ---- */
 .tier-pick { display: none; }
 .tier-row {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.7rem; width: 100%;
-    font: inherit; text-align: left; cursor: pointer; padding: 0.8rem 1rem; border-radius: 12px;
-    background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary);
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); width: 100%;
+  min-height: 56px; padding: var(--space-3) var(--space-4); text-align: left; border-radius: var(--radius-md);
+  background: var(--c-white); border: 1px solid var(--color-border); color: var(--color-text);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
-.tier-row.on { border-color: var(--terre-cuite); box-shadow: 0 0 0 1px var(--terre-cuite) inset; }
-.tier-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-muted); }
-.tier-row.on .tier-dot { border-color: var(--terre-cuite); background: radial-gradient(circle, var(--terre-cuite) 45%, transparent 50%); }
-.tier-name { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.tier-row:hover { border-color: var(--color-text-muted); }
+.tier-row.on { border-color: var(--c-copper); box-shadow: inset 0 0 0 1px var(--c-copper); }
+.tier-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--color-text-muted); display: grid; place-items: center; }
+.tier-row.on .tier-dot { border-color: var(--c-copper); }
+.tier-row.on .tier-dot::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c-copper); }
+.tier-name {
+  display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;
+  font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-md); text-transform: uppercase; letter-spacing: 0.03em;
+}
 .tier-name em {
-    font-style: normal; font-family: inherit; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1px; color: #fff;
-    background: linear-gradient(135deg, var(--terre-cuite), var(--mandarine)); padding: 0.15rem 0.5rem; border-radius: 20px;
+  font-style: normal; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--c-brass-ink);
+  background: var(--c-brass); padding: 2px var(--space-2); border-radius: var(--radius-pill);
 }
-.tier-price { font-family: 'Orbitron', sans-serif; font-weight: 800; color: var(--terre-cuite); white-space: nowrap; }
-.tier-price small { font-size: 0.7rem; font-weight: 400; color: var(--text-muted); }
+.tier-price { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-lg); color: var(--c-copper-dark); white-space: nowrap; }
+.tier-price small { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--color-text-muted); margin-left: 2px; }
 
-@media (max-width: 768px) {
-    .grades-section { padding: 2.5rem 1rem 4rem; }
-    .tier-pick { display: flex; flex-direction: column; gap: 0.5rem; max-width: 420px; margin: 0 auto 1.2rem; }
-    .grades-container { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-    .grades-container > .not-chosen { display: none; }
+/* ---- the three cards: each card spans 4 rows of a shared grid (subgrid), so headers, portraits, perk lists and
+   PayPal buttons line up across the cards whatever the text length ---- */
+.grades-container {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto;
+  column-gap: var(--space-5); align-items: stretch;
+}
+@media (max-width: 1199px) {
+  .grades-container { column-gap: var(--space-4); }
+}
+/* phones and tablets: three cards side by side would be too narrow, the picker shows one card at a time */
+@media (max-width: 959px) {
+  .step--grades { margin-top: var(--space-6); }
+  .tier-pick { display: flex; flex-direction: column; gap: var(--space-2); max-width: 520px; margin: 0 auto var(--space-4); }
+  .grades-container { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin: 0 auto; }
+  .grades-container > .not-chosen { display: none; }
+}
+@media (max-width: 767px) {
+  .buy-box { padding: var(--space-4); }
 }
 </style>

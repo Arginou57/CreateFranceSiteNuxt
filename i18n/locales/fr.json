@@ -790,5 +790,45 @@
       "play": "Joue avec nous",
       "meta": "Java 1.21.1 · NeoForge · launcher pour Windows"
     }
+  },
+  "shop2": {
+    "seo": {
+      "title": "Boutique Create France : grades Minecraft et bombes de ressources",
+      "description": "Grades Minecraft dès 2,99 €/mois et bombes de ressources dès 0,99 € sur Create France, livrés en jeu même hors ligne. Sans pub ni pay-to-win, résiliable à tout moment."
+    },
+    "hero": {
+      "eyebrow": "Boutique · 100 % facultatif",
+      "lead": "Des grades mensuels dès 2,99 € et des bombes de ressources qui profitent à tout le serveur. Tout est livré en jeu automatiquement, même si tu n'es pas connecté.",
+      "trust": {
+        "delivery": "Livré en jeu en 2 minutes",
+        "cancel": "Abonnement résiliable en un clic",
+        "fair": "Jamais de pay-to-win",
+        "secure": "Paiement sécurisé par PayPal"
+      },
+      "ctaGrades": "Voir les grades",
+      "ctaBombs": "Bombes de ressources"
+    },
+    "grades": {
+      "eyebrow": "Abonnement mensuel",
+      "title": "Grades Mécène, Bienfaiteur et Patron",
+      "step1": "Ton pseudo Minecraft",
+      "step2": "Choisis ton grade",
+      "tier": "Grade {n} sur 3",
+      "portraitAlt": "Personnage du grade {name} sur Create France",
+      "perksLabel": "Avantages du grade {name}"
+    },
+    "bombs": {
+      "eyebrow": "Achat unique · sans abonnement",
+      "powersTitle": "Choisis la puissance",
+      "deliverTo": "Livraison en jeu à",
+      "deliverMissing": "Indique d'abord ton pseudo Minecraft en haut de la page.",
+      "setPseudo": "Indiquer mon pseudo",
+      "editPseudo": "Modifier",
+      "waiversTitle": "Avant de payer"
+    },
+    "faq": {
+      "eyebrow": "Boutique",
+      "parentsLabel": "Note aux parents"
+    }
   }
 }
