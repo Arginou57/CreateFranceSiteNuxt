@@ -100,6 +100,8 @@ export interface WikiMod {
   name: string
   version: string
   icon: string
+  /** "next" = planned for the next modpack, "out" = not in the modpack; absent = in the modpack */
+  status?: 'next' | 'out'
   description: string
   start: { slug: string; label: string }[]
   en?: { name?: string; description?: string; start?: string[] }
@@ -120,6 +122,7 @@ export interface WikiNavMod {
   name: string
   version: string
   icon: string
+  status?: 'next' | 'out'
   description: string
   count: number
   /** listed only for the current mod (article) or for every mod (home) */
@@ -219,6 +222,15 @@ export function wikiItemIcon(id: string | null | undefined): string | null {
   if (!id || !id.includes(':')) return null
   const [ns, path] = id.split(':')
   return `/wiki-items/${ns}/${path}.png?v=${ICON_VERSION}`
+}
+
+// Mod logos (public/wiki-mods/<mod id>.webp): the logo each mod ships in its jar (logoFile of neoforge.mods.toml),
+// Create: Radars has none, so its Modrinth icon. Bump MOD_LOGO_VERSION when a logo file changes.
+const MOD_LOGO_VERSION = '1'
+
+/** Logo of a mod of _mods.json ("cbc"). */
+export function wikiModLogo(id: string): string {
+  return `/wiki-mods/${id}.webp?v=${MOD_LOGO_VERSION}`
 }
 
 // Bump when the *_loupe.json files are regenerated (names, outlines): Cloudflare keeps /wiki-media/ under the same URL.

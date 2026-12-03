@@ -250,40 +250,6 @@
     }
   },
   {
-    "id": "excavation",
-    "name": "Create Ore Excavation",
-    "version": "1.6.8",
-    "icon": "createoreexcavation:drilling_machine",
-    "description": "Trouver des filons de minerai invisibles et les forer sans fin avec une grande foreuse (addon de Create, hors modpack).",
-    "start": [
-      {
-        "slug": "create-ore-excavation",
-        "label": "Trouver un filon"
-      },
-      {
-        "slug": "ore-excavation-foreuse-d-echantillon",
-        "label": "Confirmer avec un échantillon"
-      },
-      {
-        "slug": "ore-excavation-foreuse",
-        "label": "Forer sans fin"
-      },
-      {
-        "slug": "ore-excavation-filons",
-        "label": "Connaître les filons"
-      }
-    ],
-    "en": {
-      "description": "Find hidden ore veins and drill them endlessly with a big Drilling Machine (Create addon, not in the modpack).",
-      "start": [
-        "Find a vein",
-        "Confirm with a sample",
-        "Drill forever",
-        "Know the veins"
-      ]
-    }
-  },
-  {
     "id": "loconautics",
     "name": "Create: Loconautics",
     "version": "0.1.3 BETA",
@@ -500,6 +466,7 @@
   },
   {
     "id": "lightworks",
+    "status": "next",
     "name": "Create: Lightworks",
     "version": "1.0.1",
     "icon": "lightworks:searchlight",
@@ -534,6 +501,7 @@
   },
   {
     "id": "radars",
+    "status": "next",
     "name": "Create: Radars",
     "version": "5.1.2",
     "icon": "create_radar:radar_bearing",
@@ -583,6 +551,41 @@
         "Warning receiver",
         "Jammer",
         "Sonar"
+      ]
+    }
+  },
+  {
+    "id": "excavation",
+    "status": "out",
+    "name": "Create Ore Excavation",
+    "version": "1.6.8",
+    "icon": "createoreexcavation:drilling_machine",
+    "description": "Trouver des filons de minerai invisibles et les forer sans fin avec une grande foreuse (addon de Create, hors modpack).",
+    "start": [
+      {
+        "slug": "create-ore-excavation",
+        "label": "Trouver un filon"
+      },
+      {
+        "slug": "ore-excavation-foreuse-d-echantillon",
+        "label": "Confirmer avec un échantillon"
+      },
+      {
+        "slug": "ore-excavation-foreuse",
+        "label": "Forer sans fin"
+      },
+      {
+        "slug": "ore-excavation-filons",
+        "label": "Connaître les filons"
+      }
+    ],
+    "en": {
+      "description": "Find hidden ore veins and drill them endlessly with a big Drilling Machine (Create addon, not in the modpack).",
+      "start": [
+        "Find a vein",
+        "Confirm with a sample",
+        "Drill forever",
+        "Know the veins"
       ]
     }
   }

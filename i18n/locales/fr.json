@@ -800,8 +800,11 @@
       "top": "Revenir en haut de la page"
     },
     "mods": {
-      "prev": "Voir les mods précédents",
-      "next": "Voir les mods suivants"
+      "current": "Mod affiché",
+      "choose": "Choisir un mod",
+      "change": "Changer de mod ({n})",
+      "next": "prochain modpack",
+      "out": "hors modpack"
     },
     "cta": {
       "eyebrow": "Serveur Create France",

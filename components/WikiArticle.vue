@@ -15,7 +15,7 @@
         <WikiSearch class="wiki-topbar-search" shortcut />
       </div>
     </div>
-    <WikiModBar :lang="lang" :mods="view.nav" :active="mod?.id" :sticky="false" />
+    <WikiModBar :lang="lang" :mods="view.nav" :active="mod?.id" :sticky="false" variant="compact" />
 
     <div class="container wiki-layout">
       <!-- the wiki tree, rendered once: sidebar from 960px, collapsible panel below -->

@@ -29,6 +29,7 @@ export function buildNav(w: Wiki, lang: WikiLocale, opts: { fullFor?: string | '
         name: m.name,
         version: m.version,
         icon: m.icon,
+        ...(m.status ? { status: m.status } : {}),
         description: m.description,
         count,
         cats: full ? cats.map((c) => ({ ...c, pages: c.pages.map((p) => navPage(w, p, opts.withDesc)) })) : [],

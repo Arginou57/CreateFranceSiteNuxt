@@ -29,7 +29,7 @@
         :aria-labelledby="`mod-${m.id}-title`"
       >
         <header class="wiki-mod-head">
-          <img :src="wikiItemIcon(m.icon)!" alt="" width="72" height="72" loading="lazy">
+          <img :src="wikiModLogo(m.id)" alt="" width="72" height="72" loading="lazy">
           <div>
             <h2 :id="`mod-${m.id}-title`">{{ m.name }}<span class="sr-only">,</span> <small>v{{ m.version }}</small></h2>
             <p>{{ m.description }}</p>

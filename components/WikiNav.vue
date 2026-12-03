@@ -2,7 +2,7 @@
   <nav class="wnav" :aria-label="t('wiki.nav.title')">
     <div v-for="m in tree" :key="m.id" class="wnav-mod" :class="{ current: m.id === currentMod }">
       <NuxtLink :to="{ path: home, query: { mod: m.id } }" class="wnav-mod-head">
-        <img :src="wikiItemIcon(m.icon)!" alt="" width="28" height="28" loading="lazy">
+        <img :src="wikiModLogo(m.id)" alt="" width="28" height="28" loading="lazy">
         <span>{{ m.name }}</span>
         <small>{{ m.count }}</small>
       </NuxtLink>

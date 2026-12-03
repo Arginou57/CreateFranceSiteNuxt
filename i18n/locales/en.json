@@ -800,8 +800,11 @@
       "top": "Back to the top of the page"
     },
     "mods": {
-      "prev": "Show previous mods",
-      "next": "Show next mods"
+      "current": "Mod shown",
+      "choose": "Pick a mod",
+      "change": "Change mod ({n})",
+      "next": "next modpack",
+      "out": "not in the modpack"
     },
     "cta": {
       "eyebrow": "Create France server",
