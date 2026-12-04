@@ -1,0 +1,334 @@
+{
+  "slug": "excavate-fonderie",
+  "name": "La fonderie",
+  "blockId": "create_excavate:foundry_lid",
+  "category": "excavate-metal",
+  "title": "La fonderie — Create: Excavate, guide",
+  "description": "Fonderie de Create: Excavate : couvercle sur un bassin, Foyer et soufflet mécanique, fondre le minerai, métaux en fusion, seaux et alliages au mélangeur.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "La <strong>fonderie</strong> de Create: Excavate transforme ton minerai en métal liquide. Pas de gros bloc à construire : un <a href=\"/wiki/bassin\">bassin</a> de Create, un <strong>Couvercle de fonderie</strong> posé dessus et une source de chaleur juste en dessous. Plus la chaleur monte, plus de métaux fondent, et un <strong>Soufflet mécanique</strong> attise le <strong>Foyer</strong> d'un cran. Le métal et le laitier sortent par une pompe vers une table de coulée, ou partent faire un alliage sous un mélangeur. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Blocs",
+      "value": "Couvercle de fonderie, Foyer, Soufflet mécanique (+ bassin de Create)"
+    },
+    {
+      "label": "Chaleurs",
+      "value": "aucune, tiède, chaud, vif (soufflet), surchauffé"
+    },
+    {
+      "label": "Rendement",
+      "value": "2 minerais bruts → 180 mB de métal + 120 mB de laitier ; concentré 270 mB"
+    },
+    {
+      "label": "Soufflet",
+      "value": "au moins 16 tr/min, 4 SU par tr/min ; fonte x 1,5, combustible x 2"
+    },
+    {
+      "label": "Unités",
+      "value": "lingot 90 mB, pépite 10 mB, bloc 810 mB"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Alliage d'andésite",
+        "Alliage d'andésite",
+        "Alliage d'andésite"
+      ],
+      [
+        "Brique",
+        "Lingot de cuivre",
+        "Brique"
+      ]
+    ],
+    "items": [
+      [
+        "create:andesite_alloy",
+        "create:andesite_alloy",
+        "create:andesite_alloy"
+      ],
+      [
+        "minecraft:brick",
+        "minecraft:copper_ingot",
+        "minecraft:brick"
+      ]
+    ],
+    "result": "1 Couvercle de fonderie",
+    "resultItem": "create_excavate:foundry_lid"
+  },
+  "videos": [
+    {
+      "id": "xcv_foundry_setup",
+      "name": "Monter une fonderie",
+      "description": "Bassin, couvercle, puis les sources de chaleur : feu de camp, Foyer au charbon, au coke, et brûleur à blaze.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "principe"
+        },
+        {
+          "t": 8.0,
+          "section": "chaleur"
+        }
+      ]
+    },
+    {
+      "id": "xcv_foundry_melting",
+      "name": "Fondre du minerai",
+      "description": "Deux minerais et un réducteur dans le bassin, la fonte sous le couvercle, puis la pompe vers la table.",
+      "duration": "PT36S",
+      "chapters": [
+        {
+          "t": 2.6,
+          "section": "fondre"
+        },
+        {
+          "t": 24.9,
+          "section": "sortie"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bellows",
+      "name": "Le soufflet mécanique",
+      "description": "Un soufflet entraîné à 32 tr/min contre le Foyer : il passe au feu vif, puis retombe à l'arrêt.",
+      "duration": "PT34S",
+      "chapters": [
+        {
+          "t": 5.4,
+          "section": "soufflet"
+        }
+      ]
+    },
+    {
+      "id": "xcv_alloy_mixing",
+      "name": "Les alliages",
+      "description": "Cuivre et étain versés dans un bassin à part, le mélangeur en fait du bronze.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.9,
+          "section": "alliages"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "principe",
+      "title": "Le principe : un bassin coiffé",
+      "image": "xcv_foundry_setup_couvercle.webp",
+      "alt": "Un bassin de Create coiffé d'un couvercle de fonderie, posé sur une source de chaleur",
+      "video": "xcv_foundry_setup",
+      "html": "<p>Une fonderie, ce sont trois blocs empilés. En bas, la source de chaleur ; au milieu, un <a href=\"/wiki/bassin\">bassin</a> de Create tout simple ; en haut, le <strong>Couvercle de fonderie</strong>. Le couvercle transforme le bassin en creuset : il fond ce que tu jettes dedans au lieu de le mélanger. La chaleur doit être juste sous le bassin, donc deux blocs sous le couvercle. Sans chaleur, rien ne se passe. Le couvercle se fabrique avec trois alliages d'andésite, deux briques et un lingot de cuivre (recette ci-contre).</p>"
+    },
+    {
+      "id": "chaleur",
+      "title": "Les niveaux de chaleur",
+      "image": "xcv_foundry_setup_foyer.webp",
+      "alt": "Le Foyer allumé au charbon sous le bassin, des flammes à sa bouche",
+      "html": "<p>Chaque métal demande un niveau de chaleur (clé <em>heat</em> de chaque métal). Un <strong>feu de camp</strong> allumé suffit pour les métaux faciles : étain, plomb, zinc, cuivre et or. Le <strong>Foyer</strong> (Firebox) brûle du charbon, du charbon de bois ou du bois : il est <em>tiède</em>. Nourri au <strong>coke</strong>, il devient <em>chaud</em>, comme un <a href=\"/wiki/bruleur-a-blaze\">brûleur à blaze</a> nourri : c'est le niveau du fer, de la fonte et de l'acier. Un brûleur à blaze au cake pour blaze est <em>surchauffé</em> : il refond le cobalt et la netherite, et chaque fonte va deux fois plus vite. Attention, le minerai de cobalt, lui, ne fond qu'au haut fourneau à vent chaud.</p>"
+    },
+    {
+      "id": "fondre",
+      "title": "Fondre du minerai",
+      "image": "xcv_foundry_melting_metal.webp",
+      "alt": "Le couvercle soulevé laisse voir le cuivre en fusion et le laitier dans le bassin",
+      "video": "xcv_foundry_melting",
+      "html": "<p>Jette dans le bassin deux minerais et un <strong>réducteur</strong> : charbon, charbon de bois ou coke. Le fer exige le coke, l'or s'en passe. Repose le couvercle : le mélange fond et laisse du <strong>métal en fusion</strong> et du <strong>laitier</strong>, les impuretés du minerai. Mieux le minerai est préparé, plus il rend (tableau ci-dessous, clé <em>processing</em>). La poudre rend le plus mais réclame en plus un fondant : sable, quartz ou calcaire selon le métal.</p><table><thead><tr><th>Forme</th><th>Dans le bassin</th><th>Métal</th><th>Laitier</th><th>Durée</th></tr></thead><tbody><tr><td>brut</td><td>2 1 réducteur</td><td>180 mB</td><td>120 mB</td><td>8,0 s</td></tr><tr><td>concassé</td><td>2 1 réducteur</td><td>225 mB</td><td>90 mB</td><td>7,0 s</td></tr><tr><td>concentré</td><td>2 1 réducteur</td><td>270 mB</td><td>60 mB</td><td>6,0 s</td></tr><tr><td>poudre</td><td>2 1 réducteur + 1 fondant</td><td>315 mB</td><td>40 mB</td><td>5,0 s</td></tr><tr><td>culot / loupe</td><td>1 </td><td>60 mB</td><td>30 mB</td><td>3,0 s</td></tr></tbody></table>"
+    },
+    {
+      "id": "sortie",
+      "title": "Sortir le métal",
+      "image": "xcv_foundry_melting_pompe.webp",
+      "alt": "Une pompe mécanique tire le métal du bassin vers une table de coulée",
+      "html": "<p>Une <a href=\"/wiki/pompe-mecanique\">pompe</a> et un <a href=\"/wiki/tuyau-a-fluide\">tuyau</a> tirent le métal, puis le laitier, vers une table ou un bassin de coulée (voir <a href=\"/wiki/excavate-coulee-et-moules\">Coulée, moules et robinet</a>). Le laitier se coule lui aussi : en lingots de laitier sur la table, ou en tuf dans un bassin de coulée. Un robinet de coulée posé contre le bassin fait le même travail sans pompe.</p>"
+    },
+    {
+      "id": "soufflet",
+      "title": "Le soufflet mécanique",
+      "image": "xcv_bellows_vif.webp",
+      "alt": "Un soufflet mécanique entraîné par une roue à eau attise le Foyer, qui crache des étincelles",
+      "video": "xcv_bellows",
+      "html": "<p>Le <strong>Soufflet mécanique</strong> se pose la buse contre le Foyer et se branche comme une presse : l'arbre traverse ses flancs, ou arrive par le dessus. Il lui faut au moins <strong>16 tr/min</strong> et il coûte 4 SU par tr/min (clé <em>bellows</em>). Le Foyer gagne alors un cran : au charbon il passe de tiède à chaud, au coke il devient <strong>vif</strong>. Au vif, la fonderie fond 1,5 fois plus vite et le fer, la fonte et l'acier coulent « à vif », ce qui donne de meilleures pièces. En échange, le combustible brûle deux fois plus vite. Le vif ne dépasse jamais le surchauffé, qui reste réservé au brûleur à blaze. Arrêté, le feu retombe en trois secondes (60 ticks) ; deux soufflets au plus par Foyer.</p>"
+    },
+    {
+      "id": "metaux",
+      "title": "Métaux en fusion et seaux",
+      "html": "<p>Chaque métal a son fluide et son seau, qui se remplit et se vide comme un seau de lave. La température de fusion et le niveau de chaleur viennent de ctm_spec.json. Le cobalt ne se refond que surchauffé ; son minerai passe par le haut fourneau.</p><table><thead><tr><th>Seau</th><th>Fusion</th><th>Chaleur demandée</th></tr></thead><tbody><tr><td>Seau de fer en fusion</td><td>1 538 °C</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Seau d'or en fusion</td><td>1 064 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau de cuivre en fusion</td><td>1 085 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau de zinc en fusion</td><td>420 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau d'étain en fusion</td><td>232 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau de plomb en fusion</td><td>327 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau de cobalt en fusion</td><td>1 495 °C</td><td>surchauffé (blaze)</td></tr><tr><td>Seau de netherite en fusion</td><td>2 600 °C</td><td>surchauffé (blaze)</td></tr><tr><td>Seau de fonte en fusion</td><td>1 200 °C</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Seau de laiton en fusion</td><td>930 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau de bronze en fusion</td><td>950 °C</td><td>aucune (feu de camp)</td></tr><tr><td>Seau d'acier en fusion</td><td>1 450 °C</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Seau d'acier infernal en fusion</td><td>2 200 °C</td><td>surchauffé (blaze)</td></tr><tr><td>Seau d'obsidienne en fusion</td><td>1 000 °C</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Seau de laitier en fusion</td><td>1 200 °C</td><td>aucune (feu de camp)</td></tr></tbody></table>"
+    },
+    {
+      "id": "alliages",
+      "title": "Les alliages",
+      "image": "xcv_alloy_mixing_bronze.webp",
+      "alt": "Un mélangeur mécanique brasse du cuivre et de l’étain en fusion dans un bassin",
+      "video": "xcv_alloy_mixing",
+      "html": "<p>Les alliages ne se font pas dans la fonderie mais dans un <strong>bassin à part</strong>, sous un <a href=\"/wiki/mixeur-mecanique\">mixeur mécanique</a>. Amène les métaux liquides par tuyau ou au seau ; le mixeur fait le reste, et une pompe ressort l'alliage. Certains alliages demandent de la chaleur sous le bassin, comme dans Create. La fonte sortie du haut fourneau s'affine ici aussi.</p><table><thead><tr><th>Alliage</th><th>Ingrédients</th><th>Donne</th><th>Chaleur</th></tr></thead><tbody><tr><td>Bronze en fusion</td><td>90 mB cuivre + 30 mB étain</td><td>120 mB</td><td>aucune (feu de camp)</td></tr><tr><td>Laiton en fusion</td><td>30 mB cuivre + 30 mB zinc</td><td>60 mB</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Fer en fusion</td><td>90 mB fonte (puddlage) → 80 mB + 10 mB de laitier</td><td>80 mB</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Acier en fusion</td><td>90 mB fonte + 1 fondant basique (conversion) → 80 mB + 10 mB de laitier</td><td>80 mB</td><td>surchauffé (blaze)</td></tr><tr><td>Acier en fusion</td><td>90 mB fer + 1 coke (cémentation)</td><td>90 mB</td><td>chauffé (Foyer au coke)</td></tr><tr><td>Netherite en fusion</td><td>360 mB or + 4 débris de netherite</td><td>90 mB</td><td>surchauffé (blaze)</td></tr><tr><td>Acier infernal en fusion</td><td>360 mB acier + 1 débris de netherite</td><td>360 mB</td><td>surchauffé (blaze)</td></tr></tbody></table><p>Coulés, ils donnent : Lingot de bronze, Pépite de bronze, Plaque de bronze, Bloc de bronze, Lingot d'acier, Pépite d'acier, Plaque d'acier, Bloc d'acier, Lingot d'acier infernal, Pépite d'acier infernal, Plaque d'acier infernal, Bloc d'acier infernal, Lingot de fonte, Pépite de fonte, Plaque de fonte, Bloc de fonte.</p>"
+    },
+    {
+      "id": "blocs",
+      "title": "Fabriquer les blocs",
+      "html": "<p>Le <strong>Foyer</strong> se fait avec cinq briques, un four et trois alliages d'andésite. Le <strong>Soufflet mécanique</strong> demande deux cuirs, une plaque de laiton, un rotor, un boîtier d'andésite et un tuyau à fluide. Le <strong>coke</strong> sort du charbon cuit au haut fourneau de Minecraft (5 secondes), et neuf coke font un <strong>bloc de coke</strong>, réversible.</p>"
+    },
+    {
+      "id": "modpack",
+      "title": "Dans le prochain modpack Create France",
+      "html": "<p>Create: Excavate n'est pas encore dans le modpack en ligne : il est prévu pour la prochaine version. Ces pages décrivent la 0.1.18 avec ses réglages par défaut. Pour aller plus loin, le <a href=\"/wiki/excavate-haut-fourneau\">haut fourneau</a> fond le minerai en grand.</p>"
+    }
+  ],
+  "related": [
+    "excavate-coulee-et-moules",
+    "excavate-haut-fourneau",
+    "excavate-haut-fourneau-en-marche",
+    "create-excavate",
+    "excavate-materiaux-et-minerais",
+    "bassin",
+    "mixeur-mecanique",
+    "bruleur-a-blaze",
+    "pompe-mecanique"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clés heat, bellows (min_rpm 16, stress_per_rpm 4, firebox : melt_speed 1,5, fuel_factor 2, fall_ticks 60, max_bellows 2), metals (temp, heat), processing (rendements et durées), alloys et units ; recettes data/create_excavate/recipe (crafting, alloying, melting/ore, blasting/coke).",
+    "Scènes : FoundryScenes.setup / melting, BellowsScenes.blowing, AlloyScenes.mixing ; textes Ponder du lang du jar (create_excavate.ponder.foundry_setup, foundry_melting, bellows_firebox, alloy_mixing)."
+  ],
+  "en": {
+    "slugEn": "excavate-foundry",
+    "name": "The Foundry",
+    "title": "The Foundry — Create: Excavate guide",
+    "description": "Create: Excavate foundry guide: a lid on a Create Basin, the Firebox and Mechanical Bellows, melting ore, molten metals, buckets and alloys.",
+    "intro": "The Create: Excavate <strong>foundry</strong> turns your ore into liquid metal. No big structure to build: a Create <a href=\"/en/wiki/basin\">Basin</a>, a <strong>Foundry Lid</strong> on top and a heat source right below. The hotter it gets, the more metals melt, and a <strong>Mechanical Bellows</strong> pushes the <strong>Firebox</strong> one step further. Metal and slag leave through a pump towards a casting table, or go off to become an alloy under a mixer. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Blocks",
+        "value": "Foundry Lid, Firebox, Mechanical Bellows (+ Create Basin)"
+      },
+      {
+        "label": "Heat",
+        "value": "none, warm, hot, roaring (bellows), superheated"
+      },
+      {
+        "label": "Yield",
+        "value": "2 raw ores → 180 mB of metal + 120 mB of slag; concentrate 270 mB"
+      },
+      {
+        "label": "Bellows",
+        "value": "at least 16 RPM, 4 SU per RPM; melting x1.5, fuel x2"
+      },
+      {
+        "label": "Units",
+        "value": "ingot 90 mB, nugget 10 mB, block 810 mB"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Andesite Alloy",
+          "Andesite Alloy",
+          "Andesite Alloy"
+        ],
+        [
+          "Brick",
+          "Copper Ingot",
+          "Brick"
+        ]
+      ],
+      "result": "1 Foundry Lid"
+    },
+    "videos": [
+      {
+        "id": "xcv_foundry_setup",
+        "name": "Building a foundry",
+        "description": "Basin, lid, then the heat sources: campfire, Firebox on coal, on coke, and a Blaze Burner."
+      },
+      {
+        "id": "xcv_foundry_melting",
+        "name": "Smelting ore",
+        "description": "Two ores and a reducing agent in the basin, melting under the lid, then the pump to the table."
+      },
+      {
+        "id": "xcv_bellows",
+        "name": "The Mechanical Bellows",
+        "description": "A bellows at 32 RPM against the Firebox: it starts roaring, then dies down once stopped."
+      },
+      {
+        "id": "xcv_alloy_mixing",
+        "name": "Alloys",
+        "description": "Copper and tin poured into a separate basin; the mixer turns them into bronze."
+      }
+    ],
+    "sections": [
+      {
+        "id": "principe",
+        "title": "The idea: a basin with a lid",
+        "alt": "A Create Basin topped with a Foundry Lid, on a heat source",
+        "html": "<p>A foundry is three blocks stacked up. At the bottom, the heat source; in the middle, a plain Create <a href=\"/en/wiki/basin\">Basin</a>; on top, the <strong>Foundry Lid</strong>. The lid turns the basin into a crucible: it melts what you throw in instead of mixing it. The heat must sit right under the basin, so two blocks below the lid. Without heat nothing happens. The lid takes three Andesite Alloys, two Bricks and a Copper Ingot (recipe shown).</p>"
+      },
+      {
+        "id": "chaleur",
+        "title": "Heat levels",
+        "alt": "The Firebox lit with coal under the basin, flames at its mouth",
+        "html": "<p>Each metal needs a heat level (the <em>heat</em> key of each metal). A lit <strong>campfire</strong> is enough for the easy metals: tin, lead, zinc, copper and gold. The <strong>Firebox</strong> burns coal, charcoal or wood: it is <em>warm</em>. Fed with <strong>Coke</strong> it gets <em>hot</em>, like a fed <a href=\"/en/wiki/blaze-burner\">Blaze Burner</a>: that is the level for iron, pig iron and steel. A Blaze Burner on Blaze Cake is <em>superheated</em>: it remelts cobalt and netherite, and every melt goes twice as fast. Note that cobalt ore itself only melts in a hot-blast blast furnace.</p>"
+      },
+      {
+        "id": "fondre",
+        "title": "Smelting ore",
+        "alt": "The lifted lid shows molten copper and slag in the basin",
+        "html": "<p>Throw two ores and one <strong>reducing agent</strong> into the basin: coal, charcoal or coke. Iron needs coke, gold needs none. Put the lid back: the mix melts into <strong>molten metal</strong> and <strong>slag</strong>, the impurities of the ore. The better the ore is prepared, the more it yields (table below, <em>processing</em> key). Ore dust yields the most but also needs a flux: sand, quartz or limestone depending on the metal.</p><table><thead><tr><th>Form</th><th>In the basin</th><th>Metal</th><th>Slag</th><th>Time</th></tr></thead><tbody><tr><td>raw</td><td>2 1 reducing agent</td><td>180 mB</td><td>120 mB</td><td>8.0 s</td></tr><tr><td>crushed</td><td>2 1 reducing agent</td><td>225 mB</td><td>90 mB</td><td>7.0 s</td></tr><tr><td>concentrate</td><td>2 1 reducing agent</td><td>270 mB</td><td>60 mB</td><td>6.0 s</td></tr><tr><td>ore dust</td><td>2 1 reducing agent + 1 flux</td><td>315 mB</td><td>40 mB</td><td>5.0 s</td></tr><tr><td>bloom</td><td>1 </td><td>60 mB</td><td>30 mB</td><td>3.0 s</td></tr></tbody></table>"
+      },
+      {
+        "id": "sortie",
+        "title": "Getting the metal out",
+        "alt": "A Mechanical Pump draws the metal from the basin to a casting table",
+        "html": "<p>A <a href=\"/en/wiki/mechanical-pump\">pump</a> and a <a href=\"/en/wiki/fluid-pipe\">pipe</a> draw the metal, then the slag, to a casting table or basin (see <a href=\"/wiki/excavate-coulee-et-moules\">Casting, casts and faucet</a>). Slag can be cast too: into slag ingots on the table, or into tuff in a Casting Basin. A Casting Faucet against the basin does the same job without a pump.</p>"
+      },
+      {
+        "id": "soufflet",
+        "title": "The Mechanical Bellows",
+        "alt": "A Mechanical Bellows driven by a water wheel stokes the Firebox",
+        "html": "<p>The <strong>Mechanical Bellows</strong> sits with its nozzle against the Firebox and is powered like a press: the shaft goes through its sides, or comes from the top. It needs at least <strong>16 RPM</strong> and costs 4 SU per RPM (<em>bellows</em> key). The Firebox gains one step: on coal it goes from warm to hot, on coke it becomes <strong>roaring</strong>. Roaring, the foundry melts 1.5 times faster and iron, pig iron and steel are poured \"hot\", which makes better casts. In return, the fuel burns twice as fast. Roaring never goes past superheated, which stays with the Blaze Burner. Once stopped, the fire dies down in three seconds (60 ticks); at most two bellows per Firebox.</p>"
+      },
+      {
+        "id": "metaux",
+        "title": "Molten metals and buckets",
+        "html": "<p>Every metal has its own fluid and bucket, which fills and empties like a lava bucket. Melting points and heat levels come from ctm_spec.json. Cobalt only remelts superheated; its ore goes through the blast furnace.</p><table><thead><tr><th>Bucket</th><th>Melts at</th><th>Heat needed</th></tr></thead><tbody><tr><td>Molten Iron Bucket</td><td>1,538 °C</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Gold Bucket</td><td>1,064 °C</td><td>none (campfire)</td></tr><tr><td>Molten Copper Bucket</td><td>1,085 °C</td><td>none (campfire)</td></tr><tr><td>Molten Zinc Bucket</td><td>420 °C</td><td>none (campfire)</td></tr><tr><td>Molten Tin Bucket</td><td>232 °C</td><td>none (campfire)</td></tr><tr><td>Molten Lead Bucket</td><td>327 °C</td><td>none (campfire)</td></tr><tr><td>Molten Cobalt Bucket</td><td>1,495 °C</td><td>superheated (blaze)</td></tr><tr><td>Molten Netherite Bucket</td><td>2,600 °C</td><td>superheated (blaze)</td></tr><tr><td>Molten Pig Iron Bucket</td><td>1,200 °C</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Brass Bucket</td><td>930 °C</td><td>none (campfire)</td></tr><tr><td>Molten Bronze Bucket</td><td>950 °C</td><td>none (campfire)</td></tr><tr><td>Molten Steel Bucket</td><td>1,450 °C</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Nether Steel Bucket</td><td>2,200 °C</td><td>superheated (blaze)</td></tr><tr><td>Molten Obsidian Bucket</td><td>1,000 °C</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Slag Bucket</td><td>1,200 °C</td><td>none (campfire)</td></tr></tbody></table>"
+      },
+      {
+        "id": "alliages",
+        "title": "Alloys",
+        "alt": "A Mechanical Mixer stirs molten copper and tin in a basin",
+        "html": "<p>Alloys are not made in the foundry but in a <strong>separate basin</strong> under a <a href=\"/en/wiki/mechanical-mixer\">Mechanical Mixer</a>. Bring the liquid metals by pipe or by bucket; the mixer does the rest, and a pump takes the alloy out. Some alloys need heat under the basin, just like in Create. Pig iron from the blast furnace is refined here too.</p><table><thead><tr><th>Alloy</th><th>Ingredients</th><th>Makes</th><th>Heat</th></tr></thead><tbody><tr><td>Molten Bronze</td><td>90 mB copper + 30 mB tin</td><td>120 mB</td><td>none (campfire)</td></tr><tr><td>Molten Brass</td><td>30 mB copper + 30 mB zinc</td><td>60 mB</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Iron</td><td>90 mB pig iron (puddling) → 80 mB + 10 mB slag</td><td>80 mB</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Steel</td><td>90 mB pig iron + 1 basic flux (converting) → 80 mB + 10 mB slag</td><td>80 mB</td><td>superheated (blaze)</td></tr><tr><td>Molten Steel</td><td>90 mB iron + 1 coke (cementation)</td><td>90 mB</td><td>heated (Firebox on coke)</td></tr><tr><td>Molten Netherite</td><td>360 mB gold + 4 Netherite Scrap</td><td>90 mB</td><td>superheated (blaze)</td></tr><tr><td>Molten Nether Steel</td><td>360 mB steel + 1 Netherite Scrap</td><td>360 mB</td><td>superheated (blaze)</td></tr></tbody></table><p>Cast, they make: Bronze Ingot, Bronze Nugget, Bronze Plate, Block of Bronze, Steel Ingot, Steel Nugget, Steel Plate, Block of Steel, Nether Steel Ingot, Nether Steel Nugget, Nether Steel Plate, Block of Nether Steel, Pig Iron Ingot, Pig Iron Nugget, Pig Iron Plate, Block of Pig Iron.</p>"
+      },
+      {
+        "id": "blocs",
+        "title": "Crafting the blocks",
+        "html": "<p>The <strong>Firebox</strong> takes five Bricks, a Furnace and three Andesite Alloys. The <strong>Mechanical Bellows</strong> needs two Leather, a Brass Sheet, a Shaft, an Andesite Casing and a Fluid Pipe. <strong>Coke</strong> comes from coal in a vanilla Blast Furnace (5 seconds), and nine Coke make a <strong>Block of Coke</strong>, which can be crafted back.</p>"
+      },
+      {
+        "id": "modpack",
+        "title": "In the next Create France modpack",
+        "html": "<p>Create: Excavate is not in the live modpack yet: it is planned for the next release. These pages describe 0.1.18 with its default settings. To go further, the <a href=\"/wiki/excavate-haut-fourneau\">blast furnace</a> melts ore on a large scale.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json, keys heat, bellows (min_rpm 16, stress_per_rpm 4, firebox: melt_speed 1.5, fuel_factor 2, fall_ticks 60, max_bellows 2), metals (temp, heat), processing (yields and times), alloys and units; recipes in data/create_excavate/recipe (crafting, alloying, melting/ore, blasting/coke).",
+      "Scenes: FoundryScenes.setup / melting, BellowsScenes.blowing, AlloyScenes.mixing; Ponder texts from the jar's lang files."
+    ]
+  }
+}

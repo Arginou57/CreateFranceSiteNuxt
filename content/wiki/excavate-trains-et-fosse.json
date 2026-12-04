@@ -1,0 +1,284 @@
+{
+  "slug": "excavate-trains-et-fosse",
+  "name": "Trains de minerai et fosse de déchargement",
+  "blockId": "create_excavate:unloading_pit",
+  "category": "excavate",
+  "title": "Trains et fosse de déchargement — Create: Excavate, guide",
+  "description": "Décharger un train de minerai avec Create: Excavate : condition d'horaire « Vidange des bennes », gare au-dessus d'une benne et fosse de déchargement.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Create: Excavate sait vider un train de minerai sans personne aux commandes. La condition d'horaire <strong>Vidange des bennes</strong> fait ouvrir au train les vannes et les hayons de ses bennes à l'arrivée, attendre qu'elles soient vides, puis refermer avant de repartir. La <strong>fosse de déchargement</strong>, posée sous la voie, ouvre elle-même la benne d'un wagon arrêté au-dessus. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Condition",
+      "value": "« Vidange des bennes » : jusqu’à vides, ou bloquées pendant N secondes"
+    },
+    {
+      "label": "Fosse",
+      "value": "1 à 3 blocs en ligne, sous la voie ou à côté"
+    },
+    {
+      "label": "Réserve",
+      "value": "64 objets par bloc de fosse"
+    },
+    {
+      "label": "Sortie",
+      "value": "16 objets/s par bloc, par la goulotte du milieu"
+    },
+    {
+      "label": "Signaux",
+      "value": "voyant vert / ambre / rouge, redstone 15, comparateur, liaison d’affichage"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque de fer",
+        "Barreaux de fer",
+        "Plaque de fer"
+      ],
+      [
+        "Bloc de fer industriel",
+        "Entonnoir",
+        "Bloc de fer industriel"
+      ]
+    ],
+    "items": [
+      [
+        "create:iron_sheet",
+        "minecraft:iron_bars",
+        "create:iron_sheet"
+      ],
+      [
+        "create:industrial_iron_block",
+        "minecraft:hopper",
+        "create:industrial_iron_block"
+      ]
+    ],
+    "result": "1 Fosse de déchargement",
+    "resultItem": "create_excavate:unloading_pit"
+  },
+  "videos": [
+    {
+      "id": "xcv_train_unload",
+      "name": "Vidange automatique",
+      "description": "Le train s'arrête, ouvre la vanne et le hayon de ses deux bennes, attend qu'elles soient vides, referme et repart.",
+      "duration": "PT29S",
+      "chapters": [
+        {
+          "t": 4.5,
+          "section": "condition"
+        },
+        {
+          "t": 15.4,
+          "section": "option"
+        }
+      ]
+    },
+    {
+      "id": "xcv_train_schedule",
+      "name": "Écrire l'horaire",
+      "description": "La gare au-dessus d'une benne, le train qui s'y arrête, puis les entrées du planning de train et la condition « Vidange des bennes ».",
+      "duration": "PT36S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "gare"
+        },
+        {
+          "t": 9.1,
+          "section": "horaire"
+        }
+      ]
+    },
+    {
+      "id": "xcv_unloading_pit",
+      "name": "La fosse de déchargement",
+      "description": "Un wagon à hayon s'arrête au-dessus de la fosse, qui ouvre le hayon, passe le minerai au tapis par sa goulotte et change de voyant.",
+      "duration": "PT38S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "fosse"
+        },
+        {
+          "t": 18.5,
+          "section": "voyants"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "condition",
+      "title": "La condition « Vidange des bennes »",
+      "image": "xcv_train_unload_horaire.webp",
+      "alt": "Un train de deux wagons à benne arrêté au-dessus d'une benne au sol",
+      "video": "xcv_train_unload",
+      "html": "<p>Le mod ajoute une condition au <a href=\"/wiki/planning-de-train\">planning de train</a> de Create : <strong>Vidange des bennes</strong> (« Vider les bennes à minerai du train »). À l'arrivée, le train ouvre tout seul les <a href=\"/wiki/excavate-vidange-des-bennes\">vannes de vidange et les hayons</a> de ses bennes, attend qu'elles soient vides au grain près, puis les referme toutes avant de repartir. Rien ne tombe le long de la voie.</p>"
+    },
+    {
+      "id": "option",
+      "title": "L'option « Ou bloquées »",
+      "html": "<p>Le réglage « Repartir » propose « Si vides » ou « Ou bloquées » : avec la seconde, le train part aussi quand rien n'est sorti depuis un nombre de secondes choisi, par exemple quand la sortie est pleine. Au-dessus d'un gueulard de haut fourneau ou d'un <a href=\"/wiki/excavate-trommel\">trommel</a>, c'est la machine qui garde la main sur les vidanges, et le train l'attend.</p>"
+    },
+    {
+      "id": "gare",
+      "title": "La gare",
+      "image": "xcv_train_schedule_condition.webp",
+      "alt": "Une station de train à côté de la voie, une benne au sol sous l'endroit où s'arrête la vanne",
+      "video": "xcv_train_schedule",
+      "html": "<p>Pose une <a href=\"/wiki/station-de-train\">station de train</a> le long de la voie, là où le minerai doit sortir : ici, au-dessus d'une benne à minerai, qui recevra le filet de la vanne.</p>"
+    },
+    {
+      "id": "horaire",
+      "title": "Écrire l'horaire",
+      "html": "<p>Dans le planning de train (clic droit en main), ajoute une entrée « Aller à la station » avec le nom de cette gare, et choisis comme condition « Vidange des bennes ». Ajoute ensuite une entrée vers la gare de chargement, avec sa propre condition : le planning tourne en boucle et le train fait la navette. Donne enfin le planning au conducteur, comme pour tout horaire de Create.</p><p>C'est la gare qui décide où le train s'arrête : aligne-la avec ce qui reçoit le minerai, la vanne juste au-dessus de la benne au sol, le hayon au-dessus d'une fosse, d'un déversoir ou d'une aire de tas. Le train n'attend que les bennes qui ont une vanne ou un hayon ; les autres sont ignorées.</p>"
+    },
+    {
+      "id": "fosse",
+      "title": "La fosse de déchargement",
+      "image": "xcv_unloading_pit_fosse.webp",
+      "alt": "Une fosse de trois blocs sous la voie, une goulotte et un tapis dessous, un wagon à hayon au-dessus",
+      "video": "xcv_unloading_pit",
+      "html": "<p>La <strong>fosse de déchargement</strong> se pose sous la voie, en travers : 1 à 3 blocs en ligne, avec une chute à minerai sous son milieu. Quand un wagon s'arrête au-dessus et que tout le filet de sa benne tombe sur la grille, la fosse ouvre elle-même le hayon ou la vanne. Elle prend ce que sa réserve peut garder (64 objets par bloc) et le passe par la goulotte du milieu, à 16 objets par seconde et par bloc, à un tapis, un coffre ou une benne. La benne vide au grain près, elle referme. Elle peut aussi se poser à côté de la voie, le long, pour une benne qui se vide sur le flanc. Une fosse de plus de 3 blocs en ligne compte comme plusieurs fosses. Sa recette assemble deux plaques de fer, des barreaux de fer, deux blocs de fer industriel et un entonnoir.</p>"
+    },
+    {
+      "id": "voyants",
+      "title": "Voyants et signaux",
+      "image": "xcv_unloading_pit_voyants.webp",
+      "alt": "La fosse sous la voie, voyant vert, une fois le wagon vidé",
+      "html": "<p>Son voyant est vert quand elle est libre, ambre pendant qu'un wagon se vide, rouge quand la sortie est pleine (elle referme alors la vidange jusqu'à ce qu'il y ait de la place, et rouvre à 75 % de sa réserve). Elle donne un signal de redstone de 15 pendant la vidange, un comparateur lit sa réserve et une <a href=\"/wiki/liaison-d-affichage\">liaison d'affichage</a> montre son état.</p>"
+    }
+  ],
+  "related": [
+    "excavate-vidange-des-bennes",
+    "excavate-bennes-et-deversoir",
+    "planning-de-train",
+    "station-de-train",
+    "assembler-un-train",
+    "create-excavate",
+    "liaison-d-affichage"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Fosse : ctm_spec.json du jar, clé unloading_pit (max_length 3, reserve_per_block 64, out_rate_per_block 16, search_up 4, full_close_ticks 20, reopen_fill 0,75) ; voyants et signaux : lang du jar (jei.unloading_pit_info) et UnloadingPitBlock ; rendu de la matière : PitClient.",
+    "Condition d'horaire : lang du jar, clés create_excavate.schedule.condition.ore_bin_unload (« Vidange des bennes », « Si vides » / « Ou bloquées ») ; recette : crafting/unloading_pit.json.",
+    "Scènes : TrainUnloadScenes.scene (structure outlet_train), TrainStationScenes.schedule, UnloadingPitScenes.scene ; retouche : dans la fosse, le Ponder place le filet du hayon 2 blocs à côté de la grille (ancrage décalé) ; notre rendu le centre sur la fosse, comme le jeu."
+  ],
+  "en": {
+    "slugEn": "excavate-trains-and-unloading-pit",
+    "name": "Ore trains and Unloading Pit",
+    "title": "Ore trains and Unloading Pit — Create: Excavate guide",
+    "description": "Unloading an ore train with Create: Excavate: the Ore bin unloading schedule condition, a station above a bin, and the Unloading Pit under the track.",
+    "intro": "Create: Excavate can unload an ore train with nobody at the controls. The <strong>Ore bin unloading</strong> schedule condition makes the train open the valves and tailgates of its bins on arrival, wait until they are empty, then close them before leaving. The <strong>Unloading Pit</strong>, laid under the track, opens the bin of a wagon stopped above it by itself. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Condition",
+        "value": "\"Ore bin unloading\": until empty, or stuck for N seconds"
+      },
+      {
+        "label": "Pit",
+        "value": "1 to 3 blocks in a line, under the track or beside it"
+      },
+      {
+        "label": "Reserve",
+        "value": "64 items per pit block"
+      },
+      {
+        "label": "Output",
+        "value": "16 items/s per block, through the middle chute"
+      },
+      {
+        "label": "Signals",
+        "value": "green / amber / red light, redstone 15, comparator, Display Link"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Iron Sheet",
+          "Iron Bars",
+          "Iron Sheet"
+        ],
+        [
+          "Block of Industrial Iron",
+          "Hopper",
+          "Block of Industrial Iron"
+        ]
+      ],
+      "result": "1 Unloading Pit"
+    },
+    "videos": [
+      {
+        "id": "xcv_train_unload",
+        "name": "Automatic unloading",
+        "description": "The train stops, opens the valve and tailgate of its two bins, waits until they are empty, closes them and leaves."
+      },
+      {
+        "id": "xcv_train_schedule",
+        "name": "Writing the schedule",
+        "description": "The station above a bin, the train stopping there, then the Train Schedule entries and the Ore bin unloading condition."
+      },
+      {
+        "id": "xcv_unloading_pit",
+        "name": "The Unloading Pit",
+        "description": "A tailgate wagon stops above the pit, which opens the tailgate, passes the ore to a belt through its chute and changes its light."
+      }
+    ],
+    "sections": [
+      {
+        "id": "condition",
+        "title": "The \"Ore bin unloading\" condition",
+        "alt": "A two-wagon bin train stopped above a ground bin",
+        "html": "<p>The mod adds a condition to Create's <a href=\"/wiki/planning-de-train\">Train Schedule</a>: <strong>Ore bin unloading</strong> (\"Empty the train's ore bins\"). On arrival, the train opens the <a href=\"/wiki/excavate-vidange-des-bennes\">discharge valves and tailgates</a> of its bins by itself, waits until they are empty down to the last grain, then closes them all before leaving. Nothing falls along the track.</p>"
+      },
+      {
+        "id": "option",
+        "title": "The \"Or stuck\" option",
+        "html": "<p>The \"Leave\" setting offers \"If empty\" or \"Or stuck\": with the latter, the train also leaves once nothing has come out for a chosen number of seconds, for example when the output is full. Above a blast furnace mouth or a <a href=\"/wiki/excavate-trommel\">Trommel</a>, the machine keeps control of the outlets and the train waits for it.</p>"
+      },
+      {
+        "id": "gare",
+        "title": "The station",
+        "alt": "A Train Station beside the track, a ground bin where the valve stops",
+        "html": "<p>Place a <a href=\"/wiki/station-de-train\">Train Station</a> along the track where the ore must come out: here, above an Ore Bin that will catch the valve's stream.</p>"
+      },
+      {
+        "id": "horaire",
+        "title": "Writing the schedule",
+        "html": "<p>In the Train Schedule (right-click it in hand), add a \"Travel to Station\" entry with this station's name, and pick \"Ore bin unloading\" as its condition. Then add an entry towards the loading station, with its own condition: the schedule loops and the train shuttles back and forth. Finally hand the schedule to the conductor, as with any Create schedule.</p><p>The station decides where the train stops, so line it up with what receives the ore: the valve right above the ground bin, the tailgate above a pit, a pourer or a heap area. The train only waits for bins that actually have a valve or a tailgate; the others are ignored.</p>"
+      },
+      {
+        "id": "fosse",
+        "title": "The Unloading Pit",
+        "alt": "A three-block pit under the track, a chute and a belt below, a tailgate wagon above",
+        "html": "<p>The <strong>Unloading Pit</strong> goes under the track, across it: 1 to 3 blocks in a line, with an Ore Chute under its middle. When a wagon stops above it and the whole stream of its bin falls on the grate, the pit opens the tailgate or valve by itself. It takes what its reserve can hold (64 items per block) and passes it through the middle chute, at 16 items per second per block, to a belt, a chest or a bin. Once the bin is empty down to the last grain, it closes it again. It can also lie beside the track, along it, for a bin that empties on its side. A line longer than 3 blocks counts as several pits. Its recipe combines two Iron Sheets, Iron Bars, two Blocks of Industrial Iron and a Hopper.</p>"
+      },
+      {
+        "id": "voyants",
+        "title": "Lights and signals",
+        "alt": "The pit under the track, green light, once the wagon is empty",
+        "html": "<p>Its light is green when free, amber while a wagon unloads, red when the output is full (it then closes the outlet until there is room, and reopens at 75% of its reserve). It gives a redstone signal of 15 while unloading, a comparator reads its reserve and a <a href=\"/wiki/liaison-d-affichage\">Display Link</a> shows its state.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Pit: the jar's ctm_spec.json, unloading_pit key (max_length 3, reserve_per_block 64, out_rate_per_block 16, search_up 4, full_close_ticks 20, reopen_fill 0.75); lights and signals: the jar's lang (jei.unloading_pit_info) and UnloadingPitBlock; material rendering: PitClient.",
+      "Schedule condition: the jar's lang, keys create_excavate.schedule.condition.ore_bin_unload (\"Ore bin unloading\", \"If empty\" / \"Or stuck\"); recipe: crafting/unloading_pit.json.",
+      "Scenes: TrainUnloadScenes.scene (outlet_train structure), TrainStationScenes.schedule, UnloadingPitScenes.scene; touch-up: in the pit scene, the Ponder puts the tailgate stream 2 blocks beside the grate (shifted anchor); our render centres it on the pit, as in game."
+    ]
+  }
+}

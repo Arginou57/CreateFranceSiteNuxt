@@ -1,0 +1,292 @@
+{
+  "slug": "excavate-deblais-et-aspiration",
+  "name": "Déblais et aspiration",
+  "blockId": "create_excavate:suction_pipe",
+  "category": "excavate",
+  "title": "Déblais et tuyaux d’aspiration — Create: Excavate, guide",
+  "description": "Déblai, tas et remblai de Create: Excavate, puis les tuyaux d'aspiration noirs : pompe, bouche de sortie et buse de rejet, portée et débits.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Tout ce que creusent les godets à dents et les têtes rotatives devient du <strong>déblai</strong> (Spoil) : un mélange de matières compté au grain près. Il se verse en tas, se reprend au godet, se trie au trommel, et les <strong>tuyaux d'aspiration</strong> noirs l'emportent directement depuis la tête. Le tout est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Déblai",
+      "value": "64 grains par bloc, 16 grains par unité de tas"
+    },
+    {
+      "label": "Tas",
+      "value": "4 unités par bloc de tas de minerai ou de déblai"
+    },
+    {
+      "label": "Objet Déblai",
+      "value": "composition affichée au quart près"
+    },
+    {
+      "label": "Aspiration",
+      "value": "16 blocs de tuyau depuis la tête, puis 16 depuis chaque pompe"
+    },
+    {
+      "label": "Pompe d’aspiration",
+      "value": "4 su par tr/min, aucune limite de débit"
+    },
+    {
+      "label": "Bouche de sortie",
+      "value": "rend des objets Déblai entiers de 64 grains"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        null,
+        "Charbon",
+        null
+      ],
+      [
+        "Plaque de fer",
+        "Pépite de laiton",
+        "Plaque de fer"
+      ]
+    ],
+    "items": [
+      [
+        null,
+        "minecraft:coal",
+        null
+      ],
+      [
+        "create:iron_sheet",
+        "create:brass_nugget",
+        "create:iron_sheet"
+      ]
+    ],
+    "result": "4 tuyau d'aspiration",
+    "resultItem": "create_excavate:suction_pipe"
+  },
+  "videos": [
+    {
+      "id": "xcv_spoil_heap",
+      "name": "Tas de terre et déblai",
+      "description": "Le godet à dents creuse de la terre et la verse en tas ; du gravier tombe dessus et donne du déblai, que le godet reprend puis rend en objets sur un tapis.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "deblai"
+        },
+        {
+          "t": 20.1,
+          "section": "objets"
+        }
+      ]
+    },
+    {
+      "id": "xcv_suction_pipes",
+      "name": "Les tuyaux d’aspiration noirs",
+      "description": "Un tunnelier aspire ce qu'il coupe : tuyau, hublot, pompe relais, benne, bouche de sortie, buse de rejet, puis une pompe qui vide une benne dans le trommel.",
+      "duration": "PT46S",
+      "chapters": [
+        {
+          "t": 1.6,
+          "section": "aspiration"
+        },
+        {
+          "t": 13.4,
+          "section": "pompe"
+        },
+        {
+          "t": 17.7,
+          "section": "sorties"
+        },
+        {
+          "t": 30.6,
+          "section": "buse"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "deblai",
+      "title": "Le déblai, au grain près",
+      "image": "xcv_spoil_heap_melange.webp",
+      "alt": "Un tas de terre au sol, du gravier tombé dessus par endroits",
+      "video": "xcv_spoil_heap",
+      "html": "<p>Le godet à dents ne range pas des blocs mais des grains : 64 par bloc creusé, pour chaque matière (terre, gravier, sable, pierre concassée...). Bouche en bas, il reverse sa terre en tas, comme la poudre de minerai, à raison de 4 unités de 16 grains par bloc de tas. Du gravier versé sur ce tas s'y mélange là où il tombe : c'est du <strong>déblai</strong>, et sa texture montre les cailloux de la matière minoritaire. Le godet reprend ensuite le mélange avec ses proportions exactes.</p>"
+    },
+    {
+      "id": "objets",
+      "title": "Des tas aux objets",
+      "image": "xcv_spoil_heap_tapis.webp",
+      "alt": "Le godet verse au-dessus d’un tapis où attendent des objets Déblai et un bloc de terre",
+      "html": "<p>Sur un <a href=\"/wiki/tapis-roulant\">tapis roulant</a> ou par un <a href=\"/wiki/entonnoir\">entonnoir</a>, chaque bloc de tas devient un objet : le bloc lui-même s'il est pur, sinon un <strong>Déblai</strong> dont le nom donne la composition au quart près. Un Déblai se reverse en tas, à la main ou depuis une benne. L'intérieur caché d'un gros tas est rangé par le jeu en <strong>tas de déblai tassé</strong> (ou tas tassé de minerai) sans bloc-entité ; il redevient un tas normal dès qu'il se découvre. En aplanissant, le godet pose aussi du <strong>remblai</strong> (Backfill), un bloc qui garde ses grains et les rend exactement quand on le casse.</p>"
+    },
+    {
+      "id": "aspiration",
+      "title": "Les tuyaux d’aspiration",
+      "image": "xcv_suction_pipes_tete.webp",
+      "alt": "Un tunnelier Ø3 relié à des tuyaux noirs, son moteur au dos",
+      "video": "xcv_suction_pipes",
+      "html": "<p>Garnis d'abord la tête de pics, sinon elle ne creuse rien. Elle aspire alors elle-même ce qu'elle coupe, par des <strong>tuyaux d'aspiration</strong> noirs branchés sur son dessus, son dessous ou ses flancs (jamais l'avant, ni le dos où entre l'arbre). Le déblai voyage en paquets de 16 grains, avec leur mélange exact, de tuyau en tuyau vers la sortie libre la plus proche. Un coup de <a href=\"/wiki/cle\">clé</a> sur un tuyau droit lui donne un hublot. Un tuyau noir ne se raccorde jamais à un tuyau de Create.</p>"
+    },
+    {
+      "id": "pompe",
+      "title": "La pompe d’aspiration",
+      "image": "xcv_suction_pipes_pompe.webp",
+      "alt": "Une pompe d’aspiration noire entraînée par une roue dentée, au milieu de la conduite",
+      "html": "<p>La tête aspire jusqu'à 16 blocs de tuyau. Au-delà, une <strong>pompe d'aspiration</strong> noire relaie et aspire 16 blocs de plus à partir d'elle. Elle tourne par une roue dentée, n'a aucune limite de débit et ne coûte que de la contrainte : 4 su par tr/min. Posée le dos contre une benne, elle la vide dans les tuyaux, vers le trommel, une autre benne, une bouche ou la buse, jamais dans la benne qu'elle vide.</p>"
+    },
+    {
+      "id": "sorties",
+      "title": "Bennes et bouche de sortie",
+      "html": "<p>Le déblai sort d'abord dans une benne, sur l'engin ou au sol, au grain près ; un tuyau posé sur la trémie du <a href=\"/wiki/excavate-trommel\">trommel</a> le nourrit directement. La <strong>bouche de sortie</strong> (Spoil Outlet) rend des objets Déblai entiers de 64 grains au tapis, au coffre ou à la glissière devant son bec. Avec un T, chaque paquet va à la sortie qui a de la place ; tout est plein, les tuyaux gardent ce qu'ils tiennent, la tête se remplit, s'arrête puis repart seule.</p>"
+    },
+    {
+      "id": "buse",
+      "title": "La buse de rejet",
+      "image": "xcv_suction_pipes_buse.webp",
+      "alt": "Un tas de déblai à trois blocs de la buse de rejet, derrière l’engin",
+      "html": "<p>En option, la <strong>buse de rejet</strong> (Reject Nozzle) projette le déblai à 3 blocs, en tas derrière l'engin, jamais contre lui. Sur un véhicule Sable, tout le réseau fonctionne pour de vrai ; sur une machine de Create, les tuyaux servent à choisir la benne d'arrivée.</p>"
+    },
+    {
+      "id": "suite",
+      "title": "Et ensuite",
+      "html": "<p>Pour trier ce déblai, passe au <a href=\"/wiki/excavate-trommel\">trommel</a>. Les machines qui le produisent sont sur les pages du <a href=\"/wiki/excavate-godet-a-dents\">godet à dents</a> et des <a href=\"/wiki/excavate-tetes-et-nivellement\">têtes rotatives</a>.</p>"
+    }
+  ],
+  "related": [
+    "create-excavate",
+    "excavate-godet-a-dents",
+    "excavate-tetes-et-nivellement",
+    "excavate-trommel",
+    "excavate-bennes-et-deversoir",
+    "tapis-roulant",
+    "entonnoir",
+    "cle"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Déblai et tas : ctm_spec.json du jar, clé spoil (grains_per_block 64, grains_per_unit 16, max_per_heap_block 4, item_quarters 4, texture_steps 8, materials) ; tas tassés : HeapPacking / PackedHeapBlock ; remblai : BackfillBlock.",
+    "Aspiration : ctm_spec.json, clé suction (range 16, node_units 128, pump_stress 4, outlet_units 64, nozzle_throw 3, nozzle_rate 8, nozzle_units 16, max_nodes 512) ; recettes : data/create_excavate/recipe/crafting/suction_pipe.json, suction_pump.json, suction_outlet.json, suction_nozzle.json.",
+    "Scènes : SpoilScenes.scene (spoil_heap.nbt) et SuctionScenes.pipes (suction_pipes.nbt)."
+  ],
+  "en": {
+    "slugEn": "excavate-spoil-and-suction",
+    "name": "Spoil and suction",
+    "title": "Spoil and suction pipes — Create: Excavate guide",
+    "description": "Spoil, heaps and Backfill in Create: Excavate, then the black Suction Pipes: Suction Pump, Spoil Outlet and Reject Nozzle, range and rates.",
+    "intro": "Everything the Toothed Loader Buckets and rotary heads dig becomes <strong>Spoil</strong>: a mix of materials counted down to the grain. It pours into heaps, gets scooped back by buckets, sorted by the trommel, and the black <strong>Suction Pipes</strong> carry it straight away from the head. All of it is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Spoil",
+        "value": "64 grains per block, 16 grains per heap unit"
+      },
+      {
+        "label": "Heaps",
+        "value": "4 units per ore or spoil heap block"
+      },
+      {
+        "label": "Spoil item",
+        "value": "composition shown to the nearest quarter"
+      },
+      {
+        "label": "Suction",
+        "value": "16 pipe blocks from the head, then 16 from each pump"
+      },
+      {
+        "label": "Suction Pump",
+        "value": "4 su per RPM, no rate limit"
+      },
+      {
+        "label": "Spoil Outlet",
+        "value": "gives whole Spoil items of 64 grains"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          null,
+          "Coal",
+          null
+        ],
+        [
+          "Iron Sheet",
+          "Brass Nugget",
+          "Iron Sheet"
+        ]
+      ],
+      "result": "4 Suction Pipe"
+    },
+    "videos": [
+      {
+        "id": "xcv_spoil_heap",
+        "name": "Dirt heaps and spoil",
+        "description": "The Toothed Loader Bucket digs dirt and pours it as a heap; gravel falls on it and makes spoil, which the bucket takes back and gives as items on a belt."
+      },
+      {
+        "id": "xcv_suction_pipes",
+        "name": "The black suction pipes",
+        "description": "A Tunnel Boring Head sucks up what it cuts: pipe, window, relay pump, bin, Spoil Outlet, Reject Nozzle, then a pump emptying a bin into the trommel."
+      }
+    ],
+    "sections": [
+      {
+        "id": "deblai",
+        "title": "Spoil, to the grain",
+        "alt": "A dirt heap on the ground, with gravel fallen on it in places",
+        "html": "<p>The Toothed Loader Bucket does not store blocks but grains: 64 per dug block, for each material (dirt, gravel, sand, crushed stone...). Mouth down, it pours its dirt back as a heap, like ore dust, at 4 units of 16 grains per heap block. Gravel poured on that heap mixes in where it lands: that is <strong>Spoil</strong>, and its texture shows pebbles of the minor material. The bucket then takes the mix back with its exact proportions.</p>"
+      },
+      {
+        "id": "objets",
+        "title": "From heaps to items",
+        "alt": "The bucket pours above a belt holding Spoil items and a dirt block",
+        "html": "<p>On a <a href=\"/wiki/tapis-roulant\">Mechanical Belt</a> or through a <a href=\"/wiki/entonnoir\">Funnel</a>, each heap block becomes one item: the block itself if it is pure, otherwise a <strong>Spoil</strong> whose name gives the composition to the nearest quarter. A Spoil pours back into a heap, by hand or from a bin. The hidden inside of a big heap is stored by the game as a <strong>Packed Spoil Heap</strong> (or a packed ore heap) without a block entity; it turns back into a normal heap as soon as it is uncovered. While grading, the bucket also places <strong>Backfill</strong>, a block that keeps its grains and gives them back exactly when broken.</p>"
+      },
+      {
+        "id": "aspiration",
+        "title": "Suction pipes",
+        "alt": "A Ø3 Tunnel Boring Head connected to black pipes, its motor at the back",
+        "html": "<p>First fit the head with picks, otherwise it digs nothing. It then sucks up what it cuts by itself, through black <strong>Suction Pipes</strong> attached on its top, bottom or sides (never the front, nor the back where the shaft goes in). Spoil travels in packets of 16 grains, with their exact mix, from pipe to pipe towards the nearest outlet with room. A <a href=\"/wiki/cle\">Wrench</a> on a straight pipe gives it a window. A black pipe never connects to a Create pipe.</p>"
+      },
+      {
+        "id": "pompe",
+        "title": "The Suction Pump",
+        "alt": "A black Suction Pump driven by a cogwheel, in the middle of the line",
+        "html": "<p>The head sucks through up to 16 pipe blocks. Beyond that, a black <strong>Suction Pump</strong> relays and sucks 16 more blocks from itself. It runs off a cogwheel, has no rate limit and only costs stress: 4 su per RPM. Placed with its back against a bin, it empties the bin into the pipes, towards the trommel, another bin, an outlet or the nozzle, never into the bin it empties.</p>"
+      },
+      {
+        "id": "sorties",
+        "title": "Bins and the Spoil Outlet",
+        "html": "<p>Spoil first comes out into a bin, on the machine or on the ground, to the exact grain; a pipe on the <a href=\"/wiki/excavate-trommel\">trommel</a>'s hopper feeds it directly. The <strong>Spoil Outlet</strong> gives whole 64-grain Spoil items to the belt, chest or chute in front of its spout. With a T, each packet goes to the outlet with room; when everything is full, the pipes keep what they hold, the head fills up, stops, then restarts by itself.</p>"
+      },
+      {
+        "id": "buse",
+        "title": "The Reject Nozzle",
+        "alt": "A spoil heap three blocks away from the Reject Nozzle, behind the machine",
+        "html": "<p>Optionally, the <strong>Reject Nozzle</strong> throws spoil 3 blocks away, into a heap behind the machine, never against it. On a Sable vehicle the whole network really works; on a Create contraption the pipes pick the destination bin.</p>"
+      },
+      {
+        "id": "suite",
+        "title": "What next",
+        "html": "<p>To sort this spoil, move on to the <a href=\"/wiki/excavate-trommel\">trommel</a>. The machines that produce it are on the <a href=\"/wiki/excavate-godet-a-dents\">Toothed Loader Bucket</a> and <a href=\"/wiki/excavate-tetes-et-nivellement\">rotary heads</a> pages.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Spoil and heaps: ctm_spec.json in the jar, key spoil (grains_per_block 64, grains_per_unit 16, max_per_heap_block 4, item_quarters 4, texture_steps 8, materials); packed heaps: HeapPacking / PackedHeapBlock; Backfill: BackfillBlock.",
+      "Suction: ctm_spec.json, key suction (range 16, node_units 128, pump_stress 4, outlet_units 64, nozzle_throw 3, nozzle_rate 8, nozzle_units 16, max_nodes 512).",
+      "Scenes: SpoilScenes.scene and SuctionScenes.pipes."
+    ]
+  }
+}

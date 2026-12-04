@@ -1,0 +1,362 @@
+{
+  "slug": "excavate-bennes-et-deversoir",
+  "name": "Benne à minerai et déversoir",
+  "blockId": "create_excavate:ore_bin",
+  "category": "excavate",
+  "title": "Benne à minerai et déversoir — Create: Excavate, guide",
+  "description": "La benne à minerai de Create: Excavate stocke concentré et poudre en vrac (16 par bloc, 81 blocs au plus) ; le déversoir les remet en tas sous son bec.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "La <strong>benne à minerai</strong> est le silo de Create: Excavate : un grand bac ouvert qui garde une seule matière granulaire, du <strong>concentré</strong> ou de la <strong>poudre de minerai</strong>, et qui s'assemble jusqu'à la taille d'une caisse de wagon ou d'un silo. Le <strong>déversoir</strong> fait le contraire : il reçoit cette matière et la reverse en tas sous son bec. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Contenu",
+      "value": "une seule matière : concentré ou poudre de minerai"
+    },
+    {
+      "label": "Capacité",
+      "value": "16 objets par bloc de benne"
+    },
+    {
+      "label": "Dimensions",
+      "value": "3 de large au plus, 3 fois la largeur en long, 9 de haut, 81 blocs au plus"
+    },
+    {
+      "label": "Automates",
+      "value": "entonnoirs, goulottes, bras mécaniques, interfaces de stockage"
+    },
+    {
+      "label": "Déversoir",
+      "value": "réserve de 16 objets, cherche le sol jusqu’à 16 blocs plus bas"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Alliage d'andésite"
+      ],
+      [
+        "Tonneau"
+      ],
+      [
+        "Alliage d'andésite"
+      ]
+    ],
+    "items": [
+      [
+        "create:andesite_alloy"
+      ],
+      [
+        "minecraft:barrel"
+      ],
+      [
+        "create:andesite_alloy"
+      ]
+    ],
+    "result": "1 Benne à minerai",
+    "resultItem": "create_excavate:ore_bin"
+  },
+  "videos": [
+    {
+      "id": "xcv_bin_storage",
+      "name": "Remplir et vider une benne",
+      "description": "Deux piles versées d'un clic droit, une pile reprise, une goulotte posée dessus, puis un tas qui descend dans la benne colonne par colonne.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "benne"
+        },
+        {
+          "t": 5.4,
+          "section": "remplir"
+        },
+        {
+          "t": 17.1,
+          "section": "automates"
+        },
+        {
+          "t": 21.5,
+          "section": "tas"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bin_sizes",
+      "name": "Les dimensions",
+      "description": "Deux bennes qui fusionnent, une grande benne de 6 × 3 × 2 aux deux tiers pleine, et deux matières qui refusent de se mélanger.",
+      "duration": "PT24S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "dimensions"
+        },
+        {
+          "t": 16.1,
+          "section": "matiere"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bin_assembly",
+      "name": "L'assemblage guidé",
+      "description": "La flèche et le contour de la couche à venir, la zone de versement en pointillés, le silo de 9 de haut et la limite des 81 blocs.",
+      "duration": "PT24S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "assemblage"
+        },
+        {
+          "t": 9.3,
+          "section": "zone"
+        },
+        {
+          "t": 15.8,
+          "section": "assemblage"
+        }
+      ]
+    },
+    {
+      "id": "xcv_pourer",
+      "name": "Le déversoir",
+      "description": "Une benne posée sur le déversoir s'y vide, le filet de poudre fait son tas, un levier l'arrête puis le relance.",
+      "duration": "PT21S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "deversoir"
+        },
+        {
+          "t": 9.4,
+          "section": "deversoir-redstone"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "benne",
+      "title": "Une seule matière",
+      "image": "xcv_bin_storage_contenu.webp",
+      "alt": "Une benne de 2 × 2 × 2 pleine de concentré de fer, la matière bombée au-dessus du bord",
+      "video": "xcv_bin_storage",
+      "html": "<p>Une benne à minerai garde une seule matière granulaire : un <strong>concentré</strong> (concentré de fer, de cuivre, d'or...) ou une <strong>poudre de minerai</strong>. On voit la matière par le dessus ouvert : elle monte à mesure que la benne se remplit et, presque pleine, forme une crête qui dépasse du bord, comme un wagon chargé à ras. Sur les grandes faces, des jauges de laiton donnent le niveau.</p>"
+    },
+    {
+      "id": "remplir",
+      "title": "Remplir et reprendre à la main",
+      "html": "<p>Clic droit avec la matière en main : toute la pile entre d'un coup. Clic droit main vide : tu reprends une pile. Chaque bloc de benne garde <strong>16 objets</strong>, et le contenu se répartit sur toute la benne.</p>"
+    },
+    {
+      "id": "automates",
+      "title": "Avec des machines",
+      "html": "<p>Les <a href=\"/wiki/entonnoir\">entonnoirs</a>, les <a href=\"/wiki/chute\">goulottes</a>, les <a href=\"/wiki/bras-mecanique\">bras mécaniques</a> et les <a href=\"/wiki/interface-de-stockage-portable\">interfaces de stockage</a> la remplissent et la vident comme un coffre. Pour la vider par en dessous ou sur le côté, regarde la <a href=\"/wiki/excavate-vidange-des-bennes\">vanne de vidange et le hayon</a>.</p>"
+    },
+    {
+      "id": "tas",
+      "title": "Un tas posé dessus",
+      "image": "xcv_bin_storage_tas.webp",
+      "alt": "Un tas de concentré de fer posé sur le dessus de la benne, à côté d'une goulotte",
+      "html": "<p>Un tas posé sur la benne (versé à la main, par un godet, ou qui glisse dessus) s'y enfonce colonne par colonne. Seule une matière que la benne accepte entre ; benne pleine, le tas attend et repart dès qu'il y a de la place.</p>"
+    },
+    {
+      "id": "dimensions",
+      "title": "Les dimensions",
+      "image": "xcv_bin_sizes_dimensions.webp",
+      "alt": "Une grande benne de 6 blocs de long, 3 de large et 2 de haut, aux deux tiers pleine",
+      "video": "xcv_bin_sizes",
+      "html": "<p>Des bennes posées côte à côte fusionnent en une seule. Une benne fait au plus 3 blocs de large, 3 fois sa largeur en longueur et 9 de haut, dans la limite de <strong>81 blocs</strong> : une caisse de wagon de 3 × 9 monte à 3 de haut, un silo de 3 × 3 à 9. La grande benne de la vidéo (6 × 3 × 2, 36 blocs) garde donc 576 objets. Sur un train ou une autre machine de Create, la benne garde son contenu.</p>"
+    },
+    {
+      "id": "matiere",
+      "title": "Pas de mélange",
+      "html": "<p>Deux bennes qui contiennent des matières différentes ne fusionnent pas : chacune reste avec la sienne.</p>"
+    },
+    {
+      "id": "assemblage",
+      "title": "L'assemblage guidé",
+      "image": "xcv_bin_assembly_assemblage.webp",
+      "alt": "Une benne de 3 × 3 avec le contour bleu de la couche qu'ajoutera le clic et une flèche vers le haut",
+      "video": "xcv_bin_assembly",
+      "html": "<p>Une benne en main, vise une benne posée : une flèche et un contour montrent ce que le clic ajoutera. Sur le dessus, une couche entière ; sur un bout, une tranche entière ; sur un côté, une rangée entière. Au-delà de 81 blocs, le contour vire au rouge et le clic ne pose rien ; accroupi, tu poses un seul bloc.</p>"
+    },
+    {
+      "id": "zone",
+      "title": "La zone de versement",
+      "image": "xcv_bin_assembly_silo.webp",
+      "alt": "Un silo de benne de 3 × 3 sur 9 blocs de haut",
+      "html": "<p>Avec les <a href=\"/wiki/lunettes-d-ingenieur\">lunettes d'ingénieur</a> ou un godet en main, un cadre en pointillés montre où un godet qui verse remplit la benne : son emprise et un peu autour, jusqu'à 8 blocs au-dessus du bord.</p>"
+    },
+    {
+      "id": "deversoir",
+      "title": "Le déversoir",
+      "image": "xcv_pourer_deversoir.webp",
+      "alt": "Un déversoir sous une petite benne, un tas de poudre de fer étalé autour de son bec",
+      "video": "xcv_pourer",
+      "html": "<p>Le <strong>déversoir</strong> est une petite trémie qui reçoit du concentré, de la poudre ou du déblai (entonnoir, tapis, goulotte, bras) et le verse en tas sous son bec, en un filet bien visible. Il garde une réserve de 16 objets, et une benne posée juste dessus s'y vide toute seule. Place-le sous la vanne d'une benne, au bout d'un tapis ou sous une goulotte, partout où tu veux un tas propre qu'un godet reprendra plus tard.</p>"
+    },
+    {
+      "id": "deversoir-redstone",
+      "title": "L'arrêter",
+      "html": "<p>Un signal de redstone l'arrête. Il trouve le sol jusqu'à 16 blocs plus bas ; quand le tas atteint son bec, ou qu'une autre matière est dessous, il s'arrête et garde sa charge.</p>"
+    }
+  ],
+  "related": [
+    "excavate-vidange-des-bennes",
+    "excavate-trains-et-fosse",
+    "excavate-trommel",
+    "create-excavate",
+    "excavate-godet-chargeur",
+    "entonnoir",
+    "chute",
+    "bras-mecanique"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Capacité et dimensions : OreBins (BIN_UNITS_PER_BLOCK = 4 × OreHeaps.UNITS_PER_BLOCK = 16, MAX_WIDTH 3, MAX_LENGTH_PER_WIDTH 3, MAX_HEIGHT 9, MAX_VOLUME 81) ; rendu du contenu : OreBinSurface / OreBinRenderer (colonnes de 2 px, crête au-delà des 3/4, jauges) ; zone de versement : ctm_spec.json du jar, clé ore_bin.capture_margin (2 blocs à l'horizontale ; la scène dessine 1 bloc autour).",
+    "Déversoir : OrePourers (BUFFER 16, RATE 4 unités par tick, MAX_DROP 16, filet de 4 px qui défile de 2,5 px par tick) ; recettes : data/create_excavate/recipe/crafting/ore_bin.json et ore_pourer.json.",
+    "Scènes : BinScenes (storage, sizes, assembly), PourerScenes.pourer."
+  ],
+  "en": {
+    "slugEn": "excavate-ore-bins-and-pourer",
+    "name": "Ore Bin and Ore Pourer",
+    "title": "Ore Bin and Ore Pourer — Create: Excavate guide",
+    "description": "The Create: Excavate Ore Bin stores ore concentrate and dust in bulk (16 per block, 81 blocks at most); the Ore Pourer pours it back as a heap.",
+    "intro": "The <strong>Ore Bin</strong> is the silo of Create: Excavate: a large open box holding a single granular material, <strong>ore concentrate</strong> or <strong>ore dust</strong>, which assembles up to the size of a wagon box or a silo. The <strong>Ore Pourer</strong> does the reverse: it takes that material and pours it back as a heap under its nozzle. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Contents",
+        "value": "one material only: ore concentrate or ore dust"
+      },
+      {
+        "label": "Capacity",
+        "value": "16 items per bin block"
+      },
+      {
+        "label": "Dimensions",
+        "value": "3 wide at most, 3 times the width in length, 9 high, 81 blocks at most"
+      },
+      {
+        "label": "Automation",
+        "value": "funnels, chutes, mechanical arms, storage interfaces"
+      },
+      {
+        "label": "Ore Pourer",
+        "value": "16-item store, finds the ground up to 16 blocks below"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Andesite Alloy"
+        ],
+        [
+          "Barrel"
+        ],
+        [
+          "Andesite Alloy"
+        ]
+      ],
+      "result": "1 Ore Bin"
+    },
+    "videos": [
+      {
+        "id": "xcv_bin_storage",
+        "name": "Filling and emptying a bin",
+        "description": "Two stacks poured in with a right-click, one taken back, a chute set on top, then a heap sinking into the bin column by column."
+      },
+      {
+        "id": "xcv_bin_sizes",
+        "name": "Dimensions",
+        "description": "Two bins merging, a large 6 × 3 × 2 bin two-thirds full, and two materials refusing to mix."
+      },
+      {
+        "id": "xcv_bin_assembly",
+        "name": "Guided assembly",
+        "description": "The arrow and outline of the next layer, the dotted pouring zone, the 9-high silo and the 81-block limit."
+      },
+      {
+        "id": "xcv_pourer",
+        "name": "The Ore Pourer",
+        "description": "A bin set on the pourer drains into it, the dust stream builds its heap, a lever stops it then starts it again."
+      }
+    ],
+    "sections": [
+      {
+        "id": "benne",
+        "title": "One material only",
+        "alt": "A 2 × 2 × 2 bin full of iron concentrate, the material heaped above the rim",
+        "html": "<p>An Ore Bin holds a single granular material: an <strong>ore concentrate</strong> (iron, copper, gold concentrate...) or an <strong>ore dust</strong>. You see the material through the open top: it rises as the bin fills and, nearly full, forms a ridge above the rim, like a wagon loaded to the brim. Brass gauges on the long faces show the level.</p>"
+      },
+      {
+        "id": "remplir",
+        "title": "Filling and emptying by hand",
+        "html": "<p>Right-click with the material in hand: the whole stack goes in at once. Right-click with an empty hand: you take a stack back. Each bin block holds <strong>16 items</strong>, and the contents spread across the whole bin.</p>"
+      },
+      {
+        "id": "automates",
+        "title": "With machines",
+        "html": "<p><a href=\"/wiki/entonnoir\">Funnels</a>, <a href=\"/wiki/chute\">chutes</a>, <a href=\"/wiki/bras-mecanique\">mechanical arms</a> and <a href=\"/wiki/interface-de-stockage-portable\">storage interfaces</a> fill and empty it like a chest. To drain it from the side, see the <a href=\"/wiki/excavate-vidange-des-bennes\">Bin Discharge Valve and Bin Tailgate</a>.</p>"
+      },
+      {
+        "id": "tas",
+        "title": "A heap on top",
+        "alt": "A heap of iron concentrate resting on top of the bin, next to a chute",
+        "html": "<p>A heap resting on the bin (poured by hand, by a bucket, or sliding onto it) sinks in column by column. Only a material the bin accepts goes in; when the bin is full the heap waits and moves again once there is room.</p>"
+      },
+      {
+        "id": "dimensions",
+        "title": "Dimensions",
+        "alt": "A large bin 6 blocks long, 3 wide and 2 high, two-thirds full",
+        "html": "<p>Bins placed side by side merge into one. A bin is at most 3 blocks wide, 3 times its width long and 9 high, within a limit of <strong>81 blocks</strong>: a 3 × 9 wagon box goes up to 3 high, a 3 × 3 silo up to 9. The large bin in the video (6 × 3 × 2, 36 blocks) therefore holds 576 items. On a train or any other Create contraption, a bin keeps its contents.</p>"
+      },
+      {
+        "id": "matiere",
+        "title": "No mixing",
+        "html": "<p>Two bins holding different materials do not merge: each keeps its own.</p>"
+      },
+      {
+        "id": "assemblage",
+        "title": "Guided assembly",
+        "alt": "A 3 × 3 bin with the blue outline of the layer the click will add and an upward arrow",
+        "html": "<p>With an Ore Bin in hand, aim at a placed bin: an arrow and an outline show what the click will add. On top, a whole layer; on an end, a whole section; on a side, a whole row. Past 81 blocks the outline turns red and the click places nothing; sneak to place a single block.</p>"
+      },
+      {
+        "id": "zone",
+        "title": "The pouring zone",
+        "alt": "A 3 × 3 Ore Bin silo, 9 blocks high",
+        "html": "<p>Wearing <a href=\"/wiki/lunettes-d-ingenieur\">Engineer's Goggles</a> or holding a bucket, a dotted box shows where a pouring bucket fills the bin: its footprint and a little around it, up to 8 blocks above the rim.</p>"
+      },
+      {
+        "id": "deversoir",
+        "title": "The Ore Pourer",
+        "alt": "An Ore Pourer under a small bin, a heap of iron dust spread around its nozzle",
+        "html": "<p>The <strong>Ore Pourer</strong> is a small hopper that takes concentrate, dust or spoil (funnel, belt, chute, arm) and pours it as a heap under its nozzle, in a clearly visible stream. It keeps a 16-item store, and a bin set right on top drains into it by itself. Put it under a bin's valve, at the end of a belt or under a chute, wherever you want a neat heap for a bucket to pick up later.</p>"
+      },
+      {
+        "id": "deversoir-redstone",
+        "title": "Stopping it",
+        "html": "<p>A redstone signal stops it. It finds the ground up to 16 blocks below; once the heap reaches its nozzle, or another material lies below, it stops and keeps its load.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Capacity and dimensions: OreBins (BIN_UNITS_PER_BLOCK = 4 × OreHeaps.UNITS_PER_BLOCK = 16, MAX_WIDTH 3, MAX_LENGTH_PER_WIDTH 3, MAX_HEIGHT 9, MAX_VOLUME 81); contents rendering: OreBinSurface / OreBinRenderer (2 px columns, ridge past 3/4, gauges); pouring zone: the jar's ctm_spec.json, ore_bin.capture_margin (2 blocks horizontally; the scene draws 1 block around).",
+      "Ore Pourer: OrePourers (BUFFER 16, RATE 4 units per tick, MAX_DROP 16, 4 px stream scrolling 2.5 px per tick); recipes: data/create_excavate/recipe/crafting/ore_bin.json and ore_pourer.json.",
+      "Scenes: BinScenes (storage, sizes, assembly), PourerScenes.pourer."
+    ]
+  }
+}

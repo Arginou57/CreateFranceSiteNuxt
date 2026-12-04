@@ -1,0 +1,310 @@
+{
+  "slug": "new-furnitures-eoliennes",
+  "name": "Éoliennes",
+  "blockId": "create_new_furnitures:oak_windmill",
+  "category": "furnitures",
+  "title": "Éoliennes — Create New Furnitures, guide",
+  "description": "Éoliennes de Create New Furnitures : posées d'un coup, 16 tr/min, 128 SU par bloc de tour jusqu'à 24 blocs, neuf pales à la clé.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "L'<strong>éolienne</strong> de Create New Furnitures est une éolienne de ferme en bois, posée d'un seul clic : une base qui fait sortir la rotation, une tour en treillis et une tête à pales qui tourne toute seule. Elle alimente les machines de Create à vitesse constante, et plus sa tour est haute, plus elle supporte de stress. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Vitesse",
+      "value": "16 tr/min, constante (pas de météo)"
+    },
+    {
+      "label": "Capacité",
+      "value": "128 SU par bloc de tour : 768 SU à 6 blocs, 3 072 SU à 24"
+    },
+    {
+      "label": "Hauteur",
+      "value": "6 blocs à la pose ; de 4 à 24 (7 au moins avec les voiles)"
+    },
+    {
+      "label": "Pales",
+      "value": "9 jeux, changés à la clé sur la tête"
+    },
+    {
+      "label": "Bois",
+      "value": "11, comme les tables"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        null,
+        "Voile de moulin à vent",
+        null
+      ],
+      [
+        "Bûche de chêne écorcée",
+        "Boîte à roues dentées",
+        "Bûche de chêne écorcée"
+      ],
+      [
+        "Bûche de chêne écorcée",
+        null,
+        "Bûche de chêne écorcée"
+      ]
+    ],
+    "items": [
+      [
+        null,
+        "create:white_sail",
+        null
+      ],
+      [
+        "minecraft:stripped_oak_log",
+        "create:gearbox",
+        "minecraft:stripped_oak_log"
+      ],
+      [
+        "minecraft:stripped_oak_log",
+        null,
+        "minecraft:stripped_oak_log"
+      ]
+    ],
+    "result": "1 × Éolienne en chêne",
+    "resultItem": "create_new_furnitures:oak_windmill"
+  },
+  "videos": [
+    {
+      "id": "cnf_windmill",
+      "name": "Poser, brancher et régler une éolienne",
+      "description": "La scène Ponder des éoliennes : l'éolienne posée, sa sortie qui entraîne deux arbres et un ventilateur, la tour relevée de deux blocs à la clé, puis trois jeux de pales.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "poser"
+        },
+        {
+          "t": 6.1,
+          "section": "sortie"
+        },
+        {
+          "t": 12.4,
+          "section": "puissance"
+        },
+        {
+          "t": 21.1,
+          "section": "pales"
+        },
+        {
+          "t": 25.1,
+          "section": "reprendre"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "poser",
+      "title": "Posée d'un coup",
+      "image": "cnf_windmill_eolienne.webp",
+      "alt": "Une éolienne en chêne : base, tour en treillis de bois, tête avec sa girouette et un rotor en toile",
+      "video": "cnf_windmill",
+      "html": "<p>Fais un clic droit sur le sol avec l'éolienne : la base se pose à cet endroit, la tour monte de six blocs et la tête apparaît au sommet. Il faut sept blocs libres en colonne, sinon rien n'est posé et un message le dit. Seule la colonne centrale est occupée par des blocs : la tour en treillis, sa plate-forme et la tête sont dessinées par le mod, elles ne gênent rien autour. Casser n'importe quelle partie retire toute l'éolienne, et la base rend l'objet.</p>"
+    },
+    {
+      "id": "sortie",
+      "title": "La rotation sort de la base",
+      "image": "cnf_windmill_sortie.webp",
+      "alt": "Deux arbres de Create et un ventilateur branchés sur la face arrière de la base tournent",
+      "video": "cnf_windmill",
+      "html": "<p>La base ressemble à une boîte de vitesses de Create, mais avec une seule sortie : la face qui regarde vers toi quand tu la poses, du côté de la queue de l'éolienne. Branche-y un arbre, et toute la chaîne tourne à <strong>16 tr/min</strong>, sans jamais varier : pas de vent, pas de pluie, pas d'orage à surveiller. Un arbre tourne aussi dans la tour, de la base jusqu'à la tête. La clé sur la base fait pivoter la sortie vers une autre face.</p>"
+    },
+    {
+      "id": "puissance",
+      "title": "Plus haute, plus forte",
+      "image": "cnf_windmill_tour.webp",
+      "alt": "La tour a gagné deux blocs : huit blocs de haut",
+      "video": "cnf_windmill",
+      "html": "<p>La capacité dépend seulement de la hauteur : <strong>128 SU par bloc de tour</strong>. À la pose, six blocs donnent 768 SU ; à 24 blocs, le maximum, l'éolienne fournit 3 072 SU. Clique la tour avec la clé de Create pour l'allonger d'un bloc, accroupi pour la raccourcir. Il faut de la place libre au-dessus, et la hauteur ne descend pas sous le minimum des pales : 4 blocs, ou 7 avec les grandes voiles. Deux éoliennes de douze blocs valent une éolienne de 24.</p>"
+    },
+    {
+      "id": "pales",
+      "title": "Neuf jeux de pales",
+      "image": "cnf_windmill_pales.webp",
+      "alt": "La même éolienne avec des pales en planches",
+      "video": "cnf_windmill",
+      "html": "<p>La clé sur la tête passe aux pales suivantes, accroupi aux précédentes : toile, rouge et blanc, grandes rouges, larges, planches, fer, treillis, voiles et triple. C'est seulement l'aspect : la vitesse et la capacité ne changent pas. Les voiles demandent une tour d'au moins sept blocs ; la clé la relève toute seule s'il y a la place. La girouette de la queue suit les pales : toile, rouge ou fer.</p>"
+    },
+    {
+      "id": "rouge",
+      "title": "Rouge et blanc, grandes rouges",
+      "image": "cnf_gal_pales_rouge-et-blanc.webp",
+      "alt": "Le rotor rouge et blanc de seize pales, vu de face",
+      "html": "<p>Les pales rouges et blanches alternent les toiles de Create, avec deux cercles en bois ; les grandes rouges ont douze pales plus longues, sans cercle, sur un moyeu plus épais.</p>"
+    },
+    {
+      "id": "fer",
+      "title": "Fer et planches",
+      "image": "cnf_gal_pales_fer.webp",
+      "alt": "Le rotor en fer industriel : dix-huit pales sur un moyeu en laiton",
+      "html": "<p>Le rotor en fer reprend le bloc de fer industriel de Create, avec un moyeu et un cercle en laiton. Celui en planches utilise les planches du bois de l'éolienne.</p>"
+    },
+    {
+      "id": "voiles",
+      "title": "Treillis, voiles et triple",
+      "image": "cnf_gal_pales_voiles.webp",
+      "alt": "Quatre grandes voiles de toile en croix, comme un moulin",
+      "html": "<p>Trois rotors font penser aux vieux moulins : le treillis à lattes, les quatre grandes voiles de toile (près de 9 blocs d'envergure) et le rotor triple à trois longues pales en bois effilées.</p>"
+    },
+    {
+      "id": "tete",
+      "title": "Une tête qui suit le vent",
+      "html": "<p>La tête tourne toujours le dos à la sortie : le rotor face au vent, la queue du côté de la base où sort la rotation. Elle se balance doucement, comme si le vent changeait. Ce balancement est seulement visuel, il ne change rien à la puissance.</p>"
+    },
+    {
+      "id": "reprendre",
+      "title": "Tourner la sortie, reprendre",
+      "image": "cnf_windmill_base.webp",
+      "alt": "La base de l'éolienne vue de côté",
+      "video": "cnf_windmill",
+      "html": "<p>Accroupi, la clé sur la base reprend l'éolienne entière dans ton inventaire, avec sa tour. La recette : une voile de moulin de Create, une boîte de vitesses et quatre bûches écorcées du bois choisi. Elle existe dans les onze bois des tables, qui donnent la couleur de la tour et de la tête.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "new-furnitures-etais",
+    "new-furnitures-lampadaires",
+    "cle"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Éoliennes : windmill/WindmillBaseBlockEntity (16 tr/min fixes, capacité 128 SU par bloc de tour, sans météo), Windmill (6 blocs à la pose, 24 au plus), WindmillBlades (9 pales, hauteur mini 4, 7 pour les voiles), WindmillPartBlock (clé sur la tour et sur la tête, casse de toute l'éolienne), WindmillBaseBlock (sortie unique, clé, ramassage), WindmillItem (pose d'un coup, sortie vers le joueur) ; dessin client/windmill/WindmillGeometry et WindmillRenderer (tour, tête qui se balance au vent, rotor).",
+    "Scène : ponder/WindmillScenes.windmill (windmill.nbt), rejouée telle quelle ; tour, tête et rotor recalculés par notre portage de WindmillGeometry. Images des pales : même structure, vue côté rotor."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-windmills",
+    "name": "Windmills",
+    "title": "Windmills — Create New Furnitures guide",
+    "description": "Create New Furnitures windmills: placed at once, 16 RPM, 128 SU per block of tower up to 24 blocks, nine sets of blades with the wrench.",
+    "intro": "The Create New Furnitures <strong>windmill</strong> is a wooden farm windmill placed in a single click: a base that outputs rotation, a lattice tower and a bladed head that turns by itself. It drives Create machines at a steady speed, and the taller its tower, the more stress it can take. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Speed",
+        "value": "16 RPM, constant (no weather)"
+      },
+      {
+        "label": "Capacity",
+        "value": "128 SU per block of tower: 768 SU at 6 blocks, 3,072 SU at 24"
+      },
+      {
+        "label": "Height",
+        "value": "6 blocks when placed; 4 to 24 (at least 7 with the sails)"
+      },
+      {
+        "label": "Blades",
+        "value": "9 sets, changed with the wrench on the head"
+      },
+      {
+        "label": "Woods",
+        "value": "11, like the tables"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          null,
+          "Windmill Sail",
+          null
+        ],
+        [
+          "Stripped Oak Log",
+          "Gearbox",
+          "Stripped Oak Log"
+        ],
+        [
+          "Stripped Oak Log",
+          null,
+          "Stripped Oak Log"
+        ]
+      ],
+      "result": "1 × Oak Windmill"
+    },
+    "videos": [
+      {
+        "id": "cnf_windmill",
+        "name": "Placing, connecting and setting a windmill",
+        "description": "The windmills Ponder scene: the windmill placed, its output driving two shafts and a fan, the tower raised by two blocks with the wrench, then three sets of blades."
+      }
+    ],
+    "sections": [
+      {
+        "id": "poser",
+        "title": "Placed in one go",
+        "alt": "An oak windmill: base, wooden lattice tower, head with its vane and a canvas rotor",
+        "html": "<p>Right-click the ground with the windmill: the base goes there, the tower rises six blocks and the head appears on top. It needs seven free blocks in a column, otherwise nothing is placed and a message says so. Only the central column holds blocks: the lattice tower, its platform and the head are drawn by the mod, they get in the way of nothing. Breaking any part removes the whole windmill, and the base gives back the item.</p>"
+      },
+      {
+        "id": "sortie",
+        "title": "Rotation comes out of the base",
+        "alt": "Two Create shafts and a fan plugged into the back of the base, turning",
+        "html": "<p>The base looks like a Create gearbox, but with a single output: the face that looks towards you when you place it, on the side of the windmill's tail. Plug a shaft into it and the whole line turns at <strong>16 RPM</strong>, never varying: no wind, rain or storm to watch. A shaft also turns inside the tower, from the base up to the head. The wrench on the base swings the output to another face.</p>"
+      },
+      {
+        "id": "puissance",
+        "title": "Taller is stronger",
+        "alt": "The tower has gained two blocks: eight blocks tall",
+        "html": "<p>The capacity only depends on the height: <strong>128 SU per block of tower</strong>. When placed, six blocks give 768 SU; at 24 blocks, the maximum, the windmill provides 3,072 SU. Click the tower with Create's wrench to make it one block taller, sneaking to make it lower. It needs free room above, and the height never goes under the blades' minimum: 4 blocks, or 7 with the big sails. Two twelve-block windmills are worth one of 24.</p>"
+      },
+      {
+        "id": "pales",
+        "title": "Nine sets of blades",
+        "alt": "The same windmill with plank blades",
+        "html": "<p>The wrench on the head moves to the next blades, sneaking to the previous ones: canvas, red and white, big red, wide, planks, iron, lattice, sails and triple. It is only the look: speed and capacity do not change. The sails need a tower of at least seven blocks; the wrench raises it by itself when there is room. The tail's vane follows the blades: canvas, red or iron.</p>"
+      },
+      {
+        "id": "rouge",
+        "title": "Red and white, big red",
+        "alt": "The sixteen-blade red and white rotor, seen from the front",
+        "html": "<p>The red and white blades alternate Create's sail canvases, with two wooden rings; the big red rotor has twelve longer blades, no ring, on a thicker hub.</p>"
+      },
+      {
+        "id": "fer",
+        "title": "Iron and planks",
+        "alt": "The industrial iron rotor: eighteen blades on a brass hub",
+        "html": "<p>The iron rotor uses Create's Block of Industrial Iron, with a brass hub and ring. The plank one uses the planks of the windmill's wood.</p>"
+      },
+      {
+        "id": "voiles",
+        "title": "Lattice, sails and triple",
+        "alt": "Four big canvas sails in a cross, like a mill",
+        "html": "<p>Three rotors recall old mills: the lattice with its laths, the four big canvas sails (nearly 9 blocks across) and the triple rotor with three long tapered wooden blades.</p>"
+      },
+      {
+        "id": "tete",
+        "title": "A head that follows the wind",
+        "html": "<p>The head always turns its back to the output: the rotor faces the wind, the tail stays on the side of the base where rotation comes out. It sways gently, as if the wind were shifting. This sway is only for looks, it changes nothing in the power.</p>"
+      },
+      {
+        "id": "reprendre",
+        "title": "Turning the output, picking it up",
+        "alt": "The windmill's base seen from the side",
+        "html": "<p>Sneaking, the wrench on the base picks the whole windmill up into your inventory, tower included. The recipe: a Create Windmill Sail, a Gearbox and four stripped logs of the chosen wood. It comes in the tables' eleven woods, which give the colour of the tower and the head.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Windmills: windmill/WindmillBaseBlockEntity (fixed 16 RPM, 128 SU of capacity per block of tower, no weather), Windmill (6 blocks when placed, 24 at most), WindmillBlades (9 blades, minimum height 4, 7 for the sails), WindmillPartBlock (wrench on the tower and the head, the whole windmill breaks), WindmillBaseBlock (single output, wrench, pick up), WindmillItem (placed at once, output towards the player); drawing in client/windmill/WindmillGeometry and WindmillRenderer (tower, head swaying in the wind, rotor).",
+      "Scene: ponder/WindmillScenes.windmill (windmill.nbt), replayed as is; tower, head and rotor recomputed by our port of WindmillGeometry. Blade pictures: the same structure, seen from the rotor side."
+    ]
+  }
+}

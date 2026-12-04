@@ -1,0 +1,315 @@
+{
+  "slug": "excavate-trommel-sorties-et-tri",
+  "name": "Trommel : sorties et tri",
+  "blockId": "create_excavate:trommel",
+  "category": "excavate",
+  "title": "Trommel, sorties et tri — Create: Excavate, guide",
+  "description": "Les sorties du trommel de Create: Excavate : fines, gravier, gros et refus, voyants de couleur, chutes à minerai, tas et tri plus fin au tapis.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>trommel</strong> trie le déblai en quatre classes et rend chacune par sa propre sortie. Cette page montre où elles tombent, ce qui les reçoit (<strong>chute à minerai</strong>, tapis, coffre, tas), ce que contient chaque classe, la couleur de son voyant et comment trier encore plus fin. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Fines",
+      "value": "voyant brun : terre, sable, argile, boue, neige…"
+    },
+    {
+      "label": "Gravier",
+      "value": "voyant gris : gravier, terre cuite"
+    },
+    {
+      "label": "Gros",
+      "value": "voyant bleu : pierre concassée, glace, minerai brut, charbon"
+    },
+    {
+      "label": "Refus",
+      "value": "voyant rouge : tout le reste, rendu tel quel par la lèvre"
+    },
+    {
+      "label": "Sorties",
+      "value": "réserve de 64 objets chacune, 16 objets par tick au plus"
+    },
+    {
+      "label": "Restes",
+      "value": "rendus en déblai de leur classe après 2 s de tambour vide"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Chute",
+        "Vitre",
+        null
+      ]
+    ],
+    "items": [
+      [
+        "create:chute",
+        "minecraft:glass_pane",
+        null
+      ]
+    ],
+    "result": "1 Chute à minerai",
+    "resultItem": "create_excavate:ore_chute"
+  },
+  "videos": [
+    {
+      "id": "xcv_trommel_outputs",
+      "name": "Les sorties",
+      "description": "Chutes à minerai sous les fines et le gravier, tas de gros qui monte jusqu'au bec, voyant qui clignote, refus par la lèvre.",
+      "duration": "PT29S",
+      "chapters": [
+        {
+          "t": 2.2,
+          "section": "sorties"
+        },
+        {
+          "t": 11.2,
+          "section": "tas"
+        },
+        {
+          "t": 21.9,
+          "section": "refus"
+        }
+      ]
+    },
+    {
+      "id": "xcv_trommel_sorting",
+      "name": "Le tri en quatre classes",
+      "description": "Les objets de chaque classe montrés sous leur sortie, le refus, et le déblai des restes.",
+      "duration": "PT26S",
+      "chapters": [
+        {
+          "t": 2.1,
+          "section": "classes"
+        },
+        {
+          "t": 19.4,
+          "section": "restes"
+        }
+      ]
+    },
+    {
+      "id": "xcv_trommel_colours",
+      "name": "Les couleurs des sorties",
+      "description": "Brun, gris, bleu et rouge ; les restes rendus en déblai ; un tapis avec des entonnoirs en laiton filtrés pour trier plus fin.",
+      "duration": "PT46S",
+      "chapters": [
+        {
+          "t": 2.1,
+          "section": "couleurs"
+        },
+        {
+          "t": 17.6,
+          "section": "refus"
+        },
+        {
+          "t": 22.1,
+          "section": "restes"
+        },
+        {
+          "t": 31.4,
+          "section": "trier-plus-fin"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "apercu",
+      "title": "Le principe",
+      "html": "<p>Le <a href=\"/wiki/excavate-trommel\">trommel</a> reçoit le déblai par sa trémie et le fait rouler dans son tambour grillagé, entraîné par un arbre. Les grains passent à travers les toiles selon leur taille : chaque classe tombe sous son propre bec, sur le côté des sorties, et ce qui n'est pas du déblai file jusqu'au bout. Tu choisis ce qui reçoit chaque sortie : une chute à minerai vers un tapis ou un coffre, une benne, ou rien du tout pour laisser se former un tas. Le débit, la contrainte et les rallonges sont sur la page du trommel.</p>"
+    },
+    {
+      "id": "sorties",
+      "title": "Les sorties et les chutes à minerai",
+      "image": "xcv_trommel_outputs_chutes.webp",
+      "alt": "Le trommel sur poteaux, deux chutes à minerai sous les fines et le gravier, un tapis et un coffre",
+      "video": "xcv_trommel_outputs",
+      "html": "<p>Les fines, le gravier et les gros tombent sous le corps, côté sorties, chacun sous son bec marqué d'un voyant de couleur. Pose une <strong>chute à minerai</strong> sous une sortie : c'est une <a href=\"/wiki/chute\">goulotte</a> vitrée où l'on voit tomber les objets, jusqu'à un <a href=\"/wiki/tapis-roulant\">tapis</a>, un coffre ou un entonnoir. Elle se fabrique sans outil, à partir d'une goulotte de Create et d'une vitre, et s'empile comme une goulotte ordinaire.</p>"
+    },
+    {
+      "id": "tas",
+      "title": "Sans rien dessous",
+      "image": "xcv_trommel_outputs_tas.webp",
+      "alt": "Un tas de pierre concassée s'étale sous la sortie des gros",
+      "html": "<p>Sans rien dessous, une sortie verse les matières de tas en vrai tas, et lâche les autres objets. Quand le tas touche le bec, la sortie garde ses objets ; sa réserve de 64 pleine, le tri s'arrête et son voyant clignote.</p>"
+    },
+    {
+      "id": "refus",
+      "title": "Le refus",
+      "html": "<p>Ce qui n'est pas du déblai (pierre, pavé, lingots, concentré de minerai...) traverse le tambour et sort tel quel par la lèvre ronde du bout, sous le voyant rouge. Le refus ne bloque jamais : faute de place, il est lâché à côté. Pose un coffre ou une benne près de la lèvre si tu veux récupérer le concentré qui y passe, plutôt que de le ramasser à la main.</p>"
+    },
+    {
+      "id": "classes",
+      "title": "Les quatre classes",
+      "image": "xcv_trommel_sorting_tri.webp",
+      "alt": "Des grains tombent sous les trois sorties du trommel en marche",
+      "video": "xcv_trommel_sorting",
+      "html": "<p>Au grain près :</p><ul><li><strong>fines</strong> : terre, sable, sable rouge, argile, boue, mousse, neige, sable et terre des âmes ;</li><li><strong>gravier</strong> : gravier et éclats de terre cuite ;</li><li><strong>gros</strong> : pierre concassée de toutes sortes, glace, minerai brut et charbon (16 grains de minerai font un minerai brut) ;</li><li><strong>refus</strong> : blocs entiers et objets inconnus, rendus tels quels.</li></ul>"
+    },
+    {
+      "id": "couleurs",
+      "title": "Les couleurs",
+      "image": "xcv_trommel_colours_couleurs.webp",
+      "alt": "Les voyants brun, gris et bleu au-dessus des becs du trommel",
+      "video": "xcv_trommel_colours",
+      "html": "<p>Chaque sortie a son voyant, juste au-dessus du bec : <strong>brun</strong> pour les fines, <strong>gris</strong> pour le gravier, <strong>bleu</strong> pour les gros, <strong>rouge</strong> pour le refus, au bout, sous la lèvre. Les <a href=\"/wiki/lunettes-d-ingenieur\">lunettes d'ingénieur</a> reprennent ces couleurs.</p>"
+    },
+    {
+      "id": "restes",
+      "title": "Les restes",
+      "html": "<p>Une classe sort en objets purs. Quand le tambour est vide depuis 2 s, chaque sortie rend ce qui reste sous forme d'un <strong>déblai</strong> de sa seule classe, trop peu pour faire un bloc pur. Remets-le dans la trémie : ses grains finiront en blocs purs.</p>"
+    },
+    {
+      "id": "trier-plus-fin",
+      "title": "Trier plus fin",
+      "image": "xcv_trommel_colours_filtres.webp",
+      "alt": "Un tapis sous la sortie des gros, deux entonnoirs en laiton filtrés au-dessus",
+      "html": "<p>Pour séparer une classe, envoie-la sur un tapis : un <a href=\"/wiki/entonnoir\">entonnoir en laiton</a> réglé avec un <a href=\"/wiki/filtres\">filtre</a> ne prend que son objet, ici le fer brut puis le charbon. Ce qu'aucun filtre ne prend continue au bout du tapis.</p>"
+    }
+  ],
+  "related": [
+    "excavate-trommel",
+    "create-excavate",
+    "excavate-bennes-et-deversoir",
+    "excavate-vidange-des-bennes",
+    "excavate-deblais-et-aspiration",
+    "excavate-godet-a-dents",
+    "chute",
+    "entonnoir",
+    "filtres",
+    "tapis-roulant"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clé trommel (size 5 × 3 × 3 + hopper 3, items_per_second_at_64rpm 8, stress_per_rpm 24, drum_ratio 2,75, input_items 1 024, output_items 64, reject_items 64, drop_items 16, flush_ticks 40, bin.search_up 8, extension max 4 / blocks 2 / windows 2 / rate_bonus 0,5 / stress_per_rpm 9, gate.max_limit 64, classes et couleurs) ; classes des matières : spoil.materials[].sieve ; 16 grains de minerai par objet : toothed_bucket.ore_grains.",
+    "Écart jar / sources : les chaînes anglaises de TrommelScenes.java disent encore « 4 items per second, 16 stress units per RPM » ; le jeu affiche le lang du jar et ctm_spec.json (8 objets/s, 24 SU par tr/min), repris ici.",
+    "Scènes : TrommelScenes (intro, bins, outputs, sorting), TrommelColourScenes.colours, TrommelExtensionScenes.extension ; rendu : TrommelRenderer (pignon, tambour, voyants, leviers, tiroirs, objets qui roulent) porté pour notre moteur."
+  ],
+  "en": {
+    "slugEn": "excavate-trommel-outputs-and-sorting",
+    "name": "Trommel: outputs and sorting",
+    "title": "Trommel outputs and sorting — Create: Excavate guide",
+    "description": "The outputs of the Create: Excavate Trommel: fines, gravel, coarse and reject, coloured lamps, Ore Chutes, heaps and finer sorting on a belt.",
+    "intro": "The <strong>Trommel</strong> sorts spoil into four classes and gives each one out through its own output. This page shows where they fall, what catches them (<strong>Ore Chute</strong>, belt, chest, heap), what each class holds, the colour of its lamp and how to sort even further. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Fines",
+        "value": "brown lamp: dirt, sand, clay, mud, snow…"
+      },
+      {
+        "label": "Gravel",
+        "value": "grey lamp: gravel, terracotta"
+      },
+      {
+        "label": "Coarse",
+        "value": "blue lamp: crushed stone, ice, raw ore, coal"
+      },
+      {
+        "label": "Reject",
+        "value": "red lamp: everything else, given back unchanged over the lip"
+      },
+      {
+        "label": "Outputs",
+        "value": "64-item store each, 16 items per tick at most"
+      },
+      {
+        "label": "Leftovers",
+        "value": "given back as Spoil of their class after 2 s of empty drum"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Chute",
+          "Glass Pane",
+          null
+        ]
+      ],
+      "result": "1 Ore Chute"
+    },
+    "videos": [
+      {
+        "id": "xcv_trommel_outputs",
+        "name": "The outputs",
+        "description": "Ore Chutes under fines and gravel, a coarse heap growing up to the spout, a blinking lamp, reject over the lip."
+      },
+      {
+        "id": "xcv_trommel_sorting",
+        "name": "Sorting into four classes",
+        "description": "The items of each class shown under their output, the reject, and the leftover spoil."
+      },
+      {
+        "id": "xcv_trommel_colours",
+        "name": "The output colours",
+        "description": "Brown, grey, blue and red; leftovers given back as Spoil; a belt with filtered Brass Funnels to sort further."
+      }
+    ],
+    "sections": [
+      {
+        "id": "apercu",
+        "title": "How it works",
+        "html": "<p>The <a href=\"/wiki/excavate-trommel\">Trommel</a> takes spoil in through its hopper and tumbles it in its meshed drum, driven by a shaft. Grains fall through the screens by size: each class drops under its own spout on the output side, and whatever is not spoil travels on to the end. You decide what receives each output: an Ore Chute towards a belt or a chest, a bin, or nothing at all to let a heap form. Throughput, stress and extensions are on the Trommel page.</p>"
+      },
+      {
+        "id": "sorties",
+        "title": "Outputs and Ore Chutes",
+        "alt": "The Trommel on posts, two Ore Chutes under fines and gravel, a belt and a chest",
+        "html": "<p>Fines, gravel and coarse fall under the body on the output side, each under its spout, marked by a coloured lamp. Put an <strong>Ore Chute</strong> under an output: it is a glazed <a href=\"/wiki/chute\">chute</a> where you can watch items fall, down to a <a href=\"/wiki/tapis-roulant\">belt</a>, a chest or a funnel. It is crafted from a Create Chute and a Glass Pane, and stacks like an ordinary chute.</p>"
+      },
+      {
+        "id": "tas",
+        "title": "With nothing below",
+        "alt": "A heap of crushed stone spreading under the coarse output",
+        "html": "<p>With nothing below, an output pours heap materials as a real heap and drops other items (raw ore, coal). Once the heap reaches the spout, the output keeps its items; when its 64-item store is full, sorting stops and its lamp blinks.</p>"
+      },
+      {
+        "id": "refus",
+        "title": "Reject",
+        "html": "<p>Anything that is not spoil (stone, cobblestone, ingots, ore concentrate...) rolls through the drum and leaves unchanged over the round lip at the end, under the red lamp. Reject never blocks: with no room, it is dropped beside. Put a chest or a bin near the lip if you want to collect the concentrate going through it, rather than picking it up by hand.</p>"
+      },
+      {
+        "id": "classes",
+        "title": "The four classes",
+        "alt": "Grains falling under the three outputs of the running Trommel",
+        "html": "<p>Sorting is exact down to the grain:</p><ul><li><strong>fines</strong>: dirt, sand, red sand, clay, mud, moss, snow, soul sand and soul soil;</li><li><strong>gravel</strong>: gravel and terracotta shards;</li><li><strong>coarse</strong>: crushed stone of every kind, ice, raw ore and coal (16 grains of ore make one raw ore);</li><li><strong>reject</strong>: whole blocks and unknown items, given back as they are.</li></ul>"
+      },
+      {
+        "id": "couleurs",
+        "title": "The colours",
+        "alt": "The brown, grey and blue lamps above the Trommel spouts",
+        "html": "<p>Each output has its lamp right above the spout: <strong>brown</strong> for fines, <strong>grey</strong> for gravel, <strong>blue</strong> for coarse, <strong>red</strong> for reject, at the end under the lip. The <a href=\"/wiki/lunettes-d-ingenieur\">Engineer's Goggles</a> use the same colours.</p>"
+      },
+      {
+        "id": "restes",
+        "title": "Leftovers",
+        "html": "<p>A class leaves as pure items. Once the drum has been empty for 2 s, each output gives back what is left as <strong>Spoil</strong> of its own class only, too little to make a pure block. Put it back into the hopper with fresh spoil: its grains will end up in pure blocks.</p>"
+      },
+      {
+        "id": "trier-plus-fin",
+        "title": "Sorting further",
+        "alt": "A belt under the coarse output, two filtered Brass Funnels above it",
+        "html": "<p>To split a class, send it along a belt: a <a href=\"/wiki/entonnoir\">Brass Funnel</a> set with a <a href=\"/wiki/filtres\">filter</a> only takes its own item, here raw iron, then coal. Whatever no filter takes carries on to the end of the belt.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json, trommel key (size 5 × 3 × 3 + hopper 3, items_per_second_at_64rpm 8, stress_per_rpm 24, drum_ratio 2.75, input_items 1,024, output_items 64, reject_items 64, drop_items 16, flush_ticks 40, bin.search_up 8, extension max 4 / blocks 2 / windows 2 / rate_bonus 0.5 / stress_per_rpm 9, gate.max_limit 64, classes and colours); material classes: spoil.materials[].sieve; 16 ore grains per item: toothed_bucket.ore_grains.",
+      "Jar vs sources: the English strings in TrommelScenes.java still say \"4 items per second, 16 stress units per RPM\"; the game shows the jar's lang and ctm_spec.json (8 items/s, 24 SU per RPM), used here.",
+      "Scenes: TrommelScenes (intro, bins, outputs, sorting), TrommelColourScenes.colours, TrommelExtensionScenes.extension; rendering: TrommelRenderer (pinion, drum, lamps, levers, drawers, tumbling items) ported to our engine."
+    ]
+  }
+}

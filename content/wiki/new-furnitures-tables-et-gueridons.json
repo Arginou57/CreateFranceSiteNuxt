@@ -1,0 +1,291 @@
+{
+  "slug": "new-furnitures-tables-et-gueridons",
+  "name": "Tables",
+  "blockId": "create_new_furnitures:oak_table",
+  "category": "furnitures",
+  "title": "Tables et guéridons — Create New Furnitures, guide",
+  "description": "Tables de Create New Furnitures : table, table basse, table haute, guéridon et table de train en onze bois, qui se relient et changent de pieds.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Create New Furnitures fabrique <strong>cinq tables</strong> dans les onze bois du jeu : la table, la table basse, la table haute, le guéridon et la table de train. Les tables de même hauteur se relient en une seule grande table, et leurs pieds passent du bois à l'andésite ou au fer de Create. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Formes",
+      "value": "table, table basse, table haute, guéridon, table de train"
+    },
+    {
+      "label": "Bois",
+      "value": "11 : chêne, épicéa, bouleau, acajou, acacia, chêne noir, palétuvier, cerisier, bambou, carmin, biscornu"
+    },
+    {
+      "label": "Hauteur",
+      "value": "table basse ½ bloc, table 1 bloc, table haute 1 ½ bloc"
+    },
+    {
+      "label": "Pieds",
+      "value": "bois, andésite (alliage d'andésite), fer industriel (plaque de fer) ; hache pour revenir au bois"
+    },
+    {
+      "label": "Fabrication",
+      "value": "2 tables par recette"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        "Planches de chêne",
+        "Planches de chêne",
+        "Planches de chêne"
+      ],
+      [
+        "Bûche de chêne écorcée",
+        null,
+        "Bûche de chêne écorcée"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "items": [
+      [
+        "minecraft:oak_planks",
+        "minecraft:oak_planks",
+        "minecraft:oak_planks"
+      ],
+      [
+        "minecraft:stripped_oak_log",
+        null,
+        "minecraft:stripped_oak_log"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "result": "2 × Table en chêne",
+    "resultItem": "create_new_furnitures:oak_table"
+  },
+  "videos": [
+    {
+      "id": "cnf_tables",
+      "name": "Relier les tables, changer les pieds",
+      "description": "La scène Ponder des tables : quatre tables en chêne n'en font qu'une, leurs pieds passent à l'andésite, au fer puis au bois, et d'autres tables arrivent.",
+      "duration": "PT19S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "assembler"
+        },
+        {
+          "t": 9.8,
+          "section": "pieds"
+        },
+        {
+          "t": 13.8,
+          "section": "formes"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "formes",
+      "title": "Cinq tables",
+      "image": "cnf_gal_tables_cinq-tables.webp",
+      "alt": "De gauche à droite : table haute, table de train, table basse, guéridon et table, en chêne",
+      "video": "cnf_tables",
+      "html": "<p>La <strong>table</strong> a son plateau à un bloc de haut, la <strong>table basse</strong> à un demi-bloc, la <strong>table haute</strong> à un bloc et demi, à la hauteur des tabourets hauts. Le <strong>guéridon</strong> pose un plateau carré sur un pied fin aux couleurs des poutres de Create, et la <strong>table de train</strong> un plateau plus étroit sur le même pied, pour aller entre deux banquettes.</p>"
+    },
+    {
+      "id": "assembler",
+      "title": "Une grande table",
+      "image": "cnf_gal_tables_grande-table.webp",
+      "alt": "Six tables en épicéa réunies en une seule table, six chaises grises autour",
+      "video": "cnf_tables",
+      "html": "<p>Pose des tables côte à côte : celles de même hauteur se relient dans les quatre directions. Le plateau devient continu, les pieds ne restent qu'aux coins extérieurs et la ceinture suit le bord. Deux tables de bois différents se relient aussi, mais une table basse ne se relie pas à une table : seule la hauteur compte. Le guéridon et la table de train restent toujours seuls.</p>"
+    },
+    {
+      "id": "pieds",
+      "title": "Changer les pieds",
+      "image": "cnf_gal_tables_pieds.webp",
+      "alt": "Trois tables en bouleau : pieds en bois, en andésite et en fer industriel",
+      "video": "cnf_tables",
+      "html": "<p>Clique sur une table, une table basse ou une table haute avec un <strong>alliage d'andésite</strong> : les pieds deviennent en andésite de Create. Avec une <strong>plaque de fer</strong>, ils passent en fer industriel, et une <strong>hache</strong> remet les pieds en bois écorcé. L'objet n'est pas consommé.</p>"
+    },
+    {
+      "id": "essences",
+      "title": "Onze essences",
+      "image": "cnf_gal_tables_essences.webp",
+      "alt": "Onze guéridons, un par bois",
+      "html": "<p>Chaque table existe en chêne, épicéa, bouleau, acajou, acacia, chêne noir, palétuvier, cerisier, bambou, carmin et biscornu. Le plateau reprend les planches du bois, les pieds sa bûche écorcée ; les tables du Nether ne brûlent pas.</p>"
+    },
+    {
+      "id": "comptoir",
+      "title": "Comptoir et tabourets",
+      "image": "cnf_gal_tables_comptoir.webp",
+      "alt": "Trois tables hautes en chêne noir aux pieds de fer, avec des tabourets hauts noirs",
+      "html": "<p>Trois tables hautes à pieds de fer et quelques <a href=\"/wiki/new-furnitures-sieges\">tabourets hauts</a> donnent un bar ou un comptoir de gare. Le tabouret haut a son assise à 17 pixels : assis, tu es juste à la hauteur du plateau.</p>"
+    },
+    {
+      "id": "train",
+      "title": "La table de train",
+      "html": "<p>La table de train se tourne vers toi quand tu la poses : regarde le long du compartiment, d'une banquette vers l'autre, et le plateau s'étend entre les deux. Elle tient sur le pied fin du guéridon et laisse la place aux jambes des passagers.</p>"
+    },
+    {
+      "id": "recettes",
+      "title": "Recettes",
+      "html": "<p>Chaque recette donne deux tables, avec les planches et la bûche écorcée du même bois : table, trois planches sur deux bûches ; table haute, trois planches sur quatre bûches ; table basse, trois planches sur deux bâtons ; guéridon, trois planches sur une poutre en métal ; table de train, trois planches sur deux poutres en métal.</p>"
+    },
+    {
+      "id": "idees",
+      "title": "Idées d'aménagement",
+      "html": "<p>Une salle à manger se monte avec une grande table de six blocs et des chaises de même couleur ; un salon avec une table basse devant un canapé, à la bonne hauteur pour s'y asseoir autour. Les guéridons, seuls, font une terrasse de café avec deux chaises chacun. Pour une gare, garde le même bois partout et les pieds en fer industriel : ils s'accordent avec les quais et les poutres de Create.</p>"
+    },
+    {
+      "id": "forme",
+      "title": "Ce qui bloque le passage",
+      "html": "<p>Seuls le plateau et les pieds ont une forme solide : on passe entre les pieds d'une grande table, et une table basse laisse voir le sol dessous. Le guéridon et la table de train n'occupent au sol que leur petit socle, ce qui laisse de la place aux pieds des chaises et des banquettes.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "new-furnitures-sieges",
+    "new-furnitures-lampadaires",
+    "new-furnitures-etals-et-caisse"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Tables : furniture/TableBlock (dessus à 16, 8 et 24 px ; connexion aux tables de même hauteur ; pieds bois / andésite / fer : alliage d'andésite, plaque de fer, hache), PedestalTableBlock (pied de poutre, dessus 14 px de côté), TrainTableBlock (dessus 14 px de profondeur, à 12-14 px, orienté vers le joueur), registry/CNFTables (11 bois).",
+    "Images : planches de rendu, connexions calculées avec les règles du code."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-tables",
+    "name": "Tables",
+    "title": "Tables and Pedestal Tables — Create New Furnitures guide",
+    "description": "Create New Furnitures tables: table, coffee table, bar table, pedestal table and train table in eleven woods, that join up and change legs.",
+    "intro": "Create New Furnitures crafts <strong>five tables</strong> in the game's eleven woods: the table, the coffee table, the bar table, the pedestal table and the train table. Tables of the same height join into one big table, and their legs switch from wood to Create's andesite or iron. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Shapes",
+        "value": "table, coffee table, bar table, pedestal table, train table"
+      },
+      {
+        "label": "Woods",
+        "value": "11: oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, bamboo, crimson, warped"
+      },
+      {
+        "label": "Height",
+        "value": "coffee table ½ block, table 1 block, bar table 1 ½ blocks"
+      },
+      {
+        "label": "Legs",
+        "value": "wood, andesite (Andesite Alloy), industrial iron (Iron Sheet); an axe brings back wood"
+      },
+      {
+        "label": "Crafting",
+        "value": "2 tables per craft"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Oak Planks",
+          "Oak Planks",
+          "Oak Planks"
+        ],
+        [
+          "Stripped Oak Log",
+          null,
+          "Stripped Oak Log"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "result": "2 × Oak Table"
+    },
+    "videos": [
+      {
+        "id": "cnf_tables",
+        "name": "Joining tables, changing legs",
+        "description": "The tables Ponder scene: four oak tables become one, their legs switch to andesite, iron and back to wood, then more tables arrive."
+      }
+    ],
+    "sections": [
+      {
+        "id": "formes",
+        "title": "Five tables",
+        "alt": "From left to right: bar table, train table, coffee table, pedestal table and table, in oak",
+        "html": "<p>The <strong>table</strong> has its top one block high, the <strong>coffee table</strong> half a block, the <strong>bar table</strong> one and a half blocks, level with the high stools. The <strong>pedestal table</strong> puts a square top on a thin foot in the colours of Create's girders, and the <strong>train table</strong> a narrower top on the same foot, to fit between two benches.</p>"
+      },
+      {
+        "id": "assembler",
+        "title": "One big table",
+        "alt": "Six spruce tables joined into a single table, six gray chairs around it",
+        "html": "<p>Place tables side by side: those of the same height join in all four directions. The top becomes seamless, legs stay only at the outer corners and the apron follows the edge. Tables of different woods join too, but a coffee table does not join a table: only the height counts. The pedestal table and the train table always stand alone.</p>"
+      },
+      {
+        "id": "pieds",
+        "title": "Changing the legs",
+        "alt": "Three birch tables: wooden, andesite and industrial iron legs",
+        "html": "<p>Click a table, coffee table or bar table with an <strong>Andesite Alloy</strong>: the legs become Create andesite. With an <strong>Iron Sheet</strong> they turn to industrial iron, and an <strong>axe</strong> brings back stripped wood legs. The item is not used up.</p>"
+      },
+      {
+        "id": "essences",
+        "title": "Eleven woods",
+        "alt": "Eleven pedestal tables, one per wood",
+        "html": "<p>Every table comes in oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, bamboo, crimson and warped. The top uses the wood's planks, the legs its stripped log; Nether tables do not burn.</p>"
+      },
+      {
+        "id": "comptoir",
+        "title": "Counter and stools",
+        "alt": "Three dark oak bar tables with iron legs and black high stools",
+        "html": "<p>Three bar tables with iron legs and a few <a href=\"/en/wiki/new-furnitures-seats\">high stools</a> make a bar or a station counter. The high stool's seat is at 17 pixels: seated, you are right at the height of the top.</p>"
+      },
+      {
+        "id": "train",
+        "title": "The train table",
+        "html": "<p>The train table turns towards you when you place it: look along the compartment, from one bench to the other, and the top spans between them. It stands on the pedestal table's thin foot and leaves room for the passengers' legs.</p>"
+      },
+      {
+        "id": "recettes",
+        "title": "Recipes",
+        "html": "<p>Each recipe gives two tables, with the planks and stripped log of the same wood: table, three planks on two logs; bar table, three planks on four logs; coffee table, three planks on two sticks; pedestal table, three planks on a Metal Girder; train table, three planks on two Metal Girders.</p>"
+      },
+      {
+        "id": "idees",
+        "title": "Layout ideas",
+        "html": "<p>A dining room comes together with a big six-block table and chairs of the same colour; a living room with a coffee table in front of a sofa, at the right height to sit around it. Pedestal tables on their own make a café terrace, with two chairs around each one. For a station, keep the same wood everywhere and industrial iron legs: they match the platforms and Create's girders.</p>"
+      },
+      {
+        "id": "forme",
+        "title": "What blocks your way",
+        "html": "<p>Only the top and the legs are solid: you can walk between the legs of a big table, and a coffee table lets the floor show underneath. The pedestal table and the train table only take up their small base on the floor, which leaves room for the feet of chairs and benches.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Tables: furniture/TableBlock (tops at 16, 8 and 24 px; joins tables of the same height; wood / andesite / iron legs: Andesite Alloy, Iron Sheet, axe), PedestalTableBlock (girder foot, 14 px top), TrainTableBlock (14 px deep top at 12-14 px, facing the player), registry/CNFTables (11 woods).",
+      "Pictures: render boards, connections computed with the code's rules."
+    ]
+  }
+}

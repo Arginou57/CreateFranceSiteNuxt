@@ -1,0 +1,308 @@
+{
+  "slug": "excavate-vidange-des-bennes",
+  "name": "Vanne de vidange et hayon de benne",
+  "blockId": "create_excavate:ore_bin_valve",
+  "category": "excavate",
+  "title": "Vanne de vidange et hayon de benne — Create: Excavate, guide",
+  "description": "Vider une benne à minerai de Create: Excavate : vanne de vidange, hayon de benne, redstone, où va la matière, et vidange sur un train qui roule.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Une benne à minerai se vide par le côté grâce à deux blocs. La <strong>vanne de vidange</strong> est une petite trappe qui laisse filer la matière par sa lèvre ; le <strong>hayon de benne</strong> couvre toute une face et vide la benne sur toute sa largeur, beaucoup plus vite. Les deux versent droit dessous, dans une benne, un inventaire ou en tas, et marchent aussi sur un train. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Vanne de vidange",
+      "value": "4 objets par tick, lèvre au milieu de la face"
+    },
+    {
+      "label": "Hayon de benne",
+      "value": "4 objets par tick et par bloc de large, jusqu’à 3 × 3 blocs"
+    },
+    {
+      "label": "Commande",
+      "value": "redstone dans le monde, clic droit sur un train ou une machine"
+    },
+    {
+      "label": "Destination",
+      "value": "benne dessous (ou à moins d’un bloc), inventaire dessous, sinon tas au sol"
+    },
+    {
+      "label": "Objets lâchés",
+      "value": "jamais : sans rien pour la prendre, la matière reste dans la benne"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        null,
+        "Plaque de laiton",
+        null
+      ],
+      [
+        "Plaque de fer",
+        "Alliage d'andésite",
+        "Plaque de fer"
+      ]
+    ],
+    "items": [
+      [
+        null,
+        "create:brass_sheet",
+        null
+      ],
+      [
+        "create:iron_sheet",
+        "create:andesite_alloy",
+        "create:iron_sheet"
+      ]
+    ],
+    "result": "2 vanne de vidange",
+    "resultItem": "create_excavate:ore_bin_valve"
+  },
+  "videos": [
+    {
+      "id": "xcv_outlet_valve",
+      "name": "La vanne de vidange",
+      "description": "La vanne posée contre la benne, ouverte d'un clic droit, puis commandée par un levier jusqu'à ce que le tas atteigne sa lèvre.",
+      "duration": "PT29S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "vanne"
+        },
+        {
+          "t": 11.2,
+          "section": "redstone"
+        },
+        {
+          "t": 19.4,
+          "section": "blocage"
+        }
+      ]
+    },
+    {
+      "id": "xcv_outlet_tailgate",
+      "name": "Le hayon de benne",
+      "description": "Un hayon de 2 × 2 ouvert par un levier : il pivote et vide la benne sur toute sa largeur.",
+      "duration": "PT22S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "hayon"
+        }
+      ]
+    },
+    {
+      "id": "xcv_outlet_targets",
+      "name": "Où va la matière",
+      "description": "D'abord une benne posée dessous qui prend tout, puis un déversoir qui reçoit le filet et fait son tas.",
+      "duration": "PT20S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "destination"
+        }
+      ]
+    },
+    {
+      "id": "xcv_outlet_train",
+      "name": "Sur un train",
+      "description": "Un wagon à vanne ouvert d'un clic droit, qui verse en roulant puis dans une benne au sol, et un wagon à hayon.",
+      "duration": "PT24S",
+      "chapters": [
+        {
+          "t": 4.3,
+          "section": "train"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "vanne",
+      "title": "La vanne de vidange",
+      "image": "xcv_outlet_valve_vanne.webp",
+      "alt": "Une vanne de vidange posée contre une benne de concentré de fer",
+      "video": "xcv_outlet_valve",
+      "html": "<p>La <strong>vanne de vidange</strong> se pose contre le flanc d'une <a href=\"/wiki/excavate-bennes-et-deversoir\">benne à minerai</a>. Clic droit : sa tôle d'acier monte et la benne se vide par la lèvre, droit dessous, à 4 objets par tick. Le filet est un rideau de grains de la matière.</p>"
+    },
+    {
+      "id": "redstone",
+      "title": "Comme une trappe",
+      "html": "<p>Elle suit la redstone comme une trappe : un signal qui s'allume l'ouvre, un signal qui s'éteint la ferme. Entre deux changements de signal, un clic droit l'ouvre ou la ferme toujours.</p>"
+    },
+    {
+      "id": "blocage",
+      "title": "Quand le tas monte",
+      "image": "xcv_outlet_valve_blocage.webp",
+      "alt": "Un tas de concentré de fer étalé devant la vanne, monté jusqu'à sa lèvre",
+      "html": "<p>Au sol, la matière fait un tas qui s'étale. Quand il atteint la lèvre, le débit s'arrête tout seul : rien ne déborde, la vanne reste ouverte et repartira si le tas est retiré.</p>"
+    },
+    {
+      "id": "hayon",
+      "title": "Le hayon de benne",
+      "image": "xcv_outlet_tailgate_hayon.webp",
+      "alt": "Un hayon de 2 × 2 ouvert, le panneau relevé, le concentré de cuivre qui s'étale devant",
+      "video": "xcv_outlet_tailgate",
+      "html": "<p>Le <strong>hayon de benne</strong> couvre toute une face de la benne : des hayons posés côte à côte n'en font qu'un, jusqu'à 3 × 3 blocs. Un signal de redstone sur n'importe lequel de ses blocs l'ouvre : le panneau pivote sur sa charnière du haut et la benne se vide sur toute la largeur, à 4 objets par tick et par bloc de large, bien plus vite qu'une vanne.</p>"
+    },
+    {
+      "id": "destination",
+      "title": "Où va la matière",
+      "image": "xcv_outlet_targets_deversoir.webp",
+      "alt": "Une vanne au-dessus d'un déversoir, le tas d'or qui se forme sous son bec",
+      "video": "xcv_outlet_targets",
+      "html": "<p>Vannes et hayons versent droit sous leur lèvre. Une benne sous le filet, ou à moins d'un bloc, prend tout. Sinon, un inventaire sous la lèvre reçoit la matière : un <a href=\"/wiki/excavate-bennes-et-deversoir\">déversoir</a>, une <a href=\"/wiki/chute\">goulotte</a> ou un <a href=\"/wiki/entonnoir\">entonnoir</a>. Faute de mieux, elle fait un tas au sol. Elle n'est jamais lâchée en objets : si rien ne peut la prendre, elle reste dans la benne.</p>"
+    },
+    {
+      "id": "train",
+      "title": "Sur un train",
+      "image": "xcv_outlet_train_train.webp",
+      "alt": "Deux wagons à benne sur une voie, la vanne du premier ouverte au-dessus d'un tas",
+      "video": "xcv_outlet_train",
+      "html": "<p>Une fois le wagon assemblé, la redstone ne commande plus rien : c'est le clic droit qui ouvre ou ferme, train arrêté ou en marche. Laissée ouverte, la vanne continue de verser pendant que le train roule, puis dans la benne au sol quand elle passe au-dessus. Pour un hayon, un clic droit sur n'importe lequel de ses blocs l'ouvre ou le ferme en entier. Pour que le train vide tout seul ses bennes, vois les <a href=\"/wiki/excavate-trains-et-fosse\">trains et la fosse de déchargement</a>.</p>"
+    },
+    {
+      "id": "choisir",
+      "title": "Vanne ou hayon ?",
+      "html": "<p>La vanne convient aux petites bennes et aux débits réglés : un silo qui alimente doucement une chute, un déversoir ou une machine. Le hayon vide une caisse de wagon en quelques secondes : un hayon de 3 blocs de large verse 12 objets par tick, trois fois plus qu'une vanne. Les deux se fabriquent avec des plaques de fer, une plaque de laiton et de l'alliage d'andésite ; la recette de la vanne en donne 2, celle du hayon 3. Pense à ce qui est dessous avant d'ouvrir : sans benne ni inventaire, la matière s'étale en tas qui peut vite remonter jusqu'à la lèvre et bloquer la vidange. Une <a href=\"/wiki/liaison-de-redstone\">liaison de redstone</a> permet d'ouvrir de loin une vanne posée dans le monde.</p>"
+    }
+  ],
+  "related": [
+    "excavate-bennes-et-deversoir",
+    "excavate-trains-et-fosse",
+    "excavate-trommel",
+    "create-excavate",
+    "assembler-un-train",
+    "liaison-de-redstone"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Débits et animations : OreOutlets (VALVE_RATE 4, TAILGATE_RATE_PER_BLOCK 4, TAILGATE_MAX 3, VALVE_ANIM_TICKS 7, TAILGATE_ANIM_TICKS 10, VALVE_TRAVEL_PX 9, TAILGATE_OPEN_ANGLE 55°, lèvres à 3,5 et 10,5 px de la benne) ; destination : OreOutlets.pour -> OreBuckets.pourAt ; rendus : OreBinValveRenderer, OreBinTailgateRenderer ; recettes : crafting/ore_bin_valve.json (2 vannes), ore_bin_tailgate.json (3 hayons).",
+    "Scènes : OutletScenes (valve, tailgate, targets, train)."
+  ],
+  "en": {
+    "slugEn": "excavate-emptying-ore-bins",
+    "name": "Bin Discharge Valve and Bin Tailgate",
+    "title": "Discharge Valve and Tailgate — Create: Excavate guide",
+    "description": "Emptying a Create: Excavate Ore Bin: Bin Discharge Valve, Bin Tailgate, redstone, where the material goes, and draining from a moving train.",
+    "intro": "An Ore Bin empties from the side through two blocks. The <strong>Bin Discharge Valve</strong> is a small hatch that lets the material run out over its lip; the <strong>Bin Tailgate</strong> covers a whole face and empties the bin along its full width, much faster. Both pour straight down, into a bin, an inventory or as a heap, and they work on trains too. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Bin Discharge Valve",
+        "value": "4 items per tick, lip in the middle of the face"
+      },
+      {
+        "label": "Bin Tailgate",
+        "value": "4 items per tick per block of width, up to 3 × 3 blocks"
+      },
+      {
+        "label": "Control",
+        "value": "redstone in the world, right-click on a train or contraption"
+      },
+      {
+        "label": "Destination",
+        "value": "a bin below (or less than a block away), an inventory below, else a heap"
+      },
+      {
+        "label": "Dropped items",
+        "value": "never: with nothing to take it, the material stays in the bin"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          null,
+          "Brass Sheet",
+          null
+        ],
+        [
+          "Iron Sheet",
+          "Andesite Alloy",
+          "Iron Sheet"
+        ]
+      ],
+      "result": "2 Bin Discharge Valve"
+    },
+    "videos": [
+      {
+        "id": "xcv_outlet_valve",
+        "name": "The Bin Discharge Valve",
+        "description": "The valve set against the bin, opened with a right-click, then driven by a lever until the heap reaches its lip."
+      },
+      {
+        "id": "xcv_outlet_tailgate",
+        "name": "The Bin Tailgate",
+        "description": "A 2 × 2 tailgate opened by a lever: it swings and empties the bin along its full width."
+      },
+      {
+        "id": "xcv_outlet_targets",
+        "name": "Where the material goes",
+        "description": "First a bin below that takes everything, then an Ore Pourer that receives the stream and builds its heap."
+      },
+      {
+        "id": "xcv_outlet_train",
+        "name": "On a train",
+        "description": "A valve wagon opened with a right-click, pouring while it rolls and then into a ground bin, and a tailgate wagon."
+      }
+    ],
+    "sections": [
+      {
+        "id": "vanne",
+        "title": "The Bin Discharge Valve",
+        "alt": "A Bin Discharge Valve set against a bin of iron concentrate",
+        "html": "<p>The <strong>Bin Discharge Valve</strong> goes against the side of an <a href=\"/wiki/excavate-bennes-et-deversoir\">Ore Bin</a>. Right-click it: its steel gate slides up and the bin empties over the lip, straight down, at 4 items per tick. The stream is a curtain of grains of the material.</p>"
+      },
+      {
+        "id": "redstone",
+        "title": "Like a trapdoor",
+        "html": "<p>It follows redstone like a trapdoor: a signal turning on opens it, a signal turning off closes it. Between two signal changes, a right-click still opens or closes it.</p>"
+      },
+      {
+        "id": "blocage",
+        "title": "When the heap rises",
+        "alt": "A heap of iron concentrate spread in front of the valve, up to its lip",
+        "html": "<p>On the ground the material builds a spreading heap. Once it reaches the lip, the flow stops by itself: nothing overflows, the valve stays open and starts again as soon as the heap is cleared, for instance by a bucket scooping it up.</p>"
+      },
+      {
+        "id": "hayon",
+        "title": "The Bin Tailgate",
+        "alt": "An open 2 × 2 tailgate, panel raised, copper concentrate spreading in front",
+        "html": "<p>The <strong>Bin Tailgate</strong> covers a whole face of the bin: tailgates placed side by side join into one, up to 3 × 3 blocks. A redstone signal on any of its blocks opens it: the panel swings on its top hinge and the bin empties along its full width, at 4 items per tick per block of width, far faster than a valve.</p>"
+      },
+      {
+        "id": "destination",
+        "title": "Where the material goes",
+        "alt": "A valve above an Ore Pourer, a gold heap forming under its nozzle",
+        "html": "<p>Valves and tailgates pour straight down from their lip. A bin under the stream, or less than a block away, takes everything. Otherwise an inventory under the lip receives it: an <a href=\"/wiki/excavate-bennes-et-deversoir\">Ore Pourer</a>, a <a href=\"/wiki/chute\">chute</a> or a <a href=\"/wiki/entonnoir\">funnel</a>. Failing that, it forms a heap on the ground. It is never dropped as items: if nothing can take it, it stays in the bin.</p>"
+      },
+      {
+        "id": "train",
+        "title": "On a train",
+        "alt": "Two bin wagons on a track, the first one's valve open above a heap",
+        "html": "<p>Once the wagon is assembled, redstone no longer controls anything: a right-click opens or closes it, whether the train is stopped or moving. Left open, the valve keeps pouring while the train rolls, then into the ground bin as it passes over it. For a tailgate, right-clicking any of its blocks opens or closes all of it. To have a train empty its bins by itself, see <a href=\"/wiki/excavate-trains-et-fosse\">trains and the Unloading Pit</a>.</p>"
+      },
+      {
+        "id": "choisir",
+        "title": "Valve or tailgate?",
+        "html": "<p>The valve suits small bins and steady rates: a silo slowly feeding a chute, a pourer or a machine. The tailgate empties a wagon box in a few seconds: a tailgate 3 blocks wide pours 12 items per tick, three times as much as a valve. Both are made from Iron Sheets, a Brass Sheet and Andesite Alloy; the valve recipe gives 2, the tailgate recipe 3. Think about what lies below before opening: with no bin or inventory, the material spreads as a heap that can quickly climb back to the lip and stop the flow. A <a href=\"/wiki/liaison-de-redstone\">Redstone Link</a> lets you open a valve placed in the world from afar.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Rates and animations: OreOutlets (VALVE_RATE 4, TAILGATE_RATE_PER_BLOCK 4, TAILGATE_MAX 3, VALVE_ANIM_TICKS 7, TAILGATE_ANIM_TICKS 10, VALVE_TRAVEL_PX 9, TAILGATE_OPEN_ANGLE 55°, lips 3.5 and 10.5 px from the bin); destination: OreOutlets.pour -> OreBuckets.pourAt; rendering: OreBinValveRenderer, OreBinTailgateRenderer; recipes: crafting/ore_bin_valve.json (2 valves), ore_bin_tailgate.json (3 tailgates).",
+      "Scenes: OutletScenes (valve, tailgate, targets, train)."
+    ]
+  }
+}

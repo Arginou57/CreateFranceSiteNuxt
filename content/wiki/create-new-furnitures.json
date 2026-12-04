@@ -1,0 +1,273 @@
+{
+  "slug": "create-new-furnitures",
+  "name": "Create New Furnitures",
+  "blockId": "create_new_furnitures:armchair",
+  "category": "furnitures",
+  "title": "Create New Furnitures — guide en français",
+  "description": "Create New Furnitures, addon de Create : ponts sous les rails courbes, éoliennes, étais, fauteuils, tables, lampadaires, étals et caisse.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "<strong>Create New Furnitures</strong> est un addon de Create pensé pour les villes et les lignes de train. Il pose de vrais <strong>ponts métalliques</strong> sous les rails courbes de Create, avec des arches qui trouvent seules le sol, des <strong>éoliennes</strong> en bois qui produisent de la rotation et des <strong>étais</strong> qui relient deux faces à n'importe quel angle. Il ajoute aussi des meubles : sièges, tables dans onze bois, lampadaires à lanternes, et des étals qui vendent comme la nappe de Create. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Mod",
+      "value": "Create New Furnitures 2.0.2 (id create_new_furnitures)"
+    },
+    {
+      "label": "Requiert",
+      "value": "Create 6.0.10 ou plus, NeoForge, Minecraft 1.21.1"
+    },
+    {
+      "label": "Ponts",
+      "value": "6 kits de pont, 4 styles, courbes et lignes droites"
+    },
+    {
+      "label": "Éoliennes et étais",
+      "value": "éoliennes et étais en 11 bois ; 9 jeux de pales"
+    },
+    {
+      "label": "Meubles",
+      "value": "9 sièges, 5 tables × 11 bois, lampadaires × 11 bois, 3 étals et une caisse"
+    },
+    {
+      "label": "Ponder",
+      "value": "7 scènes ; infobulles façon Create (Maj) sur chaque objet"
+    },
+    {
+      "label": "Statut",
+      "value": "prévu pour le prochain modpack Create France"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        null,
+        "Siège rouge",
+        null
+      ],
+      [
+        "Siège rouge",
+        "Siège rouge",
+        "Siège rouge"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "items": [
+      [
+        null,
+        "create:red_seat",
+        null
+      ],
+      [
+        "create:red_seat",
+        "create:red_seat",
+        "create:red_seat"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "result": "1 × Fauteuil",
+    "resultItem": "create_new_furnitures:armchair"
+  },
+  "videos": [],
+  "sections": [
+    {
+      "id": "role",
+      "title": "Ce que l'addon apporte",
+      "image": "cnf_gal_styles_arches.webp",
+      "alt": "Un pont en treillis d'andésite avec une grande arche, sous une courbe de rails qui franchit un canyon",
+      "html": "<p>Une courbe de Create posée au-dessus d'un ravin flotte dans le vide : rien ne la porte. Create New Furnitures règle ça avec le <strong>kit de pont</strong>. Tu le tiens dans l'autre main en posant la courbe, et un pont complet apparaît dessous : tablier, poutres en treillis, arches en acier qui descendent jusqu'au sol, piles en pierre taillée quand la brèche est large. Le reste du mod meuble ce qu'il y a autour : gares, cafés, marchés.</p>"
+    },
+    {
+      "id": "ponts",
+      "title": "Les ponts",
+      "image": "cnf_gal_materiaux_cuivre.webp",
+      "alt": "Le même pont en cuivre, couleur orangée",
+      "html": "<p>Il y a six kits, un par matériau (andésite, laiton, cuivre, ferroviaire, fer industriel, cuivre oxydé), et quatre styles que la clé de Create fait défiler : treillis avec arches, arches en escalier, treillis seul, tablier seul. Le pont se mesure en kits : un kit pour deux blocs de voie. Tout est expliqué, vidéo à l'appui, sur la page <a href=\"/wiki/new-furnitures-kits-de-pont\">des kits de pont</a>.</p>"
+    },
+    {
+      "id": "eoliennes",
+      "title": "Éoliennes et étais",
+      "image": "cnf_gal_pales_rouge-et-blanc.webp",
+      "alt": "Une éolienne en bois à pales rouges et blanches sur sa tour en treillis",
+      "html": "<p>Les <a href=\"/wiki/new-furnitures-eoliennes\">éoliennes</a> se posent d'un coup : une base qui sort la rotation, une tour en treillis de bois et une tête à pales qui tourne toute seule à 16 tr/min, avec 128 SU de capacité par bloc de tour. Les <a href=\"/wiki/new-furnitures-etais\">étais en bois</a> relient deux faces jusqu'à 16 blocs, à n'importe quel angle : contreventements, consoles, charpentes. Dans chaque objet, Maj affiche une infobulle façon Create qui rappelle son usage.</p>"
+    },
+    {
+      "id": "sieges",
+      "title": "Les sièges",
+      "image": "cnf_gal_sieges_fauteuil-canape.webp",
+      "alt": "Un fauteuil rouge et un canapé bleu de trois places",
+      "html": "<p>Fauteuil, canapé modulable, fauteuil inclinable, chaise longue, transat, banquette de train, pouf, tabouret haut et chaise : neuf sièges, tous en seize couleurs, qu'une teinture change sur place. Un clic droit pour s'asseoir, et Create les traite comme ses propres sièges sur les contraptions et les trains. Voir <a href=\"/wiki/new-furnitures-sieges\">les sièges</a>.</p>"
+    },
+    {
+      "id": "tables",
+      "title": "Tables et lampadaires",
+      "image": "cnf_gal_tables_grande-table.webp",
+      "alt": "Une grande table en épicéa de six blocs entourée de chaises grises",
+      "html": "<p>Cinq formes de <a href=\"/wiki/new-furnitures-tables-et-gueridons\">tables</a> (table, table basse, table haute, guéridon, table de train) dans les onze bois du jeu ; les tables de même hauteur se rejoignent en une seule grande table. Les <a href=\"/wiki/new-furnitures-lampadaires\">lampadaires</a> se posent d'un coup, en T sur cinq blocs ; la clé change leur forme et leur hauteur, et les lanternes s'accrochent seules aux bons endroits.</p>"
+    },
+    {
+      "id": "etals",
+      "title": "Étals et caisse enregistreuse",
+      "image": "cnf_gal_etals_cagettes-etal.webp",
+      "alt": "Une cagette en bois, une cagette en carton et un étal à gradins de trois blocs",
+      "html": "<p>Les cagettes et l'étal à gradins vendent exactement comme la nappe de Create 6 ; la caisse enregistreuse remplace le vendeur assis à côté du télescripteur de stock. Voir <a href=\"/wiki/new-furnitures-etals-et-caisse\">étals et caisse</a>.</p>"
+    },
+    {
+      "id": "premier",
+      "title": "Premier projet conseillé",
+      "image": "cnf_bridge_kit_arches.webp",
+      "alt": "La scène du Ponder : un pont à arche apparaît sous une courbe de rails entre deux falaises",
+      "html": "<p>Fabrique un premier lot de kits d'andésite : quatre alliages d'andésite, une au centre, et deux poutres en métal donnent huit kits, de quoi couvrir seize blocs de voie. Trouve une petite vallée, pose le premier rail d'un côté, prends les kits dans la main secondaire, puis pose la courbe jusqu'à l'autre bord : le pont se construit en même temps que la voie. Essaie ensuite la clé dessus pour comparer les styles. Puis aménage la gare avec une banquette de train, une table de train et deux lampadaires.</p>"
+    },
+    {
+      "id": "statut",
+      "title": "Où le trouver",
+      "html": "<p>Create New Furnitures n'est pas encore dans le modpack en ligne : il fait partie de la prochaine version du modpack Create France. Les pages décrivent la version 2.0.4. Tout se fabrique à l'établi, à partir de bois, de sièges et de pièces de Create : il n'y a pas de minerai nouveau, et l'éolienne est la seule machine. Les ponts sont le cœur du mod ; les meubles animent les gares, les cafés et les marchés autour des voies.</p>"
+    }
+  ],
+  "related": [
+    "new-furnitures-kits-de-pont",
+    "new-furnitures-eoliennes",
+    "new-furnitures-etais",
+    "new-furnitures-sieges",
+    "new-furnitures-tables-et-gueridons",
+    "new-furnitures-lampadaires",
+    "new-furnitures-etals-et-caisse",
+    "rail-de-train"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié."
+  ],
+  "en": {
+    "slugEn": "create-new-furnitures-guide",
+    "name": "Create New Furnitures",
+    "title": "Create New Furnitures — Create addon guide",
+    "description": "Create New Furnitures, a Create addon: bridges under curved tracks, windmills, wooden struts, armchairs, tables, lamp posts, stalls and a register.",
+    "intro": "<strong>Create New Furnitures</strong> is a Create addon built for towns and railways. It puts real <strong>steel bridges</strong> under Create's curved tracks, with arches that find the ground by themselves, wooden <strong>windmills</strong> that produce rotation and <strong>struts</strong> that join two faces at any angle. It also adds furniture: seats, tables in eleven woods, lamp posts with lanterns, and stalls that sell like Create's Table Cloth. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Mod",
+        "value": "Create New Furnitures 2.0.2 (id create_new_furnitures)"
+      },
+      {
+        "label": "Requires",
+        "value": "Create 6.0.10 or later, NeoForge, Minecraft 1.21.1"
+      },
+      {
+        "label": "Bridges",
+        "value": "6 bridge kits, 4 styles, curves and straight runs"
+      },
+      {
+        "label": "Windmills and struts",
+        "value": "windmills and struts in 11 woods; 9 sets of blades"
+      },
+      {
+        "label": "Furniture",
+        "value": "9 seats, 5 tables × 11 woods, lamp posts × 11 woods, 3 stalls and a register"
+      },
+      {
+        "label": "Ponder",
+        "value": "7 scenes; Create-style tooltips (Shift) on every item"
+      },
+      {
+        "label": "Status",
+        "value": "planned for the next Create France modpack"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          null,
+          "Red Seat",
+          null
+        ],
+        [
+          "Red Seat",
+          "Red Seat",
+          "Red Seat"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "result": "1 × Armchair"
+    },
+    "videos": [],
+    "sections": [
+      {
+        "id": "role",
+        "title": "What the addon adds",
+        "alt": "An andesite truss bridge with a large arch, under a curved track crossing a canyon",
+        "html": "<p>A Create curve laid over a ravine floats in mid-air: nothing holds it up. Create New Furnitures fixes that with the <strong>bridge kit</strong>. Hold it in your other hand while placing the curve and a whole bridge appears underneath: deck, truss girders, steel arches reaching down to the ground, cut stone piers when the gap is wide. The rest of the mod furnishes what is around: stations, cafés, markets.</p>"
+      },
+      {
+        "id": "ponts",
+        "title": "Bridges",
+        "alt": "The same bridge in copper, orange coloured",
+        "html": "<p>There are six kits, one per material (andesite, brass, copper, railway, industrial iron, oxidized copper), and four styles that Create's wrench cycles through: truss with arches, stepped arches, truss only, deck only. A bridge is paid in kits: one kit for every two blocks of track. Everything is explained, with a video, on the <a href=\"/en/wiki/new-furnitures-bridge-kits\">bridge kits</a> page.</p>"
+      },
+      {
+        "id": "eoliennes",
+        "title": "Windmills and struts",
+        "alt": "A wooden windmill with red and white blades on its lattice tower",
+        "html": "<p><a href=\"/en/wiki/new-furnitures-windmills\">Windmills</a> go down in one go: a base that outputs rotation, a wooden lattice tower and a bladed head that turns by itself at 16 RPM, with 128 SU of capacity per block of tower. <a href=\"/en/wiki/new-furnitures-wooden-struts\">Wooden struts</a> join two faces up to 16 blocks apart, at any angle: bracing, brackets, roof frames. On every item, Shift shows a Create-style tooltip that recalls how to use it.</p>"
+      },
+      {
+        "id": "sieges",
+        "title": "Seats",
+        "alt": "A red armchair and a blue three-seat sofa",
+        "html": "<p>Armchair, modular sofa, recliner, chaise longue, deck chair, train bench, pouf, high stool and chair: nine seats, all in sixteen colours that a dye changes in place. Right-click to sit, and Create treats them as its own seats on contraptions and trains. See <a href=\"/en/wiki/new-furnitures-seats\">seats</a>.</p>"
+      },
+      {
+        "id": "tables",
+        "title": "Tables and lamp posts",
+        "alt": "A large six-block spruce table surrounded by gray chairs",
+        "html": "<p>Five <a href=\"/en/wiki/new-furnitures-tables\">table</a> shapes (table, coffee table, bar table, pedestal table, train table) in the game's eleven woods; tables of the same height merge into one big table. <a href=\"/en/wiki/new-furnitures-lamp-posts\">Lamp posts</a> go down in one click, a T five blocks tall; the wrench changes their shape and height, and lanterns snap to the right spots.</p>"
+      },
+      {
+        "id": "etals",
+        "title": "Stalls and cash register",
+        "alt": "A wooden crate, a cardboard crate and a three-block stepped stall",
+        "html": "<p>The crates and the stepped stall sell exactly like Create 6's Table Cloth; the cash register stands in for the keeper seated next to the Stock Ticker. See <a href=\"/en/wiki/new-furnitures-shop-stalls\">stalls and register</a>.</p>"
+      },
+      {
+        "id": "premier",
+        "title": "Suggested first project",
+        "alt": "The Ponder scene: an arched bridge appears under a curved track between two cliffs",
+        "html": "<p>Craft a first batch of andesite kits: four Andesite Alloys at the corners, one in the middle and two Metal Girders give eight kits, enough for sixteen blocks of track. Find a small valley, lay the first track on one side, put the kits in your off hand, then place the curve to the other edge: the bridge is built together with the track. Then try the wrench on it to compare the styles. After that, furnish the station with two rows of train benches, a train table between them and two lamp posts along the platform.</p>"
+      },
+      {
+        "id": "statut",
+        "title": "Where to find it",
+        "html": "<p>Create New Furnitures is not in the live modpack yet: it is part of the next Create France modpack release, so you can try it as soon as that version goes online. These pages describe version 2.0.4. Everything is crafted at the crafting table, from wood, seats and Create parts: there is no new ore, and the windmill is the only machine. The bridges are the heart of the mod; the furniture is there to bring stations, cafés and markets to life around the tracks.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar."
+    ]
+  }
+}

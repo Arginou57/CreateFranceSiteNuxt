@@ -9,11 +9,11 @@
   "seo": {
     "home": {
       "title": "Create France : serveur Minecraft Create 6 moddé en 1.21.1",
-      "description": "Serveur Minecraft moddé français autour de Create 6 (NeoForge 1.21.1) : trains, usines, Aeronautics. Launcher gratuit, wiki FR, IP play.createfrance.fr"
+      "description": "Serveur Minecraft moddé français autour de Create 6 (NeoForge 1.21.1) : trains, usines, Aeronautics. Launcher gratuit, wiki FR, IP play.create-france.com"
     },
-    "ogImageAlt": "Create France, serveur Minecraft Create 1.21.1 français. IP play.createfrance.fr",
+    "ogImageAlt": "Create France, serveur Minecraft Create 1.21.1 français. IP play.create-france.com",
     "siteAlternateName": "Create France — serveur Minecraft Create",
-    "orgDescription": "Serveur Minecraft français moddé autour du mod Create (Create 6, Minecraft 1.21.1). IP play.createfrance.fr"
+    "orgDescription": "Serveur Minecraft français moddé autour du mod Create (Create 6, Minecraft 1.21.1). IP play.create-france.com"
   },
   "nav": {
     "home": "Accueil",
@@ -217,11 +217,11 @@
     "items": [
       {
         "q": "Comment rejoindre le serveur Create France ?",
-        "a": "Le plus simple : télécharge le <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, connecte-toi avec ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur. Tu peux aussi installer le modpack Create France depuis CurseForge et rejoindre l'IP <strong>play.createfrance.fr</strong>. Le <a href=\"/jouer\">guide pour rejoindre le serveur</a> détaille chaque méthode, étape par étape."
+        "a": "Le plus simple : télécharge le <a href=\"/launcher/CreateFrance-Launcher-Setup.exe\">Create France Launcher</a>, connecte-toi avec ton compte Microsoft et clique sur Jouer. Il installe Java, Minecraft 1.21.1, NeoForge et tout le modpack, puis te connecte directement au serveur. Tu peux aussi installer le modpack Create France depuis CurseForge et rejoindre l'IP <strong>play.create-france.com</strong>. Le <a href=\"/jouer\">guide pour rejoindre le serveur</a> détaille chaque méthode, étape par étape."
       },
       {
         "q": "Quelle est l'IP du serveur ?",
-        "a": "L'IP est <strong>play.createfrance.fr</strong>. Le serveur est en Minecraft Java 1.21.1 et demande le modpack Create France (installé automatiquement par le launcher)."
+        "a": "L'IP est <strong>play.create-france.com</strong>. Le serveur est en Minecraft Java 1.21.1 et demande le modpack Create France (installé automatiquement par le launcher)."
       },
       {
         "q": "Quels mods sont sur le serveur ?",
@@ -345,7 +345,7 @@
       "launcher": "Télécharger le launcher",
       "discord": "Rejoindre le Discord",
       "support": "Soutenir le serveur",
-      "ip": "IP : <strong>play.createfrance.fr</strong> · Java 1.21.1 · Windows et Linux"
+      "ip": "IP : <strong>play.create-france.com</strong> · Java 1.21.1 · Windows et Linux"
     }
   },
   "shop": {
@@ -519,7 +519,7 @@
         },
         {
           "title": "Clique sur Jouer",
-          "text": "Le jeu se lance avec le modpack à jour et te connecte directement au serveur play.createfrance.fr."
+          "text": "Le jeu se lance avec le modpack à jour et te connecte directement au serveur play.create-france.com."
         }
       ],
       "more": "Toutes les façons de jouer",
@@ -562,9 +562,9 @@
   "play": {
     "seo": {
       "title": "Rejoindre le serveur Minecraft Create : launcher et IP",
-      "description": "Rejoins le serveur Minecraft Create en 3 étapes : launcher gratuit Windows et Linux, modpack CurseForge (Mac), IP play.createfrance.fr. NeoForge 1.21.1.",
+      "description": "Rejoins le serveur Minecraft Create en 3 étapes : launcher gratuit Windows et Linux, modpack CurseForge (Mac), IP play.create-france.com. NeoForge 1.21.1.",
       "howtoName": "Rejoindre le serveur Minecraft Create France avec le launcher",
-      "howtoDescription": "Installer le launcher Create France, se connecter avec son compte Microsoft et rejoindre le serveur Minecraft Create 1.21.1 play.createfrance.fr."
+      "howtoDescription": "Installer le launcher Create France, se connecter avec son compte Microsoft et rejoindre le serveur Minecraft Create 1.21.1 play.create-france.com."
     },
     "hero": {
       "eyebrow": "NeoForge 1.21.1 · Create 6 · 100 % gratuit",
@@ -641,7 +641,7 @@
       },
       "manual": {
         "summary": "Installation manuelle (autre launcher)",
-        "html": "<p>Tu utilises déjà Prism Launcher ou un autre launcher qui sait importer les modpacks CurseForge ?</p><ol><li>Télécharge l'archive du modpack dans l'onglet <strong>Files</strong> de la <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">page CurseForge du modpack</a>.</li><li>Importe-la dans ton launcher : il crée une instance Minecraft 1.21.1 avec NeoForge et télécharge les mods.</li><li>Vérifie que l'instance utilise <strong>Java 21</strong> et assez de mémoire (voir le dépannage plus bas).</li><li>Lance l'instance et ajoute l'IP <strong>play.createfrance.fr</strong> dans Multijoueur.</li></ol><p>Ne retire aucun mod du modpack : le serveur demande les mêmes mods que toi.</p>"
+        "html": "<p>Tu utilises déjà Prism Launcher ou un autre launcher qui sait importer les modpacks CurseForge ?</p><ol><li>Télécharge l'archive du modpack dans l'onglet <strong>Files</strong> de la <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">page CurseForge du modpack</a>.</li><li>Importe-la dans ton launcher : il crée une instance Minecraft 1.21.1 avec NeoForge et télécharge les mods.</li><li>Vérifie que l'instance utilise <strong>Java 21</strong> et assez de mémoire (voir le dépannage plus bas).</li><li>Lance l'instance et ajoute l'IP <strong>play.create-france.com</strong> dans Multijoueur.</li></ol><p>Ne retire aucun mod du modpack : le serveur demande les mêmes mods que toi.</p>"
       }
     },
     "steps": {
@@ -667,7 +667,7 @@
         },
         {
           "title": "Tu es sur le serveur",
-          "text": "Le launcher te connecte directement à <strong>play.createfrance.fr</strong>. Rien d'autre à régler."
+          "text": "Le launcher te connecte directement à <strong>play.create-france.com</strong>. Rien d'autre à régler."
         }
       ],
       "curseforge": [
@@ -685,7 +685,7 @@
         },
         {
           "title": "Ajoute le serveur",
-          "text": "Dans <strong>Multijoueur › Ajouter un serveur</strong>, entre l'IP <strong>play.createfrance.fr</strong>, comme sur l'écran ci-dessous, puis double-clique sur le serveur."
+          "text": "Dans <strong>Multijoueur › Ajouter un serveur</strong>, entre l'IP <strong>play.create-france.com</strong>, comme sur l'écran ci-dessous, puis double-clique sur le serveur."
         }
       ]
     },
@@ -697,7 +697,7 @@
       "how": [
         "Ouvre <strong>Multijoueur</strong> depuis le menu principal.",
         "Clique sur <strong>Ajouter un serveur</strong>.",
-        "Colle l'adresse <strong>play.createfrance.fr</strong> dans « Adresse du serveur ».",
+        "Colle l'adresse <strong>play.create-france.com</strong> dans « Adresse du serveur ».",
         "Clique sur <strong>Terminé</strong>, puis double-clique sur Create France."
       ],
       "copyHint": "Copie l'adresse ici, puis colle-la dans Minecraft avec Ctrl+V (Cmd+V sur Mac).",
@@ -722,7 +722,7 @@
       "items": [
         {
           "q": "Le launcher sur Linux ou sur Mac",
-          "a": "Sur <strong>Linux</strong>, télécharge la <a href=\"/launcher/CreateFrance-Launcher.AppImage\">version AppImage du launcher</a>, rends-la exécutable (clic droit › Propriétés › « Autoriser l'exécution », ou <code>chmod +x CreateFrance-Launcher.AppImage</code>) puis lance-la. Sur Ubuntu récent, installe aussi le paquet <code>libfuse2</code> s'il manque. Sur <strong>macOS</strong>, le launcher n'existe pas encore : installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.createfrance.fr</strong>."
+          "a": "Sur <strong>Linux</strong>, télécharge la <a href=\"/launcher/CreateFrance-Launcher.AppImage\">version AppImage du launcher</a>, rends-la exécutable (clic droit › Propriétés › « Autoriser l'exécution », ou <code>chmod +x CreateFrance-Launcher.AppImage</code>) puis lance-la. Sur Ubuntu récent, installe aussi le paquet <code>libfuse2</code> s'il manque. Sur <strong>macOS</strong>, le launcher n'existe pas encore : installe le <a href=\"https://www.curseforge.com/minecraft/modpacks/serveur-create-france-communauty-friends-coop\" target=\"_blank\" rel=\"noopener\">modpack Create France avec CurseForge</a> (c'est le même modpack), puis ajoute l'IP <strong>play.create-france.com</strong>."
         },
         {
           "q": "Windows affiche un avertissement en ouvrant le launcher",
@@ -750,7 +750,7 @@
         },
         {
           "q": "Je n'arrive pas à me connecter au serveur",
-          "a": "Vérifie l'adresse : <strong>play.createfrance.fr</strong>, sans faute de frappe ni espace. Si elle est juste et que ça ne passe toujours pas, demande sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a> : quelqu'un vérifiera avec toi."
+          "a": "Vérifie l'adresse : <strong>play.create-france.com</strong>, sans faute de frappe ni espace. Si elle est juste et que ça ne passe toujours pas, demande sur le <a href=\"https://discord.gg/JW7XQKPpVC\" target=\"_blank\" rel=\"noopener\">Discord</a> : quelqu'un vérifiera avec toi."
         }
       ]
     },
@@ -956,7 +956,7 @@
         {
           "id": "editeur",
           "title": "Éditeur du site",
-          "html": "<p>Le site <strong>create-france.com</strong> et le serveur Minecraft Create France (play.createfrance.fr) sont édités par :</p><ul><li>Matthieu FUCHS, entrepreneur individuel</li><li>Adresse : <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN : <span class=\"legal-ph\">[SIREN]</span></li><li>E-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>TVA non applicable, article 293 B du Code général des impôts</li></ul>"
+          "html": "<p>Le site <strong>create-france.com</strong> et le serveur Minecraft Create France (play.create-france.com) sont édités par :</p><ul><li>Matthieu FUCHS, entrepreneur individuel</li><li>Adresse : <span class=\"legal-ph\">[ADRESSE]</span></li><li>SIREN : <span class=\"legal-ph\">[SIREN]</span></li><li>E-mail : <span class=\"legal-ph\">[EMAIL DE CONTACT]</span></li><li>TVA non applicable, article 293 B du Code général des impôts</li></ul>"
         },
         {
           "id": "publication",

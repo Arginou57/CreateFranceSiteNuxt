@@ -1,0 +1,563 @@
+{
+  "slug": "excavate-plancher-de-coulee",
+  "name": "Plancher de coulée",
+  "blockId": "create_excavate:runner",
+  "category": "excavate-metal",
+  "title": "Plancher de coulée et poche — Create: Excavate, guide",
+  "description": "Create: Excavate : rigoles de coulée, écumoire, aiguillage, boucheuse, busette sélective, grande poche, moules à gueuses et granulation du laitier.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Devant le <strong>trou de coulée</strong> du haut fourneau s'étend le <strong>plancher de coulée</strong> : des <strong>rigoles</strong> qui mènent la fonte vers des tables de coulée, une grande poche ou des moules à gueuses, une écumoire qui sépare le laitier, un aiguillage par métal, et une <strong>boucheuse</strong> qui perce et rebouche le trou. Le laitier, lui, finit dans un bac de granulation et devient du sable, du ciment et du béton. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Rigole de coulée",
+      "value": "100 mB par pièce, 48 mB par tick ; croûte après 30 s, refroidie en 60 s"
+    },
+    {
+      "label": "Boucheuse",
+      "value": "au moins 8 tr/min, 2 SU par tr/min ; 16 bouchons d’argile en réserve"
+    },
+    {
+      "label": "Grande poche",
+      "value": "3 240 mB (4 blocs de fonte) ; bascule de 42° ; fige après 6 min"
+    },
+    {
+      "label": "Moules",
+      "value": "à gueuses : 720 mB, 2 gueuses, 15 s ; grand moule : 810 mB, 40 s"
+    },
+    {
+      "label": "Gueuse de fonte",
+      "value": "4 lingots"
+    },
+    {
+      "label": "Bac de granulation",
+      "value": "4 000 mB de laitier, 8 000 mB d’eau ; 1 sable par 90 mB ; 1 soufre par 16 sables"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque de fer",
+        null,
+        "Plaque de fer"
+      ],
+      [
+        "Plaque de fer",
+        "Brique réfractaire",
+        "Plaque de fer"
+      ]
+    ],
+    "items": [
+      [
+        "create:iron_sheet",
+        null,
+        "create:iron_sheet"
+      ],
+      [
+        "create:iron_sheet",
+        "create_excavate:firebrick",
+        "create:iron_sheet"
+      ]
+    ],
+    "result": "4 rigole de coulée",
+    "resultItem": "create_excavate:runner"
+  },
+  "videos": [
+    {
+      "id": "xcv_casthouse",
+      "name": "La coulée",
+      "description": "Le trou bouché, les rigoles, l'écumoire, l'aiguillage à filtre, la vanne et les tables sous capot ; le trou percé, le plomb puis la fonte puis le laitier ; la croûte ; la boucheuse qui rebouche.",
+      "duration": "PT45S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "trou"
+        },
+        {
+          "t": 5.1,
+          "section": "rigoles"
+        },
+        {
+          "t": 8.8,
+          "section": "ecumoire"
+        },
+        {
+          "t": 12.2,
+          "section": "aiguillage"
+        },
+        {
+          "t": 16.2,
+          "section": "verrous"
+        },
+        {
+          "t": 23.6,
+          "section": "plomb"
+        },
+        {
+          "t": 27.6,
+          "section": "fonte"
+        },
+        {
+          "t": 33.5,
+          "section": "croute"
+        },
+        {
+          "t": 37.6,
+          "section": "boucheuse"
+        }
+      ]
+    },
+    {
+      "id": "xcv_selective_tap",
+      "name": "La coulée sélective",
+      "description": "La busette sélective posée sur le trou de coulée, un lingot de cuivre dans son filtre : seule la couche de cuivre coule, puis la boucheuse rebouche toute seule.",
+      "duration": "PT38S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "busette"
+        },
+        {
+          "t": 10.5,
+          "section": "filtre"
+        },
+        {
+          "t": 27.1,
+          "section": "bouchage"
+        }
+      ]
+    },
+    {
+      "id": "xcv_ladle",
+      "name": "La grande poche et les moules à gueuses",
+      "description": "La poche pendue au chariot de portique se remplit au bec d'une rigole, roule au-dessus des moules, bascule et verse ; les gueuses tombent sur le tapis ; la fonte oubliée fige.",
+      "duration": "PT42S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "poche"
+        },
+        {
+          "t": 10.8,
+          "section": "bascule"
+        },
+        {
+          "t": 19.5,
+          "section": "moules"
+        },
+        {
+          "t": 25.7,
+          "section": "gueuses"
+        },
+        {
+          "t": 36.3,
+          "section": "figee"
+        }
+      ]
+    },
+    {
+      "id": "xcv_slag_granulator",
+      "name": "Granuler le laitier",
+      "description": "Le bac de granulation, son eau, le laitier qui tombe du bec d'une rigole, le sable et le soufre sur le tapis, le fonctionnement à sec et la sortie bouchée.",
+      "duration": "PT40S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "bac"
+        },
+        {
+          "t": 9.0,
+          "section": "laitier"
+        },
+        {
+          "t": 13.3,
+          "section": "sable"
+        },
+        {
+          "t": 22.3,
+          "section": "a-sec"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "trou",
+      "title": "Le trou de coulée, bouché",
+      "image": "xcv_casthouse_trou.webp",
+      "alt": "Le haut fourneau et son trou de coulée bouché d’argile, au ras du plancher",
+      "video": "xcv_casthouse",
+      "html": "<p>Le <a href=\"/wiki/excavate-haut-fourneau\">haut fourneau</a> se vide par son <strong>trou de coulée</strong>. Il arrive bouché d'argile : rien ne coule tant qu'il n'est pas percé. Devant lui, tu construis le plancher de coulée.</p>"
+    },
+    {
+      "id": "rigoles",
+      "title": "Les rigoles",
+      "image": "xcv_casthouse_rigoles.webp",
+      "alt": "Une ligne de rigoles de coulée qui part du trou vers le nord",
+      "html": "<p>Les <strong>rigoles de coulée</strong> se raccordent toutes seules, comme des tuyaux : droite, coude, té, croix. Le métal coule du trou vers chaque bout ouvert, sans pente. Une rigole contient 100 mB et en déplace 48 par tick ; elle ne porte qu'un métal à la fois et ne mélange jamais. La recette ci-contre en donne quatre.</p>"
+    },
+    {
+      "id": "ecumoire",
+      "title": "L’écumoire",
+      "image": "xcv_casthouse_ecumoire.webp",
+      "alt": "L’écumoire et le bassin de coulée sur le côté",
+      "html": "<p>L'<strong>écumoire</strong> retient le laitier, qui flotte dessus, et l'envoie sur le côté ; la fonte passe sous le barrage et continue tout droit.</p>"
+    },
+    {
+      "id": "aiguillage",
+      "title": "L’aiguillage à filtre",
+      "image": "xcv_casthouse_aiguillage.webp",
+      "alt": "L’aiguillage à filtre et sa boîte de laiton, une table de coulée sur le côté",
+      "html": "<p>L'<strong>aiguillage à filtre</strong> trie par métal : un lingot (ou un seau) dans sa boîte de laiton choisit un métal, qui part sur le côté ; tous les autres vont tout droit. Le creuset se vide couche par couche : il faut un aiguillage par métal. Son volet de laiton montre la sortie prise.</p>"
+    },
+    {
+      "id": "verrous",
+      "title": "Trois verrous",
+      "html": "<p>Trois verrous, tous fermés par défaut : le trou bouché, la <strong>vanne de rigole</strong> (clic droit ou redstone) et le <strong>capot à charnière</strong> d'une table ou d'un bassin de coulée. Les <strong>becs de rigole</strong> versent dans ce qui est dessous quand ça accepte ; un capot fermé refuse le métal, qui continue vers la sortie suivante.</p>"
+    },
+    {
+      "id": "plomb",
+      "title": "Le trou percé : le plomb d’abord",
+      "image": "xcv_casthouse_plomb.webp",
+      "alt": "Le plomb fondu court dans les rigoles et part vers la table de côté",
+      "html": "<p>Percé, le trou crache un jet de métal dans la première rigole, et le front avance bloc par bloc. La couche du fond sort la première : ici le plomb, envoyé par l'aiguillage vers la table de côté.</p>"
+    },
+    {
+      "id": "fonte",
+      "title": "Puis la fonte et le laitier",
+      "image": "xcv_casthouse_fonte.webp",
+      "alt": "La fonte en fusion remplit les rigoles jusqu’au bec qui verse dans la table ouverte",
+      "html": "<p>Puis la fonte : tout droit, par la vanne ouverte, dans la table au capot ouvert. Le laitier vient en dernier : l'écumoire l'envoie dans le bassin de côté.</p>"
+    },
+    {
+      "id": "croute",
+      "title": "La croûte",
+      "image": "xcv_casthouse_croute.webp",
+      "alt": "Des rigoles couvertes d’une croûte sombre aux fissures rougeoyantes",
+      "html": "<p>La fonte laissée immobile dans une rigole fait une <strong>croûte</strong> au bout de 30 s, puis refroidit lentement (ses fissures rougeoyantes s'éteignent en une minute). Rien n'est perdu : la coulée suivante la refond et la pousse devant elle.</p>"
+    },
+    {
+      "id": "boucheuse",
+      "title": "La boucheuse",
+      "image": "xcv_casthouse_boucheuse.webp",
+      "alt": "La boucheuse abaisse son bras vers le trou de coulée",
+      "html": "<p>Posée à côté du trou (devant, en diagonale à côté de la première rigole, ou juste derrière), la <strong>boucheuse</strong> se tourne seule vers lui, le perce au foret et le rebouche. Entraîne-la par un arbre (8 tr/min au moins). Redstone : front montant = percer, signal coupé = boucher ; sans signal, elle rebouche seule quand le creuset est vide. Chaque bouchage use un <strong>bouchon d'argile</strong> (elle en garde 16) : charge-la à la main, par un entonnoir ou un tapis. À la main, un bouchon d'argile cliqué dans le trou ouvert fait pareil.</p>"
+    },
+    {
+      "id": "busette",
+      "title": "La busette sélective",
+      "image": "xcv_selective_tap_busette.webp",
+      "alt": "La busette sélective posée sur le trou de coulée",
+      "video": "xcv_selective_tap",
+      "html": "<p>Le creuset garde ses métaux en couches, le plus lourd en bas ; un trou simple vide toujours la couche du fond. La <strong>busette sélective</strong> se pose sur le trou de coulée d'un clic droit (pas sur le trou à laitier) ; clé et accroupi pour la reprendre.</p>"
+    },
+    {
+      "id": "filtre",
+      "title": "Choisir sa couche",
+      "image": "xcv_selective_tap_filtre.webp",
+      "alt": "Le cuivre fondu qui sort seul du creuset par la busette",
+      "html": "<p>Un métal dans sa fente de filtre (lingot, seau ou filtre de Create) : le trou ne vide que cette couche, où qu'elle soit ; ici le cuivre, entre le plomb et le fer. Fente vide : la force du signal de redstone (sur le trou ou sur la boucheuse qui le vise) choisit le numéro de couche, compté depuis le bas ; 0 garde la busette fermée. Un métal dans la fente l'emporte toujours sur le signal.</p>"
+    },
+    {
+      "id": "bouchage",
+      "title": "Jamais mélangé, jamais débordé",
+      "image": "xcv_selective_tap_bouchage.webp",
+      "alt": "La boucheuse rebouche le trou à la fin de la couche",
+      "html": "<p>Avec la busette, la boucheuse rebouche toute seule à la fin de la couche choisie, ou quand la première rigole reste pleine. La couche suivante reste dans le creuset. Avec un filtre et un signal tenu sur la boucheuse, elle reperce seule quand la rigole s'est vidée, ou quand ce métal est revenu dans le creuset.</p>"
+    },
+    {
+      "id": "poche",
+      "title": "La grande poche de coulée",
+      "image": "xcv_ladle_poche.webp",
+      "alt": "La grande poche pendue sous un chariot de portique par sa chape",
+      "video": "xcv_ladle",
+      "html": "<p>La <strong>grande poche de coulée</strong> pend sous un <a href=\"/wiki/chariot-de-portique\">chariot de portique</a> de Create par sa <strong>chape de poche</strong> : le portique porte les deux, métal compris. Elle fait deux blocs de large : un bec de rigole qui verse à côté la remplit par-dessus le bord, comme un trou de coulée ouvert au-dessus. Elle contient 3 240 mB, quatre blocs de fonte.</p>"
+    },
+    {
+      "id": "bascule",
+      "title": "Elle bascule toute seule",
+      "image": "xcv_ladle_bascule.webp",
+      "alt": "La poche penchée de 42° au-dessus de la rangée de moules, un filet de fonte en tombe",
+      "html": "<p>Fais tourner l'arbre du portique : le chariot roule et s'arrête au-dessus des moules. Arrêtée au-dessus de ce qui prend le métal sous son bec (moules, table ou bassin de coulée, bassin, fonderie), elle bascule toute seule de 42° : la roue dentée de Create sur son tourillon tourne, et elle verse 10 mB par tick. Dans la vidéo, la bascule prend 1,5 s et le retour 1 s, comme en jeu (le Ponder du mod la pose d'un coup).</p>"
+    },
+    {
+      "id": "moules",
+      "title": "Les moules à gueuses",
+      "image": "xcv_ladle_moules.webp",
+      "alt": "Quatre moules à gueuses côte à côte, pleins de fonte",
+      "html": "<p>Des <strong>moules à gueuses</strong> côte à côte forment une rangée sur un même arbre (16 au plus) : le métal s'y répartit. Chaque moule prend 720 mB et coule deux <strong>gueuses de fonte</strong> ; une gueuse vaut quatre lingots.</p>"
+    },
+    {
+      "id": "gueuses",
+      "title": "Elles tombent sur le tapis",
+      "image": "xcv_ladle_gueuses.webp",
+      "alt": "Les gueuses figées et la rangée de moules qui bascule vers le tapis",
+      "html": "<p>Quand toute la rangée a pris (15 s), elle bascule seule : les gueuses tombent sur le <a href=\"/wiki/tapis-roulant\">tapis</a> devant elle. Un signal de redstone sur n'importe quel moule de la rangée la tient à plat, gueuses comprises. Le <strong>grand moule basculant</strong> marche de la même façon, un bloc de métal (810 mB, 40 s) par moule.</p>"
+    },
+    {
+      "id": "figee",
+      "title": "La fonte oubliée fige",
+      "image": "xcv_ladle_figee.webp",
+      "alt": "La poche immobile, une croûte sombre sur le métal",
+      "html": "<p>Le métal oublié dans la poche fige au bout de 6 minutes (une peau sombre se forme pendant la dernière). Casse le crâne figé à la pioche, d'un clic droit : il rend des gueuses, des lingots et des pépites.</p>"
+    },
+    {
+      "id": "bac",
+      "title": "Le bac de granulation",
+      "image": "xcv_slag_granulator_bac.webp",
+      "alt": "Le bac de granulation, long de trois blocs",
+      "video": "xcv_slag_granulator",
+      "html": "<p>Le <strong>bac de granulation</strong> fait trois blocs de long : pose sa tête, le côté qui reçoit, et il s'allonge dans la direction où tu regardes, son racleur au bout. L'eau arrive par n'importe quel <a href=\"/wiki/tuyau-a-fluide\">tuyau</a> de Create : une réserve de 8 000 mB, 2 mB d'eau par mB de laitier.</p>"
+    },
+    {
+      "id": "laitier",
+      "title": "Le laitier éclate en grains",
+      "image": "xcv_slag_granulator_laitier.webp",
+      "alt": "Le laitier en fusion tombe du bec dans l’eau du bac, la vapeur monte",
+      "html": "<p>Le <strong>laitier</strong> en fusion y tombe : d'un bec de rigole au-dessus, d'un tuyau ou d'un trou à laitier ouvert contre le bac. Les jets d'eau le font éclater en grains (dans la vidéo, nous ajoutons la vapeur).</p>"
+    },
+    {
+      "id": "sable",
+      "title": "Sable de laitier et soufre",
+      "image": "xcv_slag_granulator_sable.webp",
+      "alt": "Le sable de laitier sort sur le tapis au bout du racleur",
+      "html": "<p>Le racleur sort le <strong>sable de laitier</strong> au bout du bac : sur un tapis, un dépôt, un entonnoir, une glissière ou dans un coffre ; 1 sable pour 90 mB, jusqu'à 80 mB par seconde. La vapeur soufrée dépose aussi du <strong>soufre</strong>, 1 pour 16 sables, sur le même tapis : c'est la seule source de soufre (pour la poudre à canon, avec du <strong>salpêtre</strong>).</p>"
+    },
+    {
+      "id": "a-sec",
+      "title": "À sec, ou bouché",
+      "image": "xcv_slag_granulator_a-sec.webp",
+      "alt": "Le bac sans eau, des morceaux de laitier sortent sur le tapis",
+      "html": "<p>Sans eau, le laitier refroidit à l'air, quatre fois plus lentement : il donne des morceaux de laitier et pas de soufre ; les lunettes d'ingénieur te préviennent. Si rien ne prend le sable, le racleur en garde 64, puis le bac refuse le laitier : la rigole attend, rien n'est perdu.</p><p>Ensuite, à la <a href=\"/wiki/meule\">meule</a>, le sable donne du <strong>laitier moulu</strong> ; au <a href=\"/wiki/mixeur-mecanique\">mixeur</a>, 3 laitiers moulus et 1 fondant font 4 <strong>ciments de laitier</strong>, et le ciment, le sable et le gravier font du béton (de couleur, ou 12 <strong>bétons de laitier</strong> gris) et du <strong>ballast</strong> pour les voies (en bloc, en dalle ou en <strong>couche de ballast</strong>).</p>"
+    }
+  ],
+  "related": [
+    "excavate-haut-fourneau",
+    "excavate-haut-fourneau-en-marche",
+    "excavate-coulee-et-moules",
+    "excavate-cowper-et-depoussiereur",
+    "chariot-de-portique",
+    "meule",
+    "mixeur-mecanique",
+    "create-excavate"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clés casthouse (runner : capacity 100, rate 48, spout_rate 24, crust_ticks 600, cool_ticks 1 200 ; clay_gun : min_rpm 8, stress_per_rpm 2, reserve 16 ; selective : full_ticks 20), ladle (capacity 3 240, pour_rate 10, tilt_ticks 30, return_ticks 20, tilt_angle 42, freeze_ticks 7 200 ; molds : pig 720 mB / 300 ticks, block 810 mB / 800 ticks, row_max 16 ; pig : 4 lingots), slag (granulator : slag_capacity 4 000, water_capacity 8 000, water_per_mb 2, wet_rate 80, air_slowdown 4, sand_mb 90, sulfur_every 16, keep 64 ; recipes : cement 3 + 1 → 4, slag_concrete 1 + 4 + 4 → 12, ballast 2 + 2 → 4).",
+    "Scènes : CasthouseScenes.casthouse, .selectiveTap (casthouse.nbt), LadleScenes.scene (ladle.nbt), SlagScenes.scene (slag_granulator.nbt) ; rendus portés de RunnerRenderer, ClayGunRenderer, LadleRenderer, MoldRenderer (géométrie du mod refaite quad par quad avec les textures du jar). Retouches : bascule progressive de la poche, vapeur du bac, busette et filtre dessinés en objets sur le trou de coulée."
+  ],
+  "en": {
+    "slugEn": "excavate-casthouse-floor",
+    "name": "Casthouse floor",
+    "title": "Casthouse floor and ladle — Create: Excavate guide",
+    "description": "Create: Excavate: Casting Runners, Skimmer, Filter Diverter, Clay Gun, Selective Nozzle, Large Casting Ladle, Pig Molds and slag granulation.",
+    "intro": "In front of the blast furnace's <strong>Tap Hole</strong> lies the <strong>casthouse floor</strong>: <strong>runners</strong> leading the pig iron to Casting Tables, a large ladle or Pig Molds, a skimmer that separates the slag, a diverter per metal, and a <strong>Clay Gun</strong> that drills and plugs the hole. The slag ends up in a Slag Granulator and becomes sand, cement and concrete. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Casting Runner",
+        "value": "100 mB per piece, 48 mB per tick; crust after 30 s, cooled in 60 s"
+      },
+      {
+        "label": "Clay Gun",
+        "value": "at least 8 RPM, 2 SU per RPM; 16 Clay Plugs in store"
+      },
+      {
+        "label": "Large Casting Ladle",
+        "value": "3,240 mB (4 blocks of pig iron); tilts 42°; sets after 6 min"
+      },
+      {
+        "label": "Moulds",
+        "value": "Pig Mold: 720 mB, 2 pigs, 15 s; Tilting Block Mold: 810 mB, 40 s"
+      },
+      {
+        "label": "Pig Iron Pig",
+        "value": "4 ingots"
+      },
+      {
+        "label": "Slag Granulator",
+        "value": "4,000 mB of slag, 8,000 mB of water; 1 sand per 90 mB; 1 sulfur per 16 sands"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Iron Sheet",
+          null,
+          "Iron Sheet"
+        ],
+        [
+          "Iron Sheet",
+          "Firebrick",
+          "Iron Sheet"
+        ]
+      ],
+      "result": "4 Casting Runner"
+    },
+    "videos": [
+      {
+        "id": "xcv_casthouse",
+        "name": "The cast house",
+        "description": "The plugged hole, the runners, the Skimmer, the Filter Diverter, the gate and the lidded tables; the hole drilled, lead then pig iron then slag; the crust; the Clay Gun plugging it again."
+      },
+      {
+        "id": "xcv_selective_tap",
+        "name": "Selective tapping",
+        "description": "The Selective Nozzle on the Tap Hole, a copper ingot in its filter: only the copper layer flows, then the Clay Gun plugs the hole by itself."
+      },
+      {
+        "id": "xcv_ladle",
+        "name": "Large ladle and Pig Molds",
+        "description": "The ladle hanging from a Gantry Carriage fills at a Runner Spout, rolls over the moulds, tilts and pours; the pigs drop onto the belt; forgotten iron sets."
+      },
+      {
+        "id": "xcv_slag_granulator",
+        "name": "Granulating slag",
+        "description": "The Slag Granulator, its water, the slag falling from a Runner Spout, the sand and sulfur on the belt, running dry and a blocked output."
+      }
+    ],
+    "sections": [
+      {
+        "id": "trou",
+        "title": "The Tap Hole, plugged",
+        "alt": "The blast furnace and its clay-plugged Tap Hole at floor level",
+        "html": "<p>The <a href=\"/en/wiki/excavate-haut-fourneau\">blast furnace</a> empties through its <strong>Tap Hole</strong>. It comes plugged with clay: nothing flows until it is drilled. In front of it you build the casthouse floor.</p>"
+      },
+      {
+        "id": "rigoles",
+        "title": "Runners",
+        "alt": "A line of Casting Runners leading north from the hole",
+        "html": "<p><strong>Casting Runners</strong> connect by themselves, like pipes: straight, bend, tee, cross. Metal flows from the hole to every open end, with no slope needed. A runner holds 100 mB and moves 48 per tick; it carries one metal at a time and never mixes. The recipe shown here makes four.</p>"
+      },
+      {
+        "id": "ecumoire",
+        "title": "The Skimmer",
+        "alt": "The Skimmer and the Casting Basin to its side",
+        "html": "<p>The <strong>Skimmer</strong> holds back the slag, which floats on top, and sends it to the side; the iron passes under the dam and carries straight on.</p>"
+      },
+      {
+        "id": "aiguillage",
+        "title": "The Filter Diverter",
+        "alt": "The Filter Diverter and its brass box, a Casting Table to the side",
+        "html": "<p>The <strong>Filter Diverter</strong> sorts by metal: an ingot (or a bucket) in its brass box picks a metal, which goes to the side; all others go straight on. The crucible empties one layer at a time: one diverter per metal. Its brass flap shows the way taken.</p>"
+      },
+      {
+        "id": "verrous",
+        "title": "Three locks",
+        "html": "<p>Three locks, all closed by default: the plugged hole, the <strong>Runner Gate</strong> (right-click or redstone) and the <strong>Hinged Lid</strong> on a Casting Table or Basin. <strong>Runner Spouts</strong> pour into what is below when it accepts; a closed lid refuses the metal, which carries on to the next outlet.</p>"
+      },
+      {
+        "id": "plomb",
+        "title": "Drilled: lead first",
+        "alt": "Molten lead runs through the runners and turns off to the side table",
+        "html": "<p>Drilled, the hole spits a jet of metal into the first runner, and the front moves on block by block. The bottom layer comes first: here lead, sent to the side table by the diverter.</p>"
+      },
+      {
+        "id": "fonte",
+        "title": "Then pig iron and slag",
+        "alt": "Molten pig iron fills the runners up to the spout pouring into the open table",
+        "html": "<p>Then the pig iron: straight on, through the open gate, into the table with the open lid. Slag comes last: the Skimmer sends it to the side basin.</p>"
+      },
+      {
+        "id": "croute",
+        "title": "The crust",
+        "alt": "Runners covered with a dark crust and glowing cracks",
+        "html": "<p>Iron left still in a runner crusts over after 30 s, then slowly cools (its glowing cracks fade over a minute). Nothing is lost: the next cast remelts it and pushes it ahead.</p>"
+      },
+      {
+        "id": "boucheuse",
+        "title": "The Clay Gun",
+        "alt": "The Clay Gun lowering its arm toward the Tap Hole",
+        "html": "<p>Placed next to the hole (in front, diagonally beside the first runner, or right behind it), the <strong>Clay Gun</strong> turns to it by itself, drills it and plugs it. Drive it with a shaft (8 RPM at least). Redstone: rising edge = drill, signal off = plug; unpowered, it plugs the hole by itself when the crucible runs dry. Each plug uses one <strong>Clay Plug</strong> (it keeps 16): load it by hand, with a funnel or a belt. By hand, a Clay Plug right-clicked into the open hole does the same.</p>"
+      },
+      {
+        "id": "busette",
+        "title": "The Selective Nozzle",
+        "alt": "The Selective Nozzle on the Tap Hole",
+        "html": "<p>The crucible keeps its metals in layers, the heaviest at the bottom; a plain hole always empties the bottom layer. The <strong>Selective Nozzle</strong> goes onto the Tap Hole with a right-click (not onto the Slag Notch); Wrench + sneak takes it back.</p>"
+      },
+      {
+        "id": "filtre",
+        "title": "Picking a layer",
+        "alt": "Molten copper flowing on its own out of the crucible through the nozzle",
+        "html": "<p>A metal in its filter slot (ingot, bucket or Create filter): the hole drains only that layer, wherever it is; here the copper, between the lead and the iron. Empty slot: the redstone signal strength (on the hole, or on the Clay Gun aiming at it) picks the layer number, counted from the bottom; 0 keeps the nozzle shut. A metal in the slot always wins over the signal.</p>"
+      },
+      {
+        "id": "bouchage",
+        "title": "Never mixed, never overflowing",
+        "alt": "The Clay Gun plugging the hole at the end of the layer",
+        "html": "<p>With the nozzle, the Clay Gun plugs the hole by itself at the end of the chosen layer, or when the first runner stays full. The next layer stays in the crucible. With a filter and a signal held on the Clay Gun, it drills again by itself once the runner has drained, or when that metal is back in the crucible.</p>"
+      },
+      {
+        "id": "poche",
+        "title": "The Large Casting Ladle",
+        "alt": "The large ladle hanging under a Gantry Carriage by its hanger",
+        "html": "<p>The <strong>Large Casting Ladle</strong> hangs under a Create <a href=\"/en/wiki/gantry-carriage\">Gantry Carriage</a> by its <strong>Ladle Hanger</strong>: the gantry carries both, metal and all. It is two blocks wide: a Runner Spout pouring next to it fills it over the rim, and so does an open Tap Hole above it. It holds 3,240 mB, four blocks of pig iron.</p>"
+      },
+      {
+        "id": "bascule",
+        "title": "It tilts by itself",
+        "alt": "The ladle tilted 42° over the row of moulds, a stream of iron falling",
+        "html": "<p>Turn the gantry shaft: the carriage rolls and stops over the moulds. Stopped over something that takes metal under its lip (moulds, a Casting Table or Basin, a basin, a foundry), it tilts by itself by 42°: the Create gear on its trunnion turns, and it pours 10 mB per tick. In the video the tilt takes 1.5 s and the return 1 s, as in game (the mod's Ponder sets it at once).</p>"
+      },
+      {
+        "id": "moules",
+        "title": "Pig Molds",
+        "alt": "Four Pig Molds side by side, full of iron",
+        "html": "<p><strong>Pig Molds</strong> side by side form a row on one shaft (16 at most): the metal spreads along it. Each mould takes 720 mB and casts two <strong>Pig Iron Pigs</strong>; a pig is worth four ingots.</p>"
+      },
+      {
+        "id": "gueuses",
+        "title": "Onto the belt",
+        "alt": "The set pigs and the row of moulds tipping toward the belt",
+        "html": "<p>Once the whole row has set (15 s), it tips over by itself: the pigs drop onto the <a href=\"/en/wiki/conveyor-belt\">belt</a> in front of it. A redstone signal on any mould of the row holds it level, pigs and all. The <strong>Tilting Block Mold</strong> works the same way, one block of metal (810 mB, 40 s) per mould.</p>"
+      },
+      {
+        "id": "figee",
+        "title": "Forgotten iron sets",
+        "alt": "The idle ladle, a dark crust on the metal",
+        "html": "<p>Metal forgotten in the ladle sets after 6 minutes (a dark skin forms during the last one). Break the set skull with a pickaxe (right-click): it gives back pigs, ingots and nuggets.</p>"
+      },
+      {
+        "id": "bac",
+        "title": "The Slag Granulator",
+        "alt": "The three-block-long Slag Granulator",
+        "html": "<p>The <strong>Slag Granulator</strong> is three blocks long: place its head, the receiving end, and it extends the way you look, its raker at the far end. Water comes through any Create <a href=\"/en/wiki/fluid-pipe\">pipe</a>: an 8,000 mB store, 2 mB of water per mB of slag.</p>"
+      },
+      {
+        "id": "laitier",
+        "title": "Slag bursts into grains",
+        "alt": "Molten slag falling from the spout into the water, steam rising",
+        "html": "<p>Molten <strong>Slag</strong> falls into it: from a Runner Spout above, a pipe or an open Slag Notch against the tank. The water jets burst it into grains (in the video we add the steam).</p>"
+      },
+      {
+        "id": "sable",
+        "title": "Slag Sand and sulfur",
+        "alt": "Slag Sand coming out onto the belt at the raker end",
+        "html": "<p>The raker lifts the <strong>Slag Sand</strong> out at its end: onto a belt, a depot, a funnel, a chute or into a chest; 1 sand per 90 mB, up to 80 mB per second. The sulfurous steam drops <strong>Sulfur</strong> too, 1 per 16 sands, on the same belt: it is the only source of sulfur (for gunpowder, with <strong>Saltpeter</strong>).</p>"
+      },
+      {
+        "id": "a-sec",
+        "title": "Dry, or blocked",
+        "alt": "The granulator without water, slag lumps coming out onto the belt",
+        "html": "<p>Without water the slag cools in air, four times slower: it gives slag lumps and no sulfur; Engineer's Goggles warn you. If nothing takes the sand, the raker keeps 64, then the tank refuses slag: the runner waits, nothing is lost.</p><p>Next, the <a href=\"/en/wiki/millstone\">Millstone</a> turns sand into <strong>Ground Slag</strong>; in a <a href=\"/en/wiki/mechanical-mixer\">Mechanical Mixer</a>, 3 Ground Slag and 1 flux make 4 <strong>Slag Cement</strong>, and cement, sand and gravel make concrete (coloured, or 12 grey <strong>Slag Concrete</strong>) and <strong>Ballast</strong> for tracks (as a block, a slab or a <strong>Ballast Layer</strong>).</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Numbers: the jar's ctm_spec.json, keys casthouse (runner, clay_gun, selective), ladle (ladle, molds, pig), slag (granulator, recipes).",
+      "Scenes: CasthouseScenes.casthouse, .selectiveTap, LadleScenes.scene, SlagScenes.scene; ported renderers: RunnerRenderer, ClayGunRenderer, LadleRenderer, MoldRenderer (the mod's geometry rebuilt quad by quad with the jar's textures). Touch-ups: gradual ladle tilt, steam over the granulator, nozzle and filter drawn as items on the Tap Hole."
+    ]
+  }
+}

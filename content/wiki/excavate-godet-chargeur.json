@@ -1,0 +1,353 @@
+{
+  "slug": "excavate-godet-chargeur",
+  "name": "Godet",
+  "blockId": "create_excavate:ore_bucket",
+  "category": "excavate",
+  "title": "Godet de chargeuse — Create: Excavate, guide",
+  "description": "Le Godet de Create: Excavate : un godet multibloc de 1x1 à 6x5 qui ramasse les tas de minerai sur une machine, les verse dans une benne et se vide par redstone.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>Godet</strong> (Loader Bucket) est la pelle de Create: Excavate. Plusieurs blocs posés ensemble forment un seul godet, de la petite écope d'un bloc au gros godet de chargeuse. Monté sur une machine de Create, il avance dans les tas de minerai, les ramasse sans rien casser, puis les verse dans une benne quand tu le bascules. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Bloc",
+      "value": "Godet (Loader Bucket), multibloc"
+    },
+    {
+      "label": "Profils",
+      "value": "1x1, 2x2, 3x2, 4x3, 5x4 et 6x5 (profondeur x hauteur)"
+    },
+    {
+      "label": "Largeur",
+      "value": "1 à 32 blocs (au moins 3 en 4x3, 4 en 5x4, 5 en 6x5)"
+    },
+    {
+      "label": "Capacité",
+      "value": "16 unités par bloc de godet, une seule matière"
+    },
+    {
+      "label": "Versement",
+      "value": "dès 35° : 1 unité par tick ; dès 80° : 4, multiplié par 1 à 5 selon le profil"
+    },
+    {
+      "label": "Peinture",
+      "value": "fer patiné ou 16 couleurs, une par teinture"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque de fer",
+        null,
+        "Plaque de fer"
+      ],
+      [
+        "Plaque de fer",
+        "Alliage d'andésite",
+        "Plaque de fer"
+      ],
+      [
+        "Plaque de laiton",
+        "Plaque de laiton",
+        "Plaque de laiton"
+      ]
+    ],
+    "items": [
+      [
+        "create:iron_sheet",
+        null,
+        "create:iron_sheet"
+      ],
+      [
+        "create:iron_sheet",
+        "create:andesite_alloy",
+        "create:iron_sheet"
+      ],
+      [
+        "create:brass_sheet",
+        "create:brass_sheet",
+        "create:brass_sheet"
+      ]
+    ],
+    "result": "1 Godet",
+    "resultItem": "create_excavate:ore_bucket"
+  },
+  "videos": [
+    {
+      "id": "xcv_bucket_shapes",
+      "name": "Formes, couleurs et contenu du godet",
+      "description": "Trois godets posés côte à côte, peints au colorant, puis le plus grand profil plein de concentré d'or.",
+      "duration": "PT21S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "formes"
+        },
+        {
+          "t": 9.7,
+          "section": "peinture"
+        },
+        {
+          "t": 15.9,
+          "section": "contenu"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bucket_assembly",
+      "name": "Assembler et agrandir un godet",
+      "description": "Le contour et la flèche qui annoncent le clic : une tranche de plus sur le côté, un profil plus grand par la bouche, puis par le dos.",
+      "duration": "PT21S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "assemblage"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bucket_scoop",
+      "name": "Ramasser un tas et le verser dans une benne",
+      "description": "Le godet au bout d'un bras avance dans un tas de concentré de fer, se relève, pivote au-dessus de la benne et la remplit.",
+      "duration": "PT19S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "ramasser"
+        },
+        {
+          "t": 11.2,
+          "section": "verser"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bucket_dump",
+      "name": "Vider le godet par un signal de redstone",
+      "description": "Une liaison de redstone collée à la flasque droite : le godet posé sur la benne s'y vide, puis s'arrête quand le levier retombe.",
+      "duration": "PT23S",
+      "chapters": [
+        {
+          "t": 2.5,
+          "section": "vidange"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "formes",
+      "title": "Un godet, plusieurs blocs",
+      "image": "xcv_bucket_shapes_formes.webp",
+      "alt": "Trois godets de tailles différentes posés côte à côte, bouche à gauche",
+      "video": "xcv_bucket_shapes",
+      "html": "<p>Pose des Godets les uns contre les autres : ils se reconnaissent et forment un seul godet, bouche tournée vers l'endroit où tu regardais en posant le premier. Vu de profil, un godet suit l'un des six profils du mod (profondeur x hauteur) : 1x1, 2x2, 3x2, 4x3, 5x4 ou 6x5. Les trois premiers acceptent n'importe quelle largeur, les grands demandent au moins 3, 4 ou 5 tranches, et aucun ne dépasse 32 blocs de large. La coque dessine un fond plat, un dos arrondi, des flasques effilées et une lame d'acier qui dépasse devant la bouche.</p>"
+    },
+    {
+      "id": "peinture",
+      "title": "Le peindre",
+      "html": "<p>Un clic droit avec une teinture repeint tout le godet d'un coup : seize peintures, une par teinture, en plus du fer patiné d'origine. La lame et le tablier restent en acier sombre. La couleur voyage avec le bloc : un godet cassé garde sa peinture, et la recette sans forme « godet + teinture » repeint aussi l'objet dans l'inventaire. Pratique pour reconnaître d'un coup d'œil les engins d'une même équipe.</p>"
+    },
+    {
+      "id": "contenu",
+      "title": "Ce qu’il contient",
+      "image": "xcv_bucket_shapes_plein.webp",
+      "alt": "Le plus grand godet du schéma, plein de concentré d’or qui déborde sur la lame",
+      "html": "<p>Comme la benne à minerai, le godet ne garde qu'une seule matière à la fois, à raison de 16 unités par bloc de godet : un godet 2x2 de deux tranches tient donc 128 unités de concentré ou de poudre. Un clic droit avec la matière en main la verse dedans, un clic main vide en reprend une pile. La matière se dessine en tas dans la coque, avec une pente qui descend jusqu'à la lame : plein, le godet déborde un peu sur son tablier.</p>"
+    },
+    {
+      "id": "assemblage",
+      "title": "Assembler et agrandir",
+      "image": "xcv_bucket_assembly_assemblage.webp",
+      "alt": "Un godet jaune entouré d’un contour bleu, une flèche blanche montre la tranche qui sera ajoutée",
+      "video": "xcv_bucket_assembly",
+      "html": "<p>Inutile de poser chaque bloc à la main. Un Godet en main, vise un godet déjà posé : une flèche et un contour montrent ce que le clic va ajouter. Sur une flasque, tu ajoutes une tranche de ce côté. Sur la bouche, le godet passe au profil suivant vers l'avant, et sur le dos, au profil suivant vers l'arrière. Il faut avoir assez de godets dans la main pour tout le nouveau profil ; accroupi, tu ne poses qu'un seul bloc comme d'habitude.</p>"
+    },
+    {
+      "id": "ramasser",
+      "title": "Ramasser les tas sur une machine",
+      "image": "xcv_bucket_scoop_bras.webp",
+      "alt": "Un godet jaune au bout d’un bras de carters avance dans un tas de concentré de fer",
+      "video": "xcv_bucket_scoop",
+      "html": "<p>Le godet travaille sur une machine de Create : un bras sur un roulement, un piston, un portique, un train. Quand la machine avance bouche en avant, la lame entre dans les tas de minerai posés au sol et en prend les colonnes qu'elle traverse, un bloc de chaque côté compris. Il ne casse rien : seuls les tas (concentré, poudre, déblai) se ramassent. Pour creuser la terre ou la pierre, il faut un <a href=\"/wiki/excavate-godet-a-dents\">godet à dents</a>.</p>"
+    },
+    {
+      "id": "verser",
+      "title": "Basculer pour verser",
+      "image": "xcv_bucket_scoop_versement.webp",
+      "alt": "Le godet basculé bouche en bas au-dessus d’une benne à minerai, des grains tombent",
+      "html": "<p>Bouche vers le bas, le godet verse : dans une benne à portée, dans un inventaire, ou au sol où il forme un tas. Plus il penche, plus il verse vite : dès 35° il lâche une unité par tick, à partir de 80° il en lâche quatre, multipliées par la taille du profil (de 1 pour les petits à 5 pour le 6x5). Aucun objet ne tombe jamais en vrac : ce qui ne trouve pas de place reste dans le godet.</p>"
+    },
+    {
+      "id": "vidange",
+      "title": "Le vider par la redstone",
+      "image": "xcv_bucket_dump_vidange.webp",
+      "alt": "Un godet posé sur une benne, une liaison de redstone collée à sa flasque droite",
+      "video": "xcv_bucket_dump",
+      "html": "<p>Pas besoin de basculer : un signal de redstone sur la flasque <strong>droite</strong> (vue depuis l'engin, en regardant vers la lame) vide le godet sur place, quel que soit son angle, au même débit qu'à 80°. Pendant la vidange il ne ramasse ni ne creuse. La flasque gauche sert à aplanir le terrain (page <a href=\"/wiki/excavate-tetes-et-nivellement\">têtes et nivellement</a>), le dos et le dessus bloquent seulement le creusage d'un godet à dents. Sur une machine de Create en mouvement, la redstone n'arrive pas : règle des <a href=\"/wiki/controles-de-machine\">contrôles de machine</a> sur un Godet.</p>"
+    },
+    {
+      "id": "suite",
+      "title": "Et ensuite",
+      "html": "<p>Pour charger ce que ramasse ton godet, regarde les <a href=\"/wiki/excavate-bennes-et-deversoir\">bennes et le déversoir</a>. Pour creuser vraiment, passe au <a href=\"/wiki/excavate-godet-a-dents\">godet à dents</a>, puis au godet de pelleteuse. Les montages classiques utilisent un <a href=\"/wiki/roulement-mecanique\">roulement mécanique</a> pour le bras ou un <a href=\"/wiki/piston-mecanique\">piston mécanique</a>.</p>"
+    }
+  ],
+  "related": [
+    "create-excavate",
+    "excavate-godet-a-dents",
+    "excavate-tetes-et-nivellement",
+    "excavate-bennes-et-deversoir",
+    "excavate-deblais-et-aspiration",
+    "roulement-mecanique",
+    "piston-mecanique",
+    "controles-de-machine",
+    "liaison-de-redstone"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Profils, largeurs et versement : jar 0.1.18, classe OreBucketBlock$Format (F1 1x1 à F6 6x5, largeur min 1, 1, 1, 3, 4, 5, MAX_WIDTH 32, multiplicateur de versement 1, 1, 2, 3, 4, 5) et OreBuckets (UNITS_PER_BLOCK 16, POUR_SLOW_TILT 35, POUR_FAST_TILT 80, POUR_SLOW_RATE 1, POUR_FAST_RATE 4) ; la bulle Ponder ne cite que quatre profils, le jar en a six.",
+    "Recettes : data/create_excavate/recipe/crafting/ore_bucket.json et ore_bucket_<couleur>.json (repeinte) ; modèles : assets/create_excavate/ore_bucket_models.json.",
+    "Scènes : BucketScenes.shapes, scoop, assembly et BucketV2Scenes.dump (bucket_shapes, bucket_scoop, bucket_assembly, bucket_dump .nbt du jar), rejouées avec le contenu des godets et les tas du mod."
+  ],
+  "en": {
+    "slugEn": "excavate-loader-bucket",
+    "name": "Loader Bucket",
+    "title": "Loader Bucket — Create: Excavate guide",
+    "description": "The Create: Excavate Loader Bucket: a 1x1 to 6x5 multiblock bucket that scoops ore heaps on a contraption, pours them into a bin, empties on redstone.",
+    "intro": "The <strong>Loader Bucket</strong> is the shovel of Create: Excavate. Several blocks placed together form a single bucket, from a one-block scoop to a big loader bucket. Mounted on a Create contraption it drives into ore heaps, picks them up without breaking anything, and pours them into a bin when you tip it. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Block",
+        "value": "Loader Bucket, multiblock"
+      },
+      {
+        "label": "Shapes",
+        "value": "1x1, 2x2, 3x2, 4x3, 5x4 and 6x5 (depth x height)"
+      },
+      {
+        "label": "Width",
+        "value": "1 to 32 blocks (at least 3 for 4x3, 4 for 5x4, 5 for 6x5)"
+      },
+      {
+        "label": "Capacity",
+        "value": "16 units per bucket block, a single material"
+      },
+      {
+        "label": "Pouring",
+        "value": "from 35°: 1 unit per tick; from 80°: 4, times 1 to 5 depending on the shape"
+      },
+      {
+        "label": "Paint",
+        "value": "weathered iron or 16 colours, one per dye"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Iron Sheet",
+          null,
+          "Iron Sheet"
+        ],
+        [
+          "Iron Sheet",
+          "Andesite Alloy",
+          "Iron Sheet"
+        ],
+        [
+          "Brass Sheet",
+          "Brass Sheet",
+          "Brass Sheet"
+        ]
+      ],
+      "result": "1 Loader Bucket"
+    },
+    "videos": [
+      {
+        "id": "xcv_bucket_shapes",
+        "name": "Loader Bucket shapes, colours and contents",
+        "description": "Three buckets side by side, painted with dye, then the largest shape full of gold concentrate."
+      },
+      {
+        "id": "xcv_bucket_assembly",
+        "name": "Assembling and growing a bucket",
+        "description": "The outline and arrow that preview the click: one more slice on the side, a bigger shape through the mouth, then through the back."
+      },
+      {
+        "id": "xcv_bucket_scoop",
+        "name": "Scooping a heap and pouring it into a bin",
+        "description": "The bucket on an arm drives into a heap of iron concentrate, lifts, swings over the bin and fills it."
+      },
+      {
+        "id": "xcv_bucket_dump",
+        "name": "Emptying the bucket with redstone",
+        "description": "A Redstone Link stuck to the right flank: the bucket sitting on the bin empties into it, then stops when the lever goes off."
+      }
+    ],
+    "sections": [
+      {
+        "id": "formes",
+        "title": "One bucket, many blocks",
+        "alt": "Three buckets of different sizes side by side, mouth to the left",
+        "html": "<p>Place Loader Buckets against each other: they join into a single bucket, its mouth facing where you were looking when you placed the first one. Seen from the side, a bucket follows one of the mod's six shapes (depth x height): 1x1, 2x2, 3x2, 4x3, 5x4 or 6x5. The first three take any width, the big ones need at least 3, 4 or 5 slices, and none goes past 32 blocks wide. The shell has a flat floor, a rounded back, tapered flanks and a steel blade sticking out in front of the mouth.</p>"
+      },
+      {
+        "id": "peinture",
+        "title": "Painting it",
+        "html": "<p>Right-click with a dye and the whole bucket is repainted at once: sixteen paints, one per dye, on top of the original weathered iron. The blade and the apron stay dark steel. The colour travels with the block: a broken bucket keeps its paint, and the shapeless recipe \"bucket + dye\" repaints the item in your inventory too. Handy to tell a team's machines apart at a glance.</p>"
+      },
+      {
+        "id": "contenu",
+        "title": "What it holds",
+        "alt": "The largest bucket of the scene, full of gold concentrate spilling onto the blade",
+        "html": "<p>Like the Ore Bin, the bucket holds a single material at a time, 16 units per bucket block: a 2x2 bucket two slices wide therefore holds 128 units of concentrate or dust. Right-click with the material in hand to pour it in, empty-handed to take a stack out. The load is drawn as a heap inside the shell, sloping down to the blade: when full, it spills a little onto the apron.</p>"
+      },
+      {
+        "id": "assemblage",
+        "title": "Assembling and growing",
+        "alt": "A yellow bucket inside a blue outline, a white arrow shows the slice to be added",
+        "html": "<p>No need to place every block by hand. With a Loader Bucket in hand, aim at a placed bucket: an arrow and an outline show what the click will add. On a flank you add one slice on that side. On the mouth, the bucket grows to the next shape towards the front, and on the back, to the next shape towards the rear. You need enough buckets in hand for the whole new shape; sneaking places a single block as usual.</p>"
+      },
+      {
+        "id": "ramasser",
+        "title": "Scooping heaps on a contraption",
+        "alt": "A yellow bucket on an arm of casings drives into a heap of iron concentrate",
+        "html": "<p>The bucket works on a Create contraption: an arm on a bearing, a piston, a gantry, a train. When the machine moves mouth first, the blade goes into the ore heaps lying on the ground and takes the columns it crosses, plus one block on each side. It breaks nothing: only heaps (concentrate, dust, spoil) are scooped. To dig dirt or stone you need a <a href=\"/wiki/excavate-godet-a-dents\">Toothed Loader Bucket</a>.</p>"
+      },
+      {
+        "id": "verser",
+        "title": "Tipping it to pour",
+        "alt": "The bucket tipped mouth down over an Ore Bin, grains falling",
+        "html": "<p>Mouth down, the bucket pours: into a bin within reach, into an inventory, or onto the ground where it makes a heap. The more it tilts, the faster it pours: from 35° it lets go of one unit per tick, from 80° of four, multiplied by the size of the shape (1 for the small ones up to 5 for the 6x5). Nothing is ever dropped as loose items: whatever finds no room stays in the bucket.</p>"
+      },
+      {
+        "id": "vidange",
+        "title": "Emptying it with redstone",
+        "alt": "A bucket sitting on a bin, a Redstone Link stuck to its right flank",
+        "html": "<p>No need to tip it: a redstone signal on the <strong>right</strong> flank (seen from the machine, looking towards the blade) empties the bucket where it stands, whatever its angle, at the same rate as at 80°. While it empties it neither scoops nor digs. The left flank grades the ground instead (see <a href=\"/wiki/excavate-tetes-et-nivellement\">heads and grading</a>), while the back and the top only stop a Toothed Loader Bucket from digging. On a moving Create contraption redstone does not reach it: set <a href=\"/wiki/controles-de-machine\">Contraption Controls</a> to a Loader Bucket.</p>"
+      },
+      {
+        "id": "suite",
+        "title": "What next",
+        "html": "<p>To load what your bucket picks up, see <a href=\"/wiki/excavate-bennes-et-deversoir\">bins and the pourer</a>. To really dig, move on to the <a href=\"/wiki/excavate-godet-a-dents\">Toothed Loader Bucket</a>, then the Excavator Bucket. Classic builds use a <a href=\"/wiki/roulement-mecanique\">Mechanical Bearing</a> for the arm or a <a href=\"/wiki/piston-mecanique\">Mechanical Piston</a>.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Shapes, widths and pouring: 0.1.18 jar, class OreBucketBlock$Format (F1 1x1 to F6 6x5, minimum width 1, 1, 1, 3, 4, 5, MAX_WIDTH 32, pour multiplier 1, 1, 2, 3, 4, 5) and OreBuckets (UNITS_PER_BLOCK 16, POUR_SLOW_TILT 35, POUR_FAST_TILT 80, POUR_SLOW_RATE 1, POUR_FAST_RATE 4); the Ponder bubble only lists four shapes, the jar has six.",
+      "Recipes: data/create_excavate/recipe/crafting/ore_bucket.json and ore_bucket_<colour>.json (repaint); models: assets/create_excavate/ore_bucket_models.json.",
+      "Scenes: BucketScenes.shapes, scoop, assembly and BucketV2Scenes.dump, replayed with the mod's bucket contents and heaps."
+    ]
+  }
+}

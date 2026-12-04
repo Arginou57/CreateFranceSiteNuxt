@@ -1,0 +1,293 @@
+{
+  "slug": "new-furnitures-lampadaires",
+  "name": "Lampadaires",
+  "blockId": "create_new_furnitures:oak_lamp",
+  "category": "furnitures",
+  "title": "Lampadaires — Create New Furnitures, guide",
+  "description": "Lampadaires de Create New Furnitures : posés d'un coup, cinq formes et une hauteur réglées à la clé, lanternes qui s'accrochent seules, onze bois.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>lampadaire</strong> de Create New Furnitures se pose en un seul clic : un poteau en bois écorcé de cinq blocs avec ses bras en T. La clé de Create change ensuite sa forme, sa hauteur et son orientation, et les lanternes vont d'elles-mêmes au bon endroit. Le <strong>petit poteau</strong> fait la même chose en plus simple. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Objets",
+      "value": "lampadaire (en T, 5 blocs) et petit poteau (3 blocs), en 11 bois"
+    },
+    {
+      "label": "Formes",
+      "value": "T, un côté, deux côtés, L renversé, double L"
+    },
+    {
+      "label": "Hauteur",
+      "value": "de 2 à 16 blocs (petit poteau : dès 1 bloc)"
+    },
+    {
+      "label": "Clé de Create",
+      "value": "pied : tourner ; poteau : plus haut / plus bas ; bras : forme suivante"
+    },
+    {
+      "label": "Lanternes",
+      "value": "posées ou suspendues, elles suivent le lampadaire quand il change"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        "Bûche de chêne écorcée",
+        "Bûche de chêne écorcée",
+        "Bûche de chêne écorcée"
+      ],
+      [
+        null,
+        "Bûche de chêne écorcée",
+        null
+      ],
+      [
+        null,
+        "Bûche de chêne écorcée",
+        null
+      ]
+    ],
+    "items": [
+      [
+        "minecraft:stripped_oak_log",
+        "minecraft:stripped_oak_log",
+        "minecraft:stripped_oak_log"
+      ],
+      [
+        null,
+        "minecraft:stripped_oak_log",
+        null
+      ],
+      [
+        null,
+        "minecraft:stripped_oak_log",
+        null
+      ]
+    ],
+    "result": "1 × Lampadaire en chêne",
+    "resultItem": "create_new_furnitures:oak_lamp"
+  },
+  "videos": [
+    {
+      "id": "cnf_lamp",
+      "name": "Poser et régler un lampadaire",
+      "description": "La scène Ponder des lampadaires : un lampadaire en T posé d'un coup, ses cinq formes à la clé, un bloc de plus, ses lanternes, puis un petit poteau.",
+      "duration": "PT29S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "poser"
+        },
+        {
+          "t": 12.2,
+          "section": "formes"
+        },
+        {
+          "t": 16.1,
+          "section": "cle"
+        },
+        {
+          "t": 19.8,
+          "section": "lanternes"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "poser",
+      "title": "Poser d'un coup",
+      "image": "cnf_gal_lampadaires_t-et-poteau.webp",
+      "alt": "Un lampadaire en T de cinq blocs avec trois lanternes, et un petit poteau avec une lanterne",
+      "video": "cnf_lamp",
+      "html": "<p>Fais un clic droit avec le lampadaire sur le sol : tout le poteau apparaît, un pied, le fût et une tête en T, cinq blocs de haut, les bras orientés dans la direction où tu regardes. S'il n'y a pas assez de place, rien n'est posé et un message le dit. Le <strong>petit poteau</strong> fait trois blocs, sans bras. Les deux sont en bois écorcé, sans métal.</p>"
+    },
+    {
+      "id": "cle",
+      "title": "Tout se règle à la clé",
+      "video": "cnf_lamp",
+      "html": "<p>Avec la <a href=\"/wiki/cle\">clé de Create</a> : un clic sur le <strong>pied</strong> tourne la tête d'un quart de tour ; un clic sur le <strong>poteau</strong> l'allonge d'un bloc, et accroupi le raccourcit ; un clic sur un <strong>bras</strong> passe à la forme suivante. Accroupi sur le pied ou un bras, tu ramasses le lampadaire entier. Sur un petit poteau, la clé sur le pied l'allonge aussi d'un bloc. La hauteur va de 2 à 16 blocs, et le petit poteau peut descendre à un seul bloc.</p>"
+    },
+    {
+      "id": "formes",
+      "title": "Un côté, deux côtés",
+      "image": "cnf_gal_lampadaires_un-et-deux-cotes.webp",
+      "alt": "Un lampadaire à un bras de deux blocs et un lampadaire à deux bras, lanternes sur les montants",
+      "video": "cnf_lamp",
+      "html": "<p>La clé sur un bras fait tourner les formes dans cet ordre : <strong>T</strong> (un bloc de bras de chaque côté), <strong>un côté</strong> (un bras de deux blocs), <strong>deux côtés</strong> (deux bras de deux blocs), puis les deux formes à crochet. Les trois premières finissent par un petit montant qui porte une lanterne debout.</p>"
+    },
+    {
+      "id": "crochets",
+      "title": "L renversé et double L",
+      "image": "cnf_gal_lampadaires_l-et-double-l.webp",
+      "alt": "Un lampadaire en L avec deux lanternes suspendues et un double L avec quatre lanternes",
+      "html": "<p>Le <strong>L renversé</strong> et le <strong>double L</strong> ont la tête au ras des bras et des lanternes suspendues dessous, comme un réverbère de quai. Un petit crochet en bois apparaît sous le bras dès qu'une lanterne y pend.</p>"
+    },
+    {
+      "id": "lanternes",
+      "title": "Les lanternes",
+      "video": "cnf_lamp",
+      "html": "<p>Clique sur le lampadaire avec une lanterne, normale ou d'âme : elle va à la place la plus proche, sur le haut du poteau, sur un montant ou sous un bras, debout ou suspendue selon l'endroit. Quand la clé change le lampadaire, ses lanternes le suivent ; celles qui n'ont plus de place tombent au sol.</p>"
+    },
+    {
+      "id": "casser",
+      "title": "Un seul objet",
+      "html": "<p>Le lampadaire est un tout : casser n'importe quel bloc retire tout le poteau et te rend un seul lampadaire, ou un seul petit poteau. Les lanternes tombent à côté.</p>"
+    },
+    {
+      "id": "essences",
+      "title": "Onze bois",
+      "image": "cnf_gal_lampadaires_essences.webp",
+      "alt": "Onze petits poteaux, un par bois, certains avec une lanterne",
+      "html": "<p>Lampadaires et petits poteaux existent dans les onze bois des tables. Recettes : cinq bûches écorcées en T pour un lampadaire, trois en colonne pour un petit poteau.</p>"
+    },
+    {
+      "id": "lumiere",
+      "title": "La lumière vient des lanternes",
+      "html": "<p>Le bois du lampadaire n'éclaire pas : ce sont les lanternes qui donnent la lumière, comme posées au sol (niveau 15 pour une lanterne, 10 pour une lanterne d'âme). Un T garni de trois lanternes éclaire donc bien plus qu'un petit poteau. Pour une rue, un lampadaire en deux côtés tous les douze à quinze blocs évite les zones sombres où apparaissent les monstres.</p>"
+    },
+    {
+      "id": "idees",
+      "title": "Idées d'aménagement",
+      "html": "<p>Sur un quai de gare, une rangée de L renversés tournés vers la voie suspend les lanternes au-dessus des voyageurs. Dans un parc, de petits poteaux d'un ou deux blocs balisent les allées. Le bois change tout : cerisier pour un jardin, chêne noir ou carmin pour une vieille ville, bouleau pour un quartier moderne.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "new-furnitures-tables-et-gueridons",
+    "new-furnitures-sieges",
+    "cle"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Lampadaires : lamp/Lamp (DEFAULT_HEIGHT 5, POST_HEIGHT 3, MAX_HEIGHT 16 ; cells, slots, rebuild), LampShape (T : bras de 1 bloc ; un côté, deux côtés, L, double L : 2 blocs), LampItem (pose d'un coup, bras vers où tu regardes), LampPieceBlock (clé, ramassage, casse de tout le lampadaire), LampFootBlock / LampShaftBlock / LampArmBlock (clé et places des lanternes, crochet sous un bras), registry/CNFLamps (11 bois).",
+    "Images : planches de rendu, lampadaires construits avec Lamp.cells et les lanternes sur Lamp.slots."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-lamp-posts",
+    "name": "Lamp Posts",
+    "title": "Lamp Posts — Create New Furnitures guide",
+    "description": "Create New Furnitures lamp posts: placed in one go, five shapes and a height set with Create's wrench, lanterns that snap into place, eleven woods.",
+    "intro": "The Create New Furnitures <strong>Lamp Post</strong> goes down in a single click: a five-block stripped wood post with its T arms. Create's wrench then changes its shape, height and direction, and lanterns go to the right spot by themselves. The <strong>Small Post</strong> does the same, simpler. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Items",
+        "value": "lamp post (T, 5 blocks) and small post (3 blocks), in 11 woods"
+      },
+      {
+        "label": "Shapes",
+        "value": "T, one side, two sides, upside-down L, double L"
+      },
+      {
+        "label": "Height",
+        "value": "2 to 16 blocks (small post: from 1 block)"
+      },
+      {
+        "label": "Create's wrench",
+        "value": "foot: turn; post: taller / lower; arm: next shape"
+      },
+      {
+        "label": "Lanterns",
+        "value": "standing or hanging, they follow the lamp when it changes"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Stripped Oak Log",
+          "Stripped Oak Log",
+          "Stripped Oak Log"
+        ],
+        [
+          null,
+          "Stripped Oak Log",
+          null
+        ],
+        [
+          null,
+          "Stripped Oak Log",
+          null
+        ]
+      ],
+      "result": "1 × Oak Lamp Post"
+    },
+    "videos": [
+      {
+        "id": "cnf_lamp",
+        "name": "Placing and setting a lamp post",
+        "description": "The lamp post Ponder scene: a T lamp placed in one go, its five shapes with the wrench, one block taller, its lanterns, then a small post."
+      }
+    ],
+    "sections": [
+      {
+        "id": "poser",
+        "title": "Placed in one go",
+        "alt": "A five-block T lamp post with three lanterns, and a small post with one",
+        "html": "<p>Right-click the ground with the lamp post: the whole post appears, a foot, the shaft and a T head, five blocks tall, the arms pointing the way you look. If there is not enough room nothing is placed and a message says so. The <strong>small post</strong> is three blocks tall, with no arms. Both are stripped wood, no metal.</p>"
+      },
+      {
+        "id": "cle",
+        "title": "Everything is set with the wrench",
+        "html": "<p>With Create's <a href=\"/en/wiki/wrench\">Wrench</a>: click the <strong>foot</strong> to turn the head a quarter turn; click the <strong>post</strong> to make it one block taller, or one block lower while sneaking; click an <strong>arm</strong> for the next shape. Sneaking on the foot or an arm picks up the whole lamp. On a small post, the wrench on the foot also makes it one block taller. Height goes from 2 to 16 blocks, and the small post can go down to a single block.</p>"
+      },
+      {
+        "id": "formes",
+        "title": "One side, two sides",
+        "alt": "A lamp with one two-block arm and a lamp with two arms, lanterns on the risers",
+        "html": "<p>The wrench on an arm cycles the shapes in this order: <strong>T</strong> (one block of arm on each side), <strong>one side</strong> (a two-block arm), <strong>two sides</strong> (two two-block arms), then the two hook shapes. The first three end in a small riser that carries a standing lantern.</p>"
+      },
+      {
+        "id": "crochets",
+        "title": "Upside-down L and double L",
+        "alt": "An L lamp with two hanging lanterns and a double L with four",
+        "html": "<p>The <strong>upside-down L</strong> and the <strong>double L</strong> have their head flush with the arms and lanterns hanging underneath, like a platform lamp. A small wooden peg shows under the arm as soon as a lantern hangs there.</p>"
+      },
+      {
+        "id": "lanternes",
+        "title": "Lanterns",
+        "html": "<p>Click the lamp post with a lantern, normal or soul: it goes to the nearest spot, on top of the post, on a riser or under an arm, standing or hanging depending on the place. When the wrench changes the lamp, its lanterns follow; those that no longer have a spot drop on the ground.</p>"
+      },
+      {
+        "id": "casser",
+        "title": "A single item",
+        "html": "<p>The lamp post is one object: breaking any of its blocks removes the whole post and gives back a single lamp post, or a single small post. The lanterns drop next to it.</p>"
+      },
+      {
+        "id": "essences",
+        "title": "Eleven woods",
+        "alt": "Eleven small posts, one per wood, some with a lantern",
+        "html": "<p>Lamp posts and small posts come in the same eleven woods as the tables. Recipes: five stripped logs in a T for a lamp post, three in a column for a small post.</p>"
+      },
+      {
+        "id": "lumiere",
+        "title": "The light comes from the lanterns",
+        "html": "<p>The lamp's wood does not glow: the lanterns give the light, just as on the ground (level 15 for a lantern, 10 for a soul lantern). A T with three lanterns therefore lights far more than a small post. For a street, a two-sided lamp every twelve to fifteen blocks avoids the dark patches where monsters spawn.</p>"
+      },
+      {
+        "id": "idees",
+        "title": "Layout ideas",
+        "html": "<p>On a station platform, a row of upside-down L lamps turned towards the track hangs the lanterns above the travellers. In a park, small posts one or two blocks tall mark out the paths. The wood changes everything: cherry for a garden, dark oak or crimson for an old town, birch for a modern district.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Lamp posts: lamp/Lamp (DEFAULT_HEIGHT 5, POST_HEIGHT 3, MAX_HEIGHT 16; cells, slots, rebuild), LampShape (T: 1 block arms; one side, two sides, L, double L: 2 blocks), LampItem (placed at once, arms the way you look), LampPieceBlock (wrench, pick up, the whole lamp breaks), LampFootBlock / LampShaftBlock / LampArmBlock (wrench and lantern spots, peg under an arm), registry/CNFLamps (11 woods).",
+      "Pictures: render boards, lamps built with Lamp.cells and lanterns on Lamp.slots."
+    ]
+  }
+}

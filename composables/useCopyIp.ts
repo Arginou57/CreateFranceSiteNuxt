@@ -1,7 +1,7 @@
 // Copy the server IP to the clipboard with a short "copied" feedback (same logic as the old HeroBento card, shared by
 // UiIpChip and MobileBottomBar). `copied` turns true for `resetMs` after a successful copy, `failed` when the browser
 // refuses (no clipboard API / not a secure context and the execCommand fallback failed): show the IP to type by hand.
-export const SERVER_IP = 'play.createfrance.fr'
+export const SERVER_IP = 'play.create-france.com'
 
 export function useCopyIp(resetMs = 1800) {
   const copied = ref(false)

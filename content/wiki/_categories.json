@@ -240,5 +240,38 @@
       "name": "Create: Radars",
       "description": "Radars, monitors, automatic guns, warning receiver, jammer and sonar (Create: Radars 5.1.2, planned for the next Create France modpack)."
     }
+  },
+  {
+    "id": "furnitures",
+    "mod": "furnitures",
+    "icon": "create_new_furnitures:andesite_bridge_kit",
+    "name": "Create New Furnitures",
+    "description": "Ponts sous les rails courbes, éoliennes, étais en bois, sièges, tables, lampadaires, étals et caisse (Create New Furnitures 2.0.4, prévu pour le prochain modpack Create France).",
+    "en": {
+      "name": "Create New Furnitures",
+      "description": "Bridges under curved tracks, windmills, wooden struts, seats, tables, lamp posts, stalls and a cash register (Create New Furnitures 2.0.4, planned for the next Create France modpack)."
+    }
+  },
+  {
+    "id": "excavate",
+    "mod": "excavate",
+    "icon": "create_excavate:toothed_bucket",
+    "name": "Excavate : creusage et tri",
+    "description": "Godets, têtes de tunnelier, aspiration, tas de déblais, trommel, bennes et trains de minerai (Create: Excavate 0.1.18, prévu pour le prochain modpack Create France).",
+    "en": {
+      "name": "Excavate: digging and sorting",
+      "description": "Buckets, tunnel boring heads, suction, spoil heaps, trommel, ore bins and ore trains (Create: Excavate 0.1.18, planned for the next Create France modpack)."
+    }
+  },
+  {
+    "id": "excavate-metal",
+    "mod": "excavate",
+    "icon": "create_excavate:tuyere",
+    "name": "Excavate : métallurgie",
+    "description": "Fonderie, coulée, haut fourneau, cowpers, plancher de coulée, travail à chaud, outils modulaires et matériaux (Create: Excavate 0.1.18, prévu pour le prochain modpack Create France).",
+    "en": {
+      "name": "Excavate: metallurgy",
+      "description": "Foundry, casting, blast furnace, cowpers, casthouse floor, hot working, modular tools and materials (Create: Excavate 0.1.18, planned for the next Create France modpack)."
+    }
   }
 ]

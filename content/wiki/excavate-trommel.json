@@ -1,0 +1,334 @@
+{
+  "slug": "excavate-trommel",
+  "name": "Trommel",
+  "blockId": "create_excavate:trommel",
+  "category": "excavate",
+  "title": "Trommel — Create: Excavate, guide",
+  "description": "Le trommel de Create: Excavate trie le déblai en quatre classes : le poser, l'entraîner, le remplir depuis une benne et l'allonger avec des rallonges.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>trommel</strong> est le crible rotatif de Create: Excavate. Tout le <strong>déblai</strong> que tes godets arrachent au terrain y entre par la trémie, roule dans un tambour grillagé entraîné par un arbre, et ressort trié en quatre classes : <strong>fines</strong>, <strong>gravier</strong>, <strong>gros</strong> et <strong>refus</strong>. Rien ne se perd, aucune matière ne se change en une autre. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Taille",
+      "value": "5 × 3 × 3 blocs, trémie sur les 3 blocs de tête"
+    },
+    {
+      "label": "Débit",
+      "value": "8 objets/s à 64 tr/min, proportionnel à la vitesse (32 à 256)"
+    },
+    {
+      "label": "Contrainte",
+      "value": "24 SU par tr/min (+9 par rallonge)"
+    },
+    {
+      "label": "Réserve",
+      "value": "1 024 objets en entrée, 64 par sortie et au refus"
+    },
+    {
+      "label": "Sorties",
+      "value": "fines, gravier, gros sous le corps ; refus par la lèvre du bout"
+    },
+    {
+      "label": "Rallonges",
+      "value": "4 au plus (13 blocs) : +2 fenêtres et +50 % de débit chacune"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque d'acier",
+        "Entonnoir",
+        "Plaque d'acier"
+      ],
+      [
+        "Barreaux de fer",
+        "Boitier de laiton",
+        "Barreaux de fer"
+      ],
+      [
+        "Plaque d'acier",
+        "Rotor",
+        "Plaque d'acier"
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:steel_plate",
+        "minecraft:hopper",
+        "create_excavate:steel_plate"
+      ],
+      [
+        "minecraft:iron_bars",
+        "create:brass_casing",
+        "minecraft:iron_bars"
+      ],
+      [
+        "create_excavate:steel_plate",
+        "create:shaft",
+        "create_excavate:steel_plate"
+      ]
+    ],
+    "result": "1 Trommel",
+    "resultItem": "create_excavate:trommel"
+  },
+  "videos": [
+    {
+      "id": "xcv_trommel_intro",
+      "name": "Monter un trommel",
+      "description": "Le trommel posé, l'arbre qui entre au bout de refus, le tambour qui tourne à 64 puis 256 tr/min, et le déblai jeté dans la trémie.",
+      "duration": "PT29S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "presentation"
+        },
+        {
+          "t": 9.8,
+          "section": "entrainement"
+        },
+        {
+          "t": 21.9,
+          "section": "alimentation"
+        }
+      ]
+    },
+    {
+      "id": "xcv_trommel_bins",
+      "name": "Une benne sur la trémie",
+      "description": "Benne fixée sur la bride, petite benne sur la plaque de réduction, puis benne plus haut dont le trommel ouvre le hayon.",
+      "duration": "PT29S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "alimentation"
+        },
+        {
+          "t": 16.7,
+          "section": "benne-haute"
+        }
+      ]
+    },
+    {
+      "id": "xcv_trommel_extension",
+      "name": "Les rallonges",
+      "description": "Deux rallonges posées, les fenêtres filtrées, la molette et les voyants des sorties, la cascade, et une rallonge reprise à la clé.",
+      "duration": "PT46S",
+      "chapters": [
+        {
+          "t": 1.4,
+          "section": "rallonges"
+        },
+        {
+          "t": 18.6,
+          "section": "reglages"
+        },
+        {
+          "t": 39.2,
+          "section": "rallonges"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "presentation",
+      "title": "Poser le trommel",
+      "image": "xcv_trommel_intro_trommel.webp",
+      "alt": "Le trommel complet posé sur la plaque : corps grillagé de 5 blocs et trémie sur la tête",
+      "video": "xcv_trommel_intro",
+      "html": "<p>Le trommel occupe 5 blocs de long, 3 de large et 3 de haut, plus une <strong>trémie</strong> sur ses trois blocs de tête. Tu le poses en une fois, depuis son <strong>bout de refus</strong> : la machine s'étend devant toi et sur ta droite, et ses sorties se trouvent sur ta gauche.</p>"
+    },
+    {
+      "id": "entrainement",
+      "title": "L'arbre et le débit",
+      "image": "xcv_trommel_intro_tambour.webp",
+      "alt": "Un moteur et un arbre entrent au bout de refus et font tourner le tambour",
+      "html": "<p>L'arbre de Create entre au bout de refus, dans le coin bas du côté des sorties. Un pignon d'acier y fait tourner la couronne du tambour, 2,75 fois moins vite et en sens inverse. Le tambour suit la vitesse et le sens du réseau ; il demande <strong>24 SU par tr/min</strong>, soit 1 536 SU à 64 tr/min. Le débit suit la vitesse : <strong>8 objets par seconde à 64 tr/min</strong>, 32 à 256.</p>"
+    },
+    {
+      "id": "alimentation",
+      "title": "Le remplir",
+      "image": "xcv_trommel_bins_reduction.webp",
+      "alt": "Une petite benne posée au centre de la trémie, sur la plaque de réduction",
+      "video": "xcv_trommel_bins",
+      "html": "<p>Le déblai entre par la trémie : entonnoir, goulotte, tapis, godet qui y verse, ou benne. La trémie porte une bride de 3 × 3 : une <a href=\"/wiki/excavate-bennes-et-deversoir\">benne à minerai</a> posée dessus est fixée et se vide par le fond, à mesure que le trommel a de la place, sans rien renverser. Une benne plus petite se pose au centre, sur une plaque de réduction.</p>"
+    },
+    {
+      "id": "benne-haute",
+      "title": "Une benne plus haut",
+      "image": "xcv_trommel_bins_hayon.webp",
+      "alt": "Une benne sur poteaux ouvre son hayon au-dessus de la trémie et le filet tombe dedans",
+      "html": "<p>Le trommel repère aussi une benne plus haut, jusqu'à 8 blocs au-dessus, sur un wagon, une machine ou un véhicule. Dès qu'elle s'arrête, il ouvre son <strong>hayon de benne</strong> ou sa <strong>vanne de vidange</strong> : le filet tombe dans la trémie. Trémie pleine, benne vide ou repartie, il referme (voir la <a href=\"/wiki/excavate-vidange-des-bennes\">vidange des bennes</a>).</p>"
+    },
+    {
+      "id": "rallonges",
+      "title": "Les rallonges",
+      "image": "xcv_trommel_extension_rallonge.webp",
+      "alt": "Un trommel rallongé de deux blocs, sa trémie toujours à la même place",
+      "video": "xcv_trommel_extension",
+      "html": "<p>Une <strong>rallonge de trommel</strong>, posée d'un clic droit sur le bout de refus, allonge le tambour de 2 blocs : la tête et la trémie restent en place, le bout recule, et les arbres sur le passage te reviennent. Chaque rallonge ajoute 2 fenêtres de triage juste avant la sortie des gros, 50 % de débit et 9 SU par tr/min, jusqu'à 4 rallonges (13 blocs). Accroupi, la <a href=\"/wiki/cle\">clé</a> sur une fenêtre la reprend.</p>"
+    },
+    {
+      "id": "reglages",
+      "title": "Filtres, molette et voyants",
+      "image": "xcv_trommel_extension_voyants.webp",
+      "alt": "Les boîtiers des sorties d'un trommel rallongé, leviers et voyants dans différents états",
+      "html": "<p>Chaque sortie a une fente de filtre de Create : une fenêtre ne prend que ce que montre son filtre, et vide, elle fait une sortie de gros de plus. Sa molette règle le débit : 0 la ferme, 1 à 64 objets/s la limite, le maximum l'ouvre ; un signal de redstone la ferme. Le voyant le montre : allumé (ouverte), à moitié (limitée), éteint avec une croix rouge (fermée), clignotant (pleine). Ce qu'une sortie ne prend pas file vers la suivante de sa classe, sinon au refus.</p>"
+    },
+    {
+      "id": "tri-resume",
+      "title": "Ce que le trommel trie",
+      "html": "<p>Le tambour sépare le déblai au grain près en <strong>fines</strong> (terre, sable, argile...), <strong>gravier</strong> et <strong>gros</strong> (pierre concassée, minerai brut, charbon), qui tombent sous le corps, et rend tel quel le <strong>refus</strong> par la lèvre du bout. Les sorties, leurs voyants de couleur, les chutes à minerai et les tas sont détaillés sur la page <a href=\"/wiki/excavate-trommel-sorties-et-tri\">sorties et tri du trommel</a>.</p>"
+    }
+  ],
+  "related": [
+    "excavate-trommel-sorties-et-tri",
+    "create-excavate",
+    "excavate-bennes-et-deversoir",
+    "excavate-vidange-des-bennes",
+    "excavate-deblais-et-aspiration",
+    "excavate-godet-a-dents",
+    "chute",
+    "entonnoir",
+    "filtres",
+    "tapis-roulant"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clé trommel (size 5 × 3 × 3 + hopper 3, items_per_second_at_64rpm 8, stress_per_rpm 24, drum_ratio 2,75, input_items 1 024, output_items 64, reject_items 64, drop_items 16, flush_ticks 40, bin.search_up 8, extension max 4 / blocks 2 / windows 2 / rate_bonus 0,5 / stress_per_rpm 9, gate.max_limit 64, classes et couleurs) ; classes des matières : spoil.materials[].sieve ; 16 grains de minerai par objet : toothed_bucket.ore_grains.",
+    "Écart jar / sources : les chaînes anglaises de TrommelScenes.java disent encore « 4 items per second, 16 stress units per RPM » ; le jeu affiche le lang du jar et ctm_spec.json (8 objets/s, 24 SU par tr/min), repris ici.",
+    "Scènes : TrommelScenes (intro, bins, outputs, sorting), TrommelColourScenes.colours, TrommelExtensionScenes.extension ; rendu : TrommelRenderer (pignon, tambour, voyants, leviers, tiroirs, objets qui roulent) porté pour notre moteur."
+  ],
+  "en": {
+    "slugEn": "excavate-trommel-guide",
+    "name": "Trommel",
+    "title": "Trommel — Create: Excavate guide",
+    "description": "The Create: Excavate Trommel sorts spoil into four classes: placing it, driving it, feeding it from a bin and lengthening it with extensions.",
+    "intro": "The <strong>Trommel</strong> is the rotary screen of Create: Excavate. All the <strong>spoil</strong> your buckets tear out of the ground goes in through its hopper, tumbles in a meshed drum driven by a shaft, and comes out sorted into four classes: <strong>fines</strong>, <strong>gravel</strong>, <strong>coarse</strong> and <strong>reject</strong>. Nothing is lost and no material turns into another. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Size",
+        "value": "5 × 3 × 3 blocks, hopper on the 3 head blocks"
+      },
+      {
+        "label": "Throughput",
+        "value": "8 items/s at 64 RPM, proportional to speed (32 at 256)"
+      },
+      {
+        "label": "Stress",
+        "value": "24 SU per RPM (+9 per extension)"
+      },
+      {
+        "label": "Storage",
+        "value": "1,024 items of input, 64 per output and for reject"
+      },
+      {
+        "label": "Outputs",
+        "value": "fines, gravel, coarse under the body; reject over the end lip"
+      },
+      {
+        "label": "Extensions",
+        "value": "up to 4 (13 blocks): +2 windows and +50% throughput each"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Steel Plate",
+          "Hopper",
+          "Steel Plate"
+        ],
+        [
+          "Iron Bars",
+          "Brass Casing",
+          "Iron Bars"
+        ],
+        [
+          "Steel Plate",
+          "Shaft",
+          "Steel Plate"
+        ]
+      ],
+      "result": "1 Trommel"
+    },
+    "videos": [
+      {
+        "id": "xcv_trommel_intro",
+        "name": "Setting up a Trommel",
+        "description": "The Trommel placed, the shaft entering at the reject end, the drum turning at 64 then 256 RPM, and spoil thrown into the hopper."
+      },
+      {
+        "id": "xcv_trommel_bins",
+        "name": "An Ore Bin on the hopper",
+        "description": "A bin fixed on the flange, a small bin on the reducer plate, then a bin higher up whose tailgate the Trommel opens."
+      },
+      {
+        "id": "xcv_trommel_extension",
+        "name": "Extensions",
+        "description": "Two extensions added, filtered windows, the output value box and lamps, the cascade, and an extension taken back with the Wrench."
+      }
+    ],
+    "sections": [
+      {
+        "id": "presentation",
+        "title": "Placing the Trommel",
+        "alt": "The complete Trommel on the plate: a 5-block meshed body and a hopper on its head",
+        "html": "<p>The Trommel is 5 blocks long, 3 wide and 3 high, plus a <strong>hopper</strong> on its three head blocks. You place it in one go, from its <strong>reject end</strong>: the machine extends ahead of you and to your right, and its outputs end up on your left.</p>"
+      },
+      {
+        "id": "entrainement",
+        "title": "Shaft and throughput",
+        "alt": "A motor and a shaft enter at the reject end and turn the drum",
+        "html": "<p>A Create shaft goes in at the reject end, in the bottom corner on the output side. A steel pinion there turns the drum's ring gear, 2.75 times slower and the other way round. The drum follows the network's speed and direction; it needs <strong>24 SU per RPM</strong>, i.e. 1,536 SU at 64 RPM. Throughput follows speed: <strong>8 items per second at 64 RPM</strong>, 32 at 256.</p>"
+      },
+      {
+        "id": "alimentation",
+        "title": "Feeding it",
+        "alt": "A small bin set in the middle of the hopper, on the reducer plate",
+        "html": "<p>Spoil goes in through the hopper: a funnel, a chute, a belt, a bucket pouring into it, or a bin. The hopper has a 3 × 3 flange: an <a href=\"/wiki/excavate-bennes-et-deversoir\">Ore Bin</a> set on it is fixed and drains through its bottom whenever the Trommel has room, without spilling anything. A smaller bin sits in the middle on a reducer plate.</p>"
+      },
+      {
+        "id": "benne-haute",
+        "title": "A bin higher up",
+        "alt": "A bin on posts opens its tailgate above the hopper and the stream falls in",
+        "html": "<p>The Trommel also spots a bin higher up, up to 8 blocks above, on a wagon, a machine or a vehicle. Once it stops, the Trommel opens its <strong>Bin Tailgate</strong> or <strong>Bin Discharge Valve</strong>: the stream falls into the hopper. Hopper full, bin empty or gone, it closes it again. Valves and tailgates are covered on the <a href=\"/wiki/excavate-vidange-des-bennes\">emptying bins</a> page.</p>"
+      },
+      {
+        "id": "rallonges",
+        "title": "Extensions",
+        "alt": "A Trommel lengthened by two blocks, its hopper still in the same place",
+        "html": "<p>A <strong>Trommel Extension</strong>, right-clicked onto the reject end, lengthens the drum by 2 blocks: the head and hopper stay put, the end moves back, and shafts in the way come back to you. Each extension adds 2 sorting windows just before the coarse output, 50% more throughput and 9 SU per RPM, up to 4 extensions (13 blocks). Sneaking with the <a href=\"/wiki/cle\">Wrench</a> on a window takes the last extension back, along with whatever was waiting in the machine.</p>"
+      },
+      {
+        "id": "reglages",
+        "title": "Filters, value box and lamps",
+        "alt": "The output boxes of a lengthened Trommel, levers and lamps in different states",
+        "html": "<p>Every output has a Create filter slot: a window only takes what its filter shows, and with an empty filter it is one more coarse output. Its value box sets the rate: 0 closes it, 1 to 64 items/s limits it, the maximum opens it; a redstone signal closes it. The lamp shows it: lit (open), half lit (limited), dark with a red cross (closed), blinking (full). What an output does not take moves on to the next output of its class, else to the reject.</p>"
+      },
+      {
+        "id": "tri-resume",
+        "title": "What the Trommel sorts",
+        "html": "<p>The drum splits spoil down to the grain into <strong>fines</strong> (dirt, sand, clay...), <strong>gravel</strong> and <strong>coarse</strong> (crushed stone, raw ore, coal), which fall under the body, and gives back <strong>reject</strong> unchanged over the end lip. Outputs, their coloured lamps, Ore Chutes and heaps are covered on the <a href=\"/wiki/excavate-trommel-sorties-et-tri\">Trommel outputs and sorting</a> page.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json, trommel key (size 5 × 3 × 3 + hopper 3, items_per_second_at_64rpm 8, stress_per_rpm 24, drum_ratio 2.75, input_items 1,024, output_items 64, reject_items 64, drop_items 16, flush_ticks 40, bin.search_up 8, extension max 4 / blocks 2 / windows 2 / rate_bonus 0.5 / stress_per_rpm 9, gate.max_limit 64, classes and colours); material classes: spoil.materials[].sieve; 16 ore grains per item: toothed_bucket.ore_grains.",
+      "Jar vs sources: the English strings in TrommelScenes.java still say \"4 items per second, 16 stress units per RPM\"; the game shows the jar's lang and ctm_spec.json (8 items/s, 24 SU per RPM), used here.",
+      "Scenes: TrommelScenes (intro, bins, outputs, sorting), TrommelColourScenes.colours, TrommelExtensionScenes.extension; rendering: TrommelRenderer (pinion, drum, lamps, levers, drawers, tumbling items) ported to our engine."
+    ]
+  }
+}

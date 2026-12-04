@@ -1,0 +1,541 @@
+{
+  "slug": "excavate-cowper-et-depoussiereur",
+  "name": "Cowper et pot à poussières",
+  "blockId": "create_excavate:cowper_casing",
+  "category": "excavate-metal",
+  "title": "Cowper et pot à poussières — Create: Excavate, guide",
+  "description": "Create: Excavate : le cowper chauffe le vent du haut fourneau avec son propre gaz ; le pot à poussières et le cyclone récupèrent la poudre. Tailles, débits.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Un haut fourneau de Create: Excavate soufflé à l'air froid marche ; soufflé à l'<strong>air chaud</strong>, il fond une fois et demie plus vite avec moins de coke. Le <strong>cowper</strong> est la tour qui chauffe ce vent en brûlant le <strong>gaz de gueulard</strong> que le four rejette. Sur le chemin du gaz, un <strong>pot à poussières</strong> (ou le petit <strong>cyclone</strong> DC1) récupère la poudre de minerai que le gaz emporte. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Gaz de gueulard",
+      "value": "1.25 mB par mB de vent soufflé au four ; poussé seul sur 16 tuyaux"
+    },
+    {
+      "label": "Cowper 3 x 3",
+      "value": "hauteur libre 5 à 10 ; 64 mB/t d’air chaud ; 1 brûleur"
+    },
+    {
+      "label": "Cowper 5 x 5",
+      "value": "hauteur libre 6 à 12 ; 160 mB/t ; 2 brûleurs"
+    },
+    {
+      "label": "Température",
+      "value": "600 °C + 100 par couche de briques, 1300 °C au plus ; souffle dès 900 °C"
+    },
+    {
+      "label": "Réserve",
+      "value": "12 800 mB d’air chaud par brique d’empilage ; 1 mB de gaz chauffe 2 mB d’air"
+    },
+    {
+      "label": "Pot à poussières",
+      "value": "1 poudre par 32 000 mB de gaz ; DC3 : 70, 80 ou 90 %% ; DC1 : 70 %%, 32 poudres"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Tôle de haut-fourneau",
+        "Tôle de haut-fourneau"
+      ],
+      [
+        "Tôle de haut-fourneau",
+        "Tôle de haut-fourneau"
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:riveted_plate",
+        "create_excavate:riveted_plate"
+      ],
+      [
+        "create_excavate:riveted_plate",
+        "create_excavate:riveted_plate"
+      ]
+    ],
+    "result": "4 tôle de cowper",
+    "resultItem": "create_excavate:cowper_casing"
+  },
+  "videos": [
+    {
+      "id": "xcv_cowper_circuit",
+      "name": "Le cowper et le gaz de gueulard",
+      "description": "Du four au cowper : la prise de gaz, le cyclone, la construction du cowper couche par couche, l'air froid, le brûleur, l'air chaud qui repart au four et le gaz en trop qui brûle au gueulard.",
+      "duration": "PT45S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "gaz"
+        },
+        {
+          "t": 12.0,
+          "section": "base"
+        },
+        {
+          "t": 15.5,
+          "section": "empilage"
+        },
+        {
+          "t": 19.6,
+          "section": "coupole"
+        },
+        {
+          "t": 26.9,
+          "section": "bruleur"
+        },
+        {
+          "t": 33.7,
+          "section": "air-chaud"
+        },
+        {
+          "t": 40.6,
+          "section": "gaz"
+        }
+      ]
+    },
+    {
+      "id": "xcv_cowper_ports",
+      "name": "Les ports du cowper",
+      "description": "Où poser l'arrivée d'air froid, la sortie d'air chaud, le brûleur, la sortie des fumées et la face de commande.",
+      "duration": "PT35S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "air-froid"
+        },
+        {
+          "t": 19.0,
+          "section": "sortie"
+        }
+      ]
+    },
+    {
+      "id": "xcv_cowper_alternance",
+      "name": "Deux cowpers en alternance",
+      "description": "L'un brûle le gaz pendant que l'autre souffle ; un levier sur les faces de commande les inverse.",
+      "duration": "PT28S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "gaz-et-vent"
+        },
+        {
+          "t": 16.2,
+          "section": "bascule"
+        }
+      ]
+    },
+    {
+      "id": "xcv_dust_catcher",
+      "name": "Construire un pot à poussières DC3",
+      "description": "Poutrelles, trémie et vanne, corps et coupole, col d'entrée et sortie ; la poudre monte derrière le verre jusqu'au pot plein.",
+      "duration": "PT40S",
+      "chapters": [
+        {
+          "t": 1.1,
+          "section": "corps"
+        },
+        {
+          "t": 14.8,
+          "section": "sortie-pot"
+        },
+        {
+          "t": 24.6,
+          "section": "poudre"
+        }
+      ]
+    },
+    {
+      "id": "xcv_dust_valve",
+      "name": "Vider le pot à poussières",
+      "description": "La vanne à guillotine au clic droit, le comparateur, puis le détecteur de seuil qui ouvre à 80 % et ferme sous 10 % : la poudre tombe sur le tapis.",
+      "duration": "PT42S",
+      "chapters": [
+        {
+          "t": 1.9,
+          "section": "vanne"
+        },
+        {
+          "t": 15.9,
+          "section": "comparateur"
+        },
+        {
+          "t": 33.0,
+          "section": "chute"
+        }
+      ]
+    },
+    {
+      "id": "xcv_dust_cyclone",
+      "name": "Le cyclone DC1",
+      "description": "Le petit pot à poussières d'un seul objet : tête, cône et bac, le gaz qui tourne, la jauge qui monte, la vanne qui vide.",
+      "duration": "PT27S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "cyclone"
+        },
+        {
+          "t": 15.2,
+          "section": "jauge"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "gaz",
+      "title": "Le gaz de gueulard",
+      "image": "xcv_cowper_circuit_gaz.webp",
+      "alt": "Un haut fourneau en marche, sa prise de gaz sous la plateforme du gueulard",
+      "video": "xcv_cowper_circuit",
+      "html": "<p>Un haut fourneau qui tourne fabrique du <strong>gaz de gueulard</strong> : 1,25 mB pour chaque mB de vent qu'il reçoit. Le gaz sort par la prise de gaz, sous la plateforme. Pas besoin de pompe : le four le pousse avec la pression du vent jusqu'à 16 tuyaux plus loin, comme une <a href=\"/wiki/pompe-mecanique\">pompe</a> de Create ; au-delà, une pompe prend le relais. Le gaz qu'aucun tuyau ne prend brûle au gueulard : le four ne s'arrête jamais. Un seul cowper en brûle environ deux cinquièmes.</p>"
+    },
+    {
+      "id": "base",
+      "title": "Construire le cowper",
+      "image": "xcv_cowper_circuit_base.webp",
+      "alt": "La couche de base du cowper, en tôle de cowper, à côté du four",
+      "html": "<p>Le cowper est un multibloc de 3 x 3 ou de 5 x 5 en <strong>tôle de cowper</strong> (recette ci-contre : quatre tôles de haut fourneau donnent quatre tôles de cowper). Commence par une couche de base pleine. Si la tour ne se forme pas, tes <a href=\"/wiki/lunettes-d-ingenieur\">lunettes d'ingénieur</a> ou une <a href=\"/wiki/cle\">clé</a> sur n'importe quelle pièce disent ce qui manque ou ce qui est mal placé.</p>"
+    },
+    {
+      "id": "empilage",
+      "title": "Le fût et les briques d’empilage",
+      "image": "xcv_cowper_circuit_empilage.webp",
+      "alt": "Le fût du cowper, ses fentes de verre fumé qui rougeoient",
+      "html": "<p>Au-dessus, le fût : un anneau de tôle rempli de <strong>briques d'empilage</strong> (une par couche en 3 x 3, neuf en 5 x 5). Chaque brique stocke 12 800 mB d'air chaud. La température maximale vaut 600 °C plus 100 °C par couche de briques, 1 300 °C au plus ; des fentes de verre fumé montrent les briques qui rougeoient. La hauteur libre va de 5 à 10 blocs en 3 x 3, de 6 à 12 en 5 x 5.</p>"
+    },
+    {
+      "id": "coupole",
+      "title": "La coupole et la cheminée",
+      "image": "xcv_cowper_circuit_coupole.webp",
+      "alt": "La coupole du cowper, la sortie des fumées et sa cheminée",
+      "html": "<p>Ferme le haut par une coupole pleine qui porte la <strong>sortie des fumées</strong>, sous une à trois <strong>cheminées de cowper</strong>. C'est la sortie des fumées qui tient le contrôleur du multibloc. Quand le cowper brûle, une fumée blanche monte de la cheminée.</p>"
+    },
+    {
+      "id": "bruleur",
+      "title": "Air froid et brûleur",
+      "image": "xcv_cowper_circuit_bruleur.webp",
+      "alt": "Le soufflet devant l’arrivée d’air froid, le brûleur à gaz qui flambe sur l’autre face",
+      "html": "<p>Le vent froid d'un <a href=\"/wiki/excavate-fonderie\">soufflet mécanique</a> entre par l'<strong>arrivée d'air froid</strong>, dans la base ou la moitié basse du fût. Le <strong>brûleur à gaz du cowper</strong>, dans la base seulement, brûle le gaz : 1 mB de gaz chauffe 2 mB d'air. Sans gaz brûlé, pas de chaleur.</p>"
+    },
+    {
+      "id": "air-chaud",
+      "title": "L’air chaud repart au four",
+      "image": "xcv_cowper_circuit_air-chaud.webp",
+      "alt": "La conduite d’air chaud qui part de la sortie du cowper vers les tuyères du four",
+      "html": "<p>L'air chaud ressort par la <strong>sortie d'air chaud</strong> (moitié haute du fût) dès que le cowper dépasse 900 °C : 64 mB par tick en 3 x 3, 160 en 5 x 5. Arrivé aux tuyères, il fait fondre une fois et demie plus vite avec moins de coke, et permet de fondre le cobalt.</p>"
+    },
+    {
+      "id": "air-froid",
+      "title": "Où poser les ports",
+      "image": "xcv_cowper_ports_air-froid.webp",
+      "alt": "Le cowper seul, la zone basse entourée de bleu",
+      "video": "xcv_cowper_ports",
+      "html": "<p>Les ports remplacent n'importe quelle tôle de l'enveloppe, comme les drains d'une fonderie, mais jamais dans un coin. Arrivées d'air froid : dans la base ou la moitié basse, autant que tu veux. Sorties d'air chaud (zone rouge) : moitié haute, autant que tu veux, le débit total reste celui du cowper. Brûleurs (zone verte) : la base seulement, un en 3 x 3, deux au plus en 5 x 5.</p>"
+    },
+    {
+      "id": "sortie",
+      "title": "Une seule sortie des fumées",
+      "image": "xcv_cowper_ports_sortie.webp",
+      "alt": "La moitié haute du fût entourée de rouge",
+      "html": "<p>La sortie des fumées est unique, sur la coupole, sous ses cheminées. La <strong>face de commande du cowper</strong> se pose n'importe où, une au plus : un signal de redstone met le cowper au gaz, un comparateur lit sa réserve.</p>"
+    },
+    {
+      "id": "gaz-et-vent",
+      "title": "Deux cowpers en alternance",
+      "image": "xcv_cowper_alternance_gaz-et-vent.webp",
+      "alt": "Deux cowpers côte à côte, fumée noire sur l’un, fumée blanche sur l’autre",
+      "video": "xcv_cowper_alternance",
+      "html": "<p>Un seul cowper suffit : il brûle et souffle en même temps. Deux cowpers en alternance font mieux. Avec une face de commande, la redstone le met <strong>au gaz</strong> (ports d'air fermés, il chauffe, fumée noire) ; sans signal il est <strong>au vent</strong> (brûleur fermé, il souffle, fumée blanche). Un cowper qui souffle sans brûler donne un vent 150 °C plus chaud : au-dessus de 1 250 °C, le four ne demande que 0,7 fois le coke au lieu de 0,8.</p>"
+    },
+    {
+      "id": "bascule",
+      "title": "Basculer au bon moment",
+      "image": "xcv_cowper_alternance_bascule.webp",
+      "alt": "Le levier abaissé : les deux cowpers ont échangé leurs rôles",
+      "html": "<p>Bascule quand celui qui souffle s'épuise : un comparateur sur sa face de commande lit la réserve (0 à 15), une bascule en T ou une horloge de 60 s fait le reste. Des vannes de Create sur chaque port (air entrant, air sortant, gaz) commandées par deux embrayages marchent aussi.</p>"
+    },
+    {
+      "id": "corps",
+      "title": "Le pot à poussières DC3",
+      "image": "xcv_dust_catcher_corps.webp",
+      "alt": "Le pot rond de 3 x 3 sur quatre poutrelles",
+      "video": "xcv_dust_catcher",
+      "html": "<p>Le gaz emporte de la poudre de minerai. Le <strong>pot à poussières</strong> DC3 la récupère : un pot rond de 3 x 3, haut de 4 à 6 blocs, posé sur des poutrelles de Create entre la prise de gaz du four et le brûleur du cowper. En bas, la trémie : la <strong>vanne de vidange du pot à poussières</strong> au milieu, de la <strong>tôle de pot à poussières</strong> sur les quatre côtés (les coins restent libres pour les poutrelles). Au-dessus, des couches pleines de tôle : le corps puis la coupole. Le pot se met en forme tout seul.</p>"
+    },
+    {
+      "id": "sortie-pot",
+      "title": "Entrée et sortie du gaz",
+      "image": "xcv_dust_catcher_sortie.webp",
+      "alt": "Le col d’entrée sur la coupole et la sortie sur le flanc, reliés à des tuyaux en verre",
+      "html": "<p>Le col, sur la coupole, est un brûleur à gaz du cowper tourné vers le haut : le gaz poussiéreux du four y entre. La sortie, un autre brûleur, se pose sur un flanc du corps, dans la moitié haute ; elle repousse le gaz propre sur 16 tuyaux de plus, comme le four. Dans la vidéo, nous montrons le gaz qui passe dans les tuyaux en verre.</p>"
+    },
+    {
+      "id": "poudre",
+      "title": "La poudre qui monte",
+      "image": "xcv_dust_catcher_poudre.webp",
+      "alt": "La poudre de fer visible derrière les fentes de verre du pot",
+      "html": "<p>Le gaz porte une poudre pour 32 000 mB, et le pot en garde une part : 70, 80 ou 90 % pour une hauteur de 4, 5 ou 6. Il contient 48, 64 ou 80 poudres. C'est la poudre du métal de la charge du four, le plus souvent de la <strong>poudre de minerai de fer</strong> : tu la vois monter derrière le verre. Plein, il ne retient plus rien, mais le gaz passe toujours : une bouffée brune sort à la sortie et les lunettes affichent « Plein ».</p>"
+    },
+    {
+      "id": "vanne",
+      "title": "Vider le pot",
+      "image": "xcv_dust_valve_vanne.webp",
+      "alt": "La vanne ouverte sous la trémie, la poudre tombe dans la chute à minerai",
+      "video": "xcv_dust_valve",
+      "html": "<p>Sous le milieu de la trémie, la vanne à guillotine verse dans le bloc dessous : un tapis, un coffre, un entonnoir ou une chute à minerai. Clic droit pour l'ouvrir ou la fermer ; ouverte, elle verse 4 poudres par seconde. Un signal de redstone sur n'importe quelle pièce du pot la tient ouverte aussi (une <a href=\"/wiki/liaison-de-redstone\">liaison de redstone</a> par exemple).</p>"
+    },
+    {
+      "id": "comparateur",
+      "title": "Le vider tout seul",
+      "image": "xcv_dust_valve_comparateur.webp",
+      "alt": "Un comparateur et une lampe derrière le pot, un détecteur de seuil dans un coin de la trémie",
+      "html": "<p>Un comparateur lit le remplissage, de 0 à 15. Un <a href=\"/wiki/detecteur-de-seuil\">détecteur de seuil</a> lit le pot comme un inventaire : glissé dans un coin de la trémie contre un flanc, son signal atteint la trémie. Règle-le pour s'allumer au-dessus de 80 % et s'éteindre sous 10 % : le pot se vide seul quand il est presque plein, et se referme presque vide.</p>"
+    },
+    {
+      "id": "chute",
+      "title": "Sur le tapis",
+      "image": "xcv_dust_valve_chute.webp",
+      "alt": "La poudre de fer posée sur le tapis sous la chute à minerai",
+      "html": "<p>La poudre descend la chute à minerai et tombe sur le tapis, qui l'emporte vers le four ou la fonderie : c'est du minerai déjà broyé, qui rend plus de métal qu'un minerai brut.</p>"
+    },
+    {
+      "id": "cyclone",
+      "title": "Le cyclone DC1",
+      "image": "xcv_dust_cyclone_cyclone.webp",
+      "alt": "Le cyclone : tête, cône étagé et bac à jauge, sur une chute à minerai",
+      "video": "xcv_dust_cyclone",
+      "html": "<p>Pour débuter, le <strong>cyclone à poussières (DC1)</strong> : un seul objet pose ses trois blocs (tête, cône et bac). Il capte 70 % et contient 32 poudres. Le gaz poussiéreux entre par l'avant de la tête et tourne ; le gaz propre sort par le haut.</p>"
+    },
+    {
+      "id": "jauge",
+      "title": "Sa jauge et sa vanne",
+      "image": "xcv_dust_cyclone_jauge.webp",
+      "alt": "La jauge vitrée du bac, à moitié pleine",
+      "html": "<p>La poudre descend le cône étagé dans le bac et monte dans sa jauge vitrée. Sa vanne marche comme celle du DC3 : clic droit ou redstone, comparateur, détecteur de seuil. Ici, elle verse dans une chute à minerai.</p>"
+    }
+  ],
+  "related": [
+    "excavate-haut-fourneau",
+    "excavate-haut-fourneau-en-marche",
+    "excavate-fonderie",
+    "excavate-plancher-de-coulee",
+    "detecteur-de-seuil",
+    "pompe-mecanique",
+    "lunettes-d-ingenieur",
+    "create-excavate"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clé cowper (gas.per_wind 1,25, pressure_per_wind 2,5 ; sizes 3 : hauteur 5 à 10, flow 64, 1 brûleur ; 5 : 6 à 12, flow 160, 2 brûleurs ; temp : base 600, per_layer 100, cap 1 300, hot_min 900 ; reserve_per_checker 12 800 ; air_per_gas 2 ; chimney 1 à 3 ; alternance : bonus 150, min_temp 1 250, coke 0,7 ; dust_catcher : gas_per_item 32 000, pour_per_second 4, dc3 capture 0,5 + 0,1 par couche, 16 poudres par couche + 16 dans la trémie, dc1 capture 0,7, 32 poudres) ; air_flow (allures du gaz dans les tuyaux en verre : moyenne dès 16, forte dès 32).",
+    "Scènes : CowperScenes.circuit, .ports, .alternance (cowper.nbt, cowper_alternance.nbt), DustCatcherScenes.build, .valve, .cyclone ; le cowper et le pot n'ont pas de rendu de bloc-entité (états des blocs). Retouches : gaz dans les tuyaux en verre, poudre qui tombe de la vanne ouverte, cadrage resserré sur le cowper des ports."
+  ],
+  "en": {
+    "slugEn": "excavate-cowpers-and-dust-catcher",
+    "name": "Cowpers and dust catcher",
+    "title": "Cowpers and dust catcher — Create: Excavate guide",
+    "description": "Create: Excavate: the Cowper heats the blast furnace's air with its own top gas, while the dust catcher and cyclone recover the ore dust. Sizes, flows, setups.",
+    "intro": "A Create: Excavate blast furnace blown with cold air works; blown with <strong>hot blast</strong>, it melts one and a half times faster with less coke. The <strong>Cowper</strong> is the tower that heats that blast by burning the <strong>top gas</strong> the furnace gives off. On the gas line, a <strong>dust catcher</strong> (or the small DC1 <strong>cyclone</strong>) recovers the ore dust the gas carries away. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Top gas",
+        "value": "1.25 mB per mB of blast blown into the furnace; pushed on its own for 16 pipes"
+      },
+      {
+        "label": "3 x 3 Cowper",
+        "value": "free height 5 to 10; 64 mB/t of hot blast; 1 burner"
+      },
+      {
+        "label": "5 x 5 Cowper",
+        "value": "free height 6 to 12; 160 mB/t; 2 burners"
+      },
+      {
+        "label": "Temperature",
+        "value": "600 °C + 100 per checker layer, 1,300 °C at most; blows from 900 °C"
+      },
+      {
+        "label": "Reserve",
+        "value": "12,800 mB of hot blast per Checker Brick; 1 mB of gas heats 2 mB of air"
+      },
+      {
+        "label": "Dust catcher",
+        "value": "1 dust per 32,000 mB of gas; DC3: 70, 80 or 90%; DC1: 70%, 32 dusts"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Blast Furnace Plate",
+          "Blast Furnace Plate"
+        ],
+        [
+          "Blast Furnace Plate",
+          "Blast Furnace Plate"
+        ]
+      ],
+      "result": "4 Cowper Casing"
+    },
+    "videos": [
+      {
+        "id": "xcv_cowper_circuit",
+        "name": "The Cowper and the top gas",
+        "description": "From furnace to Cowper: the gas port, the cyclone, the Cowper built layer by layer, the cold blast, the burner, the hot blast going back to the furnace and the spare gas flaring at the top."
+      },
+      {
+        "id": "xcv_cowper_ports",
+        "name": "Cowper ports",
+        "description": "Where the Cold Blast Inlet, Hot Blast Outlet, Gas Burner, Flue Outlet and Control Face go."
+      },
+      {
+        "id": "xcv_cowper_alternance",
+        "name": "Two Cowpers in turn",
+        "description": "One burns gas while the other blows; a lever on the Control Faces swaps them."
+      },
+      {
+        "id": "xcv_dust_catcher",
+        "name": "Building a DC3 dust catcher",
+        "description": "Girders, hopper and valve, body and dome, inlet neck and outlet; the dust rises behind the glass until the pot is full."
+      },
+      {
+        "id": "xcv_dust_valve",
+        "name": "Emptying the dust catcher",
+        "description": "The guillotine valve on right-click, the comparator, then the Threshold Switch opening at 80% and closing below 10%: the dust falls onto the belt."
+      },
+      {
+        "id": "xcv_dust_cyclone",
+        "name": "The DC1 cyclone",
+        "description": "The one-item dust catcher: head, cone and bin, the swirling gas, the rising gauge, the valve that empties it."
+      }
+    ],
+    "sections": [
+      {
+        "id": "gaz",
+        "title": "Top gas",
+        "alt": "A running blast furnace, its gas port under the top deck",
+        "html": "<p>A running blast furnace makes <strong>top gas</strong>: 1.25 mB for every mB of blast it receives. The gas leaves through the gas port, under the deck. No pump needed: the furnace pushes it with the blast pressure up to 16 pipes away, like a Create <a href=\"/en/wiki/mechanical-pump\">pump</a>; beyond that a pump takes over. Gas that no pipe takes flares at the top: the furnace never stops. A single Cowper burns about two fifths of it.</p>"
+      },
+      {
+        "id": "base",
+        "title": "Building the Cowper",
+        "alt": "The Cowper base layer, in Cowper Casing, next to the furnace",
+        "html": "<p>The Cowper is a 3 x 3 or 5 x 5 multiblock of <strong>Cowper Casing</strong> (recipe shown: four blast furnace plates make four Cowper Casings). Start with a full base layer. If the tower does not form, <a href=\"/en/wiki/engineers-goggles\">Engineer's Goggles</a> or a <a href=\"/en/wiki/wrench\">Wrench</a> on any part tell you what is missing or misplaced.</p>"
+      },
+      {
+        "id": "empilage",
+        "title": "The shaft and Checker Bricks",
+        "alt": "The Cowper shaft, its smoked-glass slits glowing",
+        "html": "<p>Above it, the shaft: a ring of casing filled with <strong>Checker Bricks</strong> (one per layer on 3 x 3, nine on 5 x 5). Each brick stores 12,800 mB of hot blast. The maximum temperature is 600 °C plus 100 °C per checker layer, 1,300 °C at most; smoked-glass slits show the bricks glowing. Free height runs from 5 to 10 blocks on 3 x 3, 6 to 12 on 5 x 5.</p>"
+      },
+      {
+        "id": "coupole",
+        "title": "Dome and chimney",
+        "alt": "The Cowper dome, the Flue Outlet and its chimney",
+        "html": "<p>Close the top with a full dome carrying the <strong>Cowper Flue Outlet</strong>, under one to three <strong>Cowper Chimney</strong> blocks. The Flue Outlet holds the multiblock's controller. When the Cowper burns, white smoke rises from the chimney.</p>"
+      },
+      {
+        "id": "bruleur",
+        "title": "Cold blast and burner",
+        "alt": "The bellows by the Cold Blast Inlet, the Gas Burner flaming on the other side",
+        "html": "<p>Cold blast from a <a href=\"/en/wiki/excavate-fonderie\">Mechanical Bellows</a> enters through the <strong>Cowper Cold Blast Inlet</strong>, in the base or the lower half of the shaft. The <strong>Cowper Gas Burner</strong>, in the base only, burns the gas: 1 mB of gas heats 2 mB of air. No gas burned, no heat.</p>"
+      },
+      {
+        "id": "air-chaud",
+        "title": "Hot blast back to the furnace",
+        "alt": "The hot blast line from the Cowper outlet to the furnace tuyeres",
+        "html": "<p>Hot blast leaves through the <strong>Cowper Hot Blast Outlet</strong> (upper half of the shaft) once the Cowper is above 900 °C: 64 mB per tick on 3 x 3, 160 on 5 x 5. At the tuyeres it melts one and a half times faster with less coke, and lets cobalt melt.</p>"
+      },
+      {
+        "id": "air-froid",
+        "title": "Where the ports go",
+        "alt": "The Cowper on its own, the lower zone outlined in blue",
+        "html": "<p>Ports replace any casing of the shell, like the drains of a smeltery, but never in a corner. Cold Blast Inlets: base or lower half, as many as you like. Hot Blast Outlets (red zone): upper half, as many as you like, the total flow stays the Cowper's. Gas Burners (green zone): base only, one on 3 x 3, up to two on 5 x 5.</p>"
+      },
+      {
+        "id": "sortie",
+        "title": "A single Flue Outlet",
+        "alt": "The upper half of the shaft outlined in red",
+        "html": "<p>There is only one Flue Outlet, on the dome, under its chimneys. The <strong>Cowper Control Face</strong> goes anywhere, one at most: a redstone signal puts the Cowper on gas, a comparator reads its reserve.</p>"
+      },
+      {
+        "id": "gaz-et-vent",
+        "title": "Two Cowpers in turn",
+        "alt": "Two Cowpers side by side, black smoke on one, white smoke on the other",
+        "html": "<p>One Cowper is enough: it burns and blows at the same time. Two Cowpers in turn do better. With a Control Face, redstone puts it <strong>on gas</strong> (air ports closed, it heats up, black smoke); no signal puts it <strong>on blast</strong> (burner closed, it blows, white smoke). A Cowper that blows without burning gives blast 150 °C hotter: above 1,250 °C the furnace only needs 0.7 times the coke instead of 0.8.</p>"
+      },
+      {
+        "id": "bascule",
+        "title": "Switching at the right time",
+        "alt": "The lever pulled: the two Cowpers have swapped roles",
+        "html": "<p>Switch when the blowing one runs low: a comparator on its Control Face reads the reserve (0 to 15), a T flip-flop or a 60 s clock does the rest. Create valves on each port (air in, air out, gas) driven by two clutches work as well.</p>"
+      },
+      {
+        "id": "corps",
+        "title": "The DC3 dust catcher",
+        "alt": "The round 3 x 3 pot on four girders",
+        "html": "<p>The gas carries ore dust away. The DC3 <strong>dust catcher</strong> recovers it: a round 3 x 3 pot, 4 to 6 blocks tall, standing on Create girders between the furnace's gas port and the Cowper's burner. At the bottom, the hopper: the <strong>Dust Catcher Drain Valve</strong> in the middle, <strong>Dust Catcher Casing</strong> on the four sides (the corners stay free for the girders). Above, full layers of casing: the body, then the dome. The pot shapes itself.</p>"
+      },
+      {
+        "id": "sortie-pot",
+        "title": "Gas in and out",
+        "alt": "The inlet neck on the dome and the outlet on the side, joined to glass pipes",
+        "html": "<p>The neck on the dome is a Cowper Gas Burner facing up: the dusty gas from the furnace comes in there. The outlet, another burner, goes on a side of the body, in the upper half; it pushes the clean gas 16 more pipes, like the furnace. In the video we show the gas going through the glass pipes.</p>"
+      },
+      {
+        "id": "poudre",
+        "title": "The rising dust",
+        "alt": "Iron dust visible behind the glass slits of the pot",
+        "html": "<p>The gas carries one dust per 32,000 mB, and the pot keeps its share: 70, 80 or 90% for a height of 4, 5 or 6. It holds 48, 64 or 80 dusts. It is the dust of the metal in the furnace charge, most often <strong>Iron Ore Dust</strong>: you watch it rise behind the glass. Once full it catches nothing more, but the gas still goes through: a brown puff at the outlet, and “Full” on the goggles.</p>"
+      },
+      {
+        "id": "vanne",
+        "title": "Emptying the pot",
+        "alt": "The valve open under the hopper, dust falling into the Ore Chute",
+        "html": "<p>Under the middle of the hopper, the guillotine valve pours into the block below: a belt, a chest, a funnel or an Ore Chute. Right-click to open or close it; open, it pours 4 dusts a second. A redstone signal on any part of the pot holds it open too (a <a href=\"/en/wiki/redstone-link\">Redstone Link</a> for instance).</p>"
+      },
+      {
+        "id": "comparateur",
+        "title": "Letting it empty itself",
+        "alt": "A comparator and a lamp behind the pot, a Threshold Switch in a hopper corner",
+        "html": "<p>A comparator reads the fill level, 0 to 15. A <a href=\"/en/wiki/threshold-switch\">Threshold Switch</a> reads the pot like an inventory: tucked into a hopper corner against a side, its signal reaches the hopper. Set it to turn on above 80% and off below 10%: the pot empties itself when nearly full and closes when nearly empty.</p>"
+      },
+      {
+        "id": "chute",
+        "title": "Onto the belt",
+        "alt": "Iron dust on the belt under the Ore Chute",
+        "html": "<p>The dust goes down the Ore Chute onto the belt, which carries it to the furnace or the foundry: it is ore already ground, which gives more metal than raw ore.</p>"
+      },
+      {
+        "id": "cyclone",
+        "title": "The DC1 cyclone",
+        "alt": "The cyclone: head, stepped cone and gauged bin, on an Ore Chute",
+        "html": "<p>For a start, the <strong>Dust Cyclone (DC1)</strong>: one item places all three blocks (head, cone and bin). It catches 70% and holds 32 dusts. Dusty gas enters the front of the head and swirls; clean gas leaves on top.</p>"
+      },
+      {
+        "id": "jauge",
+        "title": "Its gauge and valve",
+        "alt": "The bin’s glass gauge, half full",
+        "html": "<p>The dust drops down the stepped cone into the bin and rises in its glass gauge. Its valve works like the DC3's: right-click or redstone, comparator, Threshold Switch. Here it pours into an Ore Chute.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Numbers: the jar's ctm_spec.json, key cowper (gas.per_wind 1.25; sizes 3: height 5 to 10, flow 64, 1 burner; 5: 6 to 12, flow 160, 2 burners; temp: base 600, per_layer 100, cap 1,300, hot_min 900; reserve_per_checker 12,800; air_per_gas 2; chimney 1 to 3; alternance: bonus 150, min_temp 1,250, coke 0.7; dust_catcher: gas_per_item 32,000, pour_per_second 4, dc3 capture 0.5 + 0.1 per layer, dc1 capture 0.7, 32 dusts); air_flow.",
+      "Scenes: CowperScenes.circuit, .ports, .alternance, DustCatcherScenes.build, .valve, .cyclone; the Cowper and the dust catcher have no block entity renderer (block states). Touch-ups: gas in the glass pipes, dust falling from the open valve, tighter framing on the Cowper in the ports scene."
+    ]
+  }
+}

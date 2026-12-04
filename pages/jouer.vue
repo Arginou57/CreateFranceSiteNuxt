@@ -686,6 +686,6 @@ useHead({
 @media (max-width: 479px) {
   /* the large IP chip would cut the address at 390px: same size as the md chip there */
   .play-hero__ip { gap: var(--space-3); }
-  .play-hero__ip :deep(.ui-ip__addr) { font-size: var(--fs-base); }
+  .play-hero__ip :deep(.ui-ip__addr) { font-size: var(--fs-sm); }
 }
 </style>

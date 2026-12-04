@@ -1,0 +1,385 @@
+{
+  "slug": "excavate-tetes-et-nivellement",
+  "name": "Têtes rotatives et nivellement",
+  "blockId": "create_excavate:tunnel_head_d3",
+  "category": "excavate",
+  "title": "Tunneliers, têtes et nivellement — Create: Excavate, guide",
+  "description": "Tunneliers Ø3 à Ø13, tête et fraiseuse de plafond, godet qui aplanit et godet de pelleteuse de Create: Excavate : réglages, contraintes et débits.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Pour percer une galerie ou dégager un plafond, Create: Excavate ajoute des <strong>têtes rotatives</strong> garnies des mêmes pics que le godet à dents : les <strong>tunneliers</strong> Ø3 à Ø13, la <strong>tête de plafond</strong> et la <strong>fraiseuse de plafond</strong>. Les godets, eux, savent aussi aplanir un chantier, et le <strong>godet de pelleteuse</strong> creuse vers l'engin. Tout cela est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Tunneliers",
+      "value": "Tunnelier Ø3, Tunnelier Ø5, Tunnelier Ø7, Tunnelier Ø9 et Tunnelier Ø13"
+    },
+    {
+      "label": "Contrainte",
+      "value": "8, 24, 48, 80 et 168 su par tr/min selon le diamètre"
+    },
+    {
+      "label": "Débit",
+      "value": "pierre, à 64 tr/min en T2 : 4, 9, 16, 28 et 54 blocs par seconde"
+    },
+    {
+      "label": "Pics",
+      "value": "2, 3, 4, 5 et 7 jeux de dents ; tête de plafond : 1"
+    },
+    {
+      "label": "Tête de plafond",
+      "value": "Ø1, 8 su par tr/min, 4 blocs de pierre par seconde à 64 tr/min"
+    },
+    {
+      "label": "Fraiseuse",
+      "value": "Ø1 ou Ø2, 1 à 7 blocs ; 3 su par tr/min et 0,4 bloc/s par bloc de face"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Jeu de dents forgées",
+        "Plaque d'acier",
+        "Jeu de dents forgées"
+      ],
+      [
+        "Plaque de fer",
+        "Grande roue dentée",
+        "Plaque de fer"
+      ],
+      [
+        "Plaque d'acier",
+        "Boitier d'andésite",
+        "Plaque d'acier"
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:teeth_set_t1",
+        "create_excavate:steel_plate",
+        "create_excavate:teeth_set_t1"
+      ],
+      [
+        "create:iron_sheet",
+        "create:large_cogwheel",
+        "create:iron_sheet"
+      ],
+      [
+        "create_excavate:steel_plate",
+        "create:andesite_casing",
+        "create_excavate:steel_plate"
+      ]
+    ],
+    "result": "1 Tunnelier Ø3",
+    "resultItem": "create_excavate:tunnel_head_d3"
+  },
+  "videos": [
+    {
+      "id": "xcv_rotary_tunnel",
+      "name": "Percer un tunnel au tunnelier Ø3",
+      "description": "Le tunnelier, son arbre au dos et son port de marinage : il coupe trois tranches de pierre en avançant, puis on passe ses réglages en revue.",
+      "duration": "PT46S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "tunnelier"
+        },
+        {
+          "t": 13.6,
+          "section": "marinage"
+        },
+        {
+          "t": 23.7,
+          "section": "reglages"
+        }
+      ]
+    },
+    {
+      "id": "xcv_rotary_ceiling",
+      "name": "Rehausser un plafond à la tête de plafond",
+      "description": "Une tête conique tournée vers le haut coupe le bloc devant sa pointe ; les gravats tombent en tas au sol.",
+      "duration": "PT25S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "plafond"
+        }
+      ]
+    },
+    {
+      "id": "xcv_ceiling_cutter",
+      "name": "La fraiseuse de plafond et son tablier",
+      "description": "Deux fraises ovales de part et d'autre d'un carter : la zone de coupe, les gravats qui tombent, puis le tablier ramasseur qui les recueille.",
+      "duration": "PT46S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "fraiseuse"
+        },
+        {
+          "t": 14.4,
+          "section": "tablier"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bucket_grade",
+      "name": "Aplanir avec un godet",
+      "description": "Un signal sur la flasque gauche comble les trous devant les dents, un signal sur la droite vide le godet en tas.",
+      "duration": "PT46S",
+      "chapters": [
+        {
+          "t": 1.9,
+          "section": "nivellement"
+        }
+      ]
+    },
+    {
+      "id": "xcv_excavator_bucket",
+      "name": "Le godet de pelleteuse",
+      "description": "Le godet pivote de -30 à +135° sans rien verser, puis lâche sa charge dans une benne en ouvrant son clapet.",
+      "duration": "PT35S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "pelleteuse"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "tunnelier",
+      "title": "Le tunnelier",
+      "image": "xcv_rotary_tunnel_tunnelier.webp",
+      "alt": "Un tunnelier Ø3 posé contre un massif de pierre, son moteur au dos",
+      "video": "xcv_rotary_tunnel",
+      "html": "<p>Le <strong>tunnelier</strong> (Tunnel Boring Head) est une tête ronde à attaque pleine montée sur un carter, en cinq tailles : Ø3, Ø5, Ø7, Ø9 et Ø13. L'arbre entre par le dos. Un gros diamètre coûte cher : 8 su par tr/min pour le Ø3, 24, 48, 80 puis 168 pour le Ø13. En échange, à 64 tr/min avec des pics T2, il abat 4 blocs de pierre par seconde en Ø3 et jusqu'à 54 en Ø13. Le Ø3 se fabrique à l'établi, les autres à l'<a href=\"/wiki/etabli-mecanique\">établi mécanique</a>.</p>"
+    },
+    {
+      "id": "pics",
+      "title": "Les pics",
+      "html": "<p>Ses pics sont les jeux de dents du godet : T1 pour la terre, T2 pour la pierre, T3 pour l'ardoise des abîmes et les minerais (page du <a href=\"/wiki/excavate-godet-a-dents\">godet à dents</a>). Il en faut un jeu par bras : 2 pour le Ø3, 3, 4, 5 puis 7 pour le Ø13. Sans pics, la tête tourne mais ne coupe rien. Les pics s'usent comme les dents d'un godet.</p>"
+    },
+    {
+      "id": "marinage",
+      "title": "Le port de marinage",
+      "image": "xcv_rotary_tunnel_marinage.webp",
+      "alt": "Le tunnelier avance d’un bloc après chaque tranche, sa benne sous le dos",
+      "html": "<p>La tête coupe la tranche devant elle. Le déblai sort par le <strong>port de marinage</strong>, la case sous son dos : une benne, un tapis, une glissière ou un coffre accrochés là reçoivent tout, au grain près. Sans rien dessous, la tête garde son déblai et s'arrête une fois pleine ; mieux vaut un <a href=\"/wiki/excavate-deblais-et-aspiration\">tuyau d'aspiration</a>.</p>"
+    },
+    {
+      "id": "reglages",
+      "title": "Les réglages",
+      "html": "<p>Deux panneaux sur ses flancs règlent le sol du tunnel (P1 sol plat, ou P3 qui garde le sol d'une galerie) et la pente : à plat, ou une rangée vers le bas ou vers le haut tous les 8, 4 ou 2 blocs, en marches nettes. Dessus, à l'avant, le surcreusage ajoute un anneau de 0 à 3 blocs autour de la tête (1 par défaut) pour que l'engin puisse braquer ; à l'arrière, la profondeur d'avance règle combien de tranches (1 à 3) la tête voit devant elle. Un signal de redstone arrête la coupe ; sur une machine de Create, il coupe en avançant, comme la <a href=\"/wiki/perceuse-mecanique\">perceuse mécanique</a>.</p>"
+    },
+    {
+      "id": "plafond",
+      "title": "La tête de plafond",
+      "image": "xcv_rotary_ceiling_plafond.webp",
+      "alt": "Une tête conique tournée vers le haut a percé le plafond, un petit tas de gravats au sol",
+      "video": "xcv_rotary_ceiling",
+      "html": "<p>La <strong>tête de plafond</strong> (Ceiling Cutting Head) est une tête conique de Ø1 qui coupe le bloc devant sa pointe. Comme la perceuse, elle se tourne dans les six directions. Les gravats tombent droit et s'entassent au sol, où un godet vient les reprendre. Elle prend un jeu de pics et coûte 8 su par tr/min ; le réglage du jar lui donne 4 blocs de pierre par seconde à 64 tr/min en T2.</p>"
+    },
+    {
+      "id": "fraiseuse",
+      "title": "La fraiseuse de plafond",
+      "image": "xcv_ceiling_cutter_fraiseuse.webp",
+      "alt": "La fraiseuse de plafond, deux fraises ovales de part et d’autre de son carter, sur un moteur",
+      "video": "xcv_ceiling_cutter",
+      "html": "<p>La <strong>fraiseuse de plafond</strong> (Ceiling Cutter) porte deux fraises ovales de part et d'autre d'un carter d'entraînement. Des blocs posés côte à côte, tournés du même côté, forment seuls une fraiseuse de Ø1 ou Ø2 et de 1 à 7 blocs de long. Un seul arbre l'entraîne, au dos du carter du milieu. Chaque bloc de face coûte 3 su par tr/min, demande un jeu de pics (posés tous d'un coup) et abat 0,4 bloc de pierre par seconde à 64 tr/min en T2.</p>"
+    },
+    {
+      "id": "tablier",
+      "title": "Sa zone et le tablier ramasseur",
+      "image": "xcv_ceiling_cutter_tablier.webp",
+      "alt": "Le tablier ramasseur posé contre la fraiseuse, une benne sous sa goulotte",
+      "html": "<p>Elle coupe tout autour de sa tête jusqu'à r + 1 blocs (r de 0 à 2, 1 par défaut), jamais derrière son dos, ni sa propre machine, ni le sol sous elle. Le <strong>tablier ramasseur</strong> (Collecting Apron), posé contre la fraiseuse, recueille tout et le verse par sa goulotte dans la case du dessous. Sur le flanc du bloc d'extrémité, deux panneaux règlent r et le mode pas à pas (une couche par impulsion de redstone).</p>"
+    },
+    {
+      "id": "nivellement",
+      "title": "Aplanir avec un godet",
+      "image": "xcv_bucket_grade_remblai.webp",
+      "alt": "Le godet à dents a comblé les trous devant ses dents avec de la terre puis du gravier",
+      "video": "xcv_bucket_grade",
+      "html": "<p>Vu depuis l'engin, un signal sur la flasque <strong>gauche</strong> aplanit, sur la flasque droite il vide le godet en tas ; les deux à la fois, la gauche gagne. En aplanissant, le godet comble les trous devant ses dents avec des blocs pleins, jusqu'à sa lame, jamais au-dessus. Il trie son déblai : la matière la plus abondante d'abord, en blocs purs, puis du <strong>remblai</strong> (Backfill) qui garde ses grains, et en dernier recours une couche de tas. Le minerai reste dans le godet. La molette du dos choisit jusqu'à la lame (NV2) ou un niveau fixé (NV3).</p>"
+    },
+    {
+      "id": "pelleteuse",
+      "title": "Le godet de pelleteuse",
+      "image": "xcv_excavator_bucket_clapet.webp",
+      "alt": "Le godet de pelleteuse au-dessus d’une benne, son clapet de fond ouvert",
+      "video": "xcv_excavator_bucket",
+      "html": "<p>Le <strong>godet de pelleteuse</strong> (Excavator Bucket) est un godet à dents à clapet de fond, monté bouche vers l'engin. Il creuse en se repliant, de -30 à +135° : devant sa lèvre, dessous et derrière son talon, jamais le sol où se tient l'engin. Penché, il ne verse jamais. Un signal sur un flanc ouvre le clapet (70°) et lâche la charge dans la benne du dessous, à n'importe quel angle ; un signal au dos bloque le creusage. Sur une machine de Create, des <a href=\"/wiki/controles-de-machine\">contrôles de machine</a> réglés sur une trappe en fer le font lâcher.</p>"
+    }
+  ],
+  "related": [
+    "create-excavate",
+    "excavate-godet-a-dents",
+    "excavate-godet-chargeur",
+    "excavate-deblais-et-aspiration",
+    "perceuse-mecanique",
+    "etabli-mecanique",
+    "controles-de-machine",
+    "roulement-mecanique"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Tunneliers : ctm_spec.json du jar, clé rotary_heads.sizes (stone_rate = blocs de pierre par seconde à 64 tr/min en T2 : 4, 9, 16, 28, 54 ; stress_per_rpm 8, 24, 48, 80, 168 ; pick_sets 2, 3, 4, 5, 7), slopes [0, 8, 4, 2], overcut 0 à 3 (1), zone.depth 1 à 3 (3) ; tête de plafond : rotary_heads.ceiling (stone_rate 4,0, stress_per_rpm 8, pick_sets 1). La bulle du Ponder annonce un bloc toutes les deux secondes : c'est la valeur par défaut du code (RotaryHeadSpec.CEIL_RATE 0,5), remplacée par celle de ctm_spec.json dans le jar.",
+    "Fraiseuse : ctm_spec.json, clé ceiling_cutter (diameters 1, 2 ; longueur 1 à 7 ; stone_rate_per_face 0,4 ; stress_per_face 3 ; pick_sets_per_face 1 ; radius 0 à 2, 1 par défaut).",
+    "Godet de pelleteuse : jar 0.1.18, ExcavatorBucketBlock (DIG_MIN_TILT -30, DIG_MAX_TILT 135, FLAP_OPEN_DEG 70, FLAP_SPEED_DEG 14) ; recettes : data/create_excavate/recipe/crafting/tunnel_head_d3.json, ceiling_head.json, ceiling_cutter.json, ceiling_cutter_apron.json, excavator_bucket.json, mechanical_crafting/tunnel_head_d5 à d13.",
+    "Scènes : RotaryHeadScenes.tunnel et ceiling, CeilingCutterScenes.cutter, GradeExcavatorScenes.grade et excavator."
+  ],
+  "en": {
+    "slugEn": "excavate-heads-and-grading",
+    "name": "Rotary heads and grading",
+    "title": "Tunnel heads and grading — Create: Excavate guide",
+    "description": "Create: Excavate Tunnel Boring Heads Ø3 to Ø13, Ceiling Cutting Head, Ceiling Cutter, grading with a bucket and the Excavator Bucket: settings and rates.",
+    "intro": "To bore a gallery or clear a ceiling, Create: Excavate adds <strong>rotary heads</strong> fitted with the same picks as the Toothed Loader Bucket: the <strong>Tunnel Boring Heads</strong> Ø3 to Ø13, the <strong>Ceiling Cutting Head</strong> and the <strong>Ceiling Cutter</strong>. Buckets can also grade a site, and the <strong>Excavator Bucket</strong> digs towards the machine. All of it is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Tunnel heads",
+        "value": "Tunnel Boring Head Ø3, Tunnel Boring Head Ø5, Tunnel Boring Head Ø7, Tunnel Boring Head Ø9 and Tunnel Boring Head Ø13"
+      },
+      {
+        "label": "Stress",
+        "value": "8, 24, 48, 80 and 168 su per RPM depending on the diameter"
+      },
+      {
+        "label": "Rate",
+        "value": "stone, at 64 RPM with T2: 4, 9, 16, 28 and 54 blocks per second"
+      },
+      {
+        "label": "Picks",
+        "value": "2, 3, 4, 5 and 7 teeth sets; ceiling head: 1"
+      },
+      {
+        "label": "Ceiling head",
+        "value": "Ø1, 8 su per RPM, 4 stone blocks per second at 64 RPM"
+      },
+      {
+        "label": "Ceiling Cutter",
+        "value": "Ø1 or Ø2, 1 to 7 blocks; 3 su per RPM and 0.4 block/s per face block"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Forged Teeth Set",
+          "Steel Plate",
+          "Forged Teeth Set"
+        ],
+        [
+          "Iron Sheet",
+          "Large Cogwheel",
+          "Iron Sheet"
+        ],
+        [
+          "Steel Plate",
+          "Andesite Casing",
+          "Steel Plate"
+        ]
+      ],
+      "result": "1 Tunnel Boring Head Ø3"
+    },
+    "videos": [
+      {
+        "id": "xcv_rotary_tunnel",
+        "name": "Boring a tunnel with a Ø3 head",
+        "description": "The Tunnel Boring Head, its shaft at the back and its mucking port: it cuts three slices of stone as it moves, then we go over its settings."
+      },
+      {
+        "id": "xcv_rotary_ceiling",
+        "name": "Raising a ceiling with the Ceiling Cutting Head",
+        "description": "A conical head facing up cuts the block in front of its tip; the rubble falls into a heap on the floor."
+      },
+      {
+        "id": "xcv_ceiling_cutter",
+        "name": "The Ceiling Cutter and its apron",
+        "description": "Two oval cutters on both sides of a housing: the cutting zone, the rubble falling, then the Collecting Apron catching it."
+      },
+      {
+        "id": "xcv_bucket_grade",
+        "name": "Grading with a bucket",
+        "description": "A signal on the left flank fills the holes in front of the teeth, a signal on the right empties the bucket into a heap."
+      },
+      {
+        "id": "xcv_excavator_bucket",
+        "name": "The Excavator Bucket",
+        "description": "The bucket swings from -30 to +135° without spilling, then drops its load into a bin by opening its flap."
+      }
+    ],
+    "sections": [
+      {
+        "id": "tunnelier",
+        "title": "The Tunnel Boring Head",
+        "alt": "A Ø3 Tunnel Boring Head against a block of stone, its motor at the back",
+        "html": "<p>The <strong>Tunnel Boring Head</strong> is a full-face round head mounted on a casing, in five sizes: Ø3, Ø5, Ø7, Ø9 and Ø13. The shaft goes in at the back. A big diameter is expensive: 8 su per RPM for the Ø3, 24, 48, 80 then 168 for the Ø13. In return, at 64 RPM with T2 picks it brings down 4 stone blocks per second at Ø3 and up to 54 at Ø13. The Ø3 is made on a crafting table, the others on the <a href=\"/wiki/etabli-mecanique\">Mechanical Crafter</a>.</p>"
+      },
+      {
+        "id": "pics",
+        "title": "The picks",
+        "html": "<p>Its picks are the bucket's Teeth Sets: T1 for dirt, T2 for stone, T3 for deepslate and ores (see the <a href=\"/wiki/excavate-godet-a-dents\">Toothed Loader Bucket</a>). It takes one set per arm: 2 for the Ø3, 3, 4, 5 then 7 for the Ø13. Without picks the head spins but cuts nothing. Picks wear like bucket teeth.</p>"
+      },
+      {
+        "id": "marinage",
+        "title": "The mucking port",
+        "alt": "The head moves one block forward after each slice, its bin under the back",
+        "html": "<p>The head cuts the slice in front of it. The spoil leaves through the <strong>mucking port</strong>, the cell under its back: a bin, a belt, a chute or a chest attached there gets all of it, to the exact grain. With nothing below, the head keeps its spoil and stops once full; a <a href=\"/wiki/excavate-deblais-et-aspiration\">Suction Pipe</a> is better.</p>"
+      },
+      {
+        "id": "reglages",
+        "title": "The settings",
+        "html": "<p>Two panels on its flanks set the tunnel floor (P1 flat floor, or P3 keeping a gallery's floor) and the slope: level, or one row down or up every 8, 4 or 2 blocks, in clean steps. On top, at the front, the overcut adds a ring of 0 to 3 blocks around the head (1 by default) so the machine can steer; at the back, the advance depth sets how many slices (1 to 3) the head sees ahead. A redstone signal stops cutting; on a Create contraption it cuts as it moves, like the <a href=\"/wiki/perceuse-mecanique\">Mechanical Drill</a>.</p>"
+      },
+      {
+        "id": "plafond",
+        "title": "The Ceiling Cutting Head",
+        "alt": "A conical head facing up has cut through the ceiling, a small heap of rubble below",
+        "html": "<p>The <strong>Ceiling Cutting Head</strong> is a Ø1 conical head that cuts the block in front of its tip. Like the drill, it faces any of six directions. The rubble falls straight down and piles up on the floor, where a bucket comes to take it. It takes one set of picks and costs 8 su per RPM; the jar's settings give it 4 stone blocks per second at 64 RPM with T2.</p>"
+      },
+      {
+        "id": "fraiseuse",
+        "title": "The Ceiling Cutter",
+        "alt": "The Ceiling Cutter, two oval cutters on both sides of its housing, on a motor",
+        "html": "<p>The <strong>Ceiling Cutter</strong> carries two oval cutters on both sides of a drive housing. Blocks placed side by side, facing the same way, form a Ø1 or Ø2 cutter 1 to 7 blocks long by themselves. A single shaft drives it, at the back of the middle housing. Each face block costs 3 su per RPM, needs one set of picks (all fitted at once) and brings down 0.4 stone block per second at 64 RPM with T2.</p>"
+      },
+      {
+        "id": "tablier",
+        "title": "Its zone and the Collecting Apron",
+        "alt": "The Collecting Apron against the cutter, a bin under its chute",
+        "html": "<p>It cuts all around its head up to r + 1 blocks away (r from 0 to 2, 1 by default), never behind its back, its own machine or the ground under it. The <strong>Collecting Apron</strong>, placed against the cutter, catches everything and pours it through its chute into the cell below. On the flank of the end block, two panels set r and step mode (one layer per redstone pulse).</p>"
+      },
+      {
+        "id": "nivellement",
+        "title": "Grading with a bucket",
+        "alt": "The Toothed Loader Bucket has filled the holes in front of its teeth with dirt then gravel",
+        "html": "<p>Seen from the machine, a signal on the <strong>left</strong> flank grades, on the right flank it empties the bucket into a heap; both at once, the left wins. While grading, the bucket fills the holes in front of its teeth with full blocks, up to its blade and never above. It sorts its spoil: the most abundant material first, as pure blocks, then <strong>Backfill</strong> that keeps its grains, and as a last resort a heap layer. Ore stays in the bucket. The scroll on the back picks up to the blade (NV2) or a set level (NV3).</p>"
+      },
+      {
+        "id": "pelleteuse",
+        "title": "The Excavator Bucket",
+        "alt": "The Excavator Bucket above a bin, its bottom flap open",
+        "html": "<p>The <strong>Excavator Bucket</strong> is a Toothed Loader Bucket with a bottom flap, mounted mouth towards the machine. It digs while curling, from -30 to +135°: in front of its lip, under it and behind its heel, never the ground the machine stands on. Tilted, it never pours. A signal on a flank opens the flap (70°) and drops the load into the bin below, at any angle; a signal on the back stops digging. On a Create contraption, <a href=\"/wiki/controles-de-machine\">Contraption Controls</a> set to an Iron Trapdoor make it release.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Tunnel heads: ctm_spec.json in the jar, key rotary_heads.sizes (stone_rate = stone blocks per second at 64 RPM with T2: 4, 9, 16, 28, 54; stress_per_rpm 8, 24, 48, 80, 168; pick_sets 2, 3, 4, 5, 7), slopes [0, 8, 4, 2], overcut 0 to 3 (1), zone.depth 1 to 3 (3); ceiling head: rotary_heads.ceiling (stone_rate 4.0, stress_per_rpm 8, pick_sets 1). The Ponder bubble says one block every two seconds: that is the code default (RotaryHeadSpec.CEIL_RATE 0.5), overridden by ctm_spec.json in the jar.",
+      "Ceiling Cutter: ctm_spec.json, key ceiling_cutter (diameters 1, 2; length 1 to 7; stone_rate_per_face 0.4; stress_per_face 3; pick_sets_per_face 1; radius 0 to 2, default 1).",
+      "Excavator Bucket: 0.1.18 jar, ExcavatorBucketBlock (DIG_MIN_TILT -30, DIG_MAX_TILT 135, FLAP_OPEN_DEG 70, FLAP_SPEED_DEG 14).",
+      "Scenes: RotaryHeadScenes.tunnel and ceiling, CeilingCutterScenes.cutter, GradeExcavatorScenes.grade and excavator."
+    ]
+  }
+}

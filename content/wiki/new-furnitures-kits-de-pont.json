@@ -1,0 +1,380 @@
+{
+  "slug": "new-furnitures-kits-de-pont",
+  "name": "Kits de pont",
+  "blockId": "create_new_furnitures:andesite_bridge_kit",
+  "category": "furnitures",
+  "title": "Kits de pont — Create New Furnitures, guide",
+  "description": "Kits de pont de Create New Furnitures : un pont en treillis avec arches sous les rails courbes de Create, un kit pour deux blocs, quatre styles à la clé.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>kit de pont</strong> (Bridge Kit) construit un pont métallique sous une courbe ou une pente de rails de Create. Tenu dans la main secondaire pendant la pose de la courbe, ou utilisé d'un clic droit sur une voie existante, il dessine un tablier, une poutre en treillis et, si le sol est loin, des arches qui vont se poser toutes seules sur le terrain. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Matériaux",
+      "value": "andésite, laiton, cuivre, ferroviaire, fer industriel, cuivre oxydé"
+    },
+    {
+      "label": "Coût",
+      "value": "1 kit pour 2 blocs de voie (arrondi au-dessus) ; 8 kits par recette"
+    },
+    {
+      "label": "Styles",
+      "value": "treillis + arches, arches en escalier, treillis seul, tablier seul"
+    },
+    {
+      "label": "Arches",
+      "value": "dès 5,75 blocs de vide sous la voie ; 4 à 28 blocs de portée (9 en escalier)"
+    },
+    {
+      "label": "Sol mesuré",
+      "value": "jusqu'à 96 blocs sous la voie"
+    },
+    {
+      "label": "Lignes droites",
+      "value": "64 rails au plus par pont"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        "Alliage d'andésite",
+        null,
+        "Alliage d'andésite"
+      ],
+      [
+        "Poutre en métal",
+        "Alliage d'andésite",
+        "Poutre en métal"
+      ],
+      [
+        "Alliage d'andésite",
+        null,
+        "Alliage d'andésite"
+      ]
+    ],
+    "items": [
+      [
+        "create:andesite_alloy",
+        null,
+        "create:andesite_alloy"
+      ],
+      [
+        "create:metal_girder",
+        "create:andesite_alloy",
+        "create:metal_girder"
+      ],
+      [
+        "create:andesite_alloy",
+        null,
+        "create:andesite_alloy"
+      ]
+    ],
+    "result": "8 × Kit de pont en andésite",
+    "resultItem": "create_new_furnitures:andesite_bridge_kit"
+  },
+  "videos": [
+    {
+      "id": "cnf_bridge_kit",
+      "name": "Poser, changer et retirer un pont",
+      "description": "La scène Ponder du mod : un canyon franchi par une courbe de dix blocs sur dix. Le pont apparaît sous la courbe posée avec un kit en main secondaire, puis sur la voie existante, change de style à la clé et disparaît quand on le retire.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "principe"
+        },
+        {
+          "t": 4.1,
+          "section": "poser"
+        },
+        {
+          "t": 9.6,
+          "section": "arches"
+        },
+        {
+          "t": 13.3,
+          "section": "existante"
+        },
+        {
+          "t": 16.0,
+          "section": "cle"
+        },
+        {
+          "t": 24.0,
+          "section": "retirer"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "principe",
+      "title": "Un pont sous chaque courbe",
+      "image": "cnf_bridge_kit_canyon.webp",
+      "alt": "Deux falaises et une courbe de rails de Create qui passe au-dessus du vide",
+      "video": "cnf_bridge_kit",
+      "html": "<p>Les <a href=\"/wiki/rail-de-train\">rails de Create</a> peuvent tourner et monter en grandes courbes, mais une courbe posée au-dessus d'un ravin reste suspendue dans le vide. Le kit de pont lui ajoute une vraie structure, dessinée par le mod sous la courbe : ce ne sont pas des blocs, elle ne gêne ni les trains ni les constructions.</p>"
+    },
+    {
+      "id": "poser",
+      "title": "Le kit dans la main secondaire",
+      "video": "cnf_bridge_kit",
+      "html": "<p>Mets les kits dans la main secondaire et pose la courbe avec les rails dans la main principale, comme avec les poutres en métal de Create : le pont naît avec la courbe. Il coûte <strong>un kit pour deux blocs de voie</strong>, arrondi au-dessus : la courbe de la vidéo mesure un peu moins de 15 blocs et prend 8 kits, une recette entière. S'il te manque des kits, la courbe est posée sans pont et un message indique combien il en faut. En créatif, rien n'est retiré.</p>"
+    },
+    {
+      "id": "arches",
+      "title": "Des arches qui trouvent le sol",
+      "image": "cnf_bridge_kit_arches.webp",
+      "alt": "Une arche d'acier part du fond du canyon et soutient la poutre en treillis sous la courbe",
+      "video": "cnf_bridge_kit",
+      "html": "<p>Au moment de la pose, le mod mesure le terrain sous la voie, dans l'axe et un bloc de chaque côté, jusqu'à 96 blocs plus bas. La poutre en treillis fait 2,75 blocs de haut. Là où le sol descend à plus de 5,75 blocs sous la voie, deux arches d'acier s'appuient sur les parois du ravin, plus creuses sur les grandes portées, avec des poteaux tous les 1,5 bloc jusqu'au treillis. Une brèche de plus de 28 blocs est coupée par des piles en pierre taillée, placées là où le sol est le plus plat. Sur un vide plus faible, de simples chevalets descendent au sol. Rien ne flotte, et aucune arche ne traverse le terrain.</p>"
+    },
+    {
+      "id": "existante",
+      "title": "Sur une voie déjà posée",
+      "video": "cnf_bridge_kit",
+      "html": "<p>La courbe existe déjà ? Prends les kits dans la main principale et fais un clic droit sur la courbe. Le pont apparaît avec le style <strong>treillis + arches</strong>. Un kit d'un autre matériau remplace le pont et te rend les anciens kits ; le même matériau remesure le sol, utile après avoir creusé ou comblé dessous.</p>"
+    },
+    {
+      "id": "cle",
+      "title": "Changer de style à la clé",
+      "image": "cnf_bridge_kit_arches-en-escalier.webp",
+      "alt": "Le même pont en arches en escalier : deux arches plus basses et une pile au milieu",
+      "video": "cnf_bridge_kit",
+      "html": "<p>Un clic droit sur le pont avec la <a href=\"/wiki/cle\">clé de Create</a> passe au style suivant, dans cet ordre : treillis + arches automatiques, treillis + arches en escalier, treillis seul, tablier seul, puis retour au début. C'est gratuit, et le sol est remesuré.</p>"
+    },
+    {
+      "id": "style-arches",
+      "title": "Treillis + arches automatiques",
+      "image": "cnf_gal_styles_arches.webp",
+      "alt": "Vu de l'extérieur de la courbe : une seule grande arche sous le treillis",
+      "html": "<p>Le style par défaut : une arche par brèche jusqu'à 28 blocs, sur des semelles ou encastrée dans la falaise.</p>"
+    },
+    {
+      "id": "style-escalier",
+      "title": "Treillis + arches en escalier",
+      "image": "cnf_gal_styles_arches-en-escalier.webp",
+      "alt": "Deux arches de même niveau séparées par une pile en pierre taillée",
+      "html": "<p>Une rangée d'arches plus courtes, 9 blocs au plus chacune, toutes horizontales, sur des piles qui montent avec la voie comme un aqueduc. C'est le bon choix sur une longue rampe.</p>"
+    },
+    {
+      "id": "style-treillis",
+      "title": "Treillis seul",
+      "image": "cnf_gal_styles_treillis.webp",
+      "alt": "La poutre en treillis seule sous la courbe, sans arche",
+      "html": "<p>La poutre en treillis sans aucun appui : pratique quand tu veux construire toi-même les piles, ou au-dessus d'une rivière que tu ne veux pas encombrer.</p>"
+    },
+    {
+      "id": "style-tablier",
+      "title": "Tablier seul",
+      "image": "cnf_gal_styles_tablier.webp",
+      "alt": "Seulement les longerons et les traverses sous les rails",
+      "html": "<p>Juste les longerons et les traverses : un pont discret pour une voie posée sur un viaduc de ta construction ou en ville.</p>"
+    },
+    {
+      "id": "retirer",
+      "title": "Retirer le pont",
+      "image": "cnf_bridge_kit_retire.webp",
+      "alt": "La courbe de rails de nouveau seule au-dessus du canyon",
+      "video": "cnf_bridge_kit",
+      "html": "<p>Accroupi, fais un clic droit sur le pont avec un kit en main : il disparaît et tous ses kits te sont rendus. Si tu casses la voie, le pont part avec elle et ses kits tombent au sol ; si tu la retires à la clé de Create, ils vont dans ton inventaire avec les rails.</p>"
+    },
+    {
+      "id": "materiaux",
+      "title": "Six matériaux",
+      "image": "cnf_gal_materiaux_laiton.webp",
+      "alt": "Le pont en laiton, jaune doré",
+      "html": "<p>Chaque kit donne la couleur de l'acier et la pierre des piles : andésite (pierre taillée d'andésite), laiton (calcaire taillé), cuivre (granite taillé), ferroviaire (scorie taillée), fer industriel (ardoise des profondeurs taillée) et cuivre oxydé (véridium taillé). La recette est toujours la même : deux poutres en métal et cinq lingots ou blocs du matériau (alliage d'andésite, lingot de laiton, lingot de cuivre, plaque renforcée, bloc de fer industriel, cuivre oxydé), pour huit kits.</p>"
+    },
+    {
+      "id": "materiaux-sombres",
+      "title": "Ferroviaire et fer industriel",
+      "image": "cnf_gal_materiaux_fer-industriel.webp",
+      "alt": "Le pont en fer industriel, presque noir",
+      "html": "<p>Les deux kits sombres, <strong>kit de pont ferroviaire</strong> et <strong>kit de pont en fer industriel</strong>, vont bien avec les gares de Create ; le <strong>kit de pont en cuivre oxydé</strong>, vert-de-gris, avec les toits en cuivre. Restent le kit de pont en andésite, en laiton et en cuivre.</p>"
+    },
+    {
+      "id": "lignes-droites",
+      "title": "Sur une ligne droite",
+      "html": "<p>Une voie droite n'a pas de courbe sur laquelle cliquer : fais un clic droit avec le kit sur le premier rail, puis sur le dernier. Même ligne, droite ou diagonale, voie continue, 64 rails au plus, sans chevaucher un autre pont ; accroupi, un clic annule. Coût et styles comme sur une courbe.</p>"
+    },
+    {
+      "id": "sans-sol",
+      "title": "Quand il n’y a pas de sol",
+      "html": "<p>Sans sol dans les 96 blocs sous la voie, au-dessus du vide de l'End par exemple, le pont se limite au treillis et au tablier. L'eau et la lave ne comptent pas comme sol : les piles descendent jusqu'au fond. Feuilles, troncs et plantes sont ignorés.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "rail-de-train",
+    "cle",
+    "new-furnitures-sieges",
+    "new-furnitures-lampadaires"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Ponts : bridge/BridgeKitItem, BridgeService (kitCost = max(1, ⌈longueur / 2⌉), retrait et remboursement, changement de matériau), BridgeGroundScanner (MAX_DEPTH 96, colonnes à 1 bloc de part et d'autre), BridgeStyle (ordre de la clé), BridgeMaterial (pierres taillées des piles), StraightBridge (MAX_BLOCKS 64) ; géométrie client/bridge/BridgeGeometry (treillis 44 px, panneau ≈ 3 blocs, arches dès 5,75 blocs de vide, portée 4 à 28 blocs, 9 en escalier, dégagement 0,25 bloc) et BridgeMesh.",
+    "Scène : ponder/BridgeScenes.bridgeKit (bridge_kit.nbt), rejouée telle quelle ; le pont est recalculé par notre portage de BridgeGeometry à chaque changement, comme dans le jeu. Images des styles et des matériaux : même scène, vue de l'extérieur de la courbe."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-bridge-kits",
+    "name": "Bridge Kits",
+    "title": "Bridge Kits — Create New Furnitures guide",
+    "description": "Create New Furnitures bridge kits: a truss bridge with arches under Create's curved tracks, one kit per two blocks, four styles with the wrench.",
+    "intro": "The <strong>Bridge Kit</strong> builds a steel bridge under a curve or slope of Create tracks. Held in the off hand while placing the curve, or right-clicked on an existing track, it draws a deck, a truss girder and, when the ground is far below, arches that settle on the terrain by themselves. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Materials",
+        "value": "andesite, brass, copper, railway, industrial iron, oxidized copper"
+      },
+      {
+        "label": "Cost",
+        "value": "1 kit per 2 blocks of track (rounded up); 8 kits per craft"
+      },
+      {
+        "label": "Styles",
+        "value": "truss + arches, stepped arches, truss only, deck only"
+      },
+      {
+        "label": "Arches",
+        "value": "from 5.75 blocks of drop under the track; 4 to 28 block spans (9 when stepped)"
+      },
+      {
+        "label": "Ground scan",
+        "value": "up to 96 blocks under the track"
+      },
+      {
+        "label": "Straight runs",
+        "value": "64 tracks at most per bridge"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Andesite Alloy",
+          null,
+          "Andesite Alloy"
+        ],
+        [
+          "Metal Girder",
+          "Andesite Alloy",
+          "Metal Girder"
+        ],
+        [
+          "Andesite Alloy",
+          null,
+          "Andesite Alloy"
+        ]
+      ],
+      "result": "8 × Andesite Bridge Kit"
+    },
+    "videos": [
+      {
+        "id": "cnf_bridge_kit",
+        "name": "Placing, changing and removing a bridge",
+        "description": "The mod's Ponder scene: a canyon crossed by a ten by ten curve. The bridge appears under the curve placed with a kit in the off hand, then on the existing track, changes style with the wrench and goes away when removed."
+      }
+    ],
+    "sections": [
+      {
+        "id": "principe",
+        "title": "A bridge under every curve",
+        "alt": "Two cliffs and a Create curve crossing the gap between them",
+        "html": "<p>Create <a href=\"/en/wiki/train-track\">tracks</a> can turn and climb in long curves, but a curve laid over a ravine hangs in mid-air. The bridge kit gives it a real structure, drawn by the mod under the curve: it is not made of blocks, so it never gets in the way of trains or buildings.</p>"
+      },
+      {
+        "id": "poser",
+        "title": "The kit in the off hand",
+        "html": "<p>The easiest way: put the kits in your off hand and place the curve as usual with tracks in the main hand, just like Create's Metal Girders. The bridge comes with the curve. It costs <strong>one kit for every two blocks of track</strong>, rounded up: the curve in the video is just under 15 blocks long and takes 8 kits, one full craft. If you are short of kits the curve is placed without a bridge and a message tells you how many are needed. In creative nothing is taken.</p>"
+      },
+      {
+        "id": "arches",
+        "title": "Arches that find the ground",
+        "alt": "A steel arch rises from the canyon floor and holds up the truss girder under the curve",
+        "html": "<p>When the bridge is placed, the mod measures the terrain under the track, on the axis and one block to each side, down to 96 blocks below. The truss girder is 2.75 blocks deep. Where the ground drops more than 5.75 blocks below the track, two steel arches spring from the ravine walls, deeper on long spans, with columns every 1.5 blocks up to the truss. A gap wider than 28 blocks is split by cut stone piers, placed where the ground is flattest. Over a smaller drop, simple trestles reach down to the ground. Nothing floats, and no arch cuts through the terrain.</p>"
+      },
+      {
+        "id": "existante",
+        "title": "On a track already placed",
+        "html": "<p>The curve is already there? Hold the kits in your main hand and right-click the curve. The bridge appears in the <strong>truss + arches</strong> style. Right-clicking with a kit of another material replaces the bridge and gives back the old kits; with the same material the mod simply measures the ground again, handy after digging or filling underneath.</p>"
+      },
+      {
+        "id": "cle",
+        "title": "Changing the style with the wrench",
+        "alt": "The same bridge with stepped arches: two lower arches and a pier in the middle",
+        "html": "<p>Right-clicking the bridge with Create's <a href=\"/en/wiki/wrench\">Wrench</a> moves to the next style, in this order: truss + automatic arches, truss + stepped arches, truss only, deck only, then back to the start. It costs nothing and the ground is measured again each time.</p>"
+      },
+      {
+        "id": "style-arches",
+        "title": "Truss + automatic arches",
+        "alt": "Seen from outside the curve: a single large arch under the truss",
+        "html": "<p>The default style: a single arch per gap up to 28 blocks, on footings or set into the cliff. The most elegant choice over a valley.</p>"
+      },
+      {
+        "id": "style-escalier",
+        "title": "Truss + stepped arches",
+        "alt": "Two level arches separated by a cut stone pier",
+        "html": "<p>A row of shorter arches, 9 blocks at most each, all level, on piers that climb with the track like an aqueduct. The right choice on a long ramp.</p>"
+      },
+      {
+        "id": "style-treillis",
+        "title": "Truss only",
+        "alt": "The truss girder alone under the curve, no arch",
+        "html": "<p>The truss girder with no support at all: handy when you want to build the piers yourself, or over a river you do not want to clutter.</p>"
+      },
+      {
+        "id": "style-tablier",
+        "title": "Deck only",
+        "alt": "Only the stringers and cross beams under the rails",
+        "html": "<p>Just the stringers and cross beams: a discreet bridge for a track on a viaduct you built yourself, or in town.</p>"
+      },
+      {
+        "id": "retirer",
+        "title": "Removing the bridge",
+        "alt": "The curved track alone again above the canyon",
+        "html": "<p>Sneak and right-click the bridge with a kit in hand: it goes away and all its kits come back to you. If you break the track, the bridge goes with it and its kits drop on the ground; if you take the track off with Create's wrench, they go to your inventory with the tracks.</p>"
+      },
+      {
+        "id": "materiaux",
+        "title": "Six materials",
+        "alt": "The brass bridge, golden yellow",
+        "html": "<p>Each kit sets the colour of the steel and the stone of the piers: andesite (cut andesite), brass (cut limestone), copper (cut granite), railway (cut scorchia), industrial iron (cut deepslate) and oxidized copper (cut veridium). The recipe is always the same: two Metal Girders and five ingots or blocks of the material (Andesite Alloy, Brass Ingot, Copper Ingot, Sturdy Sheet, Block of Industrial Iron, Oxidized Copper), for eight kits.</p>"
+      },
+      {
+        "id": "materiaux-sombres",
+        "title": "Railway and industrial iron",
+        "alt": "The industrial iron bridge, almost black",
+        "html": "<p>The two dark kits, the <strong>Railway Bridge Kit</strong> and the <strong>Industrial Iron Bridge Kit</strong>, suit Create's stations; the verdigris <strong>Oxidized Copper Bridge Kit</strong> goes well with copper roofs. The other three are the Andesite Bridge Kit, the Brass Bridge Kit and the Copper Bridge Kit.</p>"
+      },
+      {
+        "id": "lignes-droites",
+        "title": "On a straight run",
+        "html": "<p>A straight track has no curve to click: right-click the first track with the kit, then the last one. Both must be on the same line, straight or diagonal, the track must be continuous between them, and the bridge cannot be longer than 64 tracks or overlap another bridge. Sneak and click to cancel the selection. Cost and styles are the same as on a curve.</p>"
+      },
+      {
+        "id": "sans-sol",
+        "title": "When there is no ground",
+        "html": "<p>With no ground within 96 blocks under the track, over the End void for example, the bridge is only the truss and the deck. Water and lava do not count as ground: the piers go down to the bed. Leaves, logs and plants are ignored.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Bridges: bridge/BridgeKitItem, BridgeService (kitCost = max(1, ⌈length / 2⌉), removal and refund, material swap), BridgeGroundScanner (MAX_DEPTH 96, columns 1 block to each side), BridgeStyle (wrench order), BridgeMaterial (cut stones of the piers), StraightBridge (MAX_BLOCKS 64); geometry in client/bridge/BridgeGeometry (44 px truss, panel ≈ 3 blocks, arches from 5.75 blocks of drop, spans 4 to 28 blocks, 9 when stepped, 0.25 block clearance) and BridgeMesh.",
+      "Scene: ponder/BridgeScenes.bridgeKit (bridge_kit.nbt), replayed as is; the bridge is recomputed by our port of BridgeGeometry at every change, as in game. Style and material pictures: the same scene seen from outside the curve."
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "slug": "new-furnitures-sieges",
+  "name": "Sièges",
+  "blockId": "create_new_furnitures:armchair",
+  "category": "furnitures",
+  "title": "Fauteuils et canapés — Create New Furnitures, guide",
+  "description": "Sièges de Create New Furnitures : fauteuil, canapé modulable, chaise longue, banquette de train, pouf… en seize couleurs, comme les sièges de Create.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Create New Furnitures ajoute <strong>neuf sièges</strong> : fauteuil, canapé, fauteuil inclinable, chaise longue, transat, banquette de train, pouf, tabouret haut et chaise. Ce sont des sièges de Create : un clic droit pour s'asseoir, une teinture pour changer de couleur, et ils marchent sur les contraptions et les trains. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Sièges",
+      "value": "fauteuil, canapé, fauteuil inclinable, chaise longue, transat, banquette de train, pouf, tabouret haut, chaise"
+    },
+    {
+      "label": "Couleurs",
+      "value": "16, changées avec une teinture (le bloc reste le même)"
+    },
+    {
+      "label": "Usage",
+      "value": "clic droit pour s'asseoir ; créatures en laisse aussi"
+    },
+    {
+      "label": "Contraptions",
+      "value": "sièges de Create sur les contraptions et les trains"
+    },
+    {
+      "label": "Fabrication",
+      "value": "à partir des sièges de Create (toute couleur)"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        null,
+        "Siège rouge",
+        null
+      ],
+      [
+        "Siège rouge",
+        "Siège rouge",
+        "Siège rouge"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "items": [
+      [
+        null,
+        "create:red_seat",
+        null
+      ],
+      [
+        "create:red_seat",
+        "create:red_seat",
+        "create:red_seat"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "result": "1 × Fauteuil",
+    "resultItem": "create_new_furnitures:armchair"
+  },
+  "videos": [
+    {
+      "id": "cnf_seats",
+      "name": "S’asseoir, teindre, relier les canapés",
+      "description": "La scène Ponder des sièges : une chaise, un fauteuil et un tabouret posés, deux teintures, puis un canapé de quatre places qui se relie et fait un angle.",
+      "duration": "PT15S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "asseoir"
+        },
+        {
+          "t": 6.6,
+          "section": "couleurs"
+        },
+        {
+          "t": 9.8,
+          "section": "angle"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "asseoir",
+      "title": "S'asseoir",
+      "image": "cnf_gal_sieges_sieges.webp",
+      "alt": "Un fauteuil inclinable, un transat, un pouf, un tabouret haut et une chaise côte à côte",
+      "video": "cnf_seats",
+      "html": "<p>Un clic droit sur un siège et tu t'assois, tourné dans le sens du meuble. Ce sont des sièges de Create : une créature tenue en laisse s'y assoit si tu cliques avec la laisse, et un animal qui tombe dessus y reste assis. La hauteur d'assise suit le coussin de chaque modèle : 8 pixels comme les sièges de Create, 7 pour le transat, 17 pour le tabouret haut, juste au-dessus d'une table haute. Accroupi, le clic droit ne t'assoit pas : pratique pour poser un bloc contre le siège.</p>"
+    },
+    {
+      "id": "couleurs",
+      "title": "Seize couleurs",
+      "image": "cnf_gal_sieges_couleurs.webp",
+      "alt": "Seize poufs, un par couleur de teinture",
+      "video": "cnf_seats",
+      "html": "<p>Chaque siège existe dans les seize couleurs du jeu, rouge par défaut. Clique dessus avec une teinture : le tissu change de couleur sur place, sans casser le meuble ni consommer de siège. Pour la chaise longue, les deux blocs changent ensemble.</p>"
+    },
+    {
+      "id": "fauteuil",
+      "title": "Le fauteuil et le canapé",
+      "image": "cnf_gal_sieges_fauteuil-canape.webp",
+      "alt": "Un fauteuil rouge à droite et un canapé bleu de trois places à gauche",
+      "html": "<p>Le <strong>fauteuil</strong> regarde vers toi quand tu le poses. Ses accoudoirs dépassent un peu du bloc : si la place à côté est prise, l'accoudoir de ce côté disparaît pour ne pas entrer dans le voisin. Le <strong>canapé</strong> est modulable : posés côte à côte dans le même sens, les canapés se relient en une seule banquette, avec un accoudoir aux deux bouts libres. Une recette donne trois canapés.</p>"
+    },
+    {
+      "id": "angle",
+      "title": "Canapé d'angle",
+      "image": "cnf_gal_sieges_angle.webp",
+      "alt": "Un canapé gris en L : trois places, un angle, deux places",
+      "video": "cnf_seats",
+      "html": "<p>Les canapés suivent la règle des escaliers. Un canapé perpendiculaire derrière un autre forme un angle extérieur, un canapé perpendiculaire devant forme un angle intérieur. Pose la rangée, puis la branche, et l'angle se forme seul.</p>"
+    },
+    {
+      "id": "diagonale",
+      "title": "Le fauteuil en diagonale",
+      "image": "cnf_gal_sieges_diagonale.webp",
+      "alt": "Deux fauteuils violets, l'un droit, l'autre tourné de 45 degrés",
+      "html": "<p>Le fauteuil est le seul siège qui se pose dans huit directions : regarde en biais en le posant et il se tourne de 45 degrés, pratique au coin d'un salon ou face à une cheminée. On s'y assoit dans la même direction.</p>"
+    },
+    {
+      "id": "longue",
+      "title": "Chaise longue et banquettes de train",
+      "image": "cnf_gal_sieges_chaise-longue-banquettes.webp",
+      "alt": "Une chaise longue blanche et deux rangées de banquettes de train rouges face à face autour d'une table de train",
+      "html": "<p>La <strong>chaise longue</strong> occupe deux blocs, comme un lit : le dossier incliné et l'assise d'un côté, le repose-pieds devant. Il faut donc un bloc libre devant elle. Les <strong>banquettes de train</strong> posées dans le même sens se suivent en rangée, coque et pieds continus, et deux rangées peuvent être dos à dos. Face à face, avec une <a href=\"/wiki/new-furnitures-tables-et-gueridons\">table de train</a> entre elles, elles forment un compartiment de voiture.</p>"
+    },
+    {
+      "id": "contraptions",
+      "title": "Dans les trains et les contraptions",
+      "html": "<p>Comme les sièges de Create, tous ces meubles gardent leur passager quand ils bougent avec une contraption ou un train : une voiture-salon avec des fauteuils et une table de train fonctionne vraiment. Ils sont aussi dans le tag des sièges de Create.</p>"
+    },
+    {
+      "id": "recettes",
+      "title": "Recettes",
+      "html": "<p>Tous partent des sièges de Create, de n'importe quelle couleur : fauteuil, quatre sièges ; canapé, six sièges pour trois canapés ; chaise, deux sièges l'un sur l'autre ; transat, un siège et trois bâtons ; tabouret haut, un siège sur deux bâtons ; pouf, un siège et une ficelle ; banquette de train, deux sièges sur un alliage d'andésite. Le fauteuil inclinable se fait avec un fauteuil et un levier, la chaise longue avec une chaise et un siège.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "new-furnitures-tables-et-gueridons",
+    "new-furnitures-lampadaires",
+    "new-furnitures-kits-de-pont"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Sièges : furniture/FurnitureSeatBlock (bloc SeatBlock de Create, propriété color changée par une teinture, facing, hauteur d'assise par modèle, créatures en laisse ou qui tombent dessus), ArmchairBlock (8 directions, accoudoirs retirés si la place est prise), SofaBlock (angles selon la règle des escaliers, côtés arm / open / none), LoungeChairBlock (deux blocs), TrainBenchBlock (rangées), registry/CNFFurniture (hauteurs : 8 px, transat 7 px, tabouret haut 17 px ; SeatMovementBehaviour de Create sur les contraptions) ; tag data/create/tags/block/seats.json.",
+    "Images : planches de rendu, états de connexion calculés avec les règles du code."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-seats",
+    "name": "Seats",
+    "title": "Armchairs and Sofas — Create New Furnitures guide",
+    "description": "Create New Furnitures seats: armchair, modular sofa, chaise longue, train bench, pouf, high stool… sixteen colours, you sit on them like on a Create seat.",
+    "intro": "Create New Furnitures adds <strong>nine seats</strong>: armchair, sofa, recliner, chaise longue, deck chair, train bench, pouf, high stool and chair. They are Create seats: right-click to sit, a dye to change the colour, and they work on contraptions and trains. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Seats",
+        "value": "armchair, sofa, recliner, chaise longue, deck chair, train bench, pouf, high stool, chair"
+      },
+      {
+        "label": "Colours",
+        "value": "16, changed with a dye (the block stays the same)"
+      },
+      {
+        "label": "Use",
+        "value": "right-click to sit; leashed mobs too"
+      },
+      {
+        "label": "Contraptions",
+        "value": "Create seats on contraptions and trains"
+      },
+      {
+        "label": "Crafting",
+        "value": "from Create's seats (any colour)"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          null,
+          "Red Seat",
+          null
+        ],
+        [
+          "Red Seat",
+          "Red Seat",
+          "Red Seat"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "result": "1 × Armchair"
+    },
+    "videos": [
+      {
+        "id": "cnf_seats",
+        "name": "Sitting, dyeing, joining sofas",
+        "description": "The seats Ponder scene: a chair, an armchair and a stool placed, two dyes, then a four-seat sofa that joins up and makes a corner."
+      }
+    ],
+    "sections": [
+      {
+        "id": "asseoir",
+        "title": "Sitting down",
+        "alt": "A recliner, a deck chair, a pouf, a high stool and a chair side by side",
+        "html": "<p>Right-click a seat and you sit down, facing the way the furniture faces. They are Create seats: a leashed creature sits on one when you click with the lead, and an animal falling on one stays seated. The seat height follows each model's cushion: 8 pixels like Create's seats, 7 for the deck chair, 17 for the high stool, just above a bar table. Sneaking, right-click does not sit you down: handy to place a block against the seat.</p>"
+      },
+      {
+        "id": "couleurs",
+        "title": "Sixteen colours",
+        "alt": "Sixteen poufs, one per dye colour",
+        "html": "<p>Every seat comes in the game's sixteen colours, red by default. Click it with a dye: the fabric changes colour in place, without breaking the furniture or using a seat. For the chaise longue both blocks change together.</p>"
+      },
+      {
+        "id": "fauteuil",
+        "title": "Armchair and sofa",
+        "alt": "A red armchair on the right and a blue three-seat sofa on the left",
+        "html": "<p>The <strong>armchair</strong> faces you when you place it. Its armrests stick out of the block a little: if the space next to it is taken, the armrest on that side goes away so it does not poke into the neighbour. The <strong>sofa</strong> is modular: placed side by side facing the same way, sofas join into one long seat, with an armrest at both free ends. One craft gives three sofas.</p>"
+      },
+      {
+        "id": "angle",
+        "title": "Corner sofa",
+        "alt": "A gray L-shaped sofa: three seats, a corner, two seats",
+        "html": "<p>Sofas follow the stairs rule. A perpendicular sofa behind another one makes an outer corner, a perpendicular sofa in front of it makes an inner corner. Place the row, then the branch, and the corner forms by itself.</p>"
+      },
+      {
+        "id": "diagonale",
+        "title": "The diagonal armchair",
+        "alt": "Two purple armchairs, one straight, the other turned 45 degrees",
+        "html": "<p>The armchair is the only seat that goes in eight directions: look diagonally while placing it and it turns 45 degrees, handy in the corner of a living room or facing a fireplace. You sit in the same direction.</p>"
+      },
+      {
+        "id": "longue",
+        "title": "Chaise longue and train benches",
+        "alt": "A white chaise longue and two rows of red train benches facing each other around a train table",
+        "html": "<p>The <strong>chaise longue</strong> takes two blocks, like a bed: the leaning backrest and the seat on one side, the footrest in front. So it needs a free block in front of it. <strong>Train benches</strong> facing the same way follow on in a row, shell and feet continuous, and two rows can stand back to back. Facing each other, with a <a href=\"/en/wiki/new-furnitures-tables\">train table</a> between them, they make a carriage compartment.</p>"
+      },
+      {
+        "id": "contraptions",
+        "title": "On trains and contraptions",
+        "html": "<p>Like Create's seats, all of these keep their passenger when they move with a contraption or a train: a lounge car with armchairs and a train table really works, and passengers stay seated while it travels. They are also in Create's seats tag, so mods and datapacks that look for seats find them.</p>"
+      },
+      {
+        "id": "recettes",
+        "title": "Recipes",
+        "html": "<p>All of them start from Create's seats, in any colour: armchair, four seats; sofa, six seats for three sofas; chair, two seats stacked; deck chair, a seat and three sticks; high stool, a seat on two sticks; pouf, a seat and a string; train bench, two seats on an Andesite Alloy. The recliner is made from an armchair and a lever, the chaise longue from a chair and a seat.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Seats: furniture/FurnitureSeatBlock (Create's SeatBlock, color property changed with a dye, facing, seat height per model, leashed or falling mobs), ArmchairBlock (8 directions, armrests left out when the space is taken), SofaBlock (corners following the stairs rule, arm / open / none ends), LoungeChairBlock (two blocks), TrainBenchBlock (rows), registry/CNFFurniture (heights: 8 px, deck chair 7 px, high stool 17 px; Create's SeatMovementBehaviour on contraptions); tag data/create/tags/block/seats.json.",
+      "Pictures: render boards, connection states computed with the code's rules."
+    ]
+  }
+}

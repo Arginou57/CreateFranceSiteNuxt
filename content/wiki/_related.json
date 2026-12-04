@@ -4,7 +4,8 @@
     "lightworks-feux-de-vehicule"
   ],
   "station-de-train": [
-    "loconautics-assembler-une-locomotive"
+    "loconautics-assembler-une-locomotive",
+    "excavate-trains-et-fosse"
   ],
   "colle-extra-forte": [
     "loconautics-assembler-une-locomotive",
@@ -12,7 +13,8 @@
   ],
   "rail-de-train": [
     "loconautics-plaque-tournante",
-    "coasters-rails"
+    "coasters-rails",
+    "new-furnitures-kits-de-pont"
   ],
   "roue-dentee": [
     "loconautics-plaque-tournante",
@@ -20,7 +22,8 @@
     "connected-transmissions"
   ],
   "planning-de-train": [
-    "loconautics-plaque-tournante"
+    "loconautics-plaque-tournante",
+    "excavate-trains-et-fosse"
   ],
   "signal-de-train": [
     "loconautics-plaque-tournante-depot"
@@ -125,14 +128,16 @@
   ],
   "roulement-mecanique": [
     "aeronautics-roulement-pivot",
-    "radars-construire-un-radar"
+    "radars-construire-un-radar",
+    "excavate-godet-a-dents"
   ],
   "poulie-a-corde": [
     "aeronautics-cordes-et-amarrage",
     "bnb-mecanismes"
   ],
   "perceuse-mecanique": [
-    "offroad-vehicules-a-roues"
+    "offroad-vehicules-a-roues",
+    "excavate-godet-a-dents"
   ],
   "support-de-moulin-a-vent": [
     "aeronautics-voiles-et-enveloppes"
@@ -170,7 +175,8 @@
   ],
   "ventilateur-enchasse": [
     "connected-catalyseurs",
-    "canons-assembles"
+    "canons-assembles",
+    "excavate-materiaux-et-minerais"
   ],
   "tube-nixie": [
     "bnb-nixie"
@@ -182,7 +188,8 @@
     "propulsion-propulseur"
   ],
   "bruleur-a-blaze": [
-    "propulsion-bruleurs"
+    "propulsion-bruleurs",
+    "excavate-fonderie"
   ],
   "aeronautics-voiles-et-enveloppes": [
     "propulsion-ailes"
@@ -199,20 +206,27 @@
     "munitions-d-autocanon"
   ],
   "mixeur-mecanique": [
-    "nitropoudre-et-coton-poudre"
+    "nitropoudre-et-coton-poudre",
+    "excavate-fonderie"
   ],
   "meule": [
-    "nitropoudre-et-coton-poudre"
+    "nitropoudre-et-coton-poudre",
+    "excavate-materiaux-et-minerais"
   ],
   "bassin": [
-    "moules-et-coulee"
+    "moules-et-coulee",
+    "excavate-fonderie"
   ],
   "deployeur": [
     "munitions-d-autocanon",
     "fabriquer-un-autocanon"
   ],
   "cle": [
-    "chariot-de-canon"
+    "chariot-de-canon",
+    "new-furnitures-kits-de-pont",
+    "new-furnitures-lampadaires",
+    "new-furnitures-eoliennes",
+    "new-furnitures-etais"
   ],
   "support-de-canon": [
     "radars-armes-automatiques"
@@ -234,5 +248,17 @@
   ],
   "filtres": [
     "radars-reseau-et-moniteur"
+  ],
+  "telescripteur-de-stock": [
+    "new-furnitures-etals-et-caisse"
+  ],
+  "commandeur-a-redstone": [
+    "new-furnitures-etals-et-caisse"
+  ],
+  "roues-de-concassage": [
+    "excavate-materiaux-et-minerais"
+  ],
+  "create-ore-excavation": [
+    "create-excavate"
   ]
 }

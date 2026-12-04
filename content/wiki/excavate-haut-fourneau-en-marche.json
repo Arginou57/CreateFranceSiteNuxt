@@ -1,0 +1,328 @@
+{
+  "slug": "excavate-haut-fourneau-en-marche",
+  "name": "Le haut fourneau en marche",
+  "blockId": "create_excavate:loading_port",
+  "category": "excavate-metal",
+  "title": "Haut fourneau en marche — Create: Excavate, guide",
+  "description": "Faire tourner le haut fourneau de Create: Excavate : ports de chargement, vent, couches du bain, trou de coulée, loup de fonte, Display Link, brûleurs et lance.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Construit et alimenté en vent, le <a href=\"/wiki/excavate-haut-fourneau\">haut fourneau</a> chauffe, avale ses charges et remplit son creuset de métaux en couches. Cette page montre comment le nourrir par des <strong>ports de chargement</strong>, lire son état, percer le <strong>trou de coulée</strong>, éviter le <strong>loup de fonte</strong> et économiser le coke avec des brûleurs à blaze et la <strong>lance d'injection</strong>. Prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Débit",
+      "value": "6 minerais par minute et par tuyère ; x 1,5 au vent chaud"
+    },
+    {
+      "label": "Températures",
+      "value": "fonte dès 1 200 °C, marche à 1 450 °C"
+    },
+    {
+      "label": "Trou de coulée",
+      "value": "24 mB par tick, la couche du fond d’abord"
+    },
+    {
+      "label": "Vent coupé",
+      "value": "charge accrochée après 30 s, loup de fonte après 3 min (25 % perdu)"
+    },
+    {
+      "label": "Brûleurs",
+      "value": "-10 % (actif) ou -20 % (surchauffé) de coke par tuyère, 60 % au minimum"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Tôle de haut-fourneau",
+        "Chute",
+        "Plaque de fer"
+      ],
+      [
+        "Torche de redstone",
+        null,
+        null
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:riveted_plate",
+        "create:chute",
+        "create:iron_sheet"
+      ],
+      [
+        "minecraft:redstone_torch",
+        null,
+        null
+      ]
+    ],
+    "result": "1 Port de chargement",
+    "resultItem": "create_excavate:loading_port"
+  },
+  "videos": [
+    {
+      "id": "xcv_bf_loading",
+      "name": "Les ports de chargement",
+      "description": "Deux ports au bord de la plate-forme, des tapis, un tapis mélangé qui se bouche, puis des filtres.",
+      "duration": "PT45S",
+      "chapters": [
+        {
+          "t": 0.7,
+          "section": "ports"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bf_running",
+      "name": "Le haut fourneau en marche",
+      "description": "Les tuyères rougissent, la charge descend derrière le verre fumé, on perce le trou de coulée, puis on coupe le vent.",
+      "duration": "PT40S",
+      "chapters": [
+        {
+          "t": 0.8,
+          "section": "marche"
+        },
+        {
+          "t": 12.5,
+          "section": "coulee"
+        },
+        {
+          "t": 16.5,
+          "section": "ventchaud"
+        },
+        {
+          "t": 34.2,
+          "section": "arret"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bf_display",
+      "name": "Lire le haut fourneau",
+      "description": "Un Display Link sur le four écrit le vent, la température et le bain.",
+      "duration": "PT21S",
+      "chapters": [
+        {
+          "t": 2.0,
+          "section": "lecture"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bf_blaze",
+      "name": "Brûleurs à blaze et lance d’injection",
+      "description": "Un brûleur contre une prise d'air, puis la lance qui le nourrit depuis un tapis.",
+      "duration": "PT40S",
+      "chapters": [
+        {
+          "t": 1.6,
+          "section": "blaze"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "ports",
+      "title": "Les ports de chargement",
+      "image": "xcv_bf_loading_tapis.webp",
+      "alt": "Un tapis de Create amène minerai, coke et calcite contre le port de chargement",
+      "video": "xcv_bf_loading",
+      "html": "<p>Le <strong>port de chargement</strong> remplace une tôle au bord de la plate-forme : n'importe quelle case du bord sauf les coins, la prise de gaz et la face de commande (18 cases sur le four moyen). Un tapis de Create qui finit contre sa trappe le nourrit, comme un entonnoir, une chute, un entonnoir vanilla, un bras mécanique ou une interface de stockage portable à travers un entonnoir. Il ne garde rien : tout part dans la trémie avec les règles de la bouche, 4 minerais, 1 coke et 1 fondant par charge.</p><p>Ce que la trémie refuse reste sur le tapis, qui attend. Sur un tapis mélangé, du minerai arrivé trop tôt bloque le coke derrière lui. La solution : un filtre de Create sur chaque port (objet, liste ou attributs ; vide, il prend tout), un port pour le minerai, un pour le coke et le fondant. Le voyant du dessus est vert quand il prend, ambre quand il attend sa part, rouge quand il refuse (le filtre, ou ce que le four ne prend jamais : le charbon n'est pas du coke). Mets autant de ports que tu veux : c'est le four qui fixe le rythme, 12 minerais par minute pour le petit, 24 pour le moyen, 48 pour le grand au vent froid.</p>"
+    },
+    {
+      "id": "marche",
+      "title": "En marche",
+      "image": "xcv_bf_running_marche.webp",
+      "alt": "Le petit haut fourneau en marche : tuyères incandescentes, fumée au gueulard",
+      "video": "xcv_bf_running",
+      "html": "<p>Avec du coke et du vent, le four chauffe : les prises d'air rougeoient, de la fumée blanche monte de la bouche. Il fond à partir de 1 200 °C et tourne à 1 450 °C. En marche, il traite <strong>6 minerais par minute et par tuyère alimentée</strong>, pourvu qu'elle reçoive au moins la moitié du vent demandé (les lunettes donnent le vent en pourcentage). Derrière le verre fumé, tu vois la charge descendre dans la cuve et la zone de fusion rougeoyer en bas. Chaque métal forme sa couche dans le creuset, le plus lourd au fond, le laitier toujours au-dessus :</p><table><thead><tr><th>Fluide</th><th>Densité</th></tr></thead><tbody><tr><td>Or en fusion</td><td>17,3</td></tr><tr><td>Plomb en fusion</td><td>10,7</td></tr><tr><td>Netherite en fusion</td><td>10,0</td></tr><tr><td>Cuivre en fusion</td><td>8,0</td></tr><tr><td>Cobalt en fusion</td><td>7,8</td></tr><tr><td>Fonte en fusion</td><td>7,0</td></tr><tr><td>Fer en fusion</td><td>7,0</td></tr><tr><td>Étain en fusion</td><td>7,0</td></tr><tr><td>Zinc en fusion</td><td>6,6</td></tr><tr><td>Laitier en fusion</td><td>2,8</td></tr></tbody></table>"
+    },
+    {
+      "id": "coulee",
+      "title": "Trou de coulée et trou à laitier",
+      "image": "xcv_bf_running_coulee.webp",
+      "alt": "Le trou de coulée percé au pied du four",
+      "html": "<p>Le <strong>trou de coulée</strong> est bouché à l'argile. Un clic droit le perce : il vide la couche du fond d'abord, à 24 mB par tick, le laitier en dernier. Le <strong>trou à laitier</strong> (fours moyen et grand), lui, tire le laitier du haut du bain. Un bouchon d'argile, ou le canon à argile du plancher de coulée, les rebouche (voir <a href=\"/wiki/excavate-plancher-de-coulee\">le plancher de coulée</a>). La bouche s'ouvre aussi seule pour une benne à minerai arrêtée juste au-dessus, posée ou sur un wagon.</p>"
+    },
+    {
+      "id": "ventchaud",
+      "title": "Le vent chaud",
+      "html": "<p>Un cowper placé entre les soufflets et les prises d'air, chauffé par le gaz de gueulard, change l'air en air chaud : débit x 1,5, coke x 0,8, et le minerai de cobalt fond enfin. Tout est expliqué sur la page <a href=\"/wiki/excavate-cowper-et-depoussiereur\">cowper et dépoussiéreur</a>.</p>"
+    },
+    {
+      "id": "arret",
+      "title": "Vent coupé : le loup de fonte",
+      "image": "xcv_bf_running_arret.webp",
+      "alt": "Les soufflets arrêtés, les tuyères éteintes, une épaisse fumée au gueulard",
+      "html": "<p>Si le vent s'arrête, la charge s'accroche au bout de <strong>30 secondes</strong> ; au bout de <strong>3 minutes</strong>, le creuset se fige en un <strong>loup de fonte</strong> (Iron Salamander) qu'il faut casser pour repartir, et un quart du bain est perdu. Garde donc tes soufflets alimentés, ou vide le creuset avant d'arrêter.</p>"
+    },
+    {
+      "id": "lecture",
+      "title": "Lire le four : écran, lunettes, Display Link",
+      "image": "xcv_bf_display_panneau.webp",
+      "alt": "Un panneau d’affichage relié au four par une liaison d’affichage",
+      "video": "xcv_bf_display",
+      "html": "<p>Un clic droit sur n'importe quelle pièce ouvre l'écran du four : les couches du creuset et le réglage de la trappe (automatique, sur signal de redstone ou jamais). Sur signal, la cloche reste ouverte tant que la face de commande est alimentée ; une impulsion de bouton vide toute la benne. Quand la benne au-dessus est vide, la face de commande envoie un signal vers le haut, pour laisser partir le train. Une <a href=\"/wiki/liaison-d-affichage\">liaison d'affichage</a> sur le gueulard ou sur n'importe quelle pièce lit le vent reçu, la température, l'état, les couches du creuset, la charge de la cuve, la trappe et la benne ; sur un soufflet, son vent et sa vitesse.</p>"
+    },
+    {
+      "id": "blaze",
+      "title": "Brûleurs à blaze et lance d’injection",
+      "image": "xcv_bf_blaze_bruleur.webp",
+      "alt": "Un brûleur à blaze contre le raccord de tuyère nord du four moyen",
+      "video": "xcv_bf_blaze",
+      "html": "<p>Un <a href=\"/wiki/bruleur-a-blaze\">brûleur à blaze</a> posé contre le raccord d'une tuyère (à côté, dessous ou dessus) souffle sa flamme avec le vent : actif, il retire 10 % du coke de cette tuyère ; surchauffé au cake pour blaze, 20 %. Chaque tuyère équipée compte, et ça s'ajoute au cowper, mais jamais sous 60 % du coke normal : 0,15 coke par minerai au plus bas. Le brûleur garde ses propres combustibles ; éteint, sa tuyère revient à la normale en quelques secondes, sans pénalité. Un brûleur ne prend rien d'un tapis : la <strong>lance d'injection</strong>, posée à la place du raccord, laisse passer le vent et nourrit le brûleur placé dessous à partir d'un tapis, d'un entonnoir ou d'une chute.</p>"
+    },
+    {
+      "id": "modpack",
+      "title": "Dans le prochain modpack Create France",
+      "html": "<p>Create: Excavate est prévu pour la prochaine version du modpack Create France. Les chiffres sont ceux de la 0.1.18 (clé <em>blast_furnace</em> de ctm_spec.json).</p>"
+    }
+  ],
+  "related": [
+    "excavate-haut-fourneau",
+    "excavate-cowper-et-depoussiereur",
+    "excavate-plancher-de-coulee",
+    "excavate-fonderie",
+    "excavate-bennes-et-deversoir",
+    "create-excavate",
+    "liaison-d-affichage",
+    "bruleur-a-blaze",
+    "tapis-roulant"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clé blast_furnace (ores_per_minute_per_tuyere 6, air.min_ratio 0,5, hot_air rate 1,5 / coke 0,8, heat melt 1 200 / nominal 1 450, stall hang_ticks 600 / freeze_ticks 3 600 / loss 0,25, tap.rate 24, density, blaze kindled 0,1 / seething 0,2 / floor 0,6) ; recettes data/create_excavate/recipe/blast_furnace.",
+    "Scènes : BlastFurnaceLoadingScenes.loading, BlastFurnaceScenes.running / display, BlastFurnaceBlazeScenes.blaze ; contenu derrière le verre fumé : BlastFurnaceClient.Content."
+  ],
+  "en": {
+    "slugEn": "excavate-blast-furnace-at-work",
+    "name": "The Blast Furnace at Work",
+    "title": "Blast Furnace at Work — Create: Excavate guide",
+    "description": "Running the Create: Excavate blast furnace: loading ports, blast, bath layers, Tap Hole, Iron Salamander, Display Link, burners and the lance.",
+    "intro": "Built and fed with blast, the <a href=\"/wiki/excavate-haut-fourneau\">blast furnace</a> heats up, swallows its charges and fills its crucible with layered metals. This page shows how to feed it through <strong>Loading Ports</strong>, read its state, drill the <strong>Tap Hole</strong>, avoid the <strong>Iron Salamander</strong> and save coke with Blaze Burners and the <strong>Injection Lance</strong>. Planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Throughput",
+        "value": "6 ores per minute per tuyere; x1.5 on hot blast"
+      },
+      {
+        "label": "Temperatures",
+        "value": "melts from 1,200 °C, runs at 1,450 °C"
+      },
+      {
+        "label": "Tap Hole",
+        "value": "24 mB per tick, bottom layer first"
+      },
+      {
+        "label": "Blast cut",
+        "value": "burden hangs after 30 s, Iron Salamander after 3 min (25% lost)"
+      },
+      {
+        "label": "Burners",
+        "value": "-10% (kindled) or -20% (seething) coke per tuyere, 60% minimum"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Blast Furnace Plate",
+          "Chute",
+          "Iron Sheet"
+        ],
+        [
+          "Redstone Torch",
+          null,
+          null
+        ]
+      ],
+      "result": "1 Loading Port"
+    },
+    "videos": [
+      {
+        "id": "xcv_bf_loading",
+        "name": "Loading Ports",
+        "description": "Two ports on the deck edge, belts, a mixed belt that jams, then filters."
+      },
+      {
+        "id": "xcv_bf_running",
+        "name": "The blast furnace at work",
+        "description": "Tuyeres glow, the burden comes down behind smoked glass, the Tap Hole is drilled, then the blast is cut."
+      },
+      {
+        "id": "xcv_bf_display",
+        "name": "Reading the blast furnace",
+        "description": "A Display Link on the furnace writes blast, temperature and bath."
+      },
+      {
+        "id": "xcv_bf_blaze",
+        "name": "Blaze Burners and the Injection Lance",
+        "description": "A burner against an air inlet, then the lance feeding it from a belt."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ports",
+        "title": "Loading Ports",
+        "alt": "A Create belt brings ore, coke and calcite against the Loading Port",
+        "html": "<p>The <strong>Loading Port</strong> replaces a plate on the deck edge: any edge cell but the corners, the gas port and the command face (18 cells on the medium furnace). A Create belt ending against its hatch feeds it, as do funnels, chutes, hoppers, Mechanical Arms and Portable Storage Interfaces through a funnel. It keeps nothing: everything goes to the hopper under the mouth's rules, 4 ores, 1 coke and 1 flux per charge.</p><p>Whatever the hopper refuses stays on the belt, which waits. On a mixed belt, ore arriving too early blocks the coke behind it. The fix: a Create filter on each port (an item, a List Filter or an Attribute Filter; empty takes everything), one port for ore, one for coke and flux. The lamp on top is green when it takes, amber when it waits for its share, red when it refuses (the filter, or something the furnace never takes: coal is not coke). Add as many ports as you like: the furnace sets the pace, 12 ores per minute for the small one, 24 for the medium, 48 for the large on cold blast.</p>"
+      },
+      {
+        "id": "marche",
+        "title": "Running",
+        "alt": "The small blast furnace running: glowing tuyeres, smoke at the top",
+        "html": "<p>With coke and blast, the furnace heats up: the air ports glow, white smoke rises from the mouth. It melts from 1,200 °C and runs at 1,450 °C. Running, it handles <strong>6 ores per minute per fed tuyere</strong>, as long as it gets at least half the blast it asks for (goggles show blast in percent). Through the smoked glass you see the burden come down the stack and the melting zone glow at its bottom. Each metal makes its own layer in the crucible, heaviest at the bottom, slag always on top:</p><table><thead><tr><th>Fluid</th><th>Density</th></tr></thead><tbody><tr><td>Molten Gold</td><td>17.3</td></tr><tr><td>Molten Lead</td><td>10.7</td></tr><tr><td>Molten Netherite</td><td>10.0</td></tr><tr><td>Molten Copper</td><td>8.0</td></tr><tr><td>Molten Cobalt</td><td>7.8</td></tr><tr><td>Molten Pig Iron</td><td>7.0</td></tr><tr><td>Molten Iron</td><td>7.0</td></tr><tr><td>Molten Tin</td><td>7.0</td></tr><tr><td>Molten Zinc</td><td>6.6</td></tr><tr><td>Molten Slag</td><td>2.8</td></tr></tbody></table>"
+      },
+      {
+        "id": "coulee",
+        "title": "Tap Hole and Slag Notch",
+        "alt": "The drilled Tap Hole at the foot of the furnace",
+        "html": "<p>The <strong>Tap Hole</strong> is plugged with clay. Right-click drills it: it drains the bottom layer first, at 24 mB per tick, slag last. The <strong>Slag Notch</strong> (medium and large furnaces) draws slag from the top of the bath. A Clay Plug, or the cast house's Clay Gun, plugs them again (see <a href=\"/wiki/excavate-plancher-de-coulee\">the cast house floor</a>). The mouth also opens on its own for an Ore Bin stopped right above it, placed or on a wagon.</p>"
+      },
+      {
+        "id": "ventchaud",
+        "title": "Hot blast",
+        "html": "<p>A Cowper placed between the bellows and the air ports, heated by the top gas, turns air into hot air: throughput x1.5, coke x0.8, and cobalt ore finally melts. It is all on the <a href=\"/wiki/excavate-cowper-et-depoussiereur\">Cowper and dust catcher</a> page.</p>"
+      },
+      {
+        "id": "arret",
+        "title": "Blast cut: the Iron Salamander",
+        "alt": "Bellows stopped, tuyeres dark, thick smoke at the top",
+        "html": "<p>If the blast stops, the burden hangs after <strong>30 seconds</strong>; after <strong>3 minutes</strong> the crucible freezes into an <strong>Iron Salamander</strong> you have to break to start again, and a quarter of the bath is lost. Keep your bellows running, or drain the crucible before stopping.</p>"
+      },
+      {
+        "id": "lecture",
+        "title": "Reading the furnace: screen, goggles, Display Link",
+        "alt": "A Display Board fed by a Display Link on the furnace",
+        "html": "<p>Right-click any part for the furnace screen: crucible layers and the hatch setting (automatic, on redstone signal or never). On signal, the bell stays open while the command face is powered; a button pulse empties the whole bin. When the bin above is empty, the command face sends a signal upwards so the train can leave. A <a href=\"/en/wiki/display-link\">Display Link</a> on the Bell Top or any part reads blast received, temperature, status, crucible layers, stack burden, hatch and bin; on a bellows, its blast and speed.</p>"
+      },
+      {
+        "id": "blaze",
+        "title": "Blaze Burners and the Injection Lance",
+        "alt": "A Blaze Burner against the north tuyere inlet of the medium furnace",
+        "html": "<p>A <a href=\"/en/wiki/blaze-burner\">Blaze Burner</a> placed against a tuyere inlet (beside, under or on top) blows its flame in with the blast: kindled, it takes 10% off that tuyere's coke; seething on Blaze Cake, 20%. Every equipped tuyere counts and it stacks with the Cowper, but never below 60% of normal coke: 0.15 coke per ore at the lowest. The burner keeps its own fuels; once out, its tuyere is back to normal within seconds, with no penalty. A burner takes nothing from a belt: the <strong>Injection Lance</strong>, placed instead of the inlet, lets the blast through and feeds the burner below it from a belt, funnel or chute.</p>"
+      },
+      {
+        "id": "modpack",
+        "title": "In the next Create France modpack",
+        "html": "<p>Create: Excavate is planned for the next Create France modpack release. Figures are those of 0.1.18 (<em>blast_furnace</em> key of ctm_spec.json).</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json, blast_furnace key (ores_per_minute_per_tuyere 6, air.min_ratio 0.5, hot_air rate 1.5 / coke 0.8, heat melt 1,200 / nominal 1,450, stall hang_ticks 600 / freeze_ticks 3,600 / loss 0.25, tap.rate 24, density, blaze kindled 0.1 / seething 0.2 / floor 0.6); recipes in data/create_excavate/recipe/blast_furnace.",
+      "Scenes: BlastFurnaceLoadingScenes.loading, BlastFurnaceScenes.running / display, BlastFurnaceBlazeScenes.blaze; content behind smoked glass: BlastFurnaceClient.Content."
+    ]
+  }
+}

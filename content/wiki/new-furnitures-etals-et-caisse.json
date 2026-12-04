@@ -1,0 +1,228 @@
+{
+  "slug": "new-furnitures-etals-et-caisse",
+  "name": "Étals et caisse enregistreuse",
+  "blockId": "create_new_furnitures:cash_register",
+  "category": "furnitures",
+  "title": "Étals et caisse — Create New Furnitures, guide",
+  "description": "Cagettes, étal à gradins et caisse enregistreuse de Create New Furnitures : des boutiques qui vendent comme la nappe de Create 6, sans vendeur assis.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Create New Furnitures ajoute trois <strong>étals</strong> (cagette en bois, cagette en carton, étal à gradins) qui vendent exactement comme la nappe de Create 6, et une <strong>caisse enregistreuse</strong> qui tient le rôle du vendeur assis à côté du télescripteur de stock. De quoi monter un marché sans villageois. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Étals",
+      "value": "cagette en bois, cagette en carton, étal à gradins (se relie en rangée)"
+    },
+    {
+      "label": "Fonctionnement",
+      "value": "comme la nappe de Create : programmés auprès du vendeur, prix affiché"
+    },
+    {
+      "label": "Sans programme",
+      "value": "jusqu'à 4 objets posés à la main, pour la vitrine"
+    },
+    {
+      "label": "Caisse",
+      "value": "à côté ou sur un télescripteur de stock : compte comme vendeur"
+    },
+    {
+      "label": "Fabrication",
+      "value": "2 étals par recette ; 1 caisse"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi (sans forme)",
+    "grid": [
+      [
+        "Boitier d'andésite",
+        "Lingot de laiton",
+        "Bouton en chêne"
+      ]
+    ],
+    "items": [
+      [
+        "create:andesite_casing",
+        "create:brass_ingot",
+        "minecraft:oak_button"
+      ]
+    ],
+    "result": "1 × Caisse enregistreuse",
+    "resultItem": "create_new_furnitures:cash_register"
+  },
+  "videos": [
+    {
+      "id": "cnf_shops",
+      "name": "Étals, cagettes et caisse",
+      "description": "La scène Ponder des boutiques : deux cagettes et un étal à gradins de trois blocs, puis un télescripteur de stock et sa caisse enregistreuse.",
+      "duration": "PT14S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "vendre"
+        },
+        {
+          "t": 8.8,
+          "section": "caisse"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "etals",
+      "title": "Trois étals",
+      "image": "cnf_gal_etals_cagettes-etal.webp",
+      "alt": "Une cagette en bois, une cagette en carton et un étal à gradins de trois blocs",
+      "video": "cnf_shops",
+      "html": "<p>La <strong>cagette en bois</strong> et la <strong>cagette en carton</strong> présentent les articles en tas, l'<strong>étal à gradins</strong> sur deux marches, comme un étal de marché. Posés, ils tournent leur face avant, celle de l'étiquette de prix, vers toi. Plusieurs étals à gradins dans le même sens se rejoignent en un long comptoir, mais chaque bloc reste une boutique à part.</p>"
+    },
+    {
+      "id": "vendre",
+      "title": "Vendre comme avec une nappe",
+      "video": "cnf_shops",
+      "html": "<p>Ces étals sont des <a href=\"/wiki/commandeur-a-redstone\">nappes</a> de Create sous une autre forme. Programme l'objet auprès du vendeur du <a href=\"/wiki/telescripteur-de-stock\">télescripteur de stock</a>, comme une nappe : il retient l'article et le prix. Pose-le, règle l'étiquette de prix sur le devant, et les clients font un clic droit dessus pour ajouter l'article à leur liste de courses, qu'ils paient ensuite au vendeur. Non programmé, un étal accepte jusqu'à quatre objets posés à la main, juste pour la décoration.</p>"
+    },
+    {
+      "id": "caisse",
+      "title": "La caisse enregistreuse",
+      "image": "cnf_gal_etals_caisse.webp",
+      "alt": "Une caisse enregistreuse posée à côté d'un télescripteur de stock, deux cagettes devant",
+      "video": "cnf_shops",
+      "html": "<p>Normalement, un télescripteur de stock a besoin d'une créature assise à côté pour servir les clients. La <strong>caisse enregistreuse</strong> la remplace : posée à côté du télescripteur, à la même hauteur, ou dessus, elle suffit pour que le magasin soit tenu. Un clic droit sur la caisse fait ce que fait un clic sur le vendeur : payer une liste de courses, ou ouvrir l'écran de commande du stock.</p>"
+    },
+    {
+      "id": "sans-ticker",
+      "title": "Sans télescripteur",
+      "html": "<p>Une caisse posée loin d'un télescripteur ne sert à rien : un clic affiche un message qui te demande de la poser à côté. Elle ne cherche que dans les blocs qui la touchent, sur les côtés ou dessous. Elle n'a pas d'inventaire : l'argent et les articles passent toujours par le télescripteur et ton réseau de stockage, exactement comme avec un vendeur.</p>"
+    },
+    {
+      "id": "recettes",
+      "title": "Recettes",
+      "html": "<p>Cagette en bois : deux bûches de chêne écorcées sur trois planches de chêne, pour deux cagettes. Cagette en carton : cinq cartons de Create, pour deux. Étal à gradins : trois planches de chêne sur deux lingots de laiton et un alliage d'andésite, pour deux. Caisse enregistreuse : un boîtier d'andésite, un lingot de laiton et un bouton, sans forme.</p>"
+    },
+    {
+      "id": "vitrine",
+      "title": "Ce que voient les clients",
+      "html": "<p>Les articles sont dessinés sur l'étal : en tas couché dans les cagettes, jusqu'à onze piles réparties sur trois couches, et debout sur les deux marches de l'étal à gradins, deux par marche. Quand l'étal est programmé, l'étiquette de prix de Create s'accroche sur son bord avant. Les cagettes et l'étal sont dans le tag des nappes de Create : le vendeur les accepte comme une nappe.</p>"
+    },
+    {
+      "id": "marche",
+      "title": "Monter un marché",
+      "html": "<p>Place le télescripteur de stock et sa caisse derrière un comptoir de tables hautes, relie le télescripteur à ton réseau de stockage par une liaison de stock, puis aligne devant les étals programmés, un article par bloc. Les joueurs remplissent leur liste en passant devant les étals et paient à la caisse ; les paquets partent ensuite de ton entrepôt comme avec n'importe quelle commande de Create.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "telescripteur-de-stock",
+    "commandeur-a-redstone",
+    "new-furnitures-tables-et-gueridons"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Étals : shop/ShopBlock (TableClothBlock de Create, objet dans le tag create:table_cloths), ConnectedShopBlock (rangées), ShopLayout (places des objets), ShopPriceTagBehaviour ; caisse : shop/CashRegisterBlock (télescripteur à côté ou dessous) et mixin/StockTickerBlockEntityMixin (isKeeperPresent).",
+    "Images : planches de rendu (étals vides : les objets en vente ne sont pas dessinés)."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-shop-stalls",
+    "name": "Stalls and Cash Register",
+    "title": "Stalls and Cash Register — Create New Furnitures guide",
+    "description": "Create New Furnitures crates, stepped stall and cash register: shops that sell like Create 6's Table Cloth, with no seated keeper.",
+    "intro": "Create New Furnitures adds three <strong>stalls</strong> (wooden crate, cardboard crate, stepped stall) that sell exactly like Create 6's Table Cloth, with a price tag on the front, and a <strong>Cash Register</strong> that plays the part of the keeper seated next to the Stock Ticker. Enough to run a market without villagers. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Stalls",
+        "value": "wooden crate, cardboard crate, stepped stall (joins into a row)"
+      },
+      {
+        "label": "How they work",
+        "value": "like Create's Table Cloth: programmed at the keeper, price tag shown"
+      },
+      {
+        "label": "Unprogrammed",
+        "value": "up to 4 items placed by hand, for show"
+      },
+      {
+        "label": "Register",
+        "value": "next to or on top of a Stock Ticker: counts as the keeper"
+      },
+      {
+        "label": "Crafting",
+        "value": "2 stalls per craft; 1 register"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe (shapeless)",
+      "grid": [
+        [
+          "Andesite Casing",
+          "Brass Ingot",
+          "Oak Button"
+        ]
+      ],
+      "result": "1 × Cash Register"
+    },
+    "videos": [
+      {
+        "id": "cnf_shops",
+        "name": "Stalls, crates and register",
+        "description": "The shops Ponder scene: two crates and a three-block stepped stall, then a Stock Ticker and its cash register."
+      }
+    ],
+    "sections": [
+      {
+        "id": "etals",
+        "title": "Three stalls",
+        "alt": "A wooden crate, a cardboard crate and a three-block stepped stall",
+        "html": "<p>The <strong>wooden crate</strong> and the <strong>cardboard crate</strong> show their goods in a heap, the <strong>stepped stall</strong> on two steps, like a market stand. Once placed they turn their front, the price tag side, towards you. Several stepped stalls facing the same way join into one long counter, but each block stays a shop of its own.</p>"
+      },
+      {
+        "id": "vendre",
+        "title": "Selling like a Table Cloth",
+        "html": "<p>These stalls are Create <a href=\"/en/wiki/redstone-requester\">Table Cloths</a> in another shape. Program the item at the keeper of the <a href=\"/en/wiki/stock-ticker\">Stock Ticker</a>, like a table cloth: it remembers the article and the price. Place it, set the price tag on the front, and customers right-click it to add the article to their shopping list, which they then pay to the keeper. Unprogrammed, a stall takes up to four items placed by hand, just as decoration.</p>"
+      },
+      {
+        "id": "caisse",
+        "title": "The cash register",
+        "alt": "A cash register next to a Stock Ticker, two crates in front",
+        "html": "<p>Normally a Stock Ticker needs a creature seated next to it to serve customers. The <strong>Cash Register</strong> replaces it: placed beside the ticker at the same height, or on top of it, it is enough for the shop to be staffed. Right-clicking the register does what clicking the keeper does: pay a shopping list, or open the stock request screen.</p>"
+      },
+      {
+        "id": "sans-ticker",
+        "title": "Without a ticker",
+        "html": "<p>A register placed away from a ticker does nothing: clicking it shows a message asking you to place it next to one. It only looks at the blocks touching it, on the sides or below. It has no inventory of its own: payment and goods always go through the ticker and your storage network, exactly as with a seated keeper. One register per ticker is enough; put it where customers naturally stop, at the end of the row of stalls for example.</p>"
+      },
+      {
+        "id": "recettes",
+        "title": "Recipes",
+        "html": "<p>Wooden crate: two stripped oak logs on three oak planks, for two crates. Cardboard crate: five Create Cardboard, for two. Stepped stall: three oak planks on two Brass Ingots and an Andesite Alloy, for two. Cash register: an Andesite Casing, a Brass Ingot and a button, shapeless.</p>"
+      },
+      {
+        "id": "vitrine",
+        "title": "What customers see",
+        "html": "<p>The goods are drawn on the stall: heaped flat in the crates, up to eleven stacks over three layers, and standing on the two steps of the stepped stall, two per step. Once the stall is programmed, Create's price tag clips onto its front edge. The crates and the stall are in Create's table cloths tag: the keeper accepts them like a table cloth.</p>"
+      },
+      {
+        "id": "marche",
+        "title": "Setting up a market",
+        "html": "<p>Put the Stock Ticker and its register behind a counter of bar tables, link the ticker to your storage network with a Stock Link, then line up the programmed stalls in front, one article per block. Players fill their list as they walk past the stalls and pay at the register; the packages then leave your warehouse like any other Create order.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Stalls: shop/ShopBlock (Create's TableClothBlock, item in the create:table_cloths tag), ConnectedShopBlock (rows), ShopLayout (item spots), ShopPriceTagBehaviour; register: shop/CashRegisterBlock (ticker beside or below) and mixin/StockTickerBlockEntityMixin (isKeeperPresent).",
+      "Pictures: render boards (empty stalls: the items on sale are not drawn)."
+    ]
+  }
+}

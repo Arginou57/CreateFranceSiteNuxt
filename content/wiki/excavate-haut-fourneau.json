@@ -1,0 +1,341 @@
+{
+  "slug": "excavate-haut-fourneau",
+  "name": "Le haut fourneau",
+  "blockId": "create_excavate:bell_top",
+  "category": "excavate-metal",
+  "title": "Construire le haut fourneau — Create: Excavate, guide",
+  "description": "Haut fourneau de Create: Excavate : trois tailles (5, 7 et 9 blocs), briques réfractaires, tuyères, tôles, manteau, poutrelles et gueulard, couche par couche.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>haut fourneau</strong> est la grosse machine de Create: Excavate : il fond le minerai en continu, au coke, avec le vent de soufflets ou de tuyaux de Create. Il se construit couche par couche autour d'un vide, du socle en andésite taillée jusqu'au <strong>Gueulard à cloche</strong>, et existe en trois largeurs. Une fois la forme juste, toutes les pièces prennent l'habillage du four formé. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Tailles",
+      "value": "5 x 5, 7 x 7 ou 9 x 9 ; cuve de 2 à 5 couches"
+    },
+    {
+      "label": "Blocs",
+      "value": "142 (petit), 266 (moyen), 418 (grand), cuve minimale"
+    },
+    {
+      "label": "Tuyères",
+      "value": "1 à 2 (petit), 4 (moyen), 8 (grand)"
+    },
+    {
+      "label": "Charge",
+      "value": "4 minerais + 1 coke + 1 fondant"
+    },
+    {
+      "label": "Débit",
+      "value": "6 minerais par minute et par tuyère (vent froid)"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque de fer",
+        "Chaîne",
+        "Plaque de fer"
+      ],
+      [
+        "Tôle de haut-fourneau",
+        "Entonnoir",
+        "Tôle de haut-fourneau"
+      ]
+    ],
+    "items": [
+      [
+        "create:iron_sheet",
+        "minecraft:chain",
+        "create:iron_sheet"
+      ],
+      [
+        "create_excavate:riveted_plate",
+        "minecraft:hopper",
+        "create_excavate:riveted_plate"
+      ]
+    ],
+    "result": "1 Gueulard à cloche",
+    "resultItem": "create_excavate:bell_top"
+  },
+  "videos": [
+    {
+      "id": "xcv_bf_build",
+      "name": "Construire le haut fourneau",
+      "description": "Le petit four monté couche par couche, ses prises d'air, la prise de gaz et la cloche qui s'ouvre.",
+      "duration": "PT55S",
+      "chapters": [
+        {
+          "t": 0.9,
+          "section": "couches"
+        },
+        {
+          "t": 21.9,
+          "section": "gueulard"
+        },
+        {
+          "t": 25.7,
+          "section": "vent"
+        },
+        {
+          "t": 32.7,
+          "section": "gaz"
+        },
+        {
+          "t": 39.0,
+          "section": "charge"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bf_sizes",
+      "name": "Les trois tailles",
+      "description": "Petit, moyen et grand fourneaux côte à côte, avec leurs nombres de blocs.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 2.4,
+          "section": "tailles"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bf_medium",
+      "name": "Le haut fourneau moyen (7 x 7)",
+      "description": "Couche par couche, la coupe qui montre le vide intérieur, puis le formage.",
+      "duration": "PT55S",
+      "chapters": [
+        {
+          "t": 0.9,
+          "section": "moyen"
+        }
+      ]
+    },
+    {
+      "id": "xcv_bf_large",
+      "name": "Le grand haut fourneau (9 x 9)",
+      "description": "Deux couches de creuset et de ventre, huit tuyères et une bouche de 5 x 5.",
+      "duration": "PT55S",
+      "chapters": [
+        {
+          "t": 0.9,
+          "section": "grand"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "couches",
+      "title": "Couche par couche",
+      "image": "xcv_bf_build_creuset.webp",
+      "alt": "Le socle et l’anneau de briques réfractaires du petit haut fourneau, avec son trou de coulée",
+      "video": "xcv_bf_build",
+      "html": "<p>Le four se monte de bas en haut. Le <strong>socle</strong> est un carré plein de briques d'andésite taillée de Create (n'importe quelle andésite taillée). Au-dessus, le <strong>creuset</strong> : un anneau de <strong>briques réfractaires</strong>, creux, avec le <strong>trou de coulée</strong> au milieu d'un côté (jamais dans un coin) ; les fours moyen et grand ont une deuxième couche de creuset avec le <strong>trou à laitier</strong> juste au-dessus. Puis la couche des <strong>tuyères</strong>, l'<strong>étalage</strong> en tôles, le large <strong>manteau en fonte</strong> à bande de danger, le <strong>ventre</strong> en tôles, la <strong>cuve</strong> et enfin la <strong>plate-forme</strong>. Les <strong>poutrelles</strong> sont obligatoires aux quatre coins, du creuset à l'étalage et le long de la cuve. Tout l'intérieur reste vide : la charge et le bain le rempliront.</p>"
+    },
+    {
+      "id": "gueulard",
+      "title": "La plate-forme et le gueulard",
+      "image": "xcv_bf_build_gueulard.webp",
+      "alt": "La plate-forme du four, sa bouche et le gueulard à cloche au centre",
+      "html": "<p>La plate-forme couvre tout le dessus en tôles de haut-fourneau, avec la bouche au milieu et le <strong>Gueulard à cloche</strong> en son centre. Sur le grand four, la bouche fait 5 x 5 : laisse vides les 8 cases autour du gueulard. N'importe quelle case du bord, sauf les coins, la prise de gaz et la face de commande, peut devenir un port de chargement. Le <strong>verre fumé de haut-fourneau</strong> remplace un à un n'importe quel bloc de paroi du creuset ou de la cuve (pas les coins) pour voir la charge descendre et le bain monter. Une fois la forme juste, chaque pièce prend l'habillage du four formé. Sinon, les lunettes d'ingénieur posées sur le gueulard disent ce qui manque et où.</p>"
+    },
+    {
+      "id": "tailles",
+      "title": "Trois tailles",
+      "image": "xcv_bf_sizes_trois.webp",
+      "alt": "Le grand, le moyen et le petit haut fourneau côte à côte",
+      "video": "xcv_bf_sizes",
+      "html": "<p>Les largeurs sont fixes (clé <em>blast_furnace.sizes</em>). La cuve va de 2 à 5 couches : chaque couche au-delà de 2 économise 5 % de coke, 15 % au plus. Le débit vient du nombre de tuyères alimentées : 6 minerais par minute chacune au vent froid.</p><table><thead><tr><th>Taille</th><th>Creuset</th><th>Ventre</th><th>Tuyères max</th><th>Bain</th><th>Minerais / min</th><th>Blocs</th></tr></thead><tbody><tr><td>Petit 5 x 5</td><td>1</td><td>1</td><td>2</td><td>2 430 mB</td><td>12</td><td>142</td></tr><tr><td>Moyen 7 x 7</td><td>2</td><td>1</td><td>4</td><td>7 290 mB</td><td>24</td><td>266</td></tr><tr><td>Grand 9 x 9</td><td>2</td><td>2</td><td>8</td><td>20 250 mB</td><td>48</td><td>418</td></tr></tbody></table><p>Les blocs à poser, cuve minimale de 2 couches et sans verre fumé :</p><table><thead><tr><th>Bloc</th><th>Petit</th><th>Moyen</th><th>Grand</th></tr></thead><tbody><tr><td>Briques d'andésite coupée</td><td>25</td><td>49</td><td>81</td></tr><tr><td>Brique réfractaire</td><td>13</td><td>42</td><td>62</td></tr><tr><td>Trou de coulée</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Trou à laitier</td><td>0</td><td>1</td><td>1</td></tr><tr><td>Tuyère</td><td>2</td><td>4</td><td>8</td></tr><tr><td>Poutrelle de haut-fourneau</td><td>20</td><td>24</td><td>24</td></tr><tr><td>Manteau en fonte</td><td>16</td><td>24</td><td>32</td></tr><tr><td>Tôle de haut-fourneau</td><td>64</td><td>120</td><td>208</td></tr><tr><td>Gueulard à cloche</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
+    },
+    {
+      "id": "moyen",
+      "title": "Le four moyen, pas à pas",
+      "image": "xcv_bf_medium_coupe.webp",
+      "alt": "Le quart nord-ouest du four moyen écarté : le creuset et la cuve sont vides",
+      "video": "xcv_bf_medium",
+      "html": "<p>Le four moyen (7 x 7) est le bon compromis : deux couches de creuset, quatre tuyères, une au milieu de chaque côté, et un bain de 7 290 mB. La vidéo le monte couche par couche avec les nombres de blocs, puis écarte un quart du four : du fond du creuset jusqu'à la plate-forme, tout est creux. Le grand four (9 x 9) ajoute une couche de ventre et huit tuyères, deux par côté de part et d'autre du milieu.</p>"
+    },
+    {
+      "id": "grand",
+      "title": "Le grand four",
+      "image": "xcv_bf_large_forme.webp",
+      "alt": "Le grand haut fourneau formé, habillé de tôles cannelées",
+      "video": "xcv_bf_large",
+      "html": "<p>Le grand four (9 x 9, 418 blocs) traite 48 minerais par minute au vent froid et garde jusqu'à 20 250 mB de bain, soit quatre charges dans la trémie. Sa bouche plus large (5 x 5) agrandit aussi la cloche.</p>"
+    },
+    {
+      "id": "vent",
+      "title": "Le vent : soufflets ou tuyaux",
+      "image": "xcv_bf_build_soufflets.webp",
+      "alt": "Deux soufflets mécaniques contre les prises d’air des tuyères",
+      "html": "<p>Le four nu ne reçoit pas d'air : la face extérieure de chaque tuyère est une prise d'air. Colle un <strong>soufflet mécanique</strong> contre elle, ou branche-y un vrai tuyau de Create, comme sur un réservoir ; pompes, vannes et anneaux de tuyau marchent comme d'habitude. Chaque tuyère demande 16 mB d'air par tick ; un soufflet donne 0,5 mB par tr/min, donc à 64 tr/min il nourrit deux prises. Le four tourne dès qu'il reçoit la moitié du vent demandé.</p>"
+    },
+    {
+      "id": "gaz",
+      "title": "Prise de gaz et face de commande",
+      "html": "<p>Sous la plate-forme, au milieu du bord ouest, la <strong>prise de gaz</strong> pousse le gaz de gueulard (1,25 mB par mB de vent) jusqu'à 16 tuyaux plus loin, à travers un pot à poussières facultatif, vers le brûleur d'un cowper (voir <a href=\"/wiki/excavate-cowper-et-depoussiereur\">cowper et dépoussiéreur</a>). Ce qu'aucun tuyau ne prend brûle en torchère au sommet. Juste à gauche du milieu du bord nord, la <strong>face de commande</strong> reçoit la redstone : liaison de redstone, levier ou fil.</p>"
+    },
+    {
+      "id": "charge",
+      "title": "Ce qui entre par la bouche",
+      "html": "<p>On charge par la bouche (une benne à minerai au-dessus, un tapis et un entonnoir, une chute ou à la main) ou par les ports de chargement. L'entrée est sélective : chaque charge fait <strong>4 minerais, 1 coke et 1 fondant</strong>. Combustible : le coke seulement. Fondant : calcite, calcaire, calcaire, calcite ou spéléothème concassés, poudre d'os, sable ou quartz. Minerai : brut, concassé, concentré, poudre ou culot d'un métal que le four fond (le cobalt demande le vent chaud). Le reste est refusé. Chaque charge complète ouvre la cloche : elle descend 2 secondes et la charge tombe dans la cuve. La suite est sur la page <a href=\"/wiki/excavate-haut-fourneau-en-marche\">le haut fourneau en marche</a>.</p>"
+    },
+    {
+      "id": "modpack",
+      "title": "Dans le prochain modpack Create France",
+      "html": "<p>Create: Excavate est prévu pour la prochaine version du modpack Create France ; ces pages décrivent la 0.1.18 avec ses réglages par défaut.</p>"
+    }
+  ],
+  "related": [
+    "excavate-haut-fourneau-en-marche",
+    "excavate-fonderie",
+    "excavate-cowper-et-depoussiereur",
+    "excavate-plancher-de-coulee",
+    "create-excavate",
+    "excavate-materiaux-et-minerais",
+    "tuyau-a-fluide",
+    "lunettes-d-ingenieur"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clé blast_furnace (sizes, stack, charge, ores_per_minute_per_tuyere, air, bell) ; nombres de blocs comptés dans le schéma Ponder blast_furnace_sizes.nbt du jar (cuve de 2 couches).",
+    "Forme : BlastFurnaceStructure (couches, prise de gaz, face de commande, bouche) ; scènes BlastFurnaceScenes.build, BlastFurnaceSizeScenes.sizes / medium / large ; rendu du gueulard : BlastFurnaceClient.BellTopRenderer."
+  ],
+  "en": {
+    "slugEn": "excavate-blast-furnace",
+    "name": "The Blast Furnace",
+    "title": "Building the Blast Furnace — Create: Excavate guide",
+    "description": "Create: Excavate blast furnace: three sizes (5, 7 and 9 wide), Firebricks, Tuyeres, plates, mantle, girders and the Bell Top, layer by layer.",
+    "intro": "The <strong>blast furnace</strong> is Create: Excavate's big machine: it melts ore non-stop, on coke, with blast from bellows or Create pipes. It is built layer by layer around a hollow core, from the cut andesite base up to the <strong>Bell Top</strong>, and comes in three widths. Once the shape is right, every part takes the formed furnace look. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Sizes",
+        "value": "5x5, 7x7 or 9x9; stack of 2 to 5 layers"
+      },
+      {
+        "label": "Blocks",
+        "value": "142 (small), 266 (medium), 418 (large), minimum stack"
+      },
+      {
+        "label": "Tuyeres",
+        "value": "1 to 2 (small), 4 (medium), 8 (large)"
+      },
+      {
+        "label": "Charge",
+        "value": "4 ores + 1 coke + 1 flux"
+      },
+      {
+        "label": "Throughput",
+        "value": "6 ores per minute per tuyere (cold blast)"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Iron Sheet",
+          "Chain",
+          "Iron Sheet"
+        ],
+        [
+          "Blast Furnace Plate",
+          "Hopper",
+          "Blast Furnace Plate"
+        ]
+      ],
+      "result": "1 Bell Top"
+    },
+    "videos": [
+      {
+        "id": "xcv_bf_build",
+        "name": "Building the blast furnace",
+        "description": "The small furnace built layer by layer, its air ports, the gas port and the bell opening."
+      },
+      {
+        "id": "xcv_bf_sizes",
+        "name": "The three sizes",
+        "description": "Small, medium and large furnaces side by side, with their block counts."
+      },
+      {
+        "id": "xcv_bf_medium",
+        "name": "The medium blast furnace (7x7)",
+        "description": "Layer by layer, the cut-away that shows the hollow inside, then forming."
+      },
+      {
+        "id": "xcv_bf_large",
+        "name": "The large blast furnace (9x9)",
+        "description": "Two crucible and belly layers, eight tuyeres and a 5x5 mouth."
+      }
+    ],
+    "sections": [
+      {
+        "id": "couches",
+        "title": "Layer by layer",
+        "alt": "The base and the Firebrick ring of the small blast furnace, with its Tap Hole",
+        "html": "<p>The furnace goes up from the bottom. The <strong>base</strong> is a full square of Create Cut Andesite Bricks (any cut andesite works). Above it, the <strong>crucible</strong>: a hollow ring of <strong>Firebricks</strong> with the <strong>Tap Hole</strong> in the middle of a side (never a corner); the medium and large furnaces have a second crucible layer with the <strong>Slag Notch</strong> right above. Then the <strong>Tuyere</strong> layer, the <strong>bosh</strong> in plates, the wide <strong>Cast Iron Mantle</strong> with its hazard band, the <strong>belly</strong> in plates, the <strong>stack</strong> and finally the <strong>deck</strong>. <strong>Blast Furnace Girders</strong> are required at the four corners, from the crucible to the bosh and along the stack. The whole inside stays empty: burden and melt fill it.</p>"
+      },
+      {
+        "id": "gueulard",
+        "title": "The deck and the Bell Top",
+        "alt": "The furnace deck, its mouth and the Bell Top in the middle",
+        "html": "<p>The deck covers the whole top in Blast Furnace Plates, with the mouth in the middle and the <strong>Bell Top</strong> at its centre. On the large furnace the mouth is 5x5: leave the 8 cells around the Bell Top empty. Any edge cell except the corners, the gas port and the command face can be a Loading Port instead. <strong>Blast Furnace Smoked Glass</strong> replaces any crucible or stack wall block one for one (not the corners) so you can watch the burden come down and the bath rise. Once the shape is right, every part takes the formed look. If not, Engineer's Goggles on the Bell Top tell you what is missing and where.</p>"
+      },
+      {
+        "id": "tailles",
+        "title": "Three sizes",
+        "alt": "The large, medium and small blast furnaces side by side",
+        "html": "<p>The widths are fixed (<em>blast_furnace.sizes</em> key). The stack runs from 2 to 5 layers: each layer above 2 saves 5% coke, 15% at most. Throughput comes from the number of fed tuyeres: 6 ores per minute each on cold blast.</p><table><thead><tr><th>Size</th><th>Crucible</th><th>Belly</th><th>Max tuyeres</th><th>Bath</th><th>Ores / min</th><th>Blocks</th></tr></thead><tbody><tr><td>Small 5 x 5</td><td>1</td><td>1</td><td>2</td><td>2,430 mB</td><td>12</td><td>142</td></tr><tr><td>Medium 7 x 7</td><td>2</td><td>1</td><td>4</td><td>7,290 mB</td><td>24</td><td>266</td></tr><tr><td>Large 9 x 9</td><td>2</td><td>2</td><td>8</td><td>20,250 mB</td><td>48</td><td>418</td></tr></tbody></table><p>Blocks to place, minimum 2-layer stack, no smoked glass:</p><table><thead><tr><th>Block</th><th>Small</th><th>Medium</th><th>Large</th></tr></thead><tbody><tr><td>Cut Andesite Bricks</td><td>25</td><td>49</td><td>81</td></tr><tr><td>Firebrick</td><td>13</td><td>42</td><td>62</td></tr><tr><td>Tap Hole</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Slag Notch</td><td>0</td><td>1</td><td>1</td></tr><tr><td>Tuyere</td><td>2</td><td>4</td><td>8</td></tr><tr><td>Blast Furnace Girder</td><td>20</td><td>24</td><td>24</td></tr><tr><td>Cast Iron Mantle</td><td>16</td><td>24</td><td>32</td></tr><tr><td>Blast Furnace Plate</td><td>64</td><td>120</td><td>208</td></tr><tr><td>Bell Top</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>"
+      },
+      {
+        "id": "moyen",
+        "title": "The medium furnace, step by step",
+        "alt": "The north-west quarter of the medium furnace pulled away: the inside is hollow",
+        "html": "<p>The medium furnace (7x7) is the sweet spot: two crucible layers, four tuyeres, one in the middle of each side, and a 7,290 mB bath. The video builds it layer by layer with block counts, then pulls a quarter away: from the crucible floor up to the deck, it is all hollow. The large furnace (9x9) adds a belly layer and eight tuyeres, two per side either side of the middle.</p>"
+      },
+      {
+        "id": "grand",
+        "title": "The large furnace",
+        "alt": "The formed large blast furnace in grooved plates",
+        "html": "<p>The large furnace (9x9, 418 blocks) handles 48 ores per minute on cold blast and holds up to 20,250 mB of bath, with four charges in the hopper. Its wider 5x5 mouth also scales the bell up.</p>"
+      },
+      {
+        "id": "vent",
+        "title": "Blast: bellows or pipes",
+        "alt": "Two Mechanical Bellows against the tuyeres' air ports",
+        "html": "<p>A bare furnace gets no air: each tuyere's outer face is an air port. Put a <strong>Mechanical Bellows</strong> right against it, or connect a real Create pipe as you would to a tank; pumps, valves and pipe rings work as usual. Each tuyere asks for 16 mB of air per tick; a bellows gives 0.5 mB per RPM, so at 64 RPM it feeds two ports. The furnace runs as soon as it gets half the blast it asks for.</p>"
+      },
+      {
+        "id": "gaz",
+        "title": "Gas port and command face",
+        "html": "<p>Under the deck, in the middle of the west edge, the <strong>gas port</strong> pushes the top gas (1.25 mB per mB of blast) up to 16 pipes away, through an optional dust catcher, to a Cowper's gas burner (see <a href=\"/wiki/excavate-cowper-et-depoussiereur\">Cowper and dust catcher</a>). Whatever no pipe takes flares at the top. Just left of the middle of the north edge, the <strong>command face</strong> takes redstone: a Redstone Link, a lever or a wire.</p>"
+      },
+      {
+        "id": "charge",
+        "title": "What goes in through the mouth",
+        "html": "<p>Load it through the mouth (an Ore Bin above it, a belt and a funnel, a chute or by hand) or through Loading Ports. Intake is selective: each charge is <strong>4 ores, 1 coke and 1 flux</strong>. Fuel: coke only. Flux: calcite, limestone, crushed limestone, calcite or dripstone, bone meal, sand or quartz. Ore: raw, crushed, concentrate, dust or bloom of a metal the furnace melts (cobalt needs hot blast). Anything else is refused. Each complete charge opens the bell: it drops for 2 seconds and the charge falls into the stack. What happens next is on the <a href=\"/wiki/excavate-haut-fourneau-en-marche\">blast furnace at work</a> page.</p>"
+      },
+      {
+        "id": "modpack",
+        "title": "In the next Create France modpack",
+        "html": "<p>Create: Excavate is planned for the next Create France modpack release; these pages describe 0.1.18 with its default settings.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json, blast_furnace key (sizes, stack, charge, ores_per_minute_per_tuyere, air, bell); block counts taken from the jar's Ponder schematic blast_furnace_sizes.nbt (2-layer stack).",
+      "Shape: BlastFurnaceStructure (layers, gas port, command face, mouth); scenes BlastFurnaceScenes.build, BlastFurnaceSizeScenes.sizes / medium / large; Bell Top rendering: BlastFurnaceClient.BellTopRenderer."
+    ]
+  }
+}

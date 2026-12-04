@@ -718,5 +718,126 @@
   ],
   "volant-d-inertie": [
     "flywheel_spin"
+  ],
+  "new-furnitures-kits-de-pont": [
+    "cnf_bridge_kit"
+  ],
+  "new-furnitures-eoliennes": [
+    "cnf_windmill"
+  ],
+  "new-furnitures-etais": [
+    "cnf_strut"
+  ],
+  "new-furnitures-lampadaires": [
+    "cnf_lamp"
+  ],
+  "new-furnitures-sieges": [
+    "cnf_seats"
+  ],
+  "new-furnitures-tables-et-gueridons": [
+    "cnf_tables"
+  ],
+  "new-furnitures-etals-et-caisse": [
+    "cnf_shops"
+  ],
+  "excavate-bennes-et-deversoir": [
+    "xcv_bin_storage",
+    "xcv_bin_sizes",
+    "xcv_bin_assembly",
+    "xcv_pourer"
+  ],
+  "excavate-coulee-et-moules": [
+    "xcv_casting_table",
+    "xcv_casting_cooling",
+    "xcv_casting_basin",
+    "xcv_molds",
+    "xcv_faucet",
+    "xcv_iron_grating"
+  ],
+  "excavate-cowper-et-depoussiereur": [
+    "xcv_cowper_circuit",
+    "xcv_cowper_ports",
+    "xcv_cowper_alternance",
+    "xcv_dust_catcher",
+    "xcv_dust_valve",
+    "xcv_dust_cyclone"
+  ],
+  "excavate-deblais-et-aspiration": [
+    "xcv_spoil_heap",
+    "xcv_suction_pipes"
+  ],
+  "excavate-fonderie": [
+    "xcv_foundry_setup",
+    "xcv_foundry_melting",
+    "xcv_bellows",
+    "xcv_alloy_mixing"
+  ],
+  "excavate-godet-a-dents": [
+    "xcv_toothed_dig",
+    "xcv_toothed_teeth",
+    "xcv_toothed_ramp",
+    "xcv_toothed_redstone"
+  ],
+  "excavate-godet-chargeur": [
+    "xcv_bucket_shapes",
+    "xcv_bucket_assembly",
+    "xcv_bucket_scoop",
+    "xcv_bucket_dump"
+  ],
+  "excavate-haut-fourneau-en-marche": [
+    "xcv_bf_loading",
+    "xcv_bf_running",
+    "xcv_bf_display",
+    "xcv_bf_blaze"
+  ],
+  "excavate-haut-fourneau": [
+    "xcv_bf_build",
+    "xcv_bf_sizes",
+    "xcv_bf_medium",
+    "xcv_bf_large"
+  ],
+  "excavate-outils-modulaires": [
+    "xcv_part_hand",
+    "xcv_part_auto",
+    "xcv_tool_forge"
+  ],
+  "excavate-plancher-de-coulee": [
+    "xcv_casthouse",
+    "xcv_selective_tap",
+    "xcv_ladle",
+    "xcv_slag_granulator"
+  ],
+  "excavate-tetes-et-nivellement": [
+    "xcv_rotary_tunnel",
+    "xcv_rotary_ceiling",
+    "xcv_ceiling_cutter",
+    "xcv_bucket_grade",
+    "xcv_excavator_bucket"
+  ],
+  "excavate-trains-et-fosse": [
+    "xcv_train_unload",
+    "xcv_train_schedule",
+    "xcv_unloading_pit"
+  ],
+  "excavate-travail-a-chaud": [
+    "xcv_rolling_mill",
+    "xcv_heat_tunnel",
+    "xcv_trip_hammer"
+  ],
+  "excavate-trommel-sorties-et-tri": [
+    "xcv_trommel_outputs",
+    "xcv_trommel_sorting",
+    "xcv_trommel_colours"
+  ],
+  "excavate-trommel": [
+    "xcv_trommel_intro",
+    "xcv_trommel_bins",
+    "xcv_trommel_extension"
+  ],
+  "excavate-vidange-des-bennes": [
+    "xcv_outlet_valve",
+    "xcv_outlet_tailgate",
+    "xcv_outlet_targets",
+    "xcv_outlet_train"
   ]
 }

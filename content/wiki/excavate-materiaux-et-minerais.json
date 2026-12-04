@@ -1,0 +1,252 @@
+{
+  "slug": "excavate-materiaux-et-minerais",
+  "name": "Matériaux et minerais",
+  "blockId": "create_excavate:tin_ingot",
+  "category": "excavate-metal",
+  "title": "Matériaux et minerais — Create: Excavate, guide",
+  "description": "Create: Excavate : minerais d'étain, de plomb et de cobalt, concentrés, poudres, loupes, alliages, plaques, coke, soufre, salpêtre, béton de laitier et ballast.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Create: Excavate remplace le simple « minerai cuit au four » par une vraie <strong>chaîne de traitement</strong> : le minerai est concassé, lavé, moulu puis fondu, et chaque étape rend plus de métal et moins de laitier. Le mod ajoute trois minerais (<strong>étain</strong>, <strong>plomb</strong>, <strong>cobalt</strong>), des alliages (bronze, acier, acier infernal), des plaques pour chaque métal et une famille de blocs de construction tirés du laitier. Cette page rassemble tout ce qui n'a pas de scène Ponder. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Minerais",
+      "value": "étain, plomb (Surface), cobalt (Nether)"
+    },
+    {
+      "label": "Unités",
+      "value": "1 lingot = 90 mB, 1 pépite = 10 mB, 1 bloc = 810 mB"
+    },
+    {
+      "label": "Rendement",
+      "value": "de 180 mB (brut) à 315 mB (poudre) de métal pour 2 objets"
+    },
+    {
+      "label": "Alliages",
+      "value": "bronze, laiton, acier, acier infernal, netherite"
+    },
+    {
+      "label": "Construction",
+      "value": "béton de laitier (7 formes) et ballast"
+    },
+    {
+      "label": "Réglage",
+      "value": "cuisson directe du minerai : permise par défaut (blockOreSmelting = false)"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Lingot d'étain",
+        "Lingot d'étain",
+        "Lingot d'étain"
+      ],
+      [
+        "Lingot d'étain",
+        "Lingot d'étain",
+        "Lingot d'étain"
+      ],
+      [
+        "Lingot d'étain",
+        "Lingot d'étain",
+        "Lingot d'étain"
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:tin_ingot",
+        "create_excavate:tin_ingot",
+        "create_excavate:tin_ingot"
+      ],
+      [
+        "create_excavate:tin_ingot",
+        "create_excavate:tin_ingot",
+        "create_excavate:tin_ingot"
+      ],
+      [
+        "create_excavate:tin_ingot",
+        "create_excavate:tin_ingot",
+        "create_excavate:tin_ingot"
+      ]
+    ],
+    "result": "1 Bloc d'étain",
+    "resultItem": "create_excavate:tin_block"
+  },
+  "videos": [],
+  "sections": [
+    {
+      "id": "minerais",
+      "title": "Trois nouveaux minerais",
+      "image": "xcv_gal_blocs_minerais.webp",
+      "alt": "Minerais d'étain, de plomb et de cobalt, et les blocs de minerai brut, posés sur une plaque",
+      "html": "<p>Le <strong>minerai d'étain</strong> et sa variante <strong>minerai d'étain des abîmes</strong> se trouvent de la couche 0 à la couche 96 (10 filons de 10 blocs par tronçon, surtout vers le milieu de cette plage). Le <strong>minerai de plomb</strong> et le <strong>minerai de plomb des abîmes</strong> sont plus profonds, de −48 à 48 (7 filons de 9 blocs). Le <strong>minerai de cobalt</strong> ne pousse que dans le <strong>Nether</strong>, de la couche 8 à 120 (8 petits filons de 6 blocs).</p><p>Miné à la pioche, chaque minerai donne son métal brut : <strong>étain brut</strong>, <strong>plomb brut</strong>, <strong>cobalt brut</strong>, qui se rangent en <strong>bloc d'étain brut</strong>, <strong>bloc de plomb brut</strong> et <strong>bloc de cobalt brut</strong>. En grand, ces minerais se creusent surtout avec les machines du mod : <a href=\"/wiki/excavate-godet-a-dents\">godets à dents</a> et <a href=\"/wiki/excavate-tetes-et-nivellement\">têtes rotatives</a>, puis le <a href=\"/wiki/excavate-trommel\">trommel</a> qui trie le déblai.</p>"
+    },
+    {
+      "id": "chaine",
+      "title": "La chaîne de traitement",
+      "image": "xcv_hero_minerai_traitement.webp",
+      "alt": "Métaux bruts, poudres de minerai, concentrés et loupes alignés sur une plaque",
+      "html": "<p>Chaque étape vaut la peine : pour 2 objets fondus dans la fonderie ou le haut fourneau, le jeu de réglages du mod (ctm_spec.json) donne :</p><ul><li><strong>minerai brut</strong> : 180 mB de métal et 120 mB de laitier ;</li><li><strong>minerai concassé</strong> (roues de concassage de Create ; le mod ajoute le <strong>minerai de cobalt concassé</strong>) : 225 mB et 90 mB de laitier ;</li><li><strong>concentré</strong> (lavage du concassé par un ventilateur enchâssé devant de l'eau) : 270 mB et 60 mB ;</li><li><strong>poudre de minerai</strong> (concentré passé à la meule, 10 s) : 315 mB et 40 mB, mais il faut un fondant.</li></ul><p>Il existe un concentré et une poudre pour le fer, l'or, le cuivre, le zinc, l'étain, le plomb et le cobalt : concentré de fer, poudre de minerai de fer, et ainsi de suite. Le four et le haut fourneau vanilla peuvent aussi en faire une <strong>loupe</strong> (loupe de fer, culot d'or, de cuivre, de zinc, d'étain, de plomb) : un bloc d'éponge de métal qui se martèle au <strong>marteau de forge</strong> ou sous une presse mécanique en 6 pépites (la presse laisse parfois du laitier). Fondue, une loupe rend 60 mB.</p>"
+    },
+    {
+      "id": "metaux",
+      "title": "Métaux et alliages",
+      "image": "xcv_hero_metaux_lingots.webp",
+      "alt": "Lingots, plaques et pépites des métaux du mod, en trois rangées",
+      "html": "<p>Le mod ajoute les lingots, pépites et blocs d'<strong>étain</strong>, de <strong>plomb</strong>, de <strong>cobalt</strong>, de <strong>bronze</strong>, d'<strong>acier</strong>, d'<strong>acier infernal</strong> et de <strong>fonte</strong> (lingot de fonte, pépite de fonte, bloc de fonte), plus des <strong>plaques</strong> pour presque chaque métal : plaque d'étain, de plomb, de cobalt, de bronze, d'acier, d'acier infernal, de fonte, de zinc, de netherite et même d'obsidienne, ainsi qu'une pépite de netherite. Une plaque se fait à la presse, au laminoir ou sur une table de coulée.</p><table><thead><tr><th>Métal</th><th>Fond à</th><th>Chaleur demandée</th><th>D'où il vient</th></tr></thead><tbody><tr><td>Étain</td><td>232 °C</td><td>aucune</td><td>minerai d'étain</td></tr><tr><td>Plomb</td><td>327 °C</td><td>aucune</td><td>minerai de plomb</td></tr><tr><td>Zinc</td><td>420 °C</td><td>aucune</td><td>minerai de zinc de Create</td></tr><tr><td>Laiton</td><td>930 °C</td><td>aucune</td><td>alliage cuivre + zinc</td></tr><tr><td>Bronze</td><td>950 °C</td><td>aucune</td><td>alliage cuivre + étain</td></tr><tr><td>Obsidienne</td><td>1 000 °C</td><td>chauffé</td><td>obsidienne fondue</td></tr><tr><td>Or</td><td>1 064 °C</td><td>aucune</td><td>minerai d'or</td></tr><tr><td>Cuivre</td><td>1 085 °C</td><td>aucune</td><td>minerai de cuivre</td></tr><tr><td>Fonte</td><td>1 200 °C</td><td>chauffé</td><td>haut fourneau</td></tr><tr><td>Acier</td><td>1 450 °C</td><td>chauffé</td><td>fonte affinée ou fer cémenté</td></tr><tr><td>Cobalt</td><td>1 495 °C</td><td>surchauffé</td><td>minerai de cobalt (Nether)</td></tr><tr><td>Fer</td><td>1 538 °C</td><td>chauffé</td><td>minerai de fer, fonte puddlée</td></tr><tr><td>Acier infernal</td><td>2 200 °C</td><td>surchauffé</td><td>acier + débris de netherite</td></tr><tr><td>Netherite</td><td>2 600 °C</td><td>surchauffé</td><td>or + débris de netherite</td></tr></tbody></table><p>Les alliages se font dans la fonderie : <strong>bronze</strong> = 90 mB de cuivre + 30 mB d'étain → 120 mB, sans chaleur ; <strong>laiton</strong> = 30 + 30 mB de cuivre et de zinc → 60 mB, chauffé ; <strong>acier</strong> par cémentation (90 mB de fer + coke, chauffé) ou par conversion de la fonte (90 mB → 80 mB d'acier + 10 mB de laitier, surchauffé, avec un fondant basique) ; le puddlage rend du fer à partir de la fonte ; <strong>acier infernal</strong> = 360 mB d'acier + 1 débris de netherite, surchauffé.</p>"
+    },
+    {
+      "id": "divers",
+      "title": "Coke, soufre, salpêtre et pierres concassées",
+      "image": "xcv_hero_divers_divers.webp",
+      "alt": "Coke, soufre, salpêtre, laitier, plaques spéciales et pierres concassées sur une plaque",
+      "html": "<p>Le <strong>coke</strong> (charbon passé au haut fourneau vanilla) et le <strong>bloc de coke</strong> alimentent le haut fourneau du mod et la cémentation de l'acier. Le <strong>soufre</strong> sort du bac de granulation du laitier (1 pour 16 sables de laitier) ; le <strong>salpêtre</strong> se mélange à partir de 2 poudres d'os et 1 terre (20 s). Mélangés avec du charbon de bois (1 soufre + 2 salpêtre), ils donnent 4 poudres à canon.</p><p>Quand un godet à dents creuse la roche, il ne rend pas de la pierre mais des <strong>pierres concassées</strong> : pierre concassée, andésite, diorite, granite, tuf, calcite, calcaire, scorie, netherrack, deepslate, basalte, pierre noire, spéléothème et pierre de l'End concassés. Elles sortent en « gros » au trommel ; un compacteur (presse sur bassin avec 25 mB d'eau) refait le bloc d'origine, et le concasseur les réduit en gravier.</p>"
+    },
+    {
+      "id": "tas",
+      "title": "Tas de minerai, tas de lingots et tas tassés",
+      "html": "<p>Le minerai et le déblai se posent au sol en <strong>tas de minerai</strong>, de vrais tas qui s'éboulent et se ramassent au godet (voir <a href=\"/wiki/excavate-deblais-et-aspiration\">déblais et aspiration</a>). Pour ménager le serveur, l'intérieur plein et caché d'un grand tas devient un <strong>tas tassé</strong>, un bloc invisible sans entité, qui redevient un tas normal dès qu'il est découvert. Tu n'as jamais à les manipuler : tas tassé (poudre de fer), tas tassé (concentré de fer), tas tassé (poudre de or), tas tassé (concentré de or), tas tassé (poudre de cuivre), tas tassé (concentré de cuivre), tas tassé (poudre de zinc), tas tassé (concentré de zinc), tas tassé (poudre de étain), tas tassé (concentré de étain), tas tassé (poudre de plomb), tas tassé (concentré de plomb), tas tassé (poudre de cobalt), tas tassé (concentré de cobalt) et tas de déblai tassé.</p><p>Les lingots se posent aussi en <strong>tas de lingots</strong> : clic droit avec des lingots sur le dessus d'un bloc pour poser un lingot (accroupi : une couche de 8), jusqu'à 32 lingots d'un même métal en 4 couches croisées ; accroupi + clic gauche en retire un.</p>"
+    },
+    {
+      "id": "beton",
+      "title": "Béton de laitier et ballast",
+      "image": "xcv_gal_blocs_beton.webp",
+      "alt": "Blocs de béton de laitier taillés, polis, en briques, en couches, pilier, escalier et dalle, et ballast",
+      "html": "<p>Le laitier du haut fourneau finit en matériau de construction. Le bac de granulation en fait du <strong>sable de laitier</strong>, la meule du <strong>laitier moulu</strong> (7,5 s), et 3 laitiers moulus + 1 fondant donnent 4 <strong>ciments de laitier</strong>. Un ciment, 4 sables de laitier et 4 graviers font 12 <strong>poudres de béton de laitier</strong>, qui durcissent en <strong>béton de laitier</strong> au contact de l'eau. Le tailleur de pierre en tire le béton de laitier taillé, taillé poli, les briques de béton de laitier taillé, les petites briques, le béton en couches et le pilier, chacun avec dalle, escalier et muret.</p><p>Le <strong>ballast</strong> (2 sables de laitier + 2 graviers au mixeur → 4) sert de lit aux voies ferrées ; il existe en dalle de ballast et en couche de ballast.</p>"
+    },
+    {
+      "id": "tableau",
+      "title": "Tous les objets de métal",
+      "html": "<p>Le tableau suivant reprend, métal par métal, le nom exact de chaque objet ajouté par le mod (les métaux de base gardent leurs objets vanilla et Create). Pierres concassées : Pierre concassée, Andésite concassée, Diorite concassée, Granite concassé, Tuf concassé, Calcite concassée, Calcaire concassé, Scorie concassée, Netherrack concassé, Deepslate concassée, Basalte concassé, Pierre noire concassée, Spéléothème concassé, Pierre de l'End concassée.</p><table><thead><tr><th>brut</th><th>minerai</th><th>poudre</th><th>concentré</th><th>loupe</th><th>lingot</th><th>pépite</th><th>bloc</th><th>plaque</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>Poudre de minerai de fer</td><td>Concentré de fer</td><td>Loupe de fer</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>—</td><td>—</td><td>Poudre de minerai d'or</td><td>Concentré d'or</td><td>Culot d'or</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>—</td><td>—</td><td>Poudre de minerai de cuivre</td><td>Concentré de cuivre</td><td>Culot de cuivre</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>—</td><td>—</td><td>Poudre de minerai de zinc</td><td>Concentré de zinc</td><td>Culot de zinc</td><td>—</td><td>—</td><td>—</td><td>Plaque de zinc</td></tr><tr><td>Étain brut</td><td>Minerai d'étain<br>Minerai d'étain des abîmes<br>Bloc d'étain brut</td><td>Poudre de minerai d'étain</td><td>Concentré d'étain</td><td>Culot d'étain</td><td>Lingot d'étain</td><td>Pépite d'étain</td><td>Bloc d'étain</td><td>Plaque d'étain</td></tr><tr><td>Plomb brut</td><td>Minerai de plomb<br>Minerai de plomb des abîmes<br>Bloc de plomb brut</td><td>Poudre de minerai de plomb</td><td>Concentré de plomb</td><td>Culot de plomb</td><td>Lingot de plomb</td><td>Pépite de plomb</td><td>Bloc de plomb</td><td>Plaque de plomb</td></tr><tr><td>Cobalt brut</td><td>Minerai de cobalt<br>Bloc de cobalt brut<br>Minerai de cobalt concassé</td><td>Poudre de minerai de cobalt</td><td>Concentré de cobalt</td><td>—</td><td>Lingot de cobalt</td><td>Pépite de cobalt</td><td>Bloc de cobalt</td><td>Plaque de cobalt</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Lingot de bronze</td><td>Pépite de bronze</td><td>Bloc de bronze</td><td>Plaque de bronze</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Lingot d'acier</td><td>Pépite d'acier</td><td>Bloc d'acier</td><td>Plaque d'acier</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Lingot d'acier infernal</td><td>Pépite d'acier infernal</td><td>Bloc d'acier infernal</td><td>Plaque d'acier infernal</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Lingot de fonte</td><td>Pépite de fonte</td><td>Bloc de fonte</td><td>Plaque de fonte</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Pépite de netherite</td><td>—</td><td>Plaque de netherite</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Plaque d'obsidienne</td></tr></tbody></table>"
+    }
+  ],
+  "related": [
+    "create-excavate",
+    "excavate-fonderie",
+    "excavate-haut-fourneau",
+    "excavate-trommel",
+    "roues-de-concassage",
+    "meule",
+    "ventilateur-enchasse",
+    "presse-mecanique",
+    "mixeur-mecanique",
+    "minerai-de-zinc",
+    "materiaux"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar (clés units, metals, alloys, processing, spoil, slag) ; filons : data/create_excavate/worldgen (ore_tin, ore_lead, ore_cobalt) et neoforge/biome_modifier ; recettes : data/create_excavate/recipe (milling, splashing, mixing, compacting, crushing, crafting/hammering) ; tas de lingots : IngotPileBlock et IngotPileEvents (sources 0.1.18) ; réglage blockOreSmelting : config/create_excavate-common.toml de l'instance Test CR FR."
+  ],
+  "en": {
+    "slugEn": "excavate-materials-and-ores",
+    "name": "Materials and Ores",
+    "title": "Materials and Ores — Create: Excavate guide",
+    "description": "Create: Excavate materials: tin, lead and cobalt ores, concentrates, ore dusts, blooms, alloys, plates, coke, sulfur, saltpeter, slag concrete and ballast.",
+    "intro": "Create: Excavate replaces \"cook the ore in a furnace\" with a real <strong>processing chain</strong>: ore is crushed, washed, milled and then melted, and each step gives more metal and less slag. The mod adds three ores (<strong>tin</strong>, <strong>lead</strong>, <strong>cobalt</strong>), alloys (bronze, steel, Nether steel), plates for every metal and a family of building blocks made from slag. This page gathers everything that has no Ponder scene. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Ores",
+        "value": "tin, lead (Overworld), cobalt (Nether)"
+      },
+      {
+        "label": "Units",
+        "value": "1 ingot = 90 mB, 1 nugget = 10 mB, 1 block = 810 mB"
+      },
+      {
+        "label": "Yield",
+        "value": "from 180 mB (raw) to 315 mB (dust) of metal per 2 items"
+      },
+      {
+        "label": "Alloys",
+        "value": "bronze, brass, steel, Nether steel, netherite"
+      },
+      {
+        "label": "Building",
+        "value": "slag concrete (7 shapes) and ballast"
+      },
+      {
+        "label": "Setting",
+        "value": "direct ore smelting: allowed by default (blockOreSmelting = false)"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Tin Ingot",
+          "Tin Ingot",
+          "Tin Ingot"
+        ],
+        [
+          "Tin Ingot",
+          "Tin Ingot",
+          "Tin Ingot"
+        ],
+        [
+          "Tin Ingot",
+          "Tin Ingot",
+          "Tin Ingot"
+        ]
+      ],
+      "result": "1 Block of Tin"
+    },
+    "videos": [],
+    "sections": [
+      {
+        "id": "minerais",
+        "title": "Three new ores",
+        "alt": "Tin, lead and cobalt ores and the raw ore blocks on a plate",
+        "html": "<p><strong>Tin Ore</strong> and <strong>Deepslate Tin Ore</strong> spawn from Y 0 to Y 96 (10 veins of 10 blocks per chunk, mostly around the middle of that range). <strong>Lead Ore</strong> and <strong>Deepslate Lead Ore</strong> are deeper, from −48 to 48 (7 veins of 9 blocks). <strong>Cobalt Ore</strong> only spawns in the <strong>Nether</strong>, from Y 8 to 120 (8 small veins of 6 blocks).</p><p>Mined with a pickaxe, each ore drops its raw metal: <strong>Raw Tin</strong>, <strong>Raw Lead</strong>, <strong>Raw Cobalt</strong>, which pack into a <strong>Block of Raw Tin</strong>, <strong>Block of Raw Lead</strong> and <strong>Block of Raw Cobalt</strong>. At scale you dig them with the mod's machines: <a href=\"/wiki/excavate-godet-a-dents\">toothed buckets</a> and <a href=\"/wiki/excavate-tetes-et-nivellement\">rotary heads</a>, then the <a href=\"/wiki/excavate-trommel\">Trommel</a> sorts the spoil.</p>"
+      },
+      {
+        "id": "chaine",
+        "title": "The processing chain",
+        "alt": "Raw metals, ore dusts, concentrates and blooms lined up on a plate",
+        "html": "<p>Every step pays off: for 2 items melted in the foundry or the blast furnace, the mod's settings (ctm_spec.json) give:</p><ul><li><strong>raw ore</strong>: 180 mB of metal and 120 mB of slag;</li><li><strong>crushed ore</strong> (Create's crushing wheels; the mod adds <strong>Crushed Raw Cobalt</strong>): 225 mB and 90 mB of slag;</li><li><strong>concentrate</strong> (crushed ore washed by an Encased Fan blowing through water): 270 mB and 60 mB;</li><li><strong>ore dust</strong> (concentrate ground in a Millstone, 10 s): 315 mB and 40 mB, but it needs a flux.</li></ul><p>There is a concentrate and a dust for iron, gold, copper, zinc, tin, lead and cobalt: Iron Concentrate, Iron Ore Dust and so on. A furnace or a vanilla Blast Furnace can also turn them into a <strong>bloom</strong> (Iron Bloom, Gold, Copper, Zinc, Tin or Lead Bloom): a spongy lump of metal you beat with the <strong>Forge Hammer</strong> or under a Mechanical Press into 6 nuggets (the press sometimes leaves slag). Melted, a bloom gives 60 mB.</p>"
+      },
+      {
+        "id": "metaux",
+        "title": "Metals and alloys",
+        "alt": "Ingots, plates and nuggets of the mod's metals, in three rows",
+        "html": "<p>The mod adds ingots, nuggets and blocks of <strong>tin</strong>, <strong>lead</strong>, <strong>cobalt</strong>, <strong>bronze</strong>, <strong>steel</strong>, <strong>Nether steel</strong> and <strong>pig iron</strong> (Pig Iron Ingot, Pig Iron Nugget, Block of Pig Iron), plus <strong>plates</strong> for nearly every metal: Tin, Lead, Cobalt, Bronze, Steel, Nether Steel, Pig Iron, Zinc, Netherite and even Obsidian Plate, and a Netherite Nugget. A plate is made with a press, a rolling mill or on a casting table.</p><table><thead><tr><th>Metal</th><th>Melts at</th><th>Heat needed</th><th>Source</th></tr></thead><tbody><tr><td>Tin</td><td>232 °C</td><td>none</td><td>Tin Ore</td></tr><tr><td>Lead</td><td>327 °C</td><td>none</td><td>Lead Ore</td></tr><tr><td>Zinc</td><td>420 °C</td><td>none</td><td>Create's Zinc Ore</td></tr><tr><td>Brass</td><td>930 °C</td><td>none</td><td>copper + zinc alloy</td></tr><tr><td>Bronze</td><td>950 °C</td><td>none</td><td>copper + tin alloy</td></tr><tr><td>Obsidian</td><td>1,000 °C</td><td>heated</td><td>melted obsidian</td></tr><tr><td>Gold</td><td>1,064 °C</td><td>none</td><td>Gold Ore</td></tr><tr><td>Copper</td><td>1,085 °C</td><td>none</td><td>Copper Ore</td></tr><tr><td>Pig Iron</td><td>1,200 °C</td><td>heated</td><td>blast furnace</td></tr><tr><td>Steel</td><td>1,450 °C</td><td>heated</td><td>refined pig iron or cemented iron</td></tr><tr><td>Cobalt</td><td>1,495 °C</td><td>superheated</td><td>Cobalt Ore (Nether)</td></tr><tr><td>Iron</td><td>1,538 °C</td><td>heated</td><td>Iron Ore, puddled pig iron</td></tr><tr><td>Nether Steel</td><td>2,200 °C</td><td>superheated</td><td>steel + Netherite Scrap</td></tr><tr><td>Netherite</td><td>2,600 °C</td><td>superheated</td><td>gold + Netherite Scrap</td></tr></tbody></table><p>Alloys are made in the foundry: <strong>bronze</strong> = 90 mB of copper + 30 mB of tin → 120 mB, no heat; <strong>brass</strong> = 30 + 30 mB of copper and zinc → 60 mB, heated; <strong>steel</strong> by cementation (90 mB of iron + coke, heated) or by converting pig iron (90 mB → 80 mB of steel + 10 mB of slag, superheated, with a basic flux); puddling turns pig iron back into iron; <strong>Nether steel</strong> = 360 mB of steel + 1 Netherite Scrap, superheated.</p>"
+      },
+      {
+        "id": "divers",
+        "title": "Coke, sulfur, saltpeter and crushed stones",
+        "alt": "Coke, sulfur, saltpeter, slag, special plates and crushed stones on a plate",
+        "html": "<p><strong>Coke</strong> (coal cooked in a vanilla Blast Furnace) and the <strong>Block of Coke</strong> feed the mod's blast furnace and steel cementation. <strong>Sulfur</strong> comes out of the slag granulator (1 for every 16 slag sand); <strong>Saltpeter</strong> is mixed from 2 Bone Meal and 1 Dirt (20 s). Mixed with Charcoal (1 sulfur + 2 saltpeter), they make 4 Gunpowder.</p><p>When a toothed bucket digs rock, it does not give stone but <strong>crushed stones</strong>: Crushed Stone, Andesite, Diorite, Granite, Tuff, Calcite, Limestone, Scoria, Netherrack, Deepslate, Basalt, Blackstone, Dripstone and End Stone. They come out as \"coarse\" at the trommel; compacting (press over a basin with 25 mB of water) rebuilds the original block, and crushing wheels turn them into gravel.</p>"
+      },
+      {
+        "id": "tas",
+        "title": "Ore heaps, ingot piles and packed heaps",
+        "html": "<p>Ore and spoil sit on the ground as <strong>Ore Heaps</strong>, real heaps that slide and can be scooped with a bucket (see <a href=\"/wiki/excavate-deblais-et-aspiration\">spoil and suction</a>). To spare the server, the full, hidden inside of a large heap turns into a <strong>packed heap</strong>, an invisible block without a block entity, which becomes a normal heap again as soon as it is uncovered. You never handle them: Packed Ore Heap (Iron Dust), Packed Ore Heap (Iron Concentrate), Packed Ore Heap (Gold Dust), Packed Ore Heap (Gold Concentrate), Packed Ore Heap (Copper Dust), Packed Ore Heap (Copper Concentrate), Packed Ore Heap (Zinc Dust), Packed Ore Heap (Zinc Concentrate), Packed Ore Heap (Tin Dust), Packed Ore Heap (Tin Concentrate), Packed Ore Heap (Lead Dust), Packed Ore Heap (Lead Concentrate), Packed Ore Heap (Cobalt Dust), Packed Ore Heap (Cobalt Concentrate) and Packed Spoil Heap.</p><p>Ingots can also be laid down as an <strong>Ingot Pile</strong>: right-click the top of a block with ingots to place one (sneaking: a layer of 8), up to 32 ingots of one metal in 4 crossed layers; sneak + left-click takes one back.</p>"
+      },
+      {
+        "id": "beton",
+        "title": "Slag concrete and ballast",
+        "alt": "Cut, polished, brick, layered, pillar, stairs and slab slag concrete blocks, and ballast",
+        "html": "<p>Blast furnace slag ends up as a building material. The granulator turns it into <strong>Slag Sand</strong>, the millstone into <strong>Ground Slag</strong> (7.5 s), and 3 ground slag + 1 flux give 4 <strong>Slag Cement</strong>. One cement, 4 slag sand and 4 gravel make 12 <strong>Slag Concrete Powder</strong>, which hardens into <strong>Slag Concrete</strong> on contact with water. The stonecutter turns it into Cut Slag Concrete, Polished Cut Slag Concrete, Cut Slag Concrete Bricks, Small Slag Concrete Bricks, Layered Slag Concrete and the Slag Concrete Pillar, each with a slab, stairs and wall.</p><p><strong>Ballast</strong> (2 slag sand + 2 gravel in a mixer → 4) is the bed for railway tracks; it also comes as a Ballast Slab and a Ballast Layer.</p>"
+      },
+      {
+        "id": "tableau",
+        "title": "Every metal item",
+        "html": "<p>The table below lists, metal by metal, the exact name of every item the mod adds (base metals keep their vanilla and Create items). Crushed stones: Crushed Stone, Crushed Andesite, Crushed Diorite, Crushed Granite, Crushed Tuff, Crushed Calcite, Crushed Limestone, Crushed Scoria, Crushed Netherrack, Crushed Deepslate, Crushed Basalt, Crushed Blackstone, Crushed Dripstone, Crushed End Stone.</p><table><thead><tr><th>raw</th><th>ore</th><th>dust</th><th>concentrate</th><th>bloom</th><th>ingot</th><th>nugget</th><th>block</th><th>plate</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>Iron Ore Dust</td><td>Iron Concentrate</td><td>Iron Bloom</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>—</td><td>—</td><td>Gold Ore Dust</td><td>Gold Concentrate</td><td>Gold Bloom</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>—</td><td>—</td><td>Copper Ore Dust</td><td>Copper Concentrate</td><td>Copper Bloom</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>—</td><td>—</td><td>Zinc Ore Dust</td><td>Zinc Concentrate</td><td>Zinc Bloom</td><td>—</td><td>—</td><td>—</td><td>Zinc Plate</td></tr><tr><td>Raw Tin</td><td>Tin Ore<br>Deepslate Tin Ore<br>Block of Raw Tin</td><td>Tin Ore Dust</td><td>Tin Concentrate</td><td>Tin Bloom</td><td>Tin Ingot</td><td>Tin Nugget</td><td>Block of Tin</td><td>Tin Plate</td></tr><tr><td>Raw Lead</td><td>Lead Ore<br>Deepslate Lead Ore<br>Block of Raw Lead</td><td>Lead Ore Dust</td><td>Lead Concentrate</td><td>Lead Bloom</td><td>Lead Ingot</td><td>Lead Nugget</td><td>Block of Lead</td><td>Lead Plate</td></tr><tr><td>Raw Cobalt</td><td>Cobalt Ore<br>Block of Raw Cobalt<br>Crushed Raw Cobalt</td><td>Cobalt Ore Dust</td><td>Cobalt Concentrate</td><td>—</td><td>Cobalt Ingot</td><td>Cobalt Nugget</td><td>Block of Cobalt</td><td>Cobalt Plate</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Bronze Ingot</td><td>Bronze Nugget</td><td>Block of Bronze</td><td>Bronze Plate</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Steel Ingot</td><td>Steel Nugget</td><td>Block of Steel</td><td>Steel Plate</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Nether Steel Ingot</td><td>Nether Steel Nugget</td><td>Block of Nether Steel</td><td>Nether Steel Plate</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Pig Iron Ingot</td><td>Pig Iron Nugget</td><td>Block of Pig Iron</td><td>Pig Iron Plate</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Netherite Nugget</td><td>—</td><td>Netherite Plate</td></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Obsidian Plate</td></tr></tbody></table>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json (keys units, metals, alloys, processing, spoil, slag); veins: data/create_excavate/worldgen (ore_tin, ore_lead, ore_cobalt) and neoforge/biome_modifier; recipes: data/create_excavate/recipe (milling, splashing, mixing, compacting, crushing, crafting/hammering); ingot piles: IngotPileBlock and IngotPileEvents (0.1.18 sources); blockOreSmelting setting: config/create_excavate-common.toml of the Test CR FR instance."
+    ]
+  }
+}

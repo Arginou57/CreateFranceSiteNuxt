@@ -1,0 +1,209 @@
+{
+  "slug": "create-excavate",
+  "name": "Create: Excavate",
+  "blockId": "create_excavate:toothed_bucket",
+  "category": "excavate",
+  "title": "Create: Excavate — guide en français",
+  "description": "Create: Excavate, addon de Create : creuser en grand avec godets et tunneliers, trier au trommel, puis fondre, couler et forger le métal, scènes Ponder.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "<strong>Create: Excavate</strong> est un addon de Create en deux moitiés. La première <strong>creuse</strong> : godets à dents montés sur des contraptions, têtes de tunnelier, fraiseuse de plafond, aspiration, vrais tas de déblais, trommel qui trie, bennes, déversoirs et trains de minerai. La seconde <strong>transforme</strong> : fonderie, coulée en moules, haut fourneau avec cowpers et pot à poussières, plancher de coulée, laminoir, martinet, puis outils modulaires forgés pièce par pièce. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Mod",
+      "value": "Create: Excavate 0.1.18 (id create_excavate)"
+    },
+    {
+      "label": "Auteur",
+      "value": "Arginou57"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    },
+    {
+      "label": "Requiert",
+      "value": "Create 6.0.7 à 6.0.x, NeoForge, Minecraft 1.21.1"
+    },
+    {
+      "label": "Contenu",
+      "value": "145 blocs, 218 objets, 15 métaux en fusion ; 66 scènes Ponder"
+    },
+    {
+      "label": "Compatibilité",
+      "value": "respecte les claims de FTB Chunks (facultatif) ; godet compatible Sable / Create Aeronautics"
+    },
+    {
+      "label": "Réglages",
+      "value": "blocage des outils vanilla et de la cuisson directe du minerai : désactivés par défaut"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Pépite d'acier",
+        "Pépite d'acier",
+        "Pépite d'acier"
+      ],
+      [
+        null,
+        "Godet",
+        null
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:steel_nugget",
+        "create_excavate:steel_nugget",
+        "create_excavate:steel_nugget"
+      ],
+      [
+        null,
+        "create_excavate:ore_bucket",
+        null
+      ]
+    ],
+    "result": "1 Godet à dents",
+    "resultItem": "create_excavate:toothed_bucket"
+  },
+  "videos": [],
+  "sections": [
+    {
+      "id": "role",
+      "title": "Ce que le mod apporte",
+      "image": "xcv_toothed_dig_creuse.webp",
+      "alt": "Un godet à dents au bout de son bras creuse un bloc de gravier contre un mur de planches",
+      "html": "<p>Avec Create seul, le minerai se ramasse bloc par bloc, à la foreuse, puis passe au concasseur. Create: Excavate change d'échelle : une contraption armée de <strong>godets à dents</strong> creuse des tranchées entières, ce qu'elle arrache devient du <strong>déblai</strong> (un mélange de terre, de gravier, de roche concassée et de minerai) qui s'entasse en vrais tas, et un <strong>trommel</strong> trie ce déblai en classes. Le minerai part ensuite en benne ou en train vers l'usine.</p><p>Côté usine, le métal ne sort plus tout fait du four : il se <strong>fond</strong> dans une fonderie ou un haut fourneau, se <strong>coule</strong> dans des moules, puis se <strong>travaille</strong> à chaud. Chaque étape de la chaîne de traitement (concassé, concentré, poudre) rend plus de métal et moins de laitier, et le laitier lui-même devient du béton.</p>"
+    },
+    {
+      "id": "creuser",
+      "title": "Creuser et trier",
+      "image": "xcv_trommel_intro_tambour.webp",
+      "alt": "Un trommel noir et laiton entraîné par un arbre et un moteur, son tambour grillagé visible à travers le cadre",
+      "html": "<ul><li><a href=\"/wiki/excavate-godet-chargeur\">Godet chargeur</a> : ramasser et transporter le déblai, vider dans une benne.</li><li><a href=\"/wiki/excavate-godet-a-dents\">Godet à dents</a> : creuser la roche, changer les dents, rampes, commande par redstone.</li><li><a href=\"/wiki/excavate-tetes-et-nivellement\">Têtes rotatives et nivellement</a> : tunneliers ⌀3 à ⌀13, tête et fraiseuse de plafond, godet de pelleteuse.</li><li><a href=\"/wiki/excavate-deblais-et-aspiration\">Déblais et aspiration</a> : les tas réels et les tuyaux d'aspiration.</li><li><a href=\"/wiki/excavate-trommel\">Trommel</a> et <a href=\"/wiki/excavate-trommel-sorties-et-tri\">ses sorties</a> : trier le déblai en fines, gravier, gros et refus.</li><li><a href=\"/wiki/excavate-bennes-et-deversoir\">Bennes et déversoir</a>, <a href=\"/wiki/excavate-vidange-des-bennes\">vidange des bennes</a>, <a href=\"/wiki/excavate-trains-et-fosse\">trains et fosse de déchargement</a> : stocker et transporter.</li></ul>"
+    },
+    {
+      "id": "fondre",
+      "title": "Fondre, couler, forger",
+      "image": "xcv_casthouse_fonte.webp",
+      "alt": "Un haut fourneau sur son plancher de coulée, les rigoles orange menant la fonte vers l'avant",
+      "html": "<ul><li><a href=\"/wiki/excavate-fonderie\">Fonderie</a> : foyer, soufflets, fusion et alliages.</li><li><a href=\"/wiki/excavate-coulee-et-moules\">Coulée et moules</a> : tables, bassins, robinet, patrons et moules.</li><li><a href=\"/wiki/excavate-haut-fourneau\">Haut fourneau</a> et <a href=\"/wiki/excavate-haut-fourneau-en-marche\">haut fourneau en marche</a> : construire, charger, souffler.</li><li><a href=\"/wiki/excavate-cowper-et-depoussiereur\">Cowpers et pot à poussières</a> : chauffer le vent, épurer le gaz.</li><li><a href=\"/wiki/excavate-plancher-de-coulee\">Plancher de coulée</a> : rigoles, poche, moules à gueuses, laitier.</li><li><a href=\"/wiki/excavate-travail-a-chaud\">Travail à chaud</a> et <a href=\"/wiki/excavate-outils-modulaires\">outils modulaires</a> : laminoir, martinet, pièces et forge à outils.</li><li><a href=\"/wiki/excavate-materiaux-et-minerais\">Matériaux et minerais</a> : étain, plomb, cobalt, alliages, béton de laitier.</li></ul>"
+    },
+    {
+      "id": "debut",
+      "title": "Par où commencer",
+      "image": "xcv_bucket_scoop_versement.webp",
+      "alt": "Un godet chargeur relevé au-dessus d'une benne, après avoir ramassé un tas de déblai",
+      "html": "<p>Commence petit : un <strong>godet chargeur</strong> sur un roulement pour ramasser un tas, puis un <strong>godet à dents</strong> pour creuser. Monte un <strong>trommel</strong> derrière pour trier le déblai, et range le minerai dans une <strong>benne</strong>. Pour le métal, une <strong>fonderie</strong> (couvercle de fonderie sur un bassin, au-dessus d'un foyer) et une <strong>table de coulée</strong> suffisent pour faire tes premiers lingots d'étain ou de bronze. Le haut fourneau vient ensuite, quand tu veux de la fonte et de l'acier en quantité.</p><p>Le mod laisse le jeu vanilla tel quel par défaut : la cuisson du minerai au four et les outils vanilla restent possibles (réglages <code>blockOreSmelting</code> et <code>blockVanillaTools</code> à false). Le multiplicateur de vitesse de creusage vaut 1.</p>"
+    }
+  ],
+  "related": [
+    "excavate-godet-a-dents",
+    "excavate-trommel",
+    "excavate-fonderie",
+    "excavate-haut-fourneau",
+    "excavate-materiaux-et-minerais",
+    "create-ore-excavation",
+    "roues-de-concassage",
+    "perceuse-mecanique"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Contenu : lang en_us du jar (145 blocs, 218 objets) et CTPonderPlugin (66 storyboards) ; réglages : config/create_excavate-common.toml de l'instance Test CR FR ; dépendances : META-INF/neoforge.mods.toml du jar."
+  ],
+  "en": {
+    "slugEn": "create-excavate-guide",
+    "name": "Create: Excavate",
+    "title": "Create: Excavate — Create addon guide",
+    "description": "Create: Excavate, a Create addon: dig at scale with buckets and tunnel borers, sort with a trommel, then melt, cast and forge metal, with its Ponder scenes.",
+    "intro": "<strong>Create: Excavate</strong> is a Create addon in two halves. The first one <strong>digs</strong>: toothed buckets mounted on contraptions, tunnel boring heads, a ceiling cutter, suction, real spoil heaps, a sorting trommel, ore bins, pourers and ore trains. The second one <strong>processes</strong>: foundry, mould casting, a blast furnace with cowpers and a dust catcher, a casthouse floor, a rolling mill, a trip hammer, then modular tools forged part by part. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Mod",
+        "value": "Create: Excavate 0.1.18 (id create_excavate)"
+      },
+      {
+        "label": "Author",
+        "value": "Arginou57"
+      },
+      {
+        "label": "License",
+        "value": "MIT"
+      },
+      {
+        "label": "Requires",
+        "value": "Create 6.0.7 to 6.0.x, NeoForge, Minecraft 1.21.1"
+      },
+      {
+        "label": "Content",
+        "value": "145 blocks, 218 items, 15 molten metals; 66 Ponder scenes"
+      },
+      {
+        "label": "Compatibility",
+        "value": "respects FTB Chunks claims (optional); bucket works with Sable / Create Aeronautics"
+      },
+      {
+        "label": "Settings",
+        "value": "blocking vanilla tools and direct ore smelting: off by default"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Steel Nugget",
+          "Steel Nugget",
+          "Steel Nugget"
+        ],
+        [
+          null,
+          "Loader Bucket",
+          null
+        ]
+      ],
+      "result": "1 Toothed Loader Bucket"
+    },
+    "videos": [],
+    "sections": [
+      {
+        "id": "role",
+        "title": "What the mod adds",
+        "alt": "A toothed bucket on its arm digging a gravel block next to a plank wall",
+        "html": "<p>With Create alone, ore is gathered block by block with a drill, then crushed. Create: Excavate changes the scale: a contraption fitted with <strong>toothed buckets</strong> digs whole trenches, what it tears out becomes <strong>spoil</strong> (a mix of dirt, gravel, crushed rock and ore) that piles up in real heaps, and a <strong>trommel</strong> sorts that spoil into classes. The ore then travels by bin or by train to the factory.</p><p>At the factory, metal no longer comes out of a furnace ready-made: it is <strong>melted</strong> in a foundry or a blast furnace, <strong>cast</strong> into moulds, then <strong>worked</strong> hot. Each step of the processing chain (crushed, concentrate, dust) gives more metal and less slag, and the slag itself becomes concrete.</p>"
+      },
+      {
+        "id": "creuser",
+        "title": "Digging and sorting",
+        "alt": "A black and brass trommel driven by a shaft and a motor, its mesh drum visible through the frame",
+        "html": "<ul><li><a href=\"/wiki/excavate-godet-chargeur\">Loader Bucket</a>: scoop and carry spoil, dump it into a bin.</li><li><a href=\"/wiki/excavate-godet-a-dents\">Toothed Loader Bucket</a>: dig rock, change the teeth, ramps, redstone control.</li><li><a href=\"/wiki/excavate-tetes-et-nivellement\">Rotary heads and grading</a>: tunnel boring heads ⌀3 to ⌀13, ceiling cutting head and ceiling cutter, excavator bucket.</li><li><a href=\"/wiki/excavate-deblais-et-aspiration\">Spoil and suction</a>: real heaps and suction pipes.</li><li><a href=\"/wiki/excavate-trommel\">Trommel</a> and <a href=\"/wiki/excavate-trommel-sorties-et-tri\">its outputs</a>: sort spoil into fines, gravel, coarse and reject.</li><li><a href=\"/wiki/excavate-bennes-et-deversoir\">Ore bins and pourer</a>, <a href=\"/wiki/excavate-vidange-des-bennes\">emptying bins</a>, <a href=\"/wiki/excavate-trains-et-fosse\">trains and unloading pit</a>: store and haul.</li></ul>"
+      },
+      {
+        "id": "fondre",
+        "title": "Melting, casting, forging",
+        "alt": "A blast furnace on its casthouse floor, orange runners leading the pig iron forward",
+        "html": "<ul><li><a href=\"/wiki/excavate-fonderie\">Foundry</a>: firebox, bellows, melting and alloys.</li><li><a href=\"/wiki/excavate-coulee-et-moules\">Casting and moulds</a>: tables, basins, faucet, patterns and casts.</li><li><a href=\"/wiki/excavate-haut-fourneau\">Blast furnace</a> and <a href=\"/wiki/excavate-haut-fourneau-en-marche\">running the blast furnace</a>: build, charge, blow.</li><li><a href=\"/wiki/excavate-cowper-et-depoussiereur\">Cowpers and dust catcher</a>: heat the blast, clean the gas.</li><li><a href=\"/wiki/excavate-plancher-de-coulee\">Casthouse floor</a>: runners, ladle, pig moulds, slag.</li><li><a href=\"/wiki/excavate-travail-a-chaud\">Hot working</a> and <a href=\"/wiki/excavate-outils-modulaires\">modular tools</a>: rolling mill, trip hammer, parts and tool forge.</li><li><a href=\"/wiki/excavate-materiaux-et-minerais\">Materials and ores</a>: tin, lead, cobalt, alloys, slag concrete.</li></ul>"
+      },
+      {
+        "id": "debut",
+        "title": "Where to start",
+        "alt": "A loader bucket raised over an ore bin after scooping a spoil heap",
+        "html": "<p>Start small: a <strong>Loader Bucket</strong> on a bearing to scoop a heap, then a <strong>Toothed Loader Bucket</strong> to dig. Put a <strong>Trommel</strong> behind it to sort the spoil, and store the ore in an <strong>Ore Bin</strong>. For metal, a <strong>foundry</strong> (a Foundry Lid on a basin above a Firebox) and a <strong>Casting Table</strong> are enough for your first tin or bronze ingots. The blast furnace comes later, when you want pig iron and steel in bulk.</p><p>By default the mod leaves vanilla alone: smelting ore in a furnace and vanilla tools still work (<code>blockOreSmelting</code> and <code>blockVanillaTools</code> set to false). The digging speed multiplier is 1.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Content: the jar's en_us lang (145 blocks, 218 items) and CTPonderPlugin (66 storyboards); settings: config/create_excavate-common.toml of the Test CR FR instance; dependencies: the jar's META-INF/neoforge.mods.toml."
+    ]
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "slug": "excavate-godet-a-dents",
+  "name": "Godet à dents",
+  "blockId": "create_excavate:toothed_bucket",
+  "category": "excavate",
+  "title": "Godet à dents — Create: Excavate, guide",
+  "description": "Le Godet à dents de Create: Excavate creuse terre, pierre et minerais sur une machine : jeux de dents T1 à T3, usure, rampe et blocage par redstone.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Le <strong>Godet à dents</strong> (Toothed Loader Bucket) est un Godet garni de dents d'acier forgé. Sur une machine de Create, il ne se contente plus de ramasser les tas : il creuse ce que ses dents touchent, de la terre au minerai selon le <strong>jeu de dents</strong> monté, et garde le tout dans sa coque. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Bloc",
+      "value": "Godet à dents (Toothed Loader Bucket), mêmes profils que le Godet"
+    },
+    {
+      "label": "Jeux de dents",
+      "value": "T1 forgées, T2 acier trempé, T3 cobalt-diamant"
+    },
+    {
+      "label": "Puissance",
+      "value": "6, 8 et 12 ; durée de vie 2 000, 6 000 et 20 000 points"
+    },
+    {
+      "label": "Usure",
+      "value": "usées sous 15 % de leur vie : deux fois moins vite, jamais cassées"
+    },
+    {
+      "label": "Capacité",
+      "value": "4 blocs creusés par bloc de godet, mélanges compris"
+    },
+    {
+      "label": "Rampe",
+      "value": "incliné de 5 à 20° vers le bas ; plus rien au-delà de 30°"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Pépite d'acier",
+        "Pépite d'acier",
+        "Pépite d'acier"
+      ],
+      [
+        null,
+        "Godet",
+        null
+      ]
+    ],
+    "items": [
+      [
+        "create_excavate:steel_nugget",
+        "create_excavate:steel_nugget",
+        "create_excavate:steel_nugget"
+      ],
+      [
+        null,
+        "create_excavate:ore_bucket",
+        null
+      ]
+    ],
+    "result": "1 Godet à dents",
+    "resultItem": "create_excavate:toothed_bucket"
+  },
+  "videos": [
+    {
+      "id": "xcv_toothed_dig",
+      "name": "Creuser un talus de gravier",
+      "description": "Le godet à dents avance dans le gravier, les blocs disparaissent dans la coque, puis il les reverse en tas.",
+      "duration": "PT19S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "dents"
+        },
+        {
+          "t": 13.1,
+          "section": "contenu"
+        }
+      ]
+    },
+    {
+      "id": "xcv_toothed_teeth",
+      "name": "Changer et user les dents",
+      "description": "Un jeu de dents par tranche, posé au clic droit ; les dents usées, plus courtes ; un déployeur au garage.",
+      "duration": "PT26S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "jeux"
+        },
+        {
+          "t": 14.5,
+          "section": "usure"
+        }
+      ]
+    },
+    {
+      "id": "xcv_toothed_ramp",
+      "name": "Descendre en rampe dans la pierre",
+      "description": "Incliné de 14° vers le bas, le godet ouvre sa propre galerie en descendant ; à 38°, il ne creuse plus.",
+      "duration": "PT21S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "rampe"
+        }
+      ]
+    },
+    {
+      "id": "xcv_toothed_redstone",
+      "name": "Bloquer le creusage",
+      "description": "Un signal sur le dos allume le voyant et rougit les supports de dents ; des contrôles de machine sur une machine en mouvement.",
+      "duration": "PT17S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "bloquer"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "dents",
+      "title": "Creuser avec des dents",
+      "image": "xcv_toothed_dig_creuse.webp",
+      "alt": "Un godet à dents jaune enfoncé dans un talus de gravier, au bout de son bras",
+      "video": "xcv_toothed_dig",
+      "html": "<p>Le Godet à dents se fabrique avec un Godet et trois pépites d'acier, et s'assemble exactement comme lui (mêmes profils, même largeur). Monté sur une machine de Create, il avance bouche en avant : en plus des tas de minerai, ses dents creusent ce qu'elles touchent sur toute la largeur du godet. Avec les dents forgées d'origine, c'est la terre, le gravier, le sable, l'argile, la boue et la neige. Une tranche creuse au plus 2 blocs par tick.</p>"
+    },
+    {
+      "id": "contenu",
+      "title": "Ce qu’il garde",
+      "image": "xcv_toothed_dig_tas.webp",
+      "alt": "Le godet basculé reverse le gravier en tas sur le sol",
+      "html": "<p>Ce que les dents atteignent entre dans la coque, à raison de 4 blocs par bloc de godet, même mélangés : le godet ne garde pas des objets mais des grains de chaque matière, le <a href=\"/wiki/excavate-deblais-et-aspiration\">déblai</a>. Ce qui ne rentre plus reste en place, rien n'est jamais lâché en vrac. Bouche en bas, il reverse son contenu en tas au sol, comme la poudre de minerai, ou dans une benne posée dessous.</p>"
+    },
+    {
+      "id": "jeux",
+      "title": "Les trois jeux de dents",
+      "image": "xcv_toothed_teeth_paliers.webp",
+      "alt": "Un godet à dents de deux tranches, chacune avec ses propres dents",
+      "video": "xcv_toothed_teeth",
+      "html": "<p>Chaque tranche d'un bloc de large porte son propre jeu de dents. Un clic droit avec un <strong>jeu de dents</strong> remplace celui de la tranche visée, et l'ancien te revient avec son usure. Le <strong>jeu de dents forgées</strong> (T1, trois pépites d'acier) creuse la terre et la neige ; le <strong>jeu de dents en acier trempé</strong> (T2, trois plaques d'acier trempées dans un seau d'eau) ajoute la pierre, le grès, la terre cuite et la glace ; le <strong>jeu de dents cobalt-diamant</strong> (T3, trois lingots de cobalt et un diamant) attaque l'ardoise des abîmes et les minerais.</p>"
+    },
+    {
+      "id": "usure",
+      "title": "Usure et garage",
+      "image": "xcv_toothed_teeth_usure.webp",
+      "alt": "Les dents de la tranche de droite, usées, nettement plus courtes",
+      "html": "<p>Les dents s'usent en creusant : 2 000 points pour les forgées, 6 000 pour l'acier trempé, 20 000 pour le cobalt-diamant. Sous 15 % de leur vie, elles sont usées : plus courtes, elles creusent deux fois moins vite, mais ne cassent jamais. Au garage, un <a href=\"/wiki/deployeur\">déployeur</a> qui tient des jeux de dents fait le clic droit tout seul quand le godet passe devant ; il ne remplace jamais des dents neuves du même palier.</p>"
+    },
+    {
+      "id": "rampe",
+      "title": "Descendre en rampe",
+      "image": "xcv_toothed_ramp_rampe.webp",
+      "alt": "Le godet incliné vers le bas avance dans une colline de pierre en ouvrant une galerie",
+      "video": "xcv_toothed_ramp",
+      "html": "<p>Penche le godet bouche en bas de 5 à 20° : ses dents mordent dans la rangée sous son fond, et il creuse sa propre rampe en avançant, une marche d'un bloc tous les quatre blocs dans la scène. La pierre demande des dents T2. La galerie fait deux blocs de plus que le godet en largeur et un de plus en hauteur. Au-delà de 30°, il ne creuse plus ; il ne creuse qu'en avançant ou en poussant contre le front, jamais en reculant.</p>"
+    },
+    {
+      "id": "bloquer",
+      "title": "Bloquer le creusage",
+      "image": "xcv_toothed_redstone_bloque.webp",
+      "alt": "Le voyant allumé au dos du godet et les supports de dents rougis",
+      "video": "xcv_toothed_redstone",
+      "html": "<p>Un signal de redstone sur le dos ou le dessus empêche le godet de casser quoi que ce soit, par exemple une <a href=\"/wiki/liaison-de-redstone\">liaison de redstone</a> sur un véhicule physique. Le voyant au dos s'allume et les supports de dents passent au rouge ; le godet ramasse et verse toujours les tas. Sur une machine de Create en mouvement, la redstone n'arrive pas : règle des <a href=\"/wiki/controles-de-machine\">contrôles de machine</a> sur le Godet à dents.</p>"
+    },
+    {
+      "id": "suite",
+      "title": "Et ensuite",
+      "html": "<p>Ce que creuse le godet devient du déblai : la page <a href=\"/wiki/excavate-deblais-et-aspiration\">déblais et aspiration</a> explique les mélanges et les tas. Pour aplanir un chantier ou creuser vers l'engin, regarde <a href=\"/wiki/excavate-tetes-et-nivellement\">têtes et nivellement</a> (godet de pelleteuse). La base du godet est sur la page du <a href=\"/wiki/excavate-godet-chargeur\">Godet</a>.</p>"
+    }
+  ],
+  "related": [
+    "create-excavate",
+    "excavate-godet-chargeur",
+    "excavate-tetes-et-nivellement",
+    "excavate-deblais-et-aspiration",
+    "deployeur",
+    "controles-de-machine",
+    "liaison-de-redstone",
+    "perceuse-mecanique"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Jeux de dents : ctm_spec.json du jar, clé toothed_bucket.tiers (t1 power 6, durability 2 000 ; t2 8, 6 000 ; t3 12, 20 000), worn_below 0,15, worn_factor 0,5, max_blocks_per_slice_tick 2, max_tilt 30 ; matières par palier : toothed_bucket.dig_tags et spoil.materials[].teeth.",
+    "Recettes : data/create_excavate/recipe/crafting/toothed_bucket.json, teeth_set_t1.json, teeth_set_t2.json, teeth_set_t3.json.",
+    "Scènes : BucketScenes.dig, BucketV2Scenes.change, ramp et redstone (toothed_bucket_dig, toothed_bucket_teeth, toothed_bucket_ramp, toothed_bucket_redstone .nbt du jar)."
+  ],
+  "en": {
+    "slugEn": "excavate-toothed-loader-bucket",
+    "name": "Toothed Loader Bucket",
+    "title": "Toothed Loader Bucket — Create: Excavate guide",
+    "description": "The Create: Excavate Toothed Loader Bucket digs dirt, stone and ores on a contraption: T1 to T3 teeth sets, wear, ramps and redstone blocking.",
+    "intro": "The <strong>Toothed Loader Bucket</strong> is a Loader Bucket fitted with forged steel teeth. On a Create contraption it no longer just scoops heaps: it digs whatever its teeth touch, from dirt to ore depending on the <strong>Teeth Set</strong> fitted, and keeps it all in its shell. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Block",
+        "value": "Toothed Loader Bucket, same shapes as the Loader Bucket"
+      },
+      {
+        "label": "Teeth sets",
+        "value": "T1 forged, T2 hardened steel, T3 cobalt-diamond"
+      },
+      {
+        "label": "Power",
+        "value": "6, 8 and 12; lifetime 2,000, 6,000 and 20,000 points"
+      },
+      {
+        "label": "Wear",
+        "value": "worn below 15% of their life: half as fast, never broken"
+      },
+      {
+        "label": "Capacity",
+        "value": "4 dug blocks per bucket block, mixes included"
+      },
+      {
+        "label": "Ramp",
+        "value": "tilted 5 to 20° downwards; nothing past 30°"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Steel Nugget",
+          "Steel Nugget",
+          "Steel Nugget"
+        ],
+        [
+          null,
+          "Loader Bucket",
+          null
+        ]
+      ],
+      "result": "1 Toothed Loader Bucket"
+    },
+    "videos": [
+      {
+        "id": "xcv_toothed_dig",
+        "name": "Digging a gravel bank",
+        "description": "The Toothed Loader Bucket drives into the gravel, the blocks vanish into the shell, then it pours them back as a heap."
+      },
+      {
+        "id": "xcv_toothed_teeth",
+        "name": "Changing and wearing teeth",
+        "description": "One Teeth Set per slice, fitted with a right-click; worn teeth, shorter; a Deployer in the garage."
+      },
+      {
+        "id": "xcv_toothed_ramp",
+        "name": "Ramping down into stone",
+        "description": "Tilted 14° downwards, the bucket opens its own gallery as it goes down; at 38° it no longer digs."
+      },
+      {
+        "id": "xcv_toothed_redstone",
+        "name": "Stopping it from digging",
+        "description": "A signal on the back lights the lamp and turns the tooth adapters red; Contraption Controls on a moving contraption."
+      }
+    ],
+    "sections": [
+      {
+        "id": "dents",
+        "title": "Digging with teeth",
+        "alt": "A yellow Toothed Loader Bucket pushed into a gravel bank, on its arm",
+        "html": "<p>The Toothed Loader Bucket is made from a Loader Bucket and three Steel Nuggets, and it assembles exactly like one (same shapes, same width). Mounted on a Create contraption, it moves mouth first: besides ore heaps, its teeth dig whatever they touch across the whole width of the bucket. With the original forged teeth that means dirt, gravel, sand, clay, mud and snow. Each slice digs at most 2 blocks per tick.</p>"
+      },
+      {
+        "id": "contenu",
+        "title": "What it keeps",
+        "alt": "The tipped bucket pours the gravel back as a heap on the ground",
+        "html": "<p>Whatever the teeth reach goes into the shell, 4 blocks per bucket block, even mixed: the bucket does not keep items but grains of each material, the <a href=\"/wiki/excavate-deblais-et-aspiration\">spoil</a>. What no longer fits stays in place, nothing is ever dropped loose. Mouth down, it pours its load back as a heap on the ground, like ore dust, or into a bin below.</p>"
+      },
+      {
+        "id": "jeux",
+        "title": "The three teeth sets",
+        "alt": "A two-slice Toothed Loader Bucket, each slice with its own teeth",
+        "html": "<p>Every block-wide slice carries its own teeth. Right-clicking with a <strong>Teeth Set</strong> swaps the set of the slice you aim at, and the old one comes back with its wear. The <strong>Forged Teeth Set</strong> (T1, three Steel Nuggets) digs earth and snow; the <strong>Hardened Steel Teeth Set</strong> (T2, three Steel Plates quenched in a Water Bucket) adds stone, sandstone, terracotta and ice; the <strong>Cobalt-Diamond Teeth Set</strong> (T3, three Cobalt Ingots and a Diamond) takes on deepslate and ores.</p>"
+      },
+      {
+        "id": "usure",
+        "title": "Wear and the garage",
+        "alt": "The teeth of the right slice, worn, clearly shorter",
+        "html": "<p>Teeth wear down as they dig: 2,000 points for forged, 6,000 for hardened steel, 20,000 for cobalt-diamond. Below 15% of their life they are worn: shorter, they dig half as fast, but they never break. In a garage, a <a href=\"/wiki/deployeur\">Deployer</a> holding Teeth Sets does the right-click by itself as the bucket goes by; it never replaces fresh teeth of the same tier.</p>"
+      },
+      {
+        "id": "rampe",
+        "title": "Ramping down",
+        "alt": "The bucket tilted downwards drives into a stone hill, opening a gallery",
+        "html": "<p>Tilt the bucket mouth down by 5 to 20°: its teeth bite into the row below its floor, and it digs its own ramp as it moves, a one-block step every four blocks in the scene. Stone needs T2 teeth. The gallery is two blocks wider and one block taller than the bucket. Past 30° it stops digging; it only digs moving forward or pushing against the face, never backing up.</p>"
+      },
+      {
+        "id": "bloquer",
+        "title": "Stopping it from digging",
+        "alt": "The lamp lit on the back of the bucket and the tooth adapters red",
+        "html": "<p>A redstone signal on the back or the top keeps the bucket from breaking anything, for instance a <a href=\"/wiki/liaison-de-redstone\">Redstone Link</a> on a physics vehicle. The lamp on its back lights up and the tooth adapters turn red; the bucket still scoops and pours heaps. On a moving Create contraption redstone does not reach it: set <a href=\"/wiki/controles-de-machine\">Contraption Controls</a> to the Toothed Loader Bucket.</p>"
+      },
+      {
+        "id": "suite",
+        "title": "What next",
+        "html": "<p>What the bucket digs becomes spoil: the <a href=\"/wiki/excavate-deblais-et-aspiration\">spoil and suction</a> page explains mixes and heaps. To grade a site or dig towards the machine, see <a href=\"/wiki/excavate-tetes-et-nivellement\">heads and grading</a> (Excavator Bucket). The basics of the bucket are on the <a href=\"/wiki/excavate-godet-chargeur\">Loader Bucket</a> page.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Teeth sets: ctm_spec.json in the jar, key toothed_bucket.tiers (t1 power 6, durability 2,000; t2 8, 6,000; t3 12, 20,000), worn_below 0.15, worn_factor 0.5, max_blocks_per_slice_tick 2, max_tilt 30; materials per tier: toothed_bucket.dig_tags and spoil.materials[].teeth.",
+      "Recipes: data/create_excavate/recipe/crafting/toothed_bucket.json, teeth_set_t1.json, teeth_set_t2.json, teeth_set_t3.json.",
+      "Scenes: BucketScenes.dig, BucketV2Scenes.change, ramp and redstone."
+    ]
+  }
+}

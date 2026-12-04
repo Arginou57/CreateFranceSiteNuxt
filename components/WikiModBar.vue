@@ -14,7 +14,7 @@
             <span class="wmodbar-txt" :title="m.name">
               <strong>{{ shortName(m) }}</strong>
               <small>
-                {{ t('wiki.pageCount', { n: m.count }) }}<template v-if="m.status"> · <em :class="`st-${m.status}`">{{ t(`wiki2.mods.${m.status}`) }}</em></template>
+                {{ t('wiki.pageCount', { n: m.count }) }}<template v-if="m.status"><span class="wmodbar-sep"> · </span><em :class="`st-${m.status}`">{{ t(`wiki2.mods.${m.status}`) }}</em></template>
               </small>
             </span>
           </NuxtLink>
@@ -138,13 +138,18 @@ watch(() => route.fullPath, () => { open.value = false })
   transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .wmodbar-tile img { width: 44px; height: 44px; flex: none; }
+/* the status goes on its own line in the tiles: its own line, wrapping inside the tile on narrow columns */
+.wmodbar-tile em { display: block; }
+.wmodbar-tile .wmodbar-sep { display: none; }
 .wmodbar-tile:hover { color: var(--color-dark-text); background: var(--color-dark-raised); border-color: var(--color-dark-line-strong); }
 .wmodbar-tile.active { color: var(--color-dark-text); background: var(--color-dark-raised); border-color: var(--color-brass); }
 .wmodbar-tile.active strong { color: var(--color-brass); }
 @media (min-width: 1100px) {
-  /* 7 columns, Create spans two: the 13 mods fill exactly two rows */
-  .wmodbar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* 8 columns, Create spans two: the 15 mods fill exactly two rows (add a column when a mod is added) */
+  .wmodbar-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .wmodbar-grid li.is-base { grid-column: span 2; }
+  .wmodbar-tile { gap: var(--space-2); }
+  .wmodbar-tile img { width: 38px; height: 38px; }
   .wmodbar-grid li.is-base .wmodbar-tile img { width: 52px; height: 52px; }
   .wmodbar-grid li.is-base strong { font-size: var(--fs-lg); }
 }

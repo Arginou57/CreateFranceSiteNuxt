@@ -1,0 +1,366 @@
+{
+  "slug": "excavate-coulee-et-moules",
+  "name": "Coulée, moules et robinet",
+  "blockId": "create_excavate:casting_table",
+  "category": "excavate-metal",
+  "title": "Coulée et moules — Create: Excavate, guide",
+  "description": "Couler le métal avec Create: Excavate : table et bassin de coulée, refroidissement, patrons et moules d'argile ou de laiton, robinet de coulée, caillebotis.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Une fois fondu, le métal se <strong>coule</strong>. La <strong>Table de coulée</strong> donne des lingots, des pépites, des plaques et toutes les pièces d'outil, à condition d'y poser un <strong>moule</strong>. Le <strong>Bassin de coulée</strong> donne des blocs entiers, sans moule. Le métal arrive d'un <a href=\"/wiki/bec-verseur\">bec verseur</a>, d'un tuyau ou d'un <strong>Robinet de coulée</strong>, puis il refroidit : à l'air, lentement ou à l'eau, ce qui compte pour la qualité des pièces. Prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Blocs",
+      "value": "Table de coulée, Bassin de coulée, Robinet de coulée, Capot à charnière, Caillebotis de fer"
+    },
+    {
+      "label": "Formes",
+      "value": "22 formes : lingot, pépite, plaque et 19 pièces d’outil"
+    },
+    {
+      "label": "Moules",
+      "value": "argile cuite (une seule coulée) ou laiton (réutilisable)"
+    },
+    {
+      "label": "Robinet",
+      "value": "6 mB par tick, le métal avant le laitier"
+    },
+    {
+      "label": "Refroidir",
+      "value": "à l’air, lent (x 1,5, +1 point de qualité) ou à l’eau (plus rapide)"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Pierre lisse",
+        "Pierre lisse",
+        "Pierre lisse"
+      ],
+      [
+        "Alliage d'andésite",
+        null,
+        "Alliage d'andésite"
+      ],
+      [
+        "Alliage d'andésite",
+        null,
+        "Alliage d'andésite"
+      ]
+    ],
+    "items": [
+      [
+        "minecraft:smooth_stone",
+        "minecraft:smooth_stone",
+        "minecraft:smooth_stone"
+      ],
+      [
+        "create:andesite_alloy",
+        null,
+        "create:andesite_alloy"
+      ],
+      [
+        "create:andesite_alloy",
+        null,
+        "create:andesite_alloy"
+      ]
+    ],
+    "result": "1 Table de coulée",
+    "resultItem": "create_excavate:casting_table"
+  },
+  "videos": [
+    {
+      "id": "xcv_casting_table",
+      "name": "La table de coulée",
+      "description": "Un moule d'argile, le bec verseur, le refroidissement, puis un moule en laiton qui reste sur la table.",
+      "duration": "PT36S",
+      "chapters": [
+        {
+          "t": 0.9,
+          "section": "table"
+        }
+      ]
+    },
+    {
+      "id": "xcv_casting_cooling",
+      "name": "Refroidir une pièce",
+      "description": "La même tête de pioche refroidie à l'air, au-dessus d'un brûleur (recuit), puis contre de l'eau.",
+      "duration": "PT38S",
+      "chapters": [
+        {
+          "t": 1.6,
+          "section": "refroidir"
+        }
+      ]
+    },
+    {
+      "id": "xcv_casting_basin",
+      "name": "Le bassin de coulée",
+      "description": "Trois versements de 270 mB donnent un bloc de cuivre.",
+      "duration": "PT24S",
+      "chapters": [
+        {
+          "t": 1.0,
+          "section": "bassin"
+        }
+      ]
+    },
+    {
+      "id": "xcv_molds",
+      "name": "Patrons et moules",
+      "description": "Patron vierge, patron de lingot au tailleur de pierre, moule cru, cuisson, puis moule en laiton.",
+      "duration": "PT38S",
+      "chapters": [
+        {
+          "t": 0.9,
+          "section": "moules"
+        }
+      ]
+    },
+    {
+      "id": "xcv_faucet",
+      "name": "Le robinet de coulée",
+      "description": "Le robinet contre le bassin de la fonderie verse juste ce que la table accepte, au clic ou à la redstone.",
+      "duration": "PT36S",
+      "chapters": [
+        {
+          "t": 1.8,
+          "section": "robinet"
+        }
+      ]
+    },
+    {
+      "id": "xcv_iron_grating",
+      "name": "Le caillebotis de fer",
+      "description": "Une dalle ajourée en bas ou en haut du bloc, pour les passerelles.",
+      "duration": "PT20S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "caillebotis"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "table",
+      "title": "La table de coulée",
+      "image": "xcv_casting_table_moule.webp",
+      "alt": "Un moule d’argile posé sur la table de coulée, sous un bec verseur",
+      "video": "xcv_casting_table",
+      "html": "<p>La <strong>Table de coulée</strong> façonne le métal liquide. Pose d'abord un moule dessus (clic droit), puis fais arriver le métal : d'un <a href=\"/wiki/bec-verseur\">bec verseur</a> deux blocs au-dessus, ou directement d'un tuyau. Le métal refroidit et prend dans le moule ; un clic droit sort la pièce. Un moule en <strong>argile cuite</strong> se casse au démoulage : il ne sert qu'une fois. Un moule en <strong>laiton</strong> reste sur la table, prêt pour la coulée suivante. Les entonnoirs, de Create comme de Minecraft, posent les moules et sortent les pièces tout seuls.</p>"
+    },
+    {
+      "id": "refroidir",
+      "title": "Refroidir : à l’air, lentement ou à l’eau",
+      "image": "xcv_casting_cooling_recuit.webp",
+      "alt": "Une tête de pioche refroidit sur la table, au-dessus d’un brûleur à blaze",
+      "video": "xcv_casting_cooling",
+      "html": "<p>Ce qui entoure la table décide du refroidissement (clé <em>cast_quality</em>). Rien dessous et pas d'eau à côté : la pièce refroidit <strong>à l'air</strong>, c'est le cas normal, sans point de qualité. Une chaleur juste sous la table, au moins à petit feu (brûleur à blaze, Foyer allumé, feu de camp, bloc de magma) : elle refroidit <strong>lentement</strong>, 1,5 fois plus longtemps, et gagne un point : elle est <em>recuite</em>. C'est le bon choix pour les métaux qui ne se trempent pas : cuivre, étain, plomb, bronze, laiton, or et obsidienne. De l'eau contre un côté de la table refroidit <strong>plus vite</strong>, sans point. La trempe vient plus tard, à la main, quand la pièce est rouge cerise (voir <a href=\"/wiki/excavate-travail-a-chaud\">le travail à chaud</a>).</p><table><thead><tr><th>Métal</th><th>Lingot (table)</th><th>Bloc (bassin)</th></tr></thead><tbody><tr><td>Cuivre en fusion</td><td>51 ticks (2,55 s)</td><td>154 ticks (7,7 s)</td></tr><tr><td>Fer en fusion</td><td>59 ticks (2,95 s)</td><td>177 ticks (8,85 s)</td></tr><tr><td>Or en fusion</td><td>51 ticks (2,55 s)</td><td>153 ticks (7,65 s)</td></tr><tr><td>Étain en fusion</td><td>34 ticks (1,7 s)</td><td>102 ticks (5,1 s)</td></tr><tr><td>Plomb en fusion</td><td>36 ticks (1,8 s)</td><td>109 ticks (5,45 s)</td></tr><tr><td>Zinc en fusion</td><td>38 ticks (1,9 s)</td><td>115 ticks (5,75 s)</td></tr><tr><td>Bronze en fusion</td><td>49 ticks (2,45 s)</td><td>147 ticks (7,35 s)</td></tr><tr><td>Laiton en fusion</td><td>49 ticks (2,45 s)</td><td>146 ticks (7,3 s)</td></tr><tr><td>Fonte en fusion</td><td>53 ticks (2,65 s)</td><td>160 ticks (8 s)</td></tr><tr><td>Acier en fusion</td><td>58 ticks (2,9 s)</td><td>173 ticks (8,65 s)</td></tr><tr><td>Cobalt en fusion</td><td>58 ticks (2,9 s)</td><td>175 ticks (8,75 s)</td></tr><tr><td>Acier infernal en fusion</td><td>69 ticks (3,45 s)</td><td>208 ticks (10,4 s)</td></tr><tr><td>Netherite en fusion</td><td>75 ticks (3,75 s)</td><td>225 ticks (11,25 s)</td></tr></tbody></table>"
+    },
+    {
+      "id": "bassin",
+      "title": "Le bassin de coulée",
+      "image": "xcv_casting_basin_bloc.webp",
+      "alt": "Un bloc de cuivre tout juste coulé dans le bassin de coulée",
+      "video": "xcv_casting_basin",
+      "html": "<p>Le <strong>Bassin de coulée</strong> n'a pas besoin de moule : il coule des blocs entiers. Un bloc prend 810 mB, autant que neuf lingots ; l'obsidienne se contente de 270 mB. Coule-y le laitier de la fonderie pour en faire du <strong>tuf</strong> : les restes du minerai deviennent un bloc de construction.</p>"
+    },
+    {
+      "id": "robinet",
+      "title": "Le robinet de coulée",
+      "image": "xcv_faucet_robinet.webp",
+      "alt": "Le robinet de coulée verse un filet de cuivre du bassin de la fonderie dans une table de coulée",
+      "video": "xcv_faucet",
+      "html": "<p>Le <strong>Robinet de coulée</strong> se pose contre le côté d'un bloc qui contient un fluide : le bassin d'une fonderie, un réservoir… Il verse dans le bloc juste en dessous : table, bassin de coulée ou réservoir. Un clic droit l'ouvre : il coule <strong>6 mB par tick</strong> et seulement ce que la cible accepte, donc une table reçoit exactement une coulée, puis il se ferme seul. Le métal sort d'abord, le laitier seulement quand il n'y a plus de métal. Avec un signal de redstone continu, il reste ouvert et reverse de lui-même dès que la table est vidée. Versé d'un bassin chauffé, le métal garde la chaleur du Foyer, ce qui compte pour la qualité des pièces.</p>"
+    },
+    {
+      "id": "moules",
+      "title": "Patrons et moules",
+      "image": "xcv_molds_moule_laiton.webp",
+      "alt": "Un moule en laiton tout juste coulé autour d’un lingot sur la table de coulée",
+      "video": "xcv_molds",
+      "html": "<p>Tout commence par le <strong>Patron vierge</strong> : deux planches et deux bâtons en donnent quatre. Le <strong>tailleur de pierre</strong> le taille à la forme choisie. Un patron et deux boules d'argile donnent un <strong>moule en argile crue</strong>, et le patron t'est rendu. Cuit au four, il devient un <strong>moule en argile cuite</strong>, bon pour une seule coulée. Pour un moule qui dure, pose un objet modèle sur la table (un lingot, une pépite, une plaque ou n'importe quelle pièce d'outil) et coule <strong>180 mB de laiton</strong> autour : tu obtiens un <strong>moule en laiton</strong> réutilisable, le modèle est consommé. Un moule en laiton vaut aussi un point de qualité aux pièces.</p>"
+    },
+    {
+      "id": "formes",
+      "title": "Toutes les formes",
+      "html": "<p>Chaque forme existe en quatre étapes. La dernière colonne donne le métal qu'il faut pour couler la pièce (clés <em>parts</em> et <em>extra_cast_shapes</em>).</p><table><thead><tr><th>Patron</th><th>Moule cru</th><th>Moule cuit</th><th>Moule en laiton</th><th>Métal</th></tr></thead><tbody><tr><td>Patron de lingot</td><td>Moule en argile crue (lingot)</td><td>Moule en argile cuite (lingot)</td><td>Moule en laiton (lingot)</td><td>90 mB</td></tr><tr><td>Patron de pépite</td><td>Moule en argile crue (pépite)</td><td>Moule en argile cuite (pépite)</td><td>Moule en laiton (pépite)</td><td>10 mB</td></tr><tr><td>Patron de plaque</td><td>Moule en argile crue (plaque)</td><td>Moule en argile cuite (plaque)</td><td>Moule en laiton (plaque)</td><td>90 mB</td></tr><tr><td>Patron de tête de pioche</td><td>Moule en argile crue (tête de pioche)</td><td>Moule en argile cuite (tête de pioche)</td><td>Moule en laiton (tête de pioche)</td><td>270 mB</td></tr><tr><td>Patron de tête de hache</td><td>Moule en argile crue (tête de hache)</td><td>Moule en argile cuite (tête de hache)</td><td>Moule en laiton (tête de hache)</td><td>270 mB</td></tr><tr><td>Patron de tête de pelle</td><td>Moule en argile crue (tête de pelle)</td><td>Moule en argile cuite (tête de pelle)</td><td>Moule en laiton (tête de pelle)</td><td>90 mB</td></tr><tr><td>Patron de lame d'épée</td><td>Moule en argile crue (lame d'épée)</td><td>Moule en argile cuite (lame d'épée)</td><td>Moule en laiton (lame d'épée)</td><td>180 mB</td></tr><tr><td>Patron de tête de houe</td><td>Moule en argile crue (tête de houe)</td><td>Moule en argile cuite (tête de houe)</td><td>Moule en laiton (tête de houe)</td><td>180 mB</td></tr><tr><td>Patron de tête de marteau</td><td>Moule en argile crue (tête de marteau)</td><td>Moule en argile cuite (tête de marteau)</td><td>Moule en laiton (tête de marteau)</td><td>720 mB</td></tr><tr><td>Patron de tête d'excavatrice</td><td>Moule en argile crue (tête d'excavatrice)</td><td>Moule en argile cuite (tête d'excavatrice)</td><td>Moule en laiton (tête d'excavatrice)</td><td>540 mB</td></tr><tr><td>Patron de tête de hache large</td><td>Moule en argile crue (tête de hache large)</td><td>Moule en argile cuite (tête de hache large)</td><td>Moule en laiton (tête de hache large)</td><td>720 mB</td></tr><tr><td>Patron de manche</td><td>Moule en argile crue (manche)</td><td>Moule en argile cuite (manche)</td><td>Moule en laiton (manche)</td><td>90 mB</td></tr><tr><td>Patron de manche renforcé</td><td>Moule en argile crue (manche renforcé)</td><td>Moule en argile cuite (manche renforcé)</td><td>Moule en laiton (manche renforcé)</td><td>270 mB</td></tr><tr><td>Patron de liant</td><td>Moule en argile crue (liant)</td><td>Moule en argile cuite (liant)</td><td>Moule en laiton (liant)</td><td>90 mB</td></tr><tr><td>Patron de liant lourd</td><td>Moule en argile crue (liant lourd)</td><td>Moule en argile cuite (liant lourd)</td><td>Moule en laiton (liant lourd)</td><td>270 mB</td></tr><tr><td>Patron de garde</td><td>Moule en argile crue (garde)</td><td>Moule en argile cuite (garde)</td><td>Moule en laiton (garde)</td><td>90 mB</td></tr><tr><td>Patron de grande lame</td><td>Moule en argile crue (grande lame)</td><td>Moule en argile cuite (grande lame)</td><td>Moule en laiton (grande lame)</td><td>540 mB</td></tr><tr><td>Patron de garde large</td><td>Moule en argile crue (garde large)</td><td>Moule en argile cuite (garde large)</td><td>Moule en laiton (garde large)</td><td>270 mB</td></tr><tr><td>Patron de lame de hachoir</td><td>Moule en argile crue (lame de hachoir)</td><td>Moule en argile cuite (lame de hachoir)</td><td>Moule en laiton (lame de hachoir)</td><td>540 mB</td></tr><tr><td>Patron de fer de lance</td><td>Moule en argile crue (fer de lance)</td><td>Moule en argile cuite (fer de lance)</td><td>Moule en laiton (fer de lance)</td><td>270 mB</td></tr><tr><td>Patron de lame de dague</td><td>Moule en argile crue (lame de dague)</td><td>Moule en argile cuite (lame de dague)</td><td>Moule en laiton (lame de dague)</td><td>90 mB</td></tr><tr><td>Patron de lame de faux</td><td>Moule en argile crue (lame de faux)</td><td>Moule en argile cuite (lame de faux)</td><td>Moule en laiton (lame de faux)</td><td>360 mB</td></tr></tbody></table>"
+    },
+    {
+      "id": "caillebotis",
+      "title": "Capot à charnière et caillebotis",
+      "image": "xcv_iron_grating_dalle.webp",
+      "alt": "Une passerelle de caillebotis de fer posée en haut de deux piliers",
+      "video": "xcv_iron_grating",
+      "html": "<p>Le <strong>Capot à charnière</strong> (deux plaques de fer et une pépite de laiton) se pose fermé sur une table ou un bassin de coulée : il refuse le métal. Clic droit pour l'ouvrir, accroupi pour le fermer, ou un signal de redstone qui le tient ouvert ; la clé tourne la charnière. Il sert surtout au <a href=\"/wiki/excavate-plancher-de-coulee\">plancher de coulée</a>. Le <strong>Caillebotis de fer</strong> (trois barreaux de fer pour six) est une dalle ajourée de 2 pixels, en bas ou en haut du bloc comme une dalle. Les caillebotis voisins se raccordent : le rebord en fonte ne court que sur les bords libres. En haut, une plate-forme autour du gueulard d'un haut fourneau arrive à fleur ; c'est un décor, pas une pièce du four.</p>"
+    },
+    {
+      "id": "modpack",
+      "title": "Dans le prochain modpack Create France",
+      "html": "<p>Create: Excavate est prévu pour la prochaine version du modpack Create France. Les temps et les volumes ci-dessus sont ceux de la 0.1.18, sans réglage de serveur.</p>"
+    }
+  ],
+  "related": [
+    "excavate-fonderie",
+    "excavate-travail-a-chaud",
+    "excavate-outils-modulaires",
+    "excavate-plancher-de-coulee",
+    "excavate-haut-fourneau",
+    "bec-verseur",
+    "pompe-mecanique",
+    "create-excavate"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clés units, parts et extra_cast_shapes (métal par forme), cast_quality (slow_cooling_factor 1,5, points), heat (no_quench) ; temps de refroidissement : cooling_time des recettes data/create_excavate/recipe/casting/table et casting/basin ; recettes d'établi (crafting), stonecutting et smelting des patrons et moules.",
+    "Scènes : CastingScenes.table / basin / cooling / molds, FaucetScenes.faucet / grating (débit du robinet : 6 mB par tick, texte de la scène) ; rendu : CastingRenderer, CastingFaucetRenderer."
+  ],
+  "en": {
+    "slugEn": "excavate-casting-and-molds",
+    "name": "Casting, casts and faucet",
+    "title": "Casting and casts — Create: Excavate guide",
+    "description": "Casting metal with Create: Excavate: Casting Table and Basin, cooling, patterns and clay or brass casts, the Casting Faucet and Iron Grating.",
+    "intro": "Once molten, metal gets <strong>cast</strong>. The <strong>Casting Table</strong> makes ingots, nuggets, plates and every tool part, as long as a <strong>cast</strong> sits on it. The <strong>Casting Basin</strong> makes whole blocks, no cast needed. Metal comes from a <a href=\"/en/wiki/spout\">Spout</a>, a pipe or a <strong>Casting Faucet</strong>, then cools: in the air, slowly or with water, which matters for the quality of parts. Planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Blocks",
+        "value": "Casting Table, Casting Basin, Casting Faucet, Hinged Lid, Iron Grating"
+      },
+      {
+        "label": "Shapes",
+        "value": "22 shapes: ingot, nugget, plate and 19 tool parts"
+      },
+      {
+        "label": "Casts",
+        "value": "fired clay (one casting) or brass (reusable)"
+      },
+      {
+        "label": "Faucet",
+        "value": "6 mB per tick, metal before slag"
+      },
+      {
+        "label": "Cooling",
+        "value": "air, slow (x1.5, +1 quality point) or water (faster)"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Smooth Stone",
+          "Smooth Stone",
+          "Smooth Stone"
+        ],
+        [
+          "Andesite Alloy",
+          null,
+          "Andesite Alloy"
+        ],
+        [
+          "Andesite Alloy",
+          null,
+          "Andesite Alloy"
+        ]
+      ],
+      "result": "1 Casting Table"
+    },
+    "videos": [
+      {
+        "id": "xcv_casting_table",
+        "name": "The Casting Table",
+        "description": "A clay cast, the spout, cooling, then a brass cast that stays on the table."
+      },
+      {
+        "id": "xcv_casting_cooling",
+        "name": "Cooling a part",
+        "description": "The same pickaxe head cooled in the air, over a burner (annealing), then next to water."
+      },
+      {
+        "id": "xcv_casting_basin",
+        "name": "The Casting Basin",
+        "description": "Three 270 mB pours make a Block of Copper."
+      },
+      {
+        "id": "xcv_molds",
+        "name": "Patterns and casts",
+        "description": "Blank pattern, ingot pattern from the stonecutter, unfired cast, firing, then a brass cast."
+      },
+      {
+        "id": "xcv_faucet",
+        "name": "The Casting Faucet",
+        "description": "The faucet against the foundry basin pours just what the table takes, on a click or with redstone."
+      },
+      {
+        "id": "xcv_iron_grating",
+        "name": "Iron Grating",
+        "description": "An open floor at the bottom or top of the block, for walkways."
+      }
+    ],
+    "sections": [
+      {
+        "id": "table",
+        "title": "The Casting Table",
+        "alt": "A clay cast on the Casting Table, under a Spout",
+        "html": "<p>The <strong>Casting Table</strong> shapes liquid metal. First put a cast on it (right-click), then bring the metal: from a <a href=\"/en/wiki/spout\">Spout</a> two blocks above, or straight from a pipe. The metal cools and sets in the cast; right-click to take the part. A <strong>fired clay</strong> cast breaks when the part comes out: it only works once. A <strong>brass</strong> cast stays on the table, ready for the next pour. Funnels and hoppers can insert casts and take the parts out on their own.</p>"
+      },
+      {
+        "id": "refroidir",
+        "title": "Cooling: air, slow or water",
+        "alt": "A pickaxe head cooling on the table, above a Blaze Burner",
+        "html": "<p>What surrounds the table decides how it cools (<em>cast_quality</em> key). Nothing under it and no water next to it: the part cools <strong>in the air</strong>, the normal case, worth no quality point. Heat right under the table, at least smouldering (Blaze Burner, lit Firebox, campfire, magma block): it cools <strong>slowly</strong>, 1.5 times longer, and earns a point: it is <em>annealed</em>. That is the right choice for metals that cannot be quenched: copper, tin, lead, bronze, brass, gold and obsidian. Water against a side of the table cools it <strong>faster</strong>, with no point. Quenching comes later, by hand, when the part is cherry red (see <a href=\"/wiki/excavate-travail-a-chaud\">hot working</a>).</p><table><thead><tr><th>Metal</th><th>Ingot (table)</th><th>Block (basin)</th></tr></thead><tbody><tr><td>Molten Copper</td><td>51 ticks (2.55 s)</td><td>154 ticks (7.7 s)</td></tr><tr><td>Molten Iron</td><td>59 ticks (2.95 s)</td><td>177 ticks (8.85 s)</td></tr><tr><td>Molten Gold</td><td>51 ticks (2.55 s)</td><td>153 ticks (7.65 s)</td></tr><tr><td>Molten Tin</td><td>34 ticks (1.7 s)</td><td>102 ticks (5.1 s)</td></tr><tr><td>Molten Lead</td><td>36 ticks (1.8 s)</td><td>109 ticks (5.45 s)</td></tr><tr><td>Molten Zinc</td><td>38 ticks (1.9 s)</td><td>115 ticks (5.75 s)</td></tr><tr><td>Molten Bronze</td><td>49 ticks (2.45 s)</td><td>147 ticks (7.35 s)</td></tr><tr><td>Molten Brass</td><td>49 ticks (2.45 s)</td><td>146 ticks (7.3 s)</td></tr><tr><td>Molten Pig Iron</td><td>53 ticks (2.65 s)</td><td>160 ticks (8 s)</td></tr><tr><td>Molten Steel</td><td>58 ticks (2.9 s)</td><td>173 ticks (8.65 s)</td></tr><tr><td>Molten Cobalt</td><td>58 ticks (2.9 s)</td><td>175 ticks (8.75 s)</td></tr><tr><td>Molten Nether Steel</td><td>69 ticks (3.45 s)</td><td>208 ticks (10.4 s)</td></tr><tr><td>Molten Netherite</td><td>75 ticks (3.75 s)</td><td>225 ticks (11.25 s)</td></tr></tbody></table>"
+      },
+      {
+        "id": "bassin",
+        "title": "The Casting Basin",
+        "alt": "A freshly cast Block of Copper in the Casting Basin",
+        "html": "<p>The <strong>Casting Basin</strong> needs no cast: it casts whole blocks. A block takes 810 mB, the same as nine ingots; obsidian only needs 270 mB. Pour the foundry's slag in to make <strong>tuff</strong>: the ore's leftovers become a building block.</p>"
+      },
+      {
+        "id": "robinet",
+        "title": "The Casting Faucet",
+        "alt": "The Casting Faucet pours a stream of copper from the foundry basin into a table",
+        "html": "<p>The <strong>Casting Faucet</strong> goes against the side of a block holding fluid: a foundry basin, a tank… It pours into the block right below: a table, a Casting Basin or a tank. Right-click opens it: it pours <strong>6 mB per tick</strong>, and only as much as the target accepts, so a table gets exactly one casting, then it closes by itself. Metal comes out first, slag only once no metal is left. With a steady redstone signal it stays open and pours again on its own as soon as the table is emptied. Poured from a heated basin, the metal keeps the Firebox's heat, which counts towards part quality.</p>"
+      },
+      {
+        "id": "moules",
+        "title": "Patterns and casts",
+        "alt": "A brass cast freshly poured around an ingot on the Casting Table",
+        "html": "<p>It all starts with the <strong>Blank Pattern</strong>: two planks and two sticks make four. The <strong>Stonecutter</strong> carves it into the shape you pick. A pattern and two Clay Balls make an <strong>Unfired Cast</strong>, and you get the pattern back. Fired in a furnace it becomes a <strong>Clay Cast</strong>, good for a single casting. For a lasting cast, put a model item on the table (an ingot, a nugget, a plate or any tool part) and pour <strong>180 mB of molten brass</strong> around it: you get a reusable <strong>Brass Cast</strong>, and the model is used up. A brass cast also gives parts a quality point.</p>"
+      },
+      {
+        "id": "formes",
+        "title": "Every shape",
+        "html": "<p>Each shape comes in four steps. The last column is the metal needed to cast the part (<em>parts</em> and <em>extra_cast_shapes</em> keys).</p><table><thead><tr><th>Pattern</th><th>Unfired cast</th><th>Clay cast</th><th>Brass cast</th><th>Metal</th></tr></thead><tbody><tr><td>Ingot Pattern</td><td>Unfired Ingot Cast</td><td>Clay Ingot Cast</td><td>Brass Ingot Cast</td><td>90 mB</td></tr><tr><td>Nugget Pattern</td><td>Unfired Nugget Cast</td><td>Clay Nugget Cast</td><td>Brass Nugget Cast</td><td>10 mB</td></tr><tr><td>Plate Pattern</td><td>Unfired Plate Cast</td><td>Clay Plate Cast</td><td>Brass Plate Cast</td><td>90 mB</td></tr><tr><td>Pickaxe Head Pattern</td><td>Unfired Pickaxe Head Cast</td><td>Clay Pickaxe Head Cast</td><td>Brass Pickaxe Head Cast</td><td>270 mB</td></tr><tr><td>Axe Head Pattern</td><td>Unfired Axe Head Cast</td><td>Clay Axe Head Cast</td><td>Brass Axe Head Cast</td><td>270 mB</td></tr><tr><td>Shovel Head Pattern</td><td>Unfired Shovel Head Cast</td><td>Clay Shovel Head Cast</td><td>Brass Shovel Head Cast</td><td>90 mB</td></tr><tr><td>Sword Blade Pattern</td><td>Unfired Sword Blade Cast</td><td>Clay Sword Blade Cast</td><td>Brass Sword Blade Cast</td><td>180 mB</td></tr><tr><td>Hoe Head Pattern</td><td>Unfired Hoe Head Cast</td><td>Clay Hoe Head Cast</td><td>Brass Hoe Head Cast</td><td>180 mB</td></tr><tr><td>Hammer Head Pattern</td><td>Unfired Hammer Head Cast</td><td>Clay Hammer Head Cast</td><td>Brass Hammer Head Cast</td><td>720 mB</td></tr><tr><td>Excavator Head Pattern</td><td>Unfired Excavator Head Cast</td><td>Clay Excavator Head Cast</td><td>Brass Excavator Head Cast</td><td>540 mB</td></tr><tr><td>Broad Axe Head Pattern</td><td>Unfired Broad Axe Head Cast</td><td>Clay Broad Axe Head Cast</td><td>Brass Broad Axe Head Cast</td><td>720 mB</td></tr><tr><td>Tool Handle Pattern</td><td>Unfired Tool Handle Cast</td><td>Clay Tool Handle Cast</td><td>Brass Tool Handle Cast</td><td>90 mB</td></tr><tr><td>Tough Handle Pattern</td><td>Unfired Tough Handle Cast</td><td>Clay Tough Handle Cast</td><td>Brass Tough Handle Cast</td><td>270 mB</td></tr><tr><td>Tool Binding Pattern</td><td>Unfired Tool Binding Cast</td><td>Clay Tool Binding Cast</td><td>Brass Tool Binding Cast</td><td>90 mB</td></tr><tr><td>Tough Binding Pattern</td><td>Unfired Tough Binding Cast</td><td>Clay Tough Binding Cast</td><td>Brass Tough Binding Cast</td><td>270 mB</td></tr><tr><td>Guard Pattern</td><td>Unfired Guard Cast</td><td>Clay Guard Cast</td><td>Brass Guard Cast</td><td>90 mB</td></tr><tr><td>Greatsword Blade Pattern</td><td>Unfired Greatsword Blade Cast</td><td>Clay Greatsword Blade Cast</td><td>Brass Greatsword Blade Cast</td><td>540 mB</td></tr><tr><td>Wide Guard Pattern</td><td>Unfired Wide Guard Cast</td><td>Clay Wide Guard Cast</td><td>Brass Wide Guard Cast</td><td>270 mB</td></tr><tr><td>Cleaver Blade Pattern</td><td>Unfired Cleaver Blade Cast</td><td>Clay Cleaver Blade Cast</td><td>Brass Cleaver Blade Cast</td><td>540 mB</td></tr><tr><td>Spear Head Pattern</td><td>Unfired Spear Head Cast</td><td>Clay Spear Head Cast</td><td>Brass Spear Head Cast</td><td>270 mB</td></tr><tr><td>Dagger Blade Pattern</td><td>Unfired Dagger Blade Cast</td><td>Clay Dagger Blade Cast</td><td>Brass Dagger Blade Cast</td><td>90 mB</td></tr><tr><td>Scythe Blade Pattern</td><td>Unfired Scythe Blade Cast</td><td>Clay Scythe Blade Cast</td><td>Brass Scythe Blade Cast</td><td>360 mB</td></tr></tbody></table>"
+      },
+      {
+        "id": "caillebotis",
+        "title": "Hinged Lid and Iron Grating",
+        "alt": "An Iron Grating walkway on top of two pillars",
+        "html": "<p>The <strong>Hinged Lid</strong> (two Iron Sheets and a Brass Nugget) sits closed on a Casting Table or Basin: it refuses metal. Right-click opens it, sneak + right-click closes it, and a redstone signal holds it open; the wrench turns the hinge. It is mostly used on the <a href=\"/wiki/excavate-plancher-de-coulee\">cast house floor</a>. <strong>Iron Grating</strong> (three Iron Bars make six) is an open floor 2 pixels thick, at the bottom or top of the block like a slab. Neighbouring gratings join up: the cast-iron rim only runs along free edges. In the top half, a platform around a blast furnace's Bell Top is flush with the throat; it is decoration, not part of the furnace.</p>"
+      },
+      {
+        "id": "modpack",
+        "title": "In the next Create France modpack",
+        "html": "<p>Create: Excavate is planned for the next Create France modpack release. The times and volumes above are those of 0.1.18, without server tweaks.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Figures: the jar's ctm_spec.json, keys units, parts and extra_cast_shapes (metal per shape), cast_quality (slow_cooling_factor 1.5, points), heat (no_quench); cooling times: cooling_time of the recipes in data/create_excavate/recipe/casting/table and casting/basin; crafting, stonecutting and smelting recipes of patterns and casts.",
+      "Scenes: CastingScenes.table / basin / cooling / molds, FaucetScenes.faucet / grating (faucet rate: 6 mB per tick, scene text); rendering: CastingRenderer, CastingFaucetRenderer."
+    ]
+  }
+}

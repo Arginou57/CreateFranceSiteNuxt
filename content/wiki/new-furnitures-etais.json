@@ -1,0 +1,281 @@
+{
+  "slug": "new-furnitures-etais",
+  "name": "Étais en bois",
+  "blockId": "create_new_furnitures:oak_strut",
+  "category": "furnitures",
+  "title": "Étais en bois — Create New Furnitures, guide",
+  "description": "Étais en bois de Create New Furnitures : une poutre entre deux faces, à n'importe quel angle, jusqu'à 16 blocs, trois sections, onze bois.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create New Furnitures 2.0.4 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "L'<strong>étai</strong> de Create New Furnitures pose une poutre en bois écorcé entre deux faces de blocs, à n'importe quel angle et jusqu'à 16 blocs : contreventements, consoles sous un balcon, jambes de force sous un toit, charpentes en biais impossibles avec des blocs. Il est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Longueur",
+      "value": "jusqu'à 16 blocs, à n'importe quel angle"
+    },
+    {
+      "label": "Sections",
+      "value": "carré de 4 px, carré de 6 px, moise (deux planches)"
+    },
+    {
+      "label": "Coût",
+      "value": "1 étai par poutre ; 4 étais par recette"
+    },
+    {
+      "label": "Bois",
+      "value": "11, comme les tables"
+    },
+    {
+      "label": "Version",
+      "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l’établi",
+    "grid": [
+      [
+        null,
+        null,
+        "Bûche de chêne écorcée"
+      ],
+      [
+        null,
+        "Bûche de chêne écorcée",
+        null
+      ],
+      [
+        "Bûche de chêne écorcée",
+        null,
+        null
+      ]
+    ],
+    "items": [
+      [
+        null,
+        null,
+        "minecraft:stripped_oak_log"
+      ],
+      [
+        null,
+        "minecraft:stripped_oak_log",
+        null
+      ],
+      [
+        "minecraft:stripped_oak_log",
+        null,
+        null
+      ]
+    ],
+    "result": "4 × Étai en chêne",
+    "resultItem": "create_new_furnitures:oak_strut"
+  },
+  "videos": [
+    {
+      "id": "cnf_strut",
+      "name": "Poser des étais et changer leur forme",
+      "description": "La scène Ponder des étais : entre deux piliers de boîtiers d'andésite, un premier étai horizontal, un second en biais depuis la même embase, puis les trois formes à la clé.",
+      "duration": "PT25S",
+      "chapters": [
+        {
+          "t": 1.5,
+          "section": "poser"
+        },
+        {
+          "t": 9.7,
+          "section": "plusieurs"
+        },
+        {
+          "t": 16.6,
+          "section": "formes"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "poser",
+      "title": "Deux clics",
+      "image": "cnf_strut_etai.webp",
+      "alt": "Une poutre en chêne relie le haut des deux piliers",
+      "video": "cnf_strut",
+      "html": "<p>Fais un clic droit sur une face avec un étai : c'est le départ. Clique ensuite une autre face, jusqu'à 16 blocs plus loin : une <strong>embase</strong> se fixe sur chacune des deux faces et la poutre les relie, dans n'importe quelle direction. Une poutre coûte un étai. Pendant le choix, un contour de Create montre où elle passera.</p>"
+    },
+    {
+      "id": "plusieurs",
+      "title": "Plusieurs étais par embase",
+      "image": "cnf_strut_deux-etais.webp",
+      "alt": "Un second étai part en biais du bas du pilier de gauche vers la même embase en haut à droite",
+      "video": "cnf_strut",
+      "html": "<p>Clique une embase déjà posée : elle sert de départ ou d'arrivée à un nouvel étai. Plusieurs poutres peuvent partir d'un même point, pour faire un triangle, une croix de Saint-André ou une ferme de toit.</p>"
+    },
+    {
+      "id": "formes",
+      "title": "Trois sections à la clé",
+      "image": "cnf_strut_moise.webp",
+      "alt": "Les deux étais en moise : chacun fait de deux planches parallèles",
+      "video": "cnf_strut",
+      "html": "<p>La clé de Create sur une embase passe à la section suivante : <strong>carré de 4 px</strong> (la taille du fût des lampadaires), <strong>carré de 6 px</strong>, puis <strong>moise</strong>, deux planches de 2 px séparées par un vide de 2 px. Toutes les embases reliées entre elles changent ensemble, pour que la charpente reste homogène.</p>"
+    },
+    {
+      "id": "embase",
+      "title": "L'embase",
+      "html": "<p>Chaque bout d'étai est tenu par une <strong>embase</strong>, une petite plaque carrée de 4 pixels d'épaisseur collée contre la face, un pixel plus large que la poutre de chaque côté. C'est un vrai bloc : il occupe la case devant la face, et la poutre part du milieu de son épaisseur. Une embase peut se fixer sur le dessus, le dessous ou le côté d'un bloc plein, si la case devant est libre.</p>"
+    },
+    {
+      "id": "orientation",
+      "title": "Une poutre toujours droite",
+      "html": "<p>La poutre n'est pas faite de blocs : le mod la dessine d'une embase à l'autre, en ligne droite, quelle que soit la pente. Sa largeur reste horizontale, si bien qu'un étai en biais garde ses faces bien verticales, comme une vraie pièce de charpente ; le fil du bois suit la poutre et les bouts montrent les cernes de la bûche. Elle ne bloque pas le passage : tu peux construire autour.</p>"
+    },
+    {
+      "id": "regles",
+      "title": "Quand l'étai refuse",
+      "html": "<p>Un message explique chaque refus : la face ne peut pas porter d'embase (il faut une face pleine et une case libre devant), les deux faces sont la même, la poutre dépasserait 16 blocs, elle traverserait le mur d'où elle part, les deux embases sont déjà reliées, ou une embase est d'un autre bois.</p>"
+    },
+    {
+      "id": "retirer",
+      "title": "Annuler, reprendre, casser",
+      "image": "cnf_strut_embase.webp",
+      "alt": "Les deux piliers de boîtiers d'andésite avant les étais",
+      "video": "cnf_strut",
+      "html": "<p>Accroupi, un clic droit annule un départ choisi par erreur. Accroupi avec la clé, tu reprends une embase et ses poutres : un étai rendu par poutre. Casser une embase rend aussi un étai par poutre qui y était fixée.</p>"
+    },
+    {
+      "id": "idees",
+      "title": "Idées d'utilisation",
+      "html": "<p>Sous un balcon ou un toit débordant, deux étais en biais depuis le mur font des consoles crédibles. Sur une tour, des croix de Saint-André entre les poteaux rigidifient la façade. Sous un pont de Create New Furnitures en tablier seul, des étais en moise font une charpente de bois. La section de 4 px a la taille du fût des <a href=\"/wiki/new-furnitures-lampadaires\">lampadaires</a> : les deux vont bien ensemble.</p>"
+    },
+    {
+      "id": "recette",
+      "title": "Recette et bois",
+      "html": "<p>Trois bûches écorcées en diagonale donnent quatre étais. Il en existe un par bois des tables, onze en tout ; les embases reliées doivent être du même bois.</p>"
+    }
+  ],
+  "related": [
+    "create-new-furnitures",
+    "new-furnitures-eoliennes",
+    "new-furnitures-lampadaires",
+    "cle"
+  ],
+  "sources": [
+    "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar de la prochaine version du modpack Create France, identique au build des sources de l'auteur) : classes du jar lues avec javap (scènes Ponder, BridgeGeometry, WindmillGeometry, blocs des meubles, des éoliennes et des étais…), recettes du dossier data du jar, modèles et textures du jar rendus par notre moteur. Les meubles et les ponts sont inchangés depuis la 2.0.2.",
+    "Mod créé par l'auteur du modpack Create France (licence « All Rights Reserved ») : modèles et textures de l'auteur, rendus à partir du jar non modifié.",
+    "Étais : strut/Struts (MAX_LENGTH 16, embase de 4 px d'épaisseur, départ de la poutre au milieu de l'embase), StrutItem (deux clics, un étai par poutre, refus : même face, fixation impossible, autre bois, trop long, à travers le mur, déjà reliés), StrutShape (carré 4 px, carré 6 px, moise : deux planches de 2 px), StrutBlock (clé : forme suivante pour toutes les embases reliées ; accroupi : reprendre ; casse : un étai par poutre) ; dessin client/strut/StrutMeshes.",
+    "Scène : ponder/StrutScenes.strut (strut.nbt), rejouée telle quelle ; poutres recalculées par notre portage de StrutMeshes."
+  ],
+  "en": {
+    "slugEn": "new-furnitures-wooden-struts",
+    "name": "Wooden Struts",
+    "title": "Wooden Struts — Create New Furnitures guide",
+    "description": "Create New Furnitures wooden struts: a beam between two faces, at any angle, up to 16 blocks long, three cross-sections, eleven woods.",
+    "intro": "The Create New Furnitures <strong>strut</strong> lays a stripped wood beam between two block faces, at any angle and up to 16 blocks long: bracing, brackets under a balcony, braces under a roof, slanted frames you cannot build with blocks. It is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Length",
+        "value": "up to 16 blocks, at any angle"
+      },
+      {
+        "label": "Cross-sections",
+        "value": "4 px square, 6 px square, twin (two boards)"
+      },
+      {
+        "label": "Cost",
+        "value": "1 strut per beam; 4 struts per craft"
+      },
+      {
+        "label": "Woods",
+        "value": "11, like the tables"
+      },
+      {
+        "label": "Version",
+        "value": "Create New Furnitures 2.0.4 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          null,
+          null,
+          "Stripped Oak Log"
+        ],
+        [
+          null,
+          "Stripped Oak Log",
+          null
+        ],
+        [
+          "Stripped Oak Log",
+          null,
+          null
+        ]
+      ],
+      "result": "4 × Oak Strut"
+    },
+    "videos": [
+      {
+        "id": "cnf_strut",
+        "name": "Placing struts and changing their shape",
+        "description": "The struts Ponder scene: between two Andesite Casing pillars, a first level strut, a second slanted one from the same anchor, then the three shapes with the wrench."
+      }
+    ],
+    "sections": [
+      {
+        "id": "poser",
+        "title": "Two clicks",
+        "alt": "An oak beam joins the tops of the two pillars",
+        "html": "<p>Right-click a face with a strut: that is the start. Then click another face, up to 16 blocks away: an <strong>anchor</strong> fixes on each of the two faces and the beam joins them, in any direction. A beam costs one strut. While you choose, a Create outline shows where it will go.</p>"
+      },
+      {
+        "id": "plusieurs",
+        "title": "Several struts per anchor",
+        "alt": "A second strut slants from the bottom of the left pillar to the same anchor at the top right",
+        "html": "<p>Click an anchor already in place: it becomes the start or the end of a new strut. Several beams can leave the same point, to make a triangle, a cross brace or a roof truss.</p>"
+      },
+      {
+        "id": "formes",
+        "title": "Three shapes with the wrench",
+        "alt": "Both struts as twin boards: each one made of two parallel boards",
+        "html": "<p>Create's wrench on an anchor moves to the next cross-section: <strong>4 px square</strong> (the size of the lamp post shaft), <strong>6 px square</strong>, then <strong>twin</strong>, two 2 px boards with a 2 px gap. Every anchor joined together changes at once, so the frame stays consistent.</p>"
+      },
+      {
+        "id": "embase",
+        "title": "The anchor",
+        "html": "<p>Each end of a strut is held by an <strong>anchor</strong>, a small square plate 4 pixels thick against the face, one pixel wider than the beam on each side. It is a real block: it takes the cell in front of the face, and the beam starts from the middle of its thickness. An anchor can go on the top, the bottom or the side of a full block, as long as the cell in front is free.</p>"
+      },
+      {
+        "id": "orientation",
+        "title": "Always a straight beam",
+        "html": "<p>The beam is not made of blocks: the mod draws it from one anchor to the other, in a straight line, whatever the slope. Its width stays level, so a slanted strut keeps its faces nicely vertical, like a real piece of timber framing; the wood grain follows the beam and the ends show the log's rings. It does not block your way: you can build around it.</p>"
+      },
+      {
+        "id": "regles",
+        "title": "When the strut says no",
+        "html": "<p>A message explains each refusal: the face cannot hold an anchor (it needs a solid face and a free cell in front), both faces are the same, the beam would be longer than 16 blocks, it would go back through the wall it starts from, both anchors are already joined, or an anchor is of another wood.</p>"
+      },
+      {
+        "id": "retirer",
+        "title": "Cancel, pick up, break",
+        "alt": "The two Andesite Casing pillars before the struts",
+        "html": "<p>Sneaking, a right-click cancels a start chosen by mistake. Sneaking with the wrench, you pick up an anchor and its beams: one strut back per beam. Breaking an anchor also gives back one strut per beam fixed to it.</p>"
+      },
+      {
+        "id": "idees",
+        "title": "Ideas",
+        "html": "<p>Under a balcony or an overhanging roof, two struts slanting from the wall make believable brackets. On a tower, cross braces between the posts stiffen the facade. Under a Create New Furnitures bridge in deck-only style, twin struts make a timber frame. The 4 px section has the size of the <a href=\"/en/wiki/new-furnitures-lamp-posts\">lamp posts</a>' shaft: the two go well together.</p>"
+      },
+      {
+        "id": "recette",
+        "title": "Recipe and woods",
+        "html": "<p>Three stripped logs in a diagonal give four struts. There is one per wood of the tables, eleven in all; joined anchors must be of the same wood.</p>"
+      }
+    ],
+    "sources": [
+      "Create New Furnitures 2.0.4 (create_new_furnitures-2.0.4.jar from the next Create France modpack release, identical to the build of the author's sources): the jar's classes read with javap (Ponder scenes, BridgeGeometry, WindmillGeometry, furniture, windmill and strut blocks…), recipes from the jar's data folder, the jar's models and textures rendered by our engine. Furniture and bridges are unchanged since 2.0.2.",
+      "Mod made by the author of the Create France modpack (All Rights Reserved): models and textures by the author, rendered from the unmodified jar.",
+      "Struts: strut/Struts (MAX_LENGTH 16, 4 px thick anchor plate, beam starting in the middle of the plate), StrutItem (two clicks, one strut per beam, refusals: same face, cannot attach, other wood, too long, through the wall, already joined), StrutShape (4 px square, 6 px square, twin: two 2 px boards), StrutBlock (wrench: next shape for every joined anchor; sneaking: pick up; breaking: one strut per beam); drawing in client/strut/StrutMeshes.",
+      "Scene: ponder/StrutScenes.strut (strut.nbt), replayed as is; beams recomputed by our port of StrutMeshes."
+    ]
+  }
+}

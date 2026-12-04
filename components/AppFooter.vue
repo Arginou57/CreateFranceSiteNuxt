@@ -15,7 +15,7 @@
           <p class="site-footer__tagline">{{ t('footer.tagline') }}</p>
           <p class="site-footer__ip">
             <span class="site-footer__ip-label">{{ t('layout.ip.label') }}</span>
-            <code translate="no">play.createfrance.fr</code>
+            <code translate="no">play.create-france.com</code>
           </p>
           <a
             href="https://topmoddedservers.com/serveur/create-france/vote"

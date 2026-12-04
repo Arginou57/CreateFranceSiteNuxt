@@ -1,0 +1,403 @@
+{
+  "slug": "excavate-outils-modulaires",
+  "name": "Pièces et outils modulaires",
+  "blockId": "create_excavate:tool_forge",
+  "category": "excavate-metal",
+  "title": "Pièces et outils modulaires — Create: Excavate, guide",
+  "description": "Create: Excavate : marteler, tremper et revenir une pièce d'outil, l'automatiser sur un tapis, assembler pioches et épées à la forge à outils, modificateurs.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Les outils de Create: Excavate se construisent <strong>pièce par pièce</strong> : une tête (ou une lame), un manche et un liant (ou une garde), chacun dans le matériau de ton choix. Une pièce coulée dans le métal gagne en <strong>qualité</strong> selon la façon dont tu la travailles : coulée, martelage, trempe, revenu, ébavurage. La <strong>forge à outils</strong> assemble ensuite l'outil, le répare et lui ajoute des <strong>modificateurs</strong>. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Pièces",
+      "value": "19 pièces : têtes et lames, manches, liants et gardes"
+    },
+    {
+      "label": "Outils",
+      "value": "13 outils, de la pioche à la faux"
+    },
+    {
+      "label": "Qualité",
+      "value": "8 paliers, de Brute (0 point) à Parfaite (7) : +5 %% par point, +35 %% au mieux"
+    },
+    {
+      "label": "Martelage",
+      "value": "5 coups entre 760 et 1 149 °C, 20 °C de moins par coup"
+    },
+    {
+      "label": "Trempe et revenu",
+      "value": "trempe au rouge cerise (760 à 949 °C) ; revenu de 7,5 s par stade au fumoir"
+    },
+    {
+      "label": "Modificateurs",
+      "value": "12 améliorations, 8 capacités, 20 traits de matériau"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque de fer",
+        "Plaque de fer",
+        "Plaque de fer"
+      ],
+      [
+        null,
+        "Enclume",
+        null
+      ],
+      [
+        "Alliage d'andésite",
+        "Établi",
+        "Alliage d'andésite"
+      ]
+    ],
+    "items": [
+      [
+        "create:iron_sheet",
+        "create:iron_sheet",
+        "create:iron_sheet"
+      ],
+      [
+        null,
+        "minecraft:anvil",
+        null
+      ],
+      [
+        "create:andesite_alloy",
+        "minecraft:crafting_table",
+        "create:andesite_alloy"
+      ]
+    ],
+    "result": "1 Forge à outils",
+    "resultItem": "create_excavate:tool_forge"
+  },
+  "videos": [
+    {
+      "id": "xcv_part_hand",
+      "name": "Travailler une pièce à la main",
+      "description": "Une tête de pioche en fer de la table de coulée à l'ébavurage : couleurs de la chaleur, cinq coups sur l'enclume de la forge, réchauffe au four, trempe au chaudron, revenu au fumoir, papier de verre.",
+      "duration": "PT45S",
+      "chapters": [
+        {
+          "t": 0.5,
+          "section": "coulee"
+        },
+        {
+          "t": 6.1,
+          "section": "enclume"
+        },
+        {
+          "t": 16.3,
+          "section": "martelee"
+        },
+        {
+          "t": 19.6,
+          "section": "trempe"
+        },
+        {
+          "t": 31.4,
+          "section": "revenu"
+        }
+      ]
+    },
+    {
+      "id": "xcv_part_auto",
+      "name": "La même chaîne sur un tapis",
+      "description": "Tunnel de chauffe à l'orange, martinet à came, second tunnel au rouge cerise, ventilateurs dans l'eau puis dans la fumée d'un feu de camp, déployeur au papier de verre.",
+      "duration": "PT40S",
+      "chapters": [
+        {
+          "t": 1.1,
+          "section": "tapis"
+        },
+        {
+          "t": 18.3,
+          "section": "trempe-auto"
+        }
+      ]
+    },
+    {
+      "id": "xcv_tool_forge",
+      "name": "Assembler un outil",
+      "description": "La forge à outils : choisir l'outil, poser une tête, un manche et un liant, prendre la pioche ; qualité, onglet des modificateurs et livre.",
+      "duration": "PT40S",
+      "chapters": [
+        {
+          "t": 1.1,
+          "section": "forge"
+        },
+        {
+          "t": 15.4,
+          "section": "pieces"
+        },
+        {
+          "t": 23.6,
+          "section": "modificateurs"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "coulee",
+      "title": "Une pièce sort du moule",
+      "image": "xcv_part_hand_coulee.webp",
+      "alt": "Une tête de pioche blanc-jaune posée sur la table de coulée",
+      "video": "xcv_part_hand",
+      "html": "<p>Une pièce d'outil se coule à la <a href=\"/wiki/excavate-coulee-et-moules\">table de coulée</a> dans un moule à sa forme. Une tête de pioche en fer en sort <strong>blanc-jaune</strong>, vers 1 260 °C, et refroidit à l'air en une minute environ. Sa note de qualité commence dès la coulée : moule en laiton +1, coulée vive +1 (coulée froide -1), versée d'un trait +1, refroidissement lent +1. Une pièce bien coulée part donc avec 4 points, « Fine ».</p>"
+    },
+    {
+      "id": "paliers",
+      "title": "Lire sa couleur",
+      "image": "xcv_part_hand_paliers.webp",
+      "alt": "Quatre têtes de pioche flottent au-dessus de la scène, de la plus chaude à la moins chaude",
+      "html": "<p>La couleur de la pièce donne sa chaleur : blanc-jaune dès 1 150 °C, orange dès 950, rouge cerise dès 760, rouge sombre dès 600 ; l'infobulle donne la valeur exacte. Chaque geste a sa fenêtre, et c'est tout le jeu : marteler entre l'orange et le rouge cerise, tremper au rouge cerise, revenir à froid. Dans la vidéo, les icônes du Ponder sont dessinées en objets qui flottent, avec leurs vrais calques de chaleur et d'oxyde.</p>"
+    },
+    {
+      "id": "enclume",
+      "title": "Sur l’enclume de la forge",
+      "image": "xcv_part_hand_enclume.webp",
+      "alt": "La tête de pioche orange couchée sur l’enclume de la forge à outils",
+      "html": "<p>Clic droit sur la <strong>forge à outils</strong> avec la pièce chaude : elle se couche sur l'enclume. Main vide, tu la reprends. Frappe-la ensuite avec le <strong>marteau de forge</strong> (clic droit) : cinq coups comptent entre 760 et 1 149 °C, et chacun la refroidit de 20 °C. Martelée : +1.</p>"
+    },
+    {
+      "id": "martelee",
+      "title": "Trop chaud, trop froid",
+      "image": "xcv_part_hand_martelee.webp",
+      "alt": "La pièce rougit sur l’enclume après cinq coups, des étincelles retombent",
+      "html": "<p>Au blanc-jaune, un coup ne compte pas et <strong>écrase</strong> la pièce : -5 % de vitesse de minage. Au rouge sombre ou plus froid, elle se <strong>fissure</strong> : -1 point, -10 % de durabilité, et le martelage s'arrête. Trop refroidie ? Un four (10 s) ou un haut fourneau (5 s) la ramène à l'orange, 1 080 °C, sans lui faire perdre ses coups.</p>"
+    },
+    {
+      "id": "trempe",
+      "title": "Trempe et revenu",
+      "image": "xcv_part_hand_trempe.webp",
+      "alt": "Le chaudron d’eau où l’on trempe la tête de pioche martelée",
+      "html": "<p>Trempe-la au <strong>rouge cerise</strong> (760 à 949 °C) : clic droit sur un chaudron d'eau (l'eau reste) ou jette-la dans l'eau. Trempée : +1. Plus chaude, elle prend une tapure de trempe (-2) : mieux vaut la refondre. Martèle d'abord : une pièce trempée ne se réchauffe plus. Ensuite, à froid, le <strong>revenu</strong> au fumoir : chaque cuisson de 7,5 s ajoute un stade (gris trempé, paille, bronze, violet, bleu). Paille ou bronze : trempée et revenue, +2 au lieu de +1 ; violet ne vaut que +1, bleu 0.</p>"
+    },
+    {
+      "id": "revenu",
+      "title": "Ébavurer, et la note finale",
+      "image": "xcv_part_hand_revenu.webp",
+      "alt": "Cinq têtes de pioche aux couleurs du revenu, du gris au bleu",
+      "html": "<p>Dernier geste, une fois froide : frotte-la au <a href=\"/wiki/papier-de-verre\">papier de verre</a> (clic droit maintenu, la pièce dans l'autre main ou posée devant toi). Ébavurée : +1. La note va de 0 à 7 et donne le palier : Brute 0, Correcte 1, Soignée 2, Bonne 3, Fine 4, Excellente 5, Magistrale 6, Parfaite 7. Chaque point ajoute 5 % à la durabilité, à la vitesse de minage et aux dégâts. Le cuivre, l'étain, le plomb, le bronze, le laiton, l'or et l'obsidienne ne trempent pas : l'eau les refroidit seulement, et le refroidissement lent reste leur traitement.</p>"
+    },
+    {
+      "id": "tapis",
+      "title": "La même chaîne sur un tapis",
+      "image": "xcv_part_auto_tapis.webp",
+      "alt": "Un long tapis avec deux tunnels de chauffe, un martinet, des ventilateurs et un déployeur",
+      "video": "xcv_part_auto",
+      "html": "<p>Tout ce travail s'automatise. Un <a href=\"/wiki/excavate-travail-a-chaud\">tunnel de chauffe</a> réglé sur l'orange (1 050 °C) chauffe une pièce froide et retient une pièce trop chaude ; un <a href=\"/wiki/ventilateur-enchasse\">ventilateur</a> à travers la lave réchauffe aussi, à 1 080 °C. Le <strong>martinet à came</strong> tient la pièce et la frappe cinq fois en attendant la bonne chaleur ; une <a href=\"/wiki/presse-mecanique\">presse</a> au-dessus d'un tapis ne frappe qu'une fois par passage (il en faut cinq de suite), mais au-dessus d'un dépôt elle frappe jusqu'aux cinq coups.</p>"
+    },
+    {
+      "id": "trempe-auto",
+      "title": "Trempe, revenu et ébavurage automatiques",
+      "image": "xcv_part_auto_trempe.webp",
+      "alt": "Les ventilateurs soufflent à travers l’eau sur la pièce posée sur le tapis",
+      "html": "<p>Avant l'eau, un second tunnel réglé au rouge cerise (850 °C) attend que la pièce puisse être trempée. Des ventilateurs qui soufflent à travers l'eau la trempent ; à travers la fumée d'un feu de camp allumé, ils font le revenu, un stade toutes les 7,5 s (7,5 à 15 s donnent la paille ou le bronze). Une pièce doit rester 7,5 s dans un souffle : fais tourner le tapis lentement ou mets plusieurs ventilateurs côte à côte. Enfin un <a href=\"/wiki/deployeur\">déployeur</a> qui tient du papier de verre ébavure la pièce froide.</p>"
+    },
+    {
+      "id": "forge",
+      "title": "La forge à outils",
+      "image": "xcv_tool_forge_forge.webp",
+      "alt": "La forge à outils, une enclume posée sur un socle",
+      "video": "xcv_tool_forge",
+      "html": "<p>La <strong>forge à outils</strong> (recette ci-contre : trois plaques de fer, une enclume, un établi et deux alliages d'andésite) assemble, améliore et répare les outils. Clic droit pour l'ouvrir (accroupi, main vide, si une pièce est sur l'enclume). Onglet <strong>Assemblage</strong> : choisis l'outil dans la liste, sa silhouette montre où va chaque pièce. Pose une tête, un manche et un liant (une épée prend une lame, un manche et une garde) ; l'aperçu donne les statistiques, et chaque assemblage n'use qu'une pièce de chaque sorte.</p>"
+    },
+    {
+      "id": "pieces",
+      "title": "Les pièces",
+      "image": "xcv_tool_forge_pieces.webp",
+      "alt": "Une tête, un manche et un liant flottent au-dessus de la forge",
+      "html": "<p>La qualité de l'outil vient de ses pièces en métal : la tête compte pour 50 %, le manche et le liant 25 % chacun ; les pièces en bois, pierre, silex et os ne comptent pas. L'infobulle affiche « Qualité des pièces : +X % », ajouté à la durabilité, à la vitesse et aux dégâts (Maj pour le détail). Un outil Fin gagne un emplacement d'amélioration, un outil Parfait deux. Chaque pièce se coule dans le métal (son coût en mB est dans le tableau) ou se taille dans le bois, la pierre, le silex ou l'os :</p><table><thead><tr><th>Pièce</th><th><em>English</em></th><th>Rôle</th><th>Métal</th></tr></thead><tbody><tr><td>Tête de pioche</td><td><em>Pickaxe Head</em></td><td>tête / lame</td><td>270 mB</td></tr><tr><td>Tête de hache</td><td><em>Axe Head</em></td><td>tête / lame</td><td>270 mB</td></tr><tr><td>Tête de pelle</td><td><em>Shovel Head</em></td><td>tête / lame</td><td>90 mB</td></tr><tr><td>Lame d'épée</td><td><em>Sword Blade</em></td><td>tête / lame</td><td>180 mB</td></tr><tr><td>Tête de houe</td><td><em>Hoe Head</em></td><td>tête / lame</td><td>180 mB</td></tr><tr><td>Tête de marteau</td><td><em>Hammer Head</em></td><td>tête / lame</td><td>720 mB</td></tr><tr><td>Tête d'excavatrice</td><td><em>Excavator Head</em></td><td>tête / lame</td><td>540 mB</td></tr><tr><td>Tête de hache large</td><td><em>Broad Axe Head</em></td><td>tête / lame</td><td>720 mB</td></tr><tr><td>Manche</td><td><em>Tool Handle</em></td><td>manche</td><td>90 mB</td></tr><tr><td>Manche renforcé</td><td><em>Tough Handle</em></td><td>manche</td><td>270 mB</td></tr><tr><td>Liant</td><td><em>Tool Binding</em></td><td>liant / garde</td><td>90 mB</td></tr><tr><td>Liant lourd</td><td><em>Tough Binding</em></td><td>liant / garde</td><td>270 mB</td></tr><tr><td>Garde</td><td><em>Guard</em></td><td>liant / garde</td><td>90 mB</td></tr><tr><td>Grande lame</td><td><em>Greatsword Blade</em></td><td>tête / lame</td><td>540 mB</td></tr><tr><td>Garde large</td><td><em>Wide Guard</em></td><td>liant / garde</td><td>270 mB</td></tr><tr><td>Lame de hachoir</td><td><em>Cleaver Blade</em></td><td>tête / lame</td><td>540 mB</td></tr><tr><td>Fer de lance</td><td><em>Spear Head</em></td><td>tête / lame</td><td>270 mB</td></tr><tr><td>Lame de dague</td><td><em>Dagger Blade</em></td><td>tête / lame</td><td>90 mB</td></tr><tr><td>Lame de faux</td><td><em>Scythe Blade</em></td><td>tête / lame</td><td>360 mB</td></tr></tbody></table>"
+    },
+    {
+      "id": "outils",
+      "title": "Les outils",
+      "image": "xcv_tool_forge_outil.webp",
+      "alt": "La pioche assemblée, en fer et en bois, saute de la forge",
+      "html": "<p>Treize outils, chacun avec ses pièces. Les outils lourds (marteau, excavatrice, hache de bûcheron) minent en zone 3 x 3 ; la faux, la lance et la grande épée frappent plus large ou plus loin.</p><table><thead><tr><th>Outil</th><th><em>English</em></th><th>Pièces</th><th>Emplacements</th></tr></thead><tbody><tr><td>Pioche</td><td><em>Pickaxe</em></td><td>tête de pioche, manche, liant</td><td>3 améliorations, 1 capacité</td></tr><tr><td>Hache</td><td><em>Axe</em></td><td>tête de hache, manche, liant</td><td>3 améliorations, 1 capacité</td></tr><tr><td>Pelle</td><td><em>Shovel</em></td><td>tête de pelle, manche, liant</td><td>3 améliorations, 1 capacité</td></tr><tr><td>Épée</td><td><em>Sword</em></td><td>lame d'épée, manche, garde</td><td>3 améliorations, 1 capacité</td></tr><tr><td>Houe</td><td><em>Hoe</em></td><td>tête de houe, manche, liant</td><td>3 améliorations, 1 capacité</td></tr><tr><td>Marteau</td><td><em>Hammer</em></td><td>tête de marteau, manche renforcé, liant lourd</td><td>2 améliorations, 1 capacité</td></tr><tr><td>Excavatrice</td><td><em>Excavator</em></td><td>tête d'excavatrice, manche renforcé, liant lourd</td><td>2 améliorations, 1 capacité</td></tr><tr><td>Hache de bûcheron</td><td><em>Broad Axe</em></td><td>tête de hache large, manche renforcé, liant lourd</td><td>2 améliorations, 1 capacité</td></tr><tr><td>Grande épée</td><td><em>Greatsword</em></td><td>grande lame, manche renforcé, garde large</td><td>2 améliorations, 1 capacité</td></tr><tr><td>Hachoir</td><td><em>Cleaver</em></td><td>lame de hachoir, manche renforcé, liant lourd</td><td>2 améliorations, 1 capacité</td></tr><tr><td>Lance</td><td><em>Spear</em></td><td>fer de lance, manche renforcé, liant lourd</td><td>2 améliorations, 1 capacité</td></tr><tr><td>Dague</td><td><em>Dagger</em></td><td>lame de dague, manche, garde</td><td>3 améliorations, 1 capacité</td></tr><tr><td>Faux</td><td><em>Scythe</em></td><td>lame de faux, manche renforcé, liant lourd</td><td>2 améliorations, 1 capacité</td></tr></tbody></table>"
+    },
+    {
+      "id": "modificateurs",
+      "title": "Modificateurs, traits et niveaux",
+      "html": "<p>Onglet <strong>Modificateurs</strong> : l'outil dans sa case, jusqu'à trois ingrédients à gauche ; l'aperçu dit ce qui va se passer (modificateur ou réparation), prends le résultat pour l'appliquer. Le bouton Retirer enlève un modificateur ; la réparation utilise le matériau de la tête. L'onglet <strong>Livre</strong> liste chaque modificateur, ses ingrédients et ses emplacements.</p><p>Les <strong>améliorations</strong> prennent les emplacements d'amélioration (3 au départ, 2 pour les outils lourds) : <strong>Hâte</strong> (+15% de vitesse de minage par niveau), <strong>Affûtage</strong> (+0,75 dégâts d'attaque par niveau), <strong>Renforcé</strong> (Chance d'ignorer l'usure), <strong>Diamant</strong> (+1000 durabilité), <strong>Émeraude</strong> (+50 % de durabilité, niveau de minage au moins fer), <strong>Netherite</strong> (+20 % de durabilité et de vitesse de minage, +10 % de dégâts, niveau netherite, ignifugé), <strong>Magnétique</strong> (Attire les objets quand on le tient), <strong>Recul</strong> (Recul +1 par niveau), <strong>Ardent</strong> (Enflamme les cibles), <strong>Moussu</strong> (Rend 1 durabilité toutes les 4 s au niveau I, 2 s au II, 1,3 s au III), <strong>Inscriptible</strong> (+1 emplacement d'amélioration), <strong>Étoilé</strong> (+1 emplacement de capacité). Les <strong>capacités</strong> prennent l'emplacement de capacité : <strong>Toucher de soie</strong> (Récolte les blocs intacts), <strong>Chance</strong> (Fortune et Butin +1 par niveau), <strong>Auto-fonte</strong> (Les objets récoltés sortent cuits s'ils ont une recette de four), <strong>Expansion</strong> (Augmente la zone de minage), <strong>Décapitation</strong> (Chance de faire tomber la tête de la créature tuée : 0,5 % par niveau, 1,5 % au III), <strong>Percée</strong> (Ignore 15 % de l'armure de la cible par niveau), <strong>Vol de vie</strong> (10 % de chance par niveau), <strong>Filon</strong> (Miner un minerai). L'<strong>aimant</strong> donne Magnétique, le <strong>tissu soyeux</strong> Toucher de soie.</p><p>Chaque matériau apporte en plus un <strong>trait</strong> (Cultivé pour le bois, Lié à la pierre, Dentelé pour le silex, Aimanté pour le fer, Trempé pour l'acier, Ignifugé pour la netherite...). Enfin l'outil prend des <strong>niveaux</strong> en minant et en combattant (1 point par bloc, 3 par monstre tué) : de 500 à 500 000 points, chaque niveau ouvre un emplacement d'amélioration ou de capacité.</p>"
+    }
+  ],
+  "related": [
+    "excavate-travail-a-chaud",
+    "excavate-coulee-et-moules",
+    "excavate-fonderie",
+    "papier-de-verre",
+    "ventilateur-enchasse",
+    "deployeur",
+    "presse-mecanique",
+    "create-excavate"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clés parts (19 pièces, rôle, coût), tools (13 outils, pièces, emplacements), materials (17 matériaux, traits), modifiers (40 : 12 améliorations, 8 capacités, 20 traits), cast_quality (points : brass_cast 1, hot_pour 1, cold_pour -1, one_pour 1, slow_cooling 1, quench 1, quench_temper 2, hammered 1, deburred 1, cracked -1, quench_crack -2 ; paliers ; poids tête 0,5, manche et liant 0,25 ; upgrade_slot_at 0,2 et 0,35), heat (hammer : 5 coups, -20 °C ; quench : rouge cerise ; temper : 150 ticks par stade ; no_quench), tool_levels (seuils 500 à 500 000, xp bloc 1, monstre 3).",
+    "Scènes : PartWorkScenes.hand, .auto, .assembly (part_hand_work.nbt, part_auto_work.nbt, tool_forge_assembly.nbt) ; rendu de la pièce sur l'enclume porté de ToolForgeRenderer ; teinte des pièces et outils par la couleur du matériau (CTClient.onItemColors) et calques de chaleur, de qualité et de revenu des modèles d'objet du jar. Les icônes des commandes du Ponder (objets montrés) sont dessinées en objets 3D."
+  ],
+  "en": {
+    "slugEn": "excavate-modular-tools",
+    "name": "Tool parts and modular tools",
+    "title": "Tool parts and modular tools — Create: Excavate guide",
+    "description": "Create: Excavate: hammer, quench and temper a tool part, automate it on a belt, assemble pickaxes and swords at the Tool Forge, and add modifiers.",
+    "intro": "Create: Excavate tools are built <strong>part by part</strong>: a head (or a blade), a handle and a binding (or a guard), each in the material you choose. A part cast in metal gains <strong>quality</strong> from the way you work it: casting, hammering, quenching, tempering, deburring. The <strong>Tool Forge</strong> then assembles the tool, repairs it and adds <strong>modifiers</strong>. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Parts",
+        "value": "19 parts: heads and blades, handles, bindings and guards"
+      },
+      {
+        "label": "Tools",
+        "value": "13 tools, from the pickaxe to the scythe"
+      },
+      {
+        "label": "Quality",
+        "value": "8 grades, from Crude (0 points) to Perfect (7): +5% per point, +35% at best"
+      },
+      {
+        "label": "Hammering",
+        "value": "5 blows between 760 and 1,149 °C, 20 °C cooler per blow"
+      },
+      {
+        "label": "Quench and temper",
+        "value": "quench at cherry red (760 to 949 °C); temper 7.5 s per stage in a Smoker"
+      },
+      {
+        "label": "Modifiers",
+        "value": "12 upgrades, 8 abilities, 20 material traits"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Iron Sheet",
+          "Iron Sheet",
+          "Iron Sheet"
+        ],
+        [
+          null,
+          "Anvil",
+          null
+        ],
+        [
+          "Andesite Alloy",
+          "Crafting Table",
+          "Andesite Alloy"
+        ]
+      ],
+      "result": "1 Tool Forge"
+    },
+    "videos": [
+      {
+        "id": "xcv_part_hand",
+        "name": "Working a part by hand",
+        "description": "An iron pickaxe head from the Casting Table to deburring: heat colours, five blows on the forge's anvil, reheating in a Furnace, quenching in a cauldron, tempering in a Smoker, Sand Paper."
+      },
+      {
+        "id": "xcv_part_auto",
+        "name": "The same line on a belt",
+        "description": "Heating Tunnel at orange, Trip Hammer, second tunnel at cherry red, fans through water then through campfire smoke, a Deployer with Sand Paper."
+      },
+      {
+        "id": "xcv_tool_forge",
+        "name": "Assembling a tool",
+        "description": "The Tool Forge: pick the tool, put in a head, a handle and a binding, take the pickaxe; quality, the Modifiers tab and the Book."
+      }
+    ],
+    "sections": [
+      {
+        "id": "coulee",
+        "title": "A part comes out of the mould",
+        "alt": "A yellow-white pickaxe head on the Casting Table",
+        "html": "<p>A tool part is cast at the <a href=\"/en/wiki/excavate-coulee-et-moules\">Casting Table</a> in a matching cast. An iron pickaxe head comes out <strong>yellow-white</strong>, around 1,260 °C, and cools in the air in about a minute. Its quality score starts at the casting: brass cast +1, hot pour +1 (cold pour -1), poured in one go +1, slow cooling +1. A well-cast part therefore starts with 4 points, “Fine”.</p>"
+      },
+      {
+        "id": "paliers",
+        "title": "Reading its colour",
+        "alt": "Four pickaxe heads float above the scene, from hottest to coolest",
+        "html": "<p>The part's colour gives its heat: yellow-white from 1,150 °C, orange from 950, cherry red from 760, dark red from 600; the tooltip gives the exact value. Each step has its window, and that is the whole game: hammer between orange and cherry red, quench at cherry red, temper cold. In the video the Ponder's icons are drawn as floating items, with their real heat and oxide overlays.</p>"
+      },
+      {
+        "id": "enclume",
+        "title": "On the forge’s anvil",
+        "alt": "The orange pickaxe head lying on the Tool Forge’s anvil",
+        "html": "<p>Right-click the <strong>Tool Forge</strong> with the hot part: it lies down on the anvil. With an empty hand you take it back. Then strike it with the <strong>Forge Hammer</strong> (right-click): five blows count between 760 and 1,149 °C, and each one cools it by 20 °C. Hammered: +1.</p>"
+      },
+      {
+        "id": "martelee",
+        "title": "Too hot, too cold",
+        "alt": "The part reddening on the anvil after five blows, sparks falling",
+        "html": "<p>At yellow-white a blow does not count and <strong>squashes</strong> the part: -5% mining speed. At dark red or colder it <strong>cracks</strong>: -1 point, -10% durability, and hammering stops. Gone too cold? A Furnace (10 s) or a Blast Furnace (5 s) brings it back to orange, 1,080 °C, and it keeps its blows.</p>"
+      },
+      {
+        "id": "trempe",
+        "title": "Quench and temper",
+        "alt": "The water cauldron used to quench the hammered pickaxe head",
+        "html": "<p>Quench it at <strong>cherry red</strong> (760 to 949 °C): right-click a Water Cauldron (the water stays) or throw it into water. Quenched: +1. Hotter, it gets a quench crack (-2): better melt it down. Hammer first: a quenched part can no longer be reheated. Then, cold, <strong>temper</strong> it in a Smoker: each 7.5 s cook adds one stage (quenched grey, straw, bronze, purple, blue). Straw or bronze: quenched and tempered, +2 instead of +1; purple is only worth +1, blue 0.</p>"
+      },
+      {
+        "id": "revenu",
+        "title": "Deburring, and the final grade",
+        "alt": "Five pickaxe heads in the tempering colours, grey to blue",
+        "html": "<p>Last step, once cold: rub it with <a href=\"/en/wiki/sand-paper\">Sand Paper</a> (hold right-click, the part in your other hand or lying in front of you). Deburred: +1. The score runs from 0 to 7 and gives the grade: Crude 0, Decent 1, Neat 2, Good 3, Fine 4, Excellent 5, Masterful 6, Perfect 7. Each point adds 5% to durability, mining speed and damage. Copper, tin, lead, bronze, brass, gold and obsidian do not harden: water only cools them, and slow cooling stays their heat treatment.</p>"
+      },
+      {
+        "id": "tapis",
+        "title": "The same line on a belt",
+        "alt": "A long belt with two Heating Tunnels, a Trip Hammer, fans and a Deployer",
+        "html": "<p>All of this can be automated. A <a href=\"/en/wiki/excavate-hot-working\">Heating Tunnel</a> set to orange (1,050 °C) heats a cold part and holds back one that is too hot; an <a href=\"/en/wiki/encased-fan\">Encased Fan</a> blowing through lava also reheats, to 1,080 °C. The <strong>Trip Hammer</strong> holds the part and strikes it five times, waiting for the right heat; a <a href=\"/en/wiki/mechanical-press\">press</a> over a belt only strikes once per pass (you need five in a row), but over a depot it keeps striking until the five blows are done.</p>"
+      },
+      {
+        "id": "trempe-auto",
+        "title": "Automatic quenching, tempering and deburring",
+        "alt": "Fans blowing through water onto the part on the belt",
+        "html": "<p>Before the water, a second tunnel set to cherry red (850 °C) waits until the part can be quenched. Fans blowing through water quench it; through the smoke of a lit campfire they temper it, one stage every 7.5 s (7.5 to 15 s gives straw or bronze). A part must stay 7.5 s in a fan's stream: run the belt slowly or put several fans side by side. Last, a <a href=\"/en/wiki/deployer\">Deployer</a> holding Sand Paper deburrs the cold part.</p>"
+      },
+      {
+        "id": "forge",
+        "title": "The Tool Forge",
+        "alt": "The Tool Forge, an anvil on a base",
+        "html": "<p>The <strong>Tool Forge</strong> (recipe shown: three Iron Sheets, an Anvil, a Crafting Table and two Andesite Alloys) assembles, upgrades and repairs tools. Right-click to open it (sneak with an empty hand if a part lies on its anvil). <strong>Assembly</strong> tab: pick the tool in the list, its outline shows where each part goes. Put in a head, a handle and a binding (a sword takes a blade, a handle and a guard); the preview shows the stats, and each assembly only uses one part of each kind.</p>"
+      },
+      {
+        "id": "pieces",
+        "title": "The parts",
+        "alt": "A head, a handle and a binding float above the forge",
+        "html": "<p>The tool's quality comes from its metal parts: the head counts for 50%, the handle and the binding 25% each; wood, stone, flint and bone parts do not count. The tooltip shows “Part quality: +X%”, added to durability, speed and damage ([Shift] for the details). A Fine tool gains an upgrade slot, a Perfect one two. Each part is cast in metal (its cost in mB is in the table) or carved from wood, stone, flint or bone:</p><table><thead><tr><th>Part</th><th><em>Français</em></th><th>Role</th><th>Metal</th></tr></thead><tbody><tr><td>Pickaxe Head</td><td><em>Tête de pioche</em></td><td>head / blade</td><td>270 mB</td></tr><tr><td>Axe Head</td><td><em>Tête de hache</em></td><td>head / blade</td><td>270 mB</td></tr><tr><td>Shovel Head</td><td><em>Tête de pelle</em></td><td>head / blade</td><td>90 mB</td></tr><tr><td>Sword Blade</td><td><em>Lame d'épée</em></td><td>head / blade</td><td>180 mB</td></tr><tr><td>Hoe Head</td><td><em>Tête de houe</em></td><td>head / blade</td><td>180 mB</td></tr><tr><td>Hammer Head</td><td><em>Tête de marteau</em></td><td>head / blade</td><td>720 mB</td></tr><tr><td>Excavator Head</td><td><em>Tête d'excavatrice</em></td><td>head / blade</td><td>540 mB</td></tr><tr><td>Broad Axe Head</td><td><em>Tête de hache large</em></td><td>head / blade</td><td>720 mB</td></tr><tr><td>Tool Handle</td><td><em>Manche</em></td><td>handle</td><td>90 mB</td></tr><tr><td>Tough Handle</td><td><em>Manche renforcé</em></td><td>handle</td><td>270 mB</td></tr><tr><td>Tool Binding</td><td><em>Liant</em></td><td>binding / guard</td><td>90 mB</td></tr><tr><td>Tough Binding</td><td><em>Liant lourd</em></td><td>binding / guard</td><td>270 mB</td></tr><tr><td>Guard</td><td><em>Garde</em></td><td>binding / guard</td><td>90 mB</td></tr><tr><td>Greatsword Blade</td><td><em>Grande lame</em></td><td>head / blade</td><td>540 mB</td></tr><tr><td>Wide Guard</td><td><em>Garde large</em></td><td>binding / guard</td><td>270 mB</td></tr><tr><td>Cleaver Blade</td><td><em>Lame de hachoir</em></td><td>head / blade</td><td>540 mB</td></tr><tr><td>Spear Head</td><td><em>Fer de lance</em></td><td>head / blade</td><td>270 mB</td></tr><tr><td>Dagger Blade</td><td><em>Lame de dague</em></td><td>head / blade</td><td>90 mB</td></tr><tr><td>Scythe Blade</td><td><em>Lame de faux</em></td><td>head / blade</td><td>360 mB</td></tr></tbody></table>"
+      },
+      {
+        "id": "outils",
+        "title": "The tools",
+        "alt": "The assembled iron and wood pickaxe pops out of the forge",
+        "html": "<p>Thirteen tools, each with its parts. The heavy tools (hammer, excavator, broad axe) mine a 3 x 3 area; the scythe, the spear and the greatsword hit wider or further.</p><table><thead><tr><th>Tool</th><th><em>Français</em></th><th>Parts</th><th>Slots</th></tr></thead><tbody><tr><td>Pickaxe</td><td><em>Pioche</em></td><td>Pickaxe Head, Tool Handle, Tool Binding</td><td>3 upgrade, 1 ability</td></tr><tr><td>Axe</td><td><em>Hache</em></td><td>Axe Head, Tool Handle, Tool Binding</td><td>3 upgrade, 1 ability</td></tr><tr><td>Shovel</td><td><em>Pelle</em></td><td>Shovel Head, Tool Handle, Tool Binding</td><td>3 upgrade, 1 ability</td></tr><tr><td>Sword</td><td><em>Épée</em></td><td>Sword Blade, Tool Handle, Guard</td><td>3 upgrade, 1 ability</td></tr><tr><td>Hoe</td><td><em>Houe</em></td><td>Hoe Head, Tool Handle, Tool Binding</td><td>3 upgrade, 1 ability</td></tr><tr><td>Hammer</td><td><em>Marteau</em></td><td>Hammer Head, Tough Handle, Tough Binding</td><td>2 upgrade, 1 ability</td></tr><tr><td>Excavator</td><td><em>Excavatrice</em></td><td>Excavator Head, Tough Handle, Tough Binding</td><td>2 upgrade, 1 ability</td></tr><tr><td>Broad Axe</td><td><em>Hache de bûcheron</em></td><td>Broad Axe Head, Tough Handle, Tough Binding</td><td>2 upgrade, 1 ability</td></tr><tr><td>Greatsword</td><td><em>Grande épée</em></td><td>Greatsword Blade, Tough Handle, Wide Guard</td><td>2 upgrade, 1 ability</td></tr><tr><td>Cleaver</td><td><em>Hachoir</em></td><td>Cleaver Blade, Tough Handle, Tough Binding</td><td>2 upgrade, 1 ability</td></tr><tr><td>Spear</td><td><em>Lance</em></td><td>Spear Head, Tough Handle, Tough Binding</td><td>2 upgrade, 1 ability</td></tr><tr><td>Dagger</td><td><em>Dague</em></td><td>Dagger Blade, Tool Handle, Guard</td><td>3 upgrade, 1 ability</td></tr><tr><td>Scythe</td><td><em>Faux</em></td><td>Scythe Blade, Tough Handle, Tough Binding</td><td>2 upgrade, 1 ability</td></tr></tbody></table>"
+      },
+      {
+        "id": "modificateurs",
+        "title": "Modifiers, traits and levels",
+        "html": "<p><strong>Modifiers</strong> tab: the tool in its slot, up to three ingredients on the left; the preview tells what will happen (modifier or repair), take the result to apply it. The Remove button takes a modifier off; repairs use the head's material. The <strong>Book</strong> tab lists every modifier, its ingredients and its slots.</p><p><strong>Upgrades</strong> take upgrade slots (3 to start with, 2 for heavy tools): <strong>Haste</strong> (+15% mining speed per level), <strong>Sharpness</strong> (+0.75 attack damage per level), <strong>Reinforced</strong> (Chance to ignore durability loss), <strong>Diamond</strong> (+1000 durability), <strong>Emerald</strong> (+50% durability, mining tier at least iron), <strong>Netherite</strong> (+20% durability and mining speed, +10% damage, netherite tier, fireproof), <strong>Magnetic</strong> (Pulls items while held), <strong>Knockback</strong> (+1 Knockback per level), <strong>Fiery</strong> (Sets targets on fire), <strong>Mossy</strong> (Restores 1 durability every 4 s at level I, 2 s at II, 1.3 s at III), <strong>Writable</strong> (+1 upgrade slot), <strong>Starbound</strong> (+1 ability slot). <strong>Abilities</strong> take the ability slot: <strong>Silky</strong> (Harvests blocks intact), <strong>Luck</strong> (+1 Fortune and Looting per level), <strong>Autosmelt</strong> (Harvested drops come out smelted when they have a furnace recipe), <strong>Expanded</strong> (Increases area of effect), <strong>Beheading</strong> (Chance for the killed creature to drop its head: 0.5% per level, 1.5% at III), <strong>Breach</strong> (Ignores 15% of the target's armor per level), <strong>Lifesteal</strong> (10% chance per level), <strong>Vein Miner</strong> (Mining an ore). The <strong>Magnet</strong> gives Magnetic, the <strong>Silky Cloth</strong> gives Silky.</p><p>Each material also brings a <strong>trait</strong> (Cultivated for wood, Stonebound, Jagged for flint, Magnetized for iron, Tempered for steel, Fireproof for netherite...). Last, the tool gains <strong>levels</strong> by mining and fighting (1 point per block, 3 per monster killed): from 500 to 500,000 points, each level opens an upgrade or ability slot.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Numbers: the jar's ctm_spec.json, keys parts (19 parts, role, cost), tools (13 tools, parts, slots), materials (17 materials, traits), modifiers (40), cast_quality (points, grades, weights head 0.5, handle and binding 0.25, upgrade_slot_at 0.2 and 0.35), heat (hammer: 5 blows, -20 °C; quench: cherry red; temper: 150 ticks per stage; no_quench), tool_levels (thresholds 500 to 500,000, xp block 1, monster 3).",
+      "Scenes: PartWorkScenes.hand, .auto, .assembly; the part on the anvil is ported from ToolForgeRenderer; parts and tools tinted by material colour (CTClient.onItemColors) with the heat, quality and temper overlays of the jar's item models. The Ponder's control icons (items shown) are drawn as 3D items."
+    ]
+  }
+}

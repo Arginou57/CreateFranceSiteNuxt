@@ -1,0 +1,348 @@
+{
+  "slug": "excavate-travail-a-chaud",
+  "name": "Travail à chaud",
+  "blockId": "create_excavate:rolling_mill",
+  "category": "excavate-metal",
+  "title": "Laminoir, tunnel et martinet — Create: Excavate, guide",
+  "description": "Create: Excavate : laminer un lingot chaud en plaque, réchauffer les pièces au tunnel de chauffe, les marteler au martinet à came. Températures et réglages.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "createVersion": "Create: Excavate 0.1.18 · Create 6.0.10",
+  "mcVersion": "1.21.1",
+  "intro": "Dans Create: Excavate, un lingot ou une pièce qui sort du moule est <strong>chaud</strong>, et cette chaleur sert. Le <strong>laminoir</strong> aplatit un lingot chaud en plaque d'un seul passage, le <strong>tunnel de chauffe</strong> posé sur un tapis amène chaque pièce à la bonne température, et le <strong>martinet à came</strong> frappe les pièces chaudes comme une presse qui ne s'arrêterait pas. Ces trois machines de Create s'enchaînent sur une même ligne de tapis. Le mod est prévu pour le prochain modpack Create France.",
+  "facts": [
+    {
+      "label": "Laminoir",
+      "value": "lingot dès le rouge cerise (760 °C) ; 20 ticks par lingot à 64 tr/min ; 6 SU par tr/min"
+    },
+    {
+      "label": "Tunnel de chauffe",
+      "value": "consigne de 600 à 2700 °C (pas de 10, 1050 par défaut), écart 50 °C par défaut"
+    },
+    {
+      "label": "Sources de chaleur",
+      "value": "tiède 950 °C, foyer ou brûleur à blaze 1 250 °C, foyer soufflé 1 650 °C, surchauffé 2 700 °C"
+    },
+    {
+      "label": "Martinet à came",
+      "value": "2 coups par tour ; seuil de 600 à 1150 °C (760 par défaut) ; 4 SU par tr/min"
+    },
+    {
+      "label": "Paliers de chaleur",
+      "value": "rouge sombre 600, rouge cerise 760, orange 950, blanc-jaune 1 150 °C"
+    },
+    {
+      "label": "Version",
+      "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+    }
+  ],
+  "recipe": {
+    "label": "Fabrication à l'établi",
+    "grid": [
+      [
+        "Plaque de laiton",
+        "Plaque de fer",
+        "Plaque de laiton"
+      ],
+      [
+        "Plaque de fer",
+        "Alliage d'andésite",
+        "Plaque de fer"
+      ],
+      [
+        "Plaque de laiton",
+        "Plaque de fer",
+        "Plaque de laiton"
+      ]
+    ],
+    "items": [
+      [
+        "create:brass_sheet",
+        "create:iron_sheet",
+        "create:brass_sheet"
+      ],
+      [
+        "create:iron_sheet",
+        "create:andesite_alloy",
+        "create:iron_sheet"
+      ],
+      [
+        "create:brass_sheet",
+        "create:iron_sheet",
+        "create:brass_sheet"
+      ]
+    ],
+    "result": "2 cylindre de laminoir",
+    "resultItem": "create_excavate:rolling_mill"
+  },
+  "videos": [
+    {
+      "id": "xcv_rolling_mill",
+      "name": "Laminer un lingot chaud",
+      "description": "Deux cylindres de laminoir côte à côte, le lingot chaud qui descend dans l'emprise et ressort en plaque, le lingot froid refusé, puis la version superposée où le lingot passe à plat.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.1,
+          "section": "laminoir"
+        },
+        {
+          "t": 9.7,
+          "section": "plaque"
+        },
+        {
+          "t": 19.5,
+          "section": "superposes"
+        }
+      ]
+    },
+    {
+      "id": "xcv_heat_tunnel",
+      "name": "Le tunnel de chauffe",
+      "description": "Un tunnel de deux places sur un tapis, chauffé par les foyers d'en dessous : la pièce froide entre, chauffe et ressort à point ; les refus partent sur le côté.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "tunnel"
+        },
+        {
+          "t": 17.1,
+          "section": "refus"
+        },
+        {
+          "t": 21.0,
+          "section": "sortie"
+        }
+      ]
+    },
+    {
+      "id": "xcv_trip_hammer",
+      "name": "Le martinet à came",
+      "description": "Le martinet entraîné par un arbre frappe deux fois par tour la tête de pioche chaude posée sur le dépôt, jusqu'à ses cinq coups.",
+      "duration": "PT30S",
+      "chapters": [
+        {
+          "t": 1.2,
+          "section": "martinet"
+        },
+        {
+          "t": 13.1,
+          "section": "martelee"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "chaleur",
+      "title": "Lire la chaleur d’une pièce",
+      "html": "<p>Tout ce qui sort d'une table de coulée, d'un moule ou d'un haut fourneau garde sa température : un lingot, une plaque, une pièce d'outil. Sa <strong>couleur</strong> te la donne d'un coup d'œil, et son infobulle la valeur exacte. Quatre paliers comptent : <strong>rouge sombre</strong> dès 600 °C, <strong>rouge cerise</strong> dès 760 °C, <strong>orange</strong> dès 950 °C et <strong>blanc-jaune</strong> dès 1 150 °C. En dessous de 600 °C, le métal est froid pour le travail à chaud.</p><p>À l'air libre, une pièce refroidit en une minute environ, deux fois et demie plus vite sous la pluie. Un four (10 s) ou un haut fourneau (5 s) la ramène à l'orange, 1 080 °C, sans lui faire perdre ce qu'elle a déjà reçu.</p>"
+    },
+    {
+      "id": "laminoir",
+      "title": "Le laminoir : deux cylindres et une emprise",
+      "image": "xcv_rolling_mill_laminoir.webp",
+      "alt": "Deux cylindres de laminoir sur le même axe, une case vide entre eux",
+      "video": "xcv_rolling_mill",
+      "html": "<p>Pose deux <strong>cylindres de laminoir</strong> sur le même axe, avec une case vide entre eux : cette case devient l'<strong>emprise du laminoir</strong>, le bloc de travail qui se forme tout seul (une petite trémie de laiton au-dessus). Chaque cylindre s'entraîne comme un arbre de Create, à la vitesse du réseau, et les deux tournent en sens contraires pour avaler le lingot. Il faut au moins 8 tr/min ; chaque cylindre coûte 6 SU par tr/min. La recette ci-contre donne deux cylindres.</p>"
+    },
+    {
+      "id": "plaque",
+      "title": "Un lingot chaud, une plaque",
+      "image": "xcv_rolling_mill_plaque.webp",
+      "alt": "La plaque d’acier encore chaude posée sur le dépôt sous l’emprise",
+      "html": "<p>Lâche un lingot chaud, au moins rouge cerise, dans l'emprise : il descend entre les cylindres et ressort dessous en <strong>plaque</strong>, encore chaude, sur un dépôt, un tapis ou dans un inventaire. À 64 tr/min un lingot passe en une seconde (20 ticks). Un lingot froid est refusé : il reste où il est et le voyant de l'emprise passe au rouge (ambre au repos, vert pendant le laminage). Pour les plaques à froid, la <a href=\"/wiki/presse-mecanique\">presse mécanique</a> reste la bonne machine.</p>"
+    },
+    {
+      "id": "superposes",
+      "title": "Cylindres superposés",
+      "image": "xcv_rolling_mill_superposes.webp",
+      "alt": "Deux cylindres l’un au-dessus de l’autre, l’emprise entre eux, un dépôt de chaque côté",
+      "html": "<p>Empilés, les cylindres laissent une emprise verticale : le lingot y passe à plat, entre d'un côté et sort de l'autre, poussé par le cylindre du bas. C'est la forme à mettre en ligne : alimente-la par un <a href=\"/wiki/tapis-roulant\">tapis</a>, un <a href=\"/wiki/depot\">dépôt</a>, un <a href=\"/wiki/entonnoir\">entonnoir</a> ou une glissière, et la plaque sort en face. Dans la vidéo, nous montrons le lingot qui avance dans l'emprise (le Ponder du mod le fait disparaître puis réapparaître en plaque).</p>"
+    },
+    {
+      "id": "tunnel",
+      "title": "Le tunnel de chauffe",
+      "image": "xcv_heat_tunnel_tunnel.webp",
+      "alt": "Un tunnel de chauffe de deux blocs posé sur un tapis, des foyers dessous",
+      "video": "xcv_heat_tunnel",
+      "html": "<p>Le <strong>tunnel de chauffe</strong> se pose sur un tapis, comme un <a href=\"/wiki/tunnel\">tunnel</a> de Create ; deux à la suite donnent un tunnel à deux places. La chaleur vient de dessous le tapis, deux blocs plus bas : une source tiède plafonne à 950 °C, un foyer ou un <a href=\"/wiki/bruleur-a-blaze\">brûleur à blaze</a> allumé à 1 250 °C, un foyer soufflé à 1 650 °C, un brûleur surchauffé à 2 700 °C. Tu règles sur ses plaques le mode, la température de sortie (de 600 à 2 700 °C, par pas de 10, 1 050 par défaut) et l'écart toléré (50 °C par défaut). Par les hublots, l'intérieur rougeoit.</p>"
+    },
+    {
+      "id": "sortie",
+      "title": "Trois modes",
+      "image": "xcv_heat_tunnel_sortie.webp",
+      "alt": "Le lingot ressorti à l’orange avance vers le bout du tapis",
+      "html": "<p>En mode <strong>chauffe</strong>, une pièce froide reste dans le tunnel, chauffe (environ 8 s jusqu'à la consigne) et ne sort qu'une fois dans sa fenêtre ; trop chaude, elle attend de refroidir. En mode <strong>refonte</strong>, au-dessus de son point de fusion la pièce fond dans le réservoir du tunnel (1 620 mB), et le minerai aussi, au rendement du minerai brut, avec un réducteur passé sur le tapis ; vide-le par un tuyau ou un robinet de coulée. En mode <strong>contrôle</strong>, il ne chauffe pas : il trie. Les pièces qui ont leurs cinq coups vont tout droit, les trop froides à gauche (retour au four), celles encore chaudes à droite (retour au martinet).</p>"
+    },
+    {
+      "id": "refus",
+      "title": "Les refus sortent sur le côté",
+      "image": "xcv_heat_tunnel_refus.webp",
+      "alt": "Une tête de pioche fissurée posée sur le dépôt contre le bloc de sortie",
+      "html": "<p>Ce que le tunnel ne peut pas traiter (pièce fissurée, objet qui ne chauffe pas, consigne hors de portée pendant 10 s) sort par la trappe vitrée du bloc de sortie, sur un tapis, un dépôt ou un entonnoir collé contre lui. Sans rien de ce côté, rien n'est jeté par terre : le tunnel garde la pièce. Dans la vidéo, le tapis tourne dans le sens qui fait entrer le lingot dans le tunnel, et la pièce reste visible pendant qu'elle chauffe.</p>"
+    },
+    {
+      "id": "martinet",
+      "title": "Le martinet à came",
+      "image": "xcv_trip_hammer_martinet.webp",
+      "alt": "Le martinet à came et son pivot, la masse au-dessus du dépôt",
+      "video": "xcv_trip_hammer",
+      "html": "<p>Le <strong>martinet à came</strong> occupe deux blocs : le boîtier de came, et derrière lui le <strong>pivot du martinet</strong> qui porte le manche. Il frappe la pièce posée sur le tapis ou le dépôt devant lui. Entraîne-le comme une presse : l'arbre traverse le boîtier, et la came à deux bossages soulève puis lâche la masse deux fois par tour (au moins 8 tr/min, 4 SU par tr/min).</p>"
+    },
+    {
+      "id": "martelee",
+      "title": "Cinq coups et un seuil",
+      "image": "xcv_trip_hammer_martelee.webp",
+      "alt": "La masse retombe sur la tête de pioche chaude, des étincelles jaillissent",
+      "html": "<p>Une pièce chaude est tenue et frappée ; chaque coup compte et la refroidit un peu. Au cinquième, elle est <strong>martelée</strong> et repart. La plaque du martinet règle le seuil de frappe : rouge cerise (760 °C) par défaut ; en dessous, la pièce est relâchée et garde ses coups. Tu peux descendre jusqu'au rouge sombre (600 °C), mais sous 760 °C chaque coup a 35 % de chances de la fissurer. Trop chaude (blanc-jaune), elle attend. Une <a href=\"/wiki/presse-mecanique\">presse</a> au-dessus d'un tapis ne frappe qu'une fois par passage : la page des <a href=\"/wiki/excavate-outils-modulaires\">outils modulaires</a> montre la chaîne complète.</p>"
+    }
+  ],
+  "related": [
+    "excavate-outils-modulaires",
+    "excavate-coulee-et-moules",
+    "excavate-fonderie",
+    "presse-mecanique",
+    "tapis-roulant",
+    "tunnel",
+    "depot",
+    "create-excavate"
+  ],
+  "sources": [
+    "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar de la prochaine version du modpack Create France), mod d'Arginou57 sous licence MIT : code des scènes Ponder (compat/ponder), recettes et réglages du dossier data du jar ; scènes Ponder rejouées par notre moteur avec les modèles et textures du jar.",
+    "Chiffres : ctm_spec.json du jar, clés hot_work.rolling (min_tier cherry, ticks_at_64rpm 20, stress_per_rpm 6, min_rpm 8, refuse_ticks 40), hot_work.tunnel (sources, target 600 à 2 700 par 10, défaut 1 050, tolerance défaut 50, heat_seconds 8, unreachable_seconds 10, tank 1 620, ore), hot_work.trip_hammer (strikes_per_turn 2, threshold 600 à 1 150, défaut 760, crack_chance 0,35, wait_tier white, stress_per_rpm 4), heat (tiers, air_seconds 60, rain_factor 2,5, reheat 1 080).",
+    "Scènes : HotWorkScenes.rolling, .tunnel, .hammer (rolling_mill.nbt, heat_tunnel.nbt, trip_hammer.nbt) ; rendus portés de RollingMillRenderer, RollingMillControllerRenderer, HeatTunnelRenderer et TripHammerRenderer. Retouches : lingot qui descend dans l'emprise, voyant du laminoir, pièce visible dans le tunnel, portes du tunnel, tapis du tunnel à -24 tr/min (la scène du mod le règle à 24, ce qui ramène le lingot vers l'ouest)."
+  ],
+  "en": {
+    "slugEn": "excavate-hot-working",
+    "name": "Hot working",
+    "title": "Rolling Mill and Trip Hammer — Create: Excavate guide",
+    "description": "Create: Excavate hot working: roll a hot ingot into a plate, reheat parts in the Heating Tunnel, forge them under the Trip Hammer. Temperatures and settings.",
+    "intro": "In Create: Excavate, an ingot or a part fresh out of the mould is <strong>hot</strong>, and that heat is useful. The <strong>rolling mill</strong> flattens a hot ingot into a plate in one pass, the <strong>Heating Tunnel</strong> on a belt brings each part to the right temperature, and the <strong>Trip Hammer</strong> strikes hot parts like a press that never stops. These three Create machines chain along one belt line. The mod is planned for the next Create France modpack.",
+    "facts": [
+      {
+        "label": "Rolling mill",
+        "value": "ingot from cherry red (760 °C); 20 ticks per ingot at 64 RPM; 6 SU per RPM"
+      },
+      {
+        "label": "Heating Tunnel",
+        "value": "setpoint 600 to 2700 °C (10 steps, 1050 by default), 50 °C tolerance by default"
+      },
+      {
+        "label": "Heat sources",
+        "value": "warm 950 °C, Firebox or Blaze Burner 1,250 °C, blown Firebox 1,650 °C, superheated 2,700 °C"
+      },
+      {
+        "label": "Trip Hammer",
+        "value": "2 blows per turn; threshold 600 to 1150 °C (760 by default); 4 SU per RPM"
+      },
+      {
+        "label": "Heat tiers",
+        "value": "dark red 600, cherry red 760, orange 950, yellow-white 1,150 °C"
+      },
+      {
+        "label": "Version",
+        "value": "Create: Excavate 0.1.18 · Create 6.0.10"
+      }
+    ],
+    "recipe": {
+      "label": "Crafting table recipe",
+      "grid": [
+        [
+          "Brass Sheet",
+          "Iron Sheet",
+          "Brass Sheet"
+        ],
+        [
+          "Iron Sheet",
+          "Andesite Alloy",
+          "Iron Sheet"
+        ],
+        [
+          "Brass Sheet",
+          "Iron Sheet",
+          "Brass Sheet"
+        ]
+      ],
+      "result": "2 Rolling Mill Roll"
+    },
+    "videos": [
+      {
+        "id": "xcv_rolling_mill",
+        "name": "Rolling a hot ingot",
+        "description": "Two Rolling Mill Rolls side by side, the hot ingot sinking into the gap and coming out as a plate, the cold ingot refused, then the stacked version where the ingot goes through flat."
+      },
+      {
+        "id": "xcv_heat_tunnel",
+        "name": "The Heating Tunnel",
+        "description": "A two-place tunnel on a belt, heated by the Fireboxes below: the cold part goes in, heats up and comes out ready; rejects leave sideways."
+      },
+      {
+        "id": "xcv_trip_hammer",
+        "name": "The Trip Hammer",
+        "description": "Driven by a shaft, the Trip Hammer strikes the hot pickaxe head on the depot twice per turn, until its five blows are done."
+      }
+    ],
+    "sections": [
+      {
+        "id": "chaleur",
+        "title": "Reading a part’s heat",
+        "html": "<p>Whatever comes off a Casting Table, a mould or a blast furnace keeps its temperature: an ingot, a plate, a tool part. Its <strong>colour</strong> tells you at a glance, and its tooltip gives the exact value. Four tiers matter: <strong>dark red</strong> from 600 °C, <strong>cherry red</strong> from 760 °C, <strong>orange</strong> from 950 °C and <strong>yellow-white</strong> from 1,150 °C. Below 600 °C the metal counts as cold for hot working.</p><p>In open air a part cools down in about a minute, two and a half times faster in the rain. A Furnace (10 s) or a Blast Furnace (5 s) brings it back to orange, 1,080 °C, without losing what it has already received.</p>"
+      },
+      {
+        "id": "laminoir",
+        "title": "The rolling mill: two rolls and a gap",
+        "alt": "Two Rolling Mill Rolls on one axis, an empty block between them",
+        "html": "<p>Place two <strong>Rolling Mill Rolls</strong> on the same axis with one empty block between them: that block becomes the <strong>Rolling Mill Gap</strong>, the work block that forms by itself (a small brass hopper on top). Each roll is driven like a Create shaft, at the network's speed, and the two turn in opposite directions to swallow the ingot. They need at least 8 RPM; each roll costs 6 SU per RPM. The recipe shown here makes two rolls.</p>"
+      },
+      {
+        "id": "plaque",
+        "title": "One hot ingot, one plate",
+        "alt": "The still-hot Steel Plate on the depot under the gap",
+        "html": "<p>Drop a hot ingot, cherry red at least, into the gap: it sinks between the rolls and comes out below as a <strong>plate</strong>, still hot, onto a depot, a belt or into an inventory. At 64 RPM an ingot takes one second (20 ticks). A cold ingot is refused: it stays put and the gap's lamp turns red (amber when idle, green while rolling). For cold plates, the <a href=\"/en/wiki/mechanical-press\">Mechanical Press</a> is still the machine to use.</p>"
+      },
+      {
+        "id": "superposes",
+        "title": "Stacked rolls",
+        "alt": "Two rolls one above the other, the gap between them, a depot on each side",
+        "html": "<p>Stacked, the rolls leave a vertical gap: the ingot goes through flat, in on one side and out on the other, pushed by the lower roll. This is the shape for a production line: feed it with a <a href=\"/en/wiki/conveyor-belt\">belt</a>, a <a href=\"/en/wiki/depot\">depot</a>, a <a href=\"/en/wiki/funnel\">funnel</a> or a chute, and the plate comes out opposite. In the video we show the ingot moving through the gap (the mod's Ponder makes it vanish and reappear as a plate).</p>"
+      },
+      {
+        "id": "tunnel",
+        "title": "The Heating Tunnel",
+        "alt": "A two-block Heating Tunnel on a belt, Fireboxes below",
+        "html": "<p>The <strong>Heating Tunnel</strong> sits on a belt, like a Create <a href=\"/en/wiki/tunnel\">tunnel</a>; two in a row make a two-place tunnel. Heat comes from under the belt, two blocks down: a warm source caps at 950 °C, a lit Firebox or <a href=\"/en/wiki/blaze-burner\">Blaze Burner</a> at 1,250 °C, a blown Firebox at 1,650 °C, a superheated burner at 2,700 °C. On its panels you set the mode, the output temperature (600 to 2,700 °C in steps of 10, 1,050 by default) and the tolerance (50 °C by default). Through the portholes, the inside glows.</p>"
+      },
+      {
+        "id": "sortie",
+        "title": "Three modes",
+        "alt": "The ingot, back out at orange, moving to the end of the belt",
+        "html": "<p>In <strong>heat</strong> mode, a cold part stays inside, heats (about 8 s to reach the setpoint) and only leaves once inside its window; too hot, it waits to cool down. In <strong>melt</strong> mode, above its melting point the part melts into the tunnel's tank (1,620 mB), and so does ore, at the raw ore yield, with a reductant passed along the belt; drain it with a pipe or a Casting Faucet. In <strong>control</strong> mode it does not heat, it sorts: parts with all five blows go straight on, the ones too cold go left (back to the furnace), the ones still hot go right (back to the hammer).</p>"
+      },
+      {
+        "id": "refus",
+        "title": "Rejects leave sideways",
+        "alt": "A cracked pickaxe head on the depot against the exit block",
+        "html": "<p>What the tunnel cannot handle (a cracked part, something that does not heat, a setpoint out of reach for 10 s) leaves through the glass hatch of the exit block, onto a belt, depot or funnel right against it. With nothing on that side, nothing is thrown on the ground: the tunnel keeps the part. In the video the belt runs in the direction that carries the ingot into the tunnel, and the part stays visible while it heats.</p>"
+      },
+      {
+        "id": "martinet",
+        "title": "The Trip Hammer",
+        "alt": "The Trip Hammer and its pivot, the head above the depot",
+        "html": "<p>The <strong>Trip Hammer</strong> takes two blocks: the cam box, and behind it the <strong>Trip Hammer Pivot</strong> holding the helve. It strikes the part on the belt or depot in front of it. Power it like a press: the shaft runs through the box, and the two-lobed cam lifts and drops the head twice per turn (at least 8 RPM, 4 SU per RPM).</p>"
+      },
+      {
+        "id": "martelee",
+        "title": "Five blows and a threshold",
+        "alt": "The head drops on the hot pickaxe head, sparks fly",
+        "html": "<p>A hot part is held and struck; every blow counts and cools it a little. After the fifth it is <strong>hammered</strong> and moves on. The hammer's panel sets the striking threshold: cherry red (760 °C) by default; below it, the part is released and keeps its blows. You can go down to dark red (600 °C), but below 760 °C each blow has a 35% chance to crack the part. Too hot (yellow-white), it waits. A <a href=\"/en/wiki/mechanical-press\">press</a> over a belt only strikes once per pass: the <a href=\"/en/wiki/excavate-modular-tools\">modular tools</a> page shows the full line.</p>"
+      }
+    ],
+    "sources": [
+      "Create: Excavate 0.1.18 (create_excavate-0.1.18.jar from the next Create France modpack release), a mod by Arginou57 under the MIT license: Ponder scene code (compat/ponder), recipes and settings from the jar's data folder; Ponder scenes replayed by our engine with the jar's models and textures.",
+      "Numbers: the jar's ctm_spec.json, keys hot_work.rolling (min_tier cherry, ticks_at_64rpm 20, stress_per_rpm 6, min_rpm 8, refuse_ticks 40), hot_work.tunnel (sources, target 600 to 2,700 by 10, default 1,050, tolerance default 50, heat_seconds 8, unreachable_seconds 10, tank 1,620, ore), hot_work.trip_hammer (strikes_per_turn 2, threshold 600 to 1,150, default 760, crack_chance 0.35, wait_tier white, stress_per_rpm 4), heat (tiers, air_seconds 60, rain_factor 2.5, reheat 1,080).",
+      "Scenes: HotWorkScenes.rolling, .tunnel, .hammer; ported renderers: RollingMillRenderer, RollingMillControllerRenderer, HeatTunnelRenderer, TripHammerRenderer. Touch-ups: the ingot sinking into the gap, the mill's lamp, the part visible in the tunnel, the tunnel doors, the tunnel belt at -24 RPM (the mod's scene sets 24, which sends the ingot west)."
+    ]
+  }
+}

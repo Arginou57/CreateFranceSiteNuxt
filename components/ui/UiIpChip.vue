@@ -1,5 +1,5 @@
 <!--
-  UiIpChip: the server address play.createfrance.fr with a "Copier" button (copy + "Copiée !" feedback, announced to
+  UiIpChip: the server address play.create-france.com with a "Copier" button (copy + "Copiée !" feedback, announced to
   screen readers). Logic in composables/useCopyIp.ts (shared with MobileBottomBar).
 
   Props
@@ -70,6 +70,10 @@ async function onCopy() {
   user-select: all;
 }
 .ui-ip--lg .ui-ip__addr { font-size: var(--fs-md); }
+/* phones: play.create-france.com (22 characters) must stay whole next to the label and the button */
+@media (max-width: 479px) {
+  .ui-ip__addr, .ui-ip--lg .ui-ip__addr { font-size: var(--fs-sm); letter-spacing: 0; }
+}
 
 .ui-ip__btn {
   display: inline-flex; align-items: center; gap: var(--space-2); flex: none;

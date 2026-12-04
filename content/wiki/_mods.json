@@ -555,6 +555,116 @@
     }
   },
   {
+    "id": "excavate",
+    "status": "next",
+    "name": "Create: Excavate",
+    "version": "0.1.18",
+    "icon": "create_excavate:toothed_bucket",
+    "description": "Creuser en grand, trier le déblai, puis fondre, couler et forger le métal (prévu pour le prochain modpack Create France).",
+    "start": [
+      {
+        "slug": "create-excavate",
+        "label": "Vue d'ensemble"
+      },
+      {
+        "slug": "excavate-godet-chargeur",
+        "label": "Ramasser au godet"
+      },
+      {
+        "slug": "excavate-godet-a-dents",
+        "label": "Creuser la roche"
+      },
+      {
+        "slug": "excavate-trommel",
+        "label": "Trier le déblai"
+      },
+      {
+        "slug": "excavate-bennes-et-deversoir",
+        "label": "Stocker le minerai"
+      },
+      {
+        "slug": "excavate-fonderie",
+        "label": "Fondre le métal"
+      },
+      {
+        "slug": "excavate-coulee-et-moules",
+        "label": "Couler des lingots"
+      },
+      {
+        "slug": "excavate-haut-fourneau",
+        "label": "Haut fourneau"
+      }
+    ],
+    "en": {
+      "description": "Dig at scale, sort the spoil, then melt, cast and forge metal (planned for the next Create France modpack).",
+      "start": [
+        "Overview",
+        "Scooping with a bucket",
+        "Digging rock",
+        "Sorting spoil",
+        "Storing ore",
+        "Melting metal",
+        "Casting ingots",
+        "Blast furnace"
+      ]
+    }
+  },
+  {
+    "id": "furnitures",
+    "status": "next",
+    "name": "Create New Furnitures",
+    "version": "2.0.4",
+    "icon": "create_new_furnitures:andesite_bridge_kit",
+    "description": "Ponts sous les rails courbes, éoliennes, étais en bois et meubles pour les gares et les villes (prévu pour le prochain modpack Create France).",
+    "start": [
+      {
+        "slug": "create-new-furnitures",
+        "label": "Vue d'ensemble"
+      },
+      {
+        "slug": "new-furnitures-kits-de-pont",
+        "label": "Poser un pont"
+      },
+      {
+        "slug": "new-furnitures-eoliennes",
+        "label": "Produire de la rotation"
+      },
+      {
+        "slug": "new-furnitures-etais",
+        "label": "Étais en bois"
+      },
+      {
+        "slug": "new-furnitures-sieges",
+        "label": "Les sièges"
+      },
+      {
+        "slug": "new-furnitures-tables-et-gueridons",
+        "label": "Les tables"
+      },
+      {
+        "slug": "new-furnitures-lampadaires",
+        "label": "Éclairer"
+      },
+      {
+        "slug": "new-furnitures-etals-et-caisse",
+        "label": "Tenir boutique"
+      }
+    ],
+    "en": {
+      "description": "Bridges under curved tracks, windmills, wooden struts and furniture for stations and towns (planned for the next Create France modpack).",
+      "start": [
+        "Overview",
+        "Building a bridge",
+        "Windmills",
+        "Wooden struts",
+        "Seats",
+        "Tables",
+        "Lamp posts",
+        "Running a shop"
+      ]
+    }
+  },
+  {
     "id": "excavation",
     "status": "out",
     "name": "Create Ore Excavation",
