@@ -226,7 +226,7 @@ export function wikiItemIcon(id: string | null | undefined): string | null {
 
 // Mod logos (public/wiki-mods/<mod id>.webp): the logo each mod ships in its jar (logoFile of neoforge.mods.toml),
 // Create: Radars has none, so its Modrinth icon. Bump MOD_LOGO_VERSION when a logo file changes.
-const MOD_LOGO_VERSION = '1'
+const MOD_LOGO_VERSION = '2'
 
 /** Logo of a mod of _mods.json ("cbc"). */
 export function wikiModLogo(id: string): string {
