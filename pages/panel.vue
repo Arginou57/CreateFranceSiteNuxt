@@ -314,12 +314,11 @@
             </div>
           </div>
           <div v-if="launcher" class="card actions">
-            <a class="btn ghost" :href="launcher.links.modpackAdmin" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a>
             <a class="btn ghost" :href="launcher.links.pterodactyl" target="_blank" rel="noopener">Panel du serveur (Pterodactyl) ↗</a>
             <a class="btn ghost" :href="launcher.links.launcherDownload" target="_blank" rel="noopener">Télécharger le launcher ↗</a>
             <p class="muted small">Modpack et launcher se gèrent ci-dessous, avec la connexion de ce panneau (mot de passe + 2FA). Rien ne change pour les joueurs avant « Publier ».</p>
           </div>
-          <iframe src="/admin/" title="Gestion du modpack et du launcher" class="modpack-frame" />
+          <iframe ref="modpackFrame" src="/admin/" title="Gestion du modpack et du launcher" class="modpack-frame" scrolling="no" @load="fitFrame" />
         </section>
 
         <!-- ============ SETTINGS ============ -->
@@ -599,6 +598,21 @@ async function load(force: boolean) {
   }
 }
 
+// The modpack & launcher tool (/admin/, same site) is as tall as its content: the page scrolls, never the frame.
+const modpackFrame = ref<HTMLIFrameElement | null>(null)
+let frameObserver: ResizeObserver | null = null
+function fitFrame() {
+  const f = modpackFrame.value
+  const doc = f?.contentDocument
+  if (!f || !doc?.body) return
+  const fit = () => { f.style.height = `${Math.max(480, doc.documentElement.scrollHeight)}px` }
+  frameObserver?.disconnect()
+  frameObserver = new ResizeObserver(fit)
+  frameObserver.observe(doc.body)
+  fit()
+}
+onBeforeUnmount(() => frameObserver?.disconnect())
+
 watch(tab, (t) => {
   if (t === 'modpack' && !launcher.value) $fetch('/api/admin/launcher').then((r) => (launcher.value = r)).catch((e) => (loadError.value = errText(e)))
 })
@@ -851,7 +865,7 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 /* tables */
 .table-wrap { overflow-x: auto; }
 /* the modpack & launcher tool (/admin/, same site), inside the "Modpack & launcher" tab */
-.modpack-frame { display: block; width: 100%; height: calc(100vh - 140px); min-height: 640px; margin-top: 1rem; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: #0e0b09; }
+.modpack-frame { display: block; width: 100%; height: 480px; margin-top: 0.4rem; border: 0; overflow: hidden; background: var(--bg); color-scheme: dark; }
 table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 th { text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.6rem; border-bottom: 1px solid var(--glass-border); white-space: nowrap; }
 td { padding: 0.6rem; border-bottom: 1px solid var(--border-light); vertical-align: top; }
