@@ -306,18 +306,20 @@
             <div class="tile">
               <span class="label">Launcher Create France</span>
               <template v-if="launcher.launcher">
-                <span class="value sm">Version {{ launcher.launcher.version }}</span>
+                <span class="value sm">Windows {{ launcher.launcher.version }}</span>
                 <span class="sub">sortie le {{ date(launcher.launcher.releasedAt) }}</span>
               </template>
               <span v-else class="sub">latest.yml illisible</span>
+              <span v-if="launcher.launcherLinux" class="sub">Linux {{ launcher.launcherLinux.version }} · sortie le {{ date(launcher.launcherLinux.releasedAt) }}</span>
             </div>
           </div>
           <div v-if="launcher" class="card actions">
-            <a class="btn primary" :href="launcher.links.modpackAdmin" target="_blank" rel="noopener">Gérer le modpack (ajouter, retirer, publier) ↗</a>
+            <a class="btn ghost" :href="launcher.links.modpackAdmin" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a>
             <a class="btn ghost" :href="launcher.links.pterodactyl" target="_blank" rel="noopener">Panel du serveur (Pterodactyl) ↗</a>
             <a class="btn ghost" :href="launcher.links.launcherDownload" target="_blank" rel="noopener">Télécharger le launcher ↗</a>
-            <p class="muted small">La gestion du modpack s'ouvre dans l'outil existant (son propre mot de passe). Rien ne change pour les joueurs avant « Publier ».</p>
+            <p class="muted small">Modpack et launcher se gèrent ci-dessous, avec la connexion de ce panneau (mot de passe + 2FA). Rien ne change pour les joueurs avant « Publier ».</p>
           </div>
+          <iframe src="/admin/" title="Gestion du modpack et du launcher" class="modpack-frame" />
         </section>
 
         <!-- ============ SETTINGS ============ -->
@@ -848,6 +850,8 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 
 /* tables */
 .table-wrap { overflow-x: auto; }
+/* the modpack & launcher tool (/admin/, same site), inside the "Modpack & launcher" tab */
+.modpack-frame { display: block; width: 100%; height: calc(100vh - 140px); min-height: 640px; margin-top: 1rem; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: #0e0b09; }
 table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 th { text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.6rem; border-bottom: 1px solid var(--glass-border); white-space: nowrap; }
 td { padding: 0.6rem; border-bottom: 1px solid var(--border-light); vertical-align: top; }

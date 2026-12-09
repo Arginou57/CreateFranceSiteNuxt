@@ -1,19 +1,25 @@
-// "Modpack & launcher" tab: what the players get right now, read from the public files of the launcher VPS
-// (manifest of the modpack, latest.yml of the Create France launcher). 5 min cache.
+// "Modpack & launcher" tab: what the players get right now, read from the public files the site serves
+// (manifest of the modpack, latest.yml / latest-linux.yml of the Create France launcher). 1 min cache.
 
-const BASE = 'https://deadzonemc.com'
+const BASE = 'https://create-france.com'
 let cached: { at: number; data: unknown } | null = null
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
-  if (cached && Date.now() - cached.at < 5 * 60_000) return cached.data
+  if (cached && Date.now() - cached.at < 60_000) return cached.data
 
-  const [manifest, latest] = await Promise.all([
-    fetch(`${BASE}/modpack-createfrance/manifest.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    fetch(`${BASE}/launcher-createfrance/latest.yml`).then((r) => (r.ok ? r.text() : null)).catch(() => null),
+  const text = (u: string) => fetch(u).then((r) => (r.ok ? r.text() : null)).catch(() => null)
+  const [manifest, win, linux] = await Promise.all([
+    fetch(`${BASE}/modpack/manifest.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    text(`${BASE}/launcher/latest.yml`),
+    text(`${BASE}/launcher/latest-linux.yml`),
   ])
   const files: any[] = manifest?.files ?? []
-  const yml = (k: string) => latest?.match(new RegExp(`^${k}:\\s*'?([^'\\n]+)'?`, 'm'))?.[1] ?? null
+  const yml = (src: string | null) => {
+    if (!src) return null
+    const get = (k: string) => src.match(new RegExp(`^${k}:\\s*'?([^'\\n]+)'?`, 'm'))?.[1] ?? null
+    return { version: get('version'), releasedAt: get('releaseDate'), file: get('path') }
+  }
   const data = {
     modpack: manifest
       ? {
@@ -24,13 +30,15 @@ export default defineEventHandler(async (event) => {
           files: files.length,
           mods: files.filter((f) => String(f.path).startsWith('mods/')).length,
           configs: files.filter((f) => String(f.path).startsWith('config/')).length,
+          optional: Array.isArray(manifest.optional) ? manifest.optional.length : 0,
           fromCurseForge: files.filter((f) => /curseforge|forgecdn/.test(String(f.url))).length,
           sizeMb: Math.round(files.reduce((n, f) => n + (Number(f.size) || 0), 0) / 1048576),
         }
       : null,
-    launcher: latest ? { version: yml('version'), releasedAt: yml('releaseDate'), file: yml('path') } : null,
+    launcher: yml(win),
+    launcherLinux: yml(linux),
     links: {
-      modpackAdmin: 'https://create-france.com/admin/', // the modpack tool (VPS nginx → createfrance-admin container)
+      modpackAdmin: '/admin/', // the modpack & launcher tool, shown in the tab (nginx: /panel session required)
       launcherDownload: 'https://create-france.com/launcher/CreateFrance-Launcher-Setup.exe',
       pterodactyl: 'https://admin.create-france.com/',
     },
