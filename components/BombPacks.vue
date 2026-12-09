@@ -177,8 +177,8 @@ function renderPower(p: Power) {
         })).id,
         onApprove: async (data: any) => {
           try {
-            const r = await $fetch<{ bombs: number }>('/api/shop/capture', { method: 'POST', body: { orderID: data.orderID } })
-            done[k.id] = t('bombs.thanks', { name: pseudo.value, n: r.bombs })
+            const r = await $fetch<{ count: number }>('/api/shop/capture', { method: 'POST', body: { orderID: data.orderID } })
+            done[k.id] = t('bombs.thanks', { name: pseudo.value, n: r.count })
           } catch {
             done[k.id] = t('bombs.thanksPending', { id: data.orderID })
           }

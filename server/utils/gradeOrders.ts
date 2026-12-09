@@ -61,7 +61,7 @@ export interface GradeCommand {
   id: string
   sub: string
   pseudo: string
-  action: 'set' | 'remove' | 'gift' | 'bomb'
+  action: 'set' | 'remove' | 'gift' | 'bomb' | 'superkey' // superkey: days = how many Super clefs (shop pack)
   tier?: string
   days?: number
   months?: number // months paid in all by this pseudo (Ranks seniority badge)
@@ -131,7 +131,7 @@ function daysUntil(nextBilling: string | null): number {
 function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>, id?: string) {
   // an unsent grade command of the same subscription is replaced (only the latest state matters); gifts and bombs are
   // kept, one per payment (their id is the payment id: Ranks refuses a second delivery of the same one)
-  const perPayment = (a: GradeCommand['action']) => a === 'gift' || a === 'bomb'
+  const perPayment = (a: GradeCommand['action']) => a === 'gift' || a === 'bomb' || a === 'superkey'
   if (!perPayment(c.action)) s.commands = s.commands.filter((o) => o.doneAt || o.sub !== c.sub || perPayment(o.action))
   else if (s.commands.some((o) => o.id === id)) return
   s.commands.push({ ...c, id: id ?? `${c.sub}-${Date.now().toString(36)}`, createdAt: Date.now() })

@@ -370,6 +370,10 @@
         "a": "No. Ranks give cosmetics and comfort. The Patron /fly is also earned in game at the last grade, and resource bombs benefit the whole server, buyer included."
       },
       {
+        "q": "What is a Super key for?",
+        "a": "Opening the Prestige Crate (1 Super key per opening): exclusive companions, horses, gestures, effects and skins, never a duplicate. Buy them on this page, or earn one on day 30 of the vote calendar."
+      },
+      {
         "q": "Can I give a rank as a gift?",
         "a": "Yes: just enter the username of the player you give it to in the username field. During offers, a Patron can also give a month of Mecene to a friend."
       },
@@ -387,6 +391,43 @@
   "seoShop": {
     "title": "Shop — Support Create France (Mecene, Bienfaiteur, Patron ranks)",
     "description": "Support the Create France Minecraft server: monthly ranks from €2.99, delivered in game even offline, cancellable at any time. No ads, no pay-to-win."
+  },
+  "superKeys": {
+    "title": "Super keys",
+    "lead": "A Super key opens the Prestige Crate: 1 Super key = 1 opening. The crate only holds exclusive items you can't get anywhere else on the server.",
+    "contentsTitle": "Inside the Prestige Crate:",
+    "contents": [
+      {
+        "icon": "🐾",
+        "title": "Companions and horses",
+        "text": "Prestige companions that follow you everywhere and Premium horses, faster than a common horse."
+      },
+      {
+        "icon": "💃",
+        "title": "Gestures and finishers",
+        "text": "New animations for the gesture wheel and finishing-blow effects."
+      },
+      {
+        "icon": "✨",
+        "title": "Effects",
+        "text": "Trails behind your steps, auras on the ground and around your body, seen by every player."
+      },
+      {
+        "icon": "🛡",
+        "title": "Skins and profile card",
+        "text": "Armor and weapon looks, wallpapers, frames and animated accents for your profile card."
+      }
+    ],
+    "noDup": "Never a duplicate: each opening only draws among the items you don't own yet. The exact odds are shown in game before you open it (HUD, Shop tab; your balance with /superclef).",
+    "immediate": "I ask for my Super keys to be delivered in game at once, before the end of the 14-day withdrawal period.",
+    "waiver": "I acknowledge losing my right of withdrawal once they are delivered.",
+    "waiverError": "Tick both boxes above: the Super keys are delivered in game at once.",
+    "packName": "{n} Super key | {n} Super keys",
+    "unit": "that is €{price} a Super key",
+    "imgAlt": "Super key",
+    "thanks": "Thank you {name}! {n} Super key(s) sent to the server: they arrive in game within 2 minutes (or at your next login).",
+    "thanksPending": "Thank you! PayPal is still validating the payment: the Super keys will arrive in game once it is confirmed. Reference: {id}",
+    "note": "One-time purchase, no subscription. Super keys never expire and can't be traded between players. No combat or resource advantage. Day 30 of the vote calendar gives one for free."
   },
   "bombs": {
     "title": "Resource bombs",
@@ -820,7 +861,7 @@
     },
     "hero": {
       "eyebrowSupport": "Support Create France · 100% optional",
-      "title": "Shop: ranks and resource bombs",
+      "title": "Shop: ranks, bombs and Super keys",
       "eyebrow": "Shop · 100% optional",
       "lead": "Monthly ranks from €2.99 and resource bombs that boost the whole server. Everything is delivered in game automatically, even when you're offline.",
       "trust": {
@@ -830,7 +871,8 @@
         "secure": "Secure payment with PayPal"
       },
       "ctaGrades": "See the ranks",
-      "ctaBombs": "Resource bombs"
+      "ctaBombs": "Resource bombs",
+      "ctaSuperKeys": "Super keys"
     },
     "grades": {
       "eyebrow": "Monthly subscription",

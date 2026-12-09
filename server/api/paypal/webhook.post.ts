@@ -55,7 +55,7 @@ export default defineEventHandler(async (event) => {
     const order = orderId ? await getOrder(orderId) : null
     if (order) {
       const out = await deliverShopCapture(order)
-      if (out.ok && out.isNew) await notifyDiscord(`💣 Boutique : **${out.pseudo}** a acheté ${out.bombs} bombe(s) de ressources → envoyée(s) au serveur (${orderId})`)
+      if (out.ok && out.isNew) await notifyDiscord(`${out.pack!.kind === 'superkey' ? '♦' : '💣'} Boutique : **${out.pseudo}** a acheté ${shopPackLabel(out.pack!)} → envoyé au serveur (${orderId})`)
     }
     return { ok: true }
   }

@@ -1,4 +1,4 @@
-// Called by the buyer's browser once PayPal approved a shop order: captures it, then queues the bombs for Ranks.
+// Called by the buyer's browser once PayPal approved a shop order: captures it, then queues the bombs / Super clefs for Ranks.
 // Safe to expose: only the order id comes from the caller; amount, pack and pseudo are read back from PayPal.
 
 const ORDER_RE = /^[A-Z0-9]{10,24}$/
@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
     console.warn(`[shop] order ${id} not delivered: ${out.why}`)
     throw createError({ statusCode: 409, statusMessage: 'Order not completed' })
   }
-  if (out.isNew) await notifyDiscord(`💣 Boutique : **${out.pseudo}** a acheté ${out.bombs} bombe${out.bombs! > 1 ? 's' : ''} de ressources → envoyée${out.bombs! > 1 ? 's' : ''} au serveur (${id})`)
-  return { ok: true, bombs: out.bombs }
+  const icon = out.pack!.kind === 'superkey' ? '♦' : '💣'
+  if (out.isNew) await notifyDiscord(`${icon} Boutique : **${out.pseudo}** a acheté ${shopPackLabel(out.pack!)} → envoyé au serveur (${id})`)
+  return { ok: true, kind: out.pack!.kind, count: out.pack!.count }
 })

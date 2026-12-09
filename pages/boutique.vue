@@ -17,6 +17,7 @@
           <div class="shop-hero__actions">
             <UiButton variant="primary-dark" size="lg" href="#grades">{{ t('shop2.hero.ctaGrades') }}</UiButton>
             <UiButton variant="secondary" size="lg" href="#bombes">{{ t('shop2.hero.ctaBombs') }}</UiButton>
+            <UiButton variant="secondary" size="lg" href="#superclefs">{{ t('shop2.hero.ctaSuperKeys') }}</UiButton>
           </div>
           <GoalBar reserve class="shop-hero__goal" />
         </div>
@@ -35,6 +36,8 @@
     <GradesSection page />
 
     <BombPacks />
+
+    <SuperKeyPacks />
 
     <!-- default width: the title stays aligned with the other sections, only the column below is 880px -->
     <UiSection id="faq" class="shop-faq" :eyebrow="t('shop2.faq.eyebrow')" :title="t('shop.faqTitle')">
@@ -61,8 +64,8 @@
 
 <script setup lang="ts">
 const legalReady = useRuntimeConfig().public.legalComplete
-// The shop (owner 2026-12-01): its own URL (shared on Discord, in game, in the launcher), the grades, the bomb packs
-// and their FAQ. The home page only shows a teaser (components/GradesTeaser.vue); old links to /#grades are sent here.
+// The shop (owner 2026-12-01): its own URL (shared on Discord, in game, in the launcher), the grades, the bomb packs,
+// the Super clef packs (2026-12-09) and their FAQ. The home page only shows a teaser (components/GradesTeaser.vue); old links to /#grades are sent here.
 const { t, tm, rt, locale } = useI18n()
 const localePath = useLocalePath()
 const faq = computed(() =>

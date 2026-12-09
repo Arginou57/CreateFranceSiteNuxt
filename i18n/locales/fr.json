@@ -370,6 +370,10 @@
         "a": "Non. Les grades donnent du cosmétique et du confort. Le /fly des Patron s'obtient aussi en jeu au dernier grade, et les bombes de ressources profitent à tout le serveur, acheteur compris."
       },
       {
+        "q": "À quoi sert une Super clef ?",
+        "a": "À ouvrir la Caisse Prestige (1 Super clef par ouverture) : compagnons, chevaux, gestes, effets et skins exclusifs, jamais en double. Elles s'achètent sur cette page, ou se gagnent au 30e jour du calendrier de vote."
+      },
+      {
         "q": "Puis-je offrir un grade ?",
         "a": "Oui : entre simplement le pseudo du joueur à qui tu l'offres dans le champ pseudo. Pendant les offres, un Patron peut aussi offrir un mois de Mécène à un ami."
       },
@@ -387,6 +391,43 @@
   "seoShop": {
     "title": "Boutique — Soutenir Create France (grades Mécène, Bienfaiteur, Patron)",
     "description": "Soutenez le serveur Minecraft Create France : grades mensuels dès 2,99 €, livrés en jeu même hors ligne, résiliables à tout moment. Pas de pub, pas de pay-to-win."
+  },
+  "superKeys": {
+    "title": "Super clefs",
+    "lead": "Une Super clef ouvre la Caisse Prestige : 1 Super clef = 1 ouverture. La caisse ne contient que des objets exclusifs, introuvables ailleurs sur le serveur.",
+    "contentsTitle": "Dans la Caisse Prestige :",
+    "contents": [
+      {
+        "icon": "🐾",
+        "title": "Compagnons et chevaux",
+        "text": "Des compagnons Prestige qui te suivent partout et des chevaux Premium, plus rapides qu'un cheval commun."
+      },
+      {
+        "icon": "💃",
+        "title": "Gestes et finishers",
+        "text": "De nouvelles animations pour la roue des gestes et des effets de coup final."
+      },
+      {
+        "icon": "✨",
+        "title": "Effets",
+        "text": "Traînées derrière tes pas, auras au sol et autour du corps, visibles par tous les joueurs."
+      },
+      {
+        "icon": "🛡",
+        "title": "Skins et carte de profil",
+        "text": "Apparences d'armure et d'arme, fonds, cadres et accents animés pour ta carte de profil."
+      }
+    ],
+    "noDup": "Jamais de doublon : chaque ouverture tire uniquement parmi les objets que tu n'as pas encore. Les chances exactes sont affichées en jeu avant d'ouvrir (HUD, onglet Boutique ; ton solde avec /superclef).",
+    "immediate": "Je demande la livraison immédiate de mes Super clefs en jeu, avant la fin du délai de rétractation de 14 jours.",
+    "waiver": "Je reconnais perdre mon droit de rétractation dès cette livraison.",
+    "waiverError": "Cochez les deux cases ci-dessus : les Super clefs sont livrées tout de suite en jeu.",
+    "packName": "{n} Super clef | {n} Super clefs",
+    "unit": "soit {price} € la Super clef",
+    "imgAlt": "Super clef",
+    "thanks": "Merci {name} ! {n} Super clef(s) envoyée(s) au serveur : elles arrivent en jeu dans les 2 minutes (ou à ta prochaine connexion).",
+    "thanksPending": "Merci ! PayPal valide encore le paiement : les Super clefs arriveront en jeu dès sa confirmation. Référence : {id}",
+    "note": "Achat unique, sans abonnement. Les Super clefs n'expirent jamais et ne s'échangent pas entre joueurs. Aucun avantage de combat ni de ressources. Le 30e jour du calendrier de vote en offre une gratuitement."
   },
   "bombs": {
     "title": "Bombes de ressources",
@@ -820,7 +861,7 @@
     },
     "hero": {
       "eyebrowSupport": "Soutenir Create France · 100 % facultatif",
-      "title": "Boutique : grades et bombes de ressources",
+      "title": "Boutique : grades, bombes et Super clefs",
       "eyebrow": "Boutique · 100 % facultatif",
       "lead": "Des grades mensuels dès 2,99 € et des bombes de ressources qui profitent à tout le serveur. Tout est livré en jeu automatiquement, même si tu n'es pas connecté.",
       "trust": {
@@ -830,7 +871,8 @@
         "secure": "Paiement sécurisé par PayPal"
       },
       "ctaGrades": "Voir les grades",
-      "ctaBombs": "Bombes de ressources"
+      "ctaBombs": "Bombes de ressources",
+      "ctaSuperKeys": "Super clefs"
     },
     "grades": {
       "eyebrow": "Abonnement mensuel",
