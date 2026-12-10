@@ -251,48 +251,72 @@
           <div class="head-row">
             <h2>Abonnés</h2>
             <input v-model="search" class="search" type="search" placeholder="Pseudo, nom, e-mail, I-…">
-            <select v-model="filter">
-              <option value="active">Actifs</option>
-              <option value="unlinked">Actifs sans pseudo</option>
-              <option value="unpaid">Impayés</option>
-              <option value="upgrades">Montées de grade</option>
-              <option value="ended">Résiliés / suspendus</option>
-              <option value="all">Tous</option>
+            <select v-model="subSort" aria-label="Trier les abonnés">
+              <option value="renew">Tri : prochain renouvellement</option>
+              <option value="grade">Tri : grade</option>
+              <option value="since">Tri : ancienneté</option>
+              <option value="total">Tri : total versé</option>
+              <option value="name">Tri : pseudo</option>
             </select>
           </div>
           <p v-if="!data" class="muted">Chargement…</p>
-          <div v-else class="table-wrap">
-            <table class="subs">
-              <thead>
-                <tr><th>Joueur</th><th>Grade</th><th>Statut</th><th>Depuis</th><th>Mois payés</th><th>Total versé</th><th>Dernier paiement</th><th>Prochaine échéance</th><th>Compte PayPal (nom · e-mail)</th></tr>
-              </thead>
-              <tbody>
-                <tr v-for="s in shownSubs" :key="s.id">
-                  <td>
-                    <template v-if="s.pseudo"><strong>{{ s.pseudo }}</strong></template>
+          <template v-else>
+            <!-- filters with their counts (owner 2026-12-10: see at a glance who renews this month, who paid, what to fix) -->
+            <div class="sub-filters" role="group" aria-label="Filtrer les abonnés">
+              <button v-for="f in subFilters" :key="f.id" type="button" :class="{ on: filter === f.id }" :aria-pressed="filter === f.id" @click="filter = f.id">
+                {{ f.label }} <b>{{ f.n }}</b>
+              </button>
+            </div>
+            <p v-if="!shownSubs.length" class="muted">Aucun abonné dans ce filtre.</p>
+            <template v-for="g in subGroups" :key="g.id">
+              <h3 class="sub-group">{{ g.title }} <span class="muted small">{{ g.items.length }} · {{ g.hint }}</span></h3>
+              <div class="sub-list">
+                <article v-for="s in g.items" :key="s.id" class="sub-row" :class="{ ended: s.status !== 'ACTIVE' || s.upgradedTo }">
+                  <div class="sr-who">
+                    <strong v-if="s.pseudo">{{ s.pseudo }}</strong>
                     <form v-else class="link-form" @submit.prevent="linkSub(s.id)">
-                      <input v-model="linkInput[s.id]" placeholder="Pseudo" maxlength="16" spellcheck="false">
+                      <input v-model="linkInput[s.id]" placeholder="Pseudo" maxlength="16" spellcheck="false" aria-label="Pseudo à lier">
                       <button class="btn small primary" :disabled="linking === s.id">Lier</button>
                     </form>
-                    <div class="id">{{ s.id }}</div>
-                  </td>
-                  <td><span class="tier-chip" :data-tier="s.tier">{{ s.tier }}</span> <span class="muted small">{{ eur(s.price) }}</span></td>
-                  <td><span class="status" :data-status="s.status">{{ s.upgradedTo ? 'Remplacé (montée de grade)' : STATUS[s.status] || s.status }}</span>
-                    <div v-if="s.upgradedFrom" class="small up-note">↑ montée depuis {{ s.upgradedFrom }}</div>
-                    <div v-if="s.upgradedTo" class="small muted">par {{ s.upgradedTo }}</div>
-                    <div v-if="s.upgradeIssue" class="small error">montée à vérifier : {{ s.upgradeIssue === 'payer' ? 'autre compte PayPal' : s.upgradeIssue === 'cancel' ? 'ancien abonnement non résilié' : s.upgradeIssue }}</div>
-                    <span v-if="s.unpaid" class="status" data-status="SUSPENDED">Impayé</span></td>
-                  <td>{{ date(s.since) }}</td>
-                  <td class="num">{{ s.months }}</td>
-                  <td class="num">{{ eur(s.total) }}</td>
-                  <td>{{ date(s.lastPayment) }}</td>
-                  <td>{{ s.nextBilling ? date(s.nextBilling) : '—' }}</td>
-                  <td class="small">{{ s.payerName || '—' }}<div class="muted">{{ s.payerEmail }}</div></td>
-                </tr>
-                <tr v-if="!shownSubs.length"><td colspan="9" class="muted">Aucun abonné dans ce filtre.</td></tr>
-              </tbody>
-            </table>
-          </div>
+                    <span class="id">{{ s.id }}</span>
+                  </div>
+                  <div>
+                    <span class="lbl">Grade</span>
+                    <span><span class="tier-chip" :data-tier="s.tier">{{ s.tier }}</span> <span class="muted small">{{ eur(s.price) }}/mois</span></span>
+                  </div>
+                  <div>
+                    <span class="lbl">Statut</span>
+                    <span class="chips">
+                      <span class="status" :data-status="s.upgradedTo ? 'CANCELLED' : s.status">{{ s.upgradedTo ? 'Remplacé' : STATUS[s.status] || s.status }}</span>
+                      <span v-if="s.unpaid" class="status" data-status="SUSPENDED">Impayé</span>
+                      <span v-if="paidThisMonth(s)" class="status" data-status="ACTIVE">✓ payé ce mois-ci</span>
+                    </span>
+                    <span v-if="s.upgradedFrom" class="small up-note">↑ montée depuis {{ s.upgradedFrom }}</span>
+                    <span v-if="s.upgradedTo" class="small muted">montée de grade → {{ s.upgradedTo }}</span>
+                    <span v-if="s.upgradeIssue" class="small error">montée à vérifier : {{ s.upgradeIssue === 'payer' ? 'autre compte PayPal' : s.upgradeIssue === 'cancel' ? 'ancien abonnement non résilié' : s.upgradeIssue }}</span>
+                  </div>
+                  <div>
+                    <span class="lbl">{{ s.status === 'ACTIVE' && !s.upgradedTo ? 'Renouvellement' : 'Dernier paiement' }}</span>
+                    <template v-if="s.status === 'ACTIVE' && !s.upgradedTo">
+                      <strong>{{ s.nextBilling ? date(s.nextBilling) : '—' }}</strong>
+                      <span class="small" :class="relDays(s.nextBilling) < 0 ? 'error' : 'muted'">{{ relLabel(s.nextBilling) }}</span>
+                    </template>
+                    <strong v-else>{{ date(s.lastPayment) }}</strong>
+                  </div>
+                  <div>
+                    <span class="lbl">Versé</span>
+                    <strong>{{ eur(s.total) }}</strong>
+                    <span class="muted small">{{ s.months }} mois · depuis {{ date(s.since) }}</span>
+                  </div>
+                  <div>
+                    <span class="lbl">Compte PayPal</span>
+                    <span class="ellipsis">{{ s.payerName || '—' }}</span>
+                    <span class="muted small ellipsis" :title="s.payerEmail || ''">{{ s.payerEmail }}</span>
+                  </div>
+                </article>
+              </div>
+            </template>
+          </template>
           <p v-if="linkMsg" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
           <form class="card import" @submit.prevent="importSubs">
             <h3>Ajouter des abonnés par leur identifiant PayPal</h3>
@@ -790,16 +814,61 @@ const gridLines = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(char
 const upcoming = computed(() => (data.value?.subscribers ?? [])
   .filter((s: any) => s.nextBilling && new Date(s.nextBilling).getTime() - Date.now() < 7 * 86_400_000)
   .sort((a: any, b: any) => a.nextBilling.localeCompare(b.nextBilling)))
+// ---- subscribers tab: filters (with counts), groups by renewal date, sort
+const subSort = ref('renew')
+const DAY_MS = 86_400_000
+const isLive = (s: any) => s.status === 'ACTIVE' && !s.upgradedTo // a replaced subscription stays ACTIVE a moment at PayPal
+const sameMonth = (iso: any, ref = new Date()) => { if (!iso) return false; const d = new Date(iso); return d.getFullYear() === ref.getFullYear() && d.getMonth() === ref.getMonth() }
+const paidThisMonth = (s: any) => isLive(s) && sameMonth(s.lastPayment)
+const relDays = (iso: any) => (iso ? Math.ceil((Date.parse(iso) - Date.now()) / DAY_MS) : 9999)
+const relLabel = (iso: any) => { const d = relDays(iso); return d === 9999 ? '' : d < 0 ? `en retard de ${-d} j` : d === 0 ? "aujourd'hui" : d === 1 ? 'demain' : `dans ${d} j` }
+const SUB_FILTERS: { id: string; label: string; test: (s: any) => boolean }[] = [
+  { id: 'active', label: 'En cours', test: isLive },
+  { id: 'renew-month', label: 'Renouvellent ce mois-ci', test: (s) => isLive(s) && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0 },
+  { id: 'paid-month', label: 'Déjà payé ce mois-ci', test: paidThisMonth },
+  { id: 'unpaid', label: 'Impayés', test: (s) => isLive(s) && s.unpaid },
+  { id: 'unlinked', label: 'Sans pseudo', test: (s) => isLive(s) && !s.pseudo },
+  { id: 'upgrades', label: 'Montées de grade', test: (s) => !!(s.upgradedFrom || s.upgradedTo) },
+  { id: 'ended', label: 'Terminés', test: (s) => !isLive(s) },
+  { id: 'all', label: 'Tous', test: () => true },
+]
+const subFilters = computed(() => SUB_FILTERS.map((f) => ({ ...f, n: (data.value?.subscribers ?? []).filter(f.test).length })))
 const shownSubs = computed(() => {
   const q = search.value.trim().toLowerCase()
-  return (data.value?.subscribers ?? []).filter((s: any) => {
-    if (filter.value === 'active' && s.status !== 'ACTIVE') return false
-    if (filter.value === 'unlinked' && (s.status !== 'ACTIVE' || s.pseudo)) return false
-    if (filter.value === 'unpaid' && !s.unpaid) return false
-    if (filter.value === 'upgrades' && !s.upgradedFrom && !s.upgradedTo) return false
-    if (filter.value === 'ended' && s.status === 'ACTIVE') return false
-    return !q || [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q))
-  })
+  const f = SUB_FILTERS.find((x) => x.id === filter.value) ?? SUB_FILTERS[0]
+  return (data.value?.subscribers ?? []).filter((s: any) => f.test(s)
+    && (!q || [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q))))
+})
+const GRADE_ORDER: Record<string, number> = { Patron: 0, Bienfaiteur: 1, Mecene: 2 }
+function sortSubs(list: any[]) {
+  const by: Record<string, (a: any, b: any) => number> = {
+    renew: (a, b) => (Date.parse(a.nextBilling ?? '') || Infinity) - (Date.parse(b.nextBilling ?? '') || Infinity),
+    grade: (a, b) => (GRADE_ORDER[a.tier] ?? 9) - (GRADE_ORDER[b.tier] ?? 9) || String(a.pseudo ?? '').localeCompare(String(b.pseudo ?? '')),
+    since: (a, b) => String(a.since ?? '').localeCompare(String(b.since ?? '')),
+    total: (a, b) => b.total - a.total,
+    name: (a, b) => String(a.pseudo ?? '~').localeCompare(String(b.pseudo ?? '~'), 'fr', { sensitivity: 'base' }),
+  }
+  return [...list].sort(by[subSort.value] ?? by.renew)
+}
+// renewal order: one group per period (each subscriber in one group only, the first that fits); other sorts: one list
+const subGroups = computed(() => {
+  const list = shownSubs.value
+  const live = list.filter(isLive)
+  const ended = list.filter((s: any) => !isLive(s)).sort((a: any, b: any) => String(b.lastPayment ?? '').localeCompare(String(a.lastPayment ?? '')))
+  if (subSort.value !== 'renew') {
+    return [
+      { id: 'live', title: 'En cours', hint: 'triés', items: sortSubs(live) },
+      { id: 'ended', title: 'Terminés', hint: 'résiliés, expirés ou remplacés', items: ended },
+    ].filter((g) => g.items.length)
+  }
+  const groups = [
+    { id: 'fix', title: '⚠ À traiter', hint: 'impayé, sans pseudo ou montée à vérifier', test: (s: any) => s.unpaid || !s.pseudo || !!s.upgradeIssue },
+    { id: 'week', title: 'Renouvellement dans les 7 jours', hint: 'prochains paiements', test: (s: any) => relDays(s.nextBilling) <= 7 },
+    { id: 'month', title: 'Plus tard ce mois-ci', hint: 'renouvellement avant la fin du mois', test: (s: any) => sameMonth(s.nextBilling) },
+    { id: 'later', title: 'Le mois prochain et après', hint: 'déjà payés pour ce mois', test: () => true },
+  ].map((g) => ({ ...g, items: [] as any[] }))
+  for (const s of sortSubs(live)) groups.find((g) => g.test(s))!.items.push(s)
+  return [...groups, { id: 'ended', title: 'Terminés', hint: 'résiliés, expirés ou remplacés', test: () => true, items: ended }].filter((g) => g.items.length)
 })
 
 // ---- formatting (French, Paris time)
@@ -974,6 +1043,29 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .status[data-status='SUSPENDED'], .status[data-status='PENDING'] { color: var(--mandarine); border-color: rgba(242, 166, 90, 0.45); }
 .link-form { display: flex; gap: 0.3rem; }
 .up-note { color: var(--sauge); font-weight: 600; }
+.sub-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem; }
+.sub-filters button {
+  font: inherit; font-size: 0.82rem; padding: 0.35rem 0.75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--text-secondary);
+}
+.sub-filters button:hover { color: var(--text-primary); }
+.sub-filters button.on { background: var(--terre-cuite); color: #fff; border-color: transparent; }
+.sub-filters b { margin-left: 0.25rem; }
+.sub-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin: 1.3rem 0 0.5rem; font-size: 1rem; }
+.sub-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.sub-row {
+  display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(120px, 0.9fr) minmax(150px, 1.2fr) minmax(120px, 0.9fr) minmax(130px, 1fr) minmax(0, 1.3fr);
+  gap: 0.5rem 1rem; align-items: start; padding: 0.7rem 0.9rem; border-radius: 12px;
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+}
+.sub-row.ended { opacity: 0.7; }
+.sub-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; font-size: 0.88rem; }
+.sub-row .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+.sub-row .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.sub-row .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub-row .link-form input { width: 100%; max-width: 9rem; }
+@media (max-width: 1100px) { .sub-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sub-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .give-form { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
 .give-form h3 { margin: 0; }
 .give-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
