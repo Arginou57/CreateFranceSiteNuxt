@@ -23,7 +23,10 @@
       >
         <span class="tier-dot" aria-hidden="true" />
         <span class="tier-name">{{ g.name }}<em v-if="g.featured">{{ t('grades.popular') }}</em></span>
-        <span class="tier-price">{{ priceOf(g.price) }} €<small>{{ t('grades.period') }}</small></span>
+        <!-- the typed pseudo already pays a grade: his grade, or what an upgrade costs today -->
+        <span v-if="current && current.tier === g.slug" class="tier-price tier-price--mine">{{ t('shop3.upgrade.chipCurrent') }}</span>
+        <span v-else-if="current && current.quotes[g.slug]" class="tier-price">{{ priceOf(current.quotes[g.slug]) }} €<small>{{ t('shop3.upgrade.today') }}</small></span>
+        <span v-else class="tier-price">{{ priceOf(g.price) }} €<small>{{ t('grades.period') }}</small></span>
       </button>
     </div>
     <div class="grades-container">
@@ -43,7 +46,7 @@
 const { t, tm, rt, locale } = useI18n()
 
 // picker (phones and tablets): most expensive first; Patron, the "Populaire" one, is chosen by default
-const { grade: chosen } = useShopState() // also set by the "À la une" Patron card and ?grade=
+const { grade: chosen, current } = useShopState() // also set by the "À la une" Patron card and ?grade=
 const priceOf = (p: string) => (locale.value === 'en' ? p : p.replace('.', ','))
 // each perk: { icon, text } (icon names: components/GradeCard.vue ICONS)
 const perksOf = (slug: string) => (tm(`grades.perks.${slug}`) as unknown as any[]).map((p) => ({ icon: rt(p.icon), text: rt(p.text) }))
@@ -106,6 +109,7 @@ const pickOrder = [...gradeData].reverse()
   background: var(--c-brass); padding: 2px var(--space-2); border-radius: var(--radius-pill);
 }
 .tier-price { font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: var(--fs-lg); color: var(--c-copper-dark); white-space: nowrap; }
+.tier-price--mine { font-family: var(--font-body); font-size: var(--fs-sm); color: var(--color-success); }
 .tier-price small { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--color-text-muted); margin-left: 2px; }
 
 /* ---- the three cards: each card spans 4 rows of a shared grid (subgrid), so headers, portraits, perk lists and
