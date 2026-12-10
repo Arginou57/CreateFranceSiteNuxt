@@ -68,10 +68,12 @@ function onPseudoInput() {
   const name = pseudo.value
   if (!SHOP_PSEUDO_RE.test(name)) return
   buyerTimer = setTimeout(async () => {
-    // already a subscriber? the grade cards then offer an upgrade instead of a second subscription
-    $fetch<{ current: ShopCurrentGrade | null; quotes?: Record<string, string>; renewalSoon?: boolean }>('/api/shop/upgrade', { query: { pseudo: name } })
+    // already a subscriber? the grade cards then offer an upgrade instead of a second subscription (one retry: the
+    // server's flood guard can refuse a lookup made right after another)
+    const lookUp = (retry: boolean): Promise<void> => $fetch<{ current: ShopCurrentGrade | null; quotes?: Record<string, string>; renewalSoon?: boolean }>('/api/shop/upgrade', { query: { pseudo: name } })
       .then((r) => { if (pseudo.value === name) current.value = r.current ? { ...r.current, quotes: r.quotes ?? {}, renewalSoon: r.renewalSoon } : null })
-      .catch(() => {})
+      .catch(() => { if (retry && pseudo.value === name) return new Promise<void>((ok) => setTimeout(() => ok(lookUp(false)), 1500)) })
+    lookUp(true)
     try {
       const r = await $fetch<{ found: boolean; name?: string; id?: string; unknown?: boolean }>('/api/mc/profile', { query: { name } })
       if (pseudo.value !== name || r.unknown) return
