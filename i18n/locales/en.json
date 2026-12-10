@@ -915,6 +915,7 @@
       "then": "then {price} a month from {date}",
       "chipUpgrade2": "Upgrade from {from}",
       "checking": "Checking your subscription… try again in a moment.",
+      "already": "You already have a subscription: to change rank, use the upgrade (the card shows the price to pay).",
       "checkFailed": "Your subscription can't be checked right now: try again in a moment.",
       "chipCurrent": "Your current rank",
       "chipUpgrade": "For you: €{fee} today",

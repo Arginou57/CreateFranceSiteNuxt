@@ -29,8 +29,8 @@ export default defineEventHandler(async (event) => {
     const capStatus = order.purchase_units?.[0]?.payments?.captures?.[0]?.status
     const reason = capStatus === 'PENDING' ? 'pending' : capStatus === 'COMPLETED' ? 'paid' : order.captureIssue || order.status === 'APPROVED' ? 'declined' : 'other'
     if (alerted.size > 2000) alerted.clear()
-    if (shop && !alerted.has(id)) {
-      alerted.add(id)
+    if (shop && !alerted.has(id + reason)) {
+      alerted.add(id + reason)
       const payer = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ')
       await notifyDiscord(reason === 'paid'
         ? `⚠️ Boutique : achat de **${shop.pseudo}** (${shopPackLabel(shop.pack)}) ENCAISSÉ mais pas livré (${out.why}) : livre-le à la main (panneau, Grades en jeu › Offrir) ou rembourse (${id})`

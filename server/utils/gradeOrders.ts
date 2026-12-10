@@ -46,6 +46,7 @@ export interface SubRecord {
   upgradeIssue?: string // upgrade not finished (different payer, cancel refused): the owner was told on Discord
   upgradeDone?: boolean // upgrade finished (old subscription cancelled, grade sent)
   upgradeBusy?: number // finishUpgrade working on it (claim, so two calls never cancel twice)
+  upgradeClaim?: string // (old subscription) the upgrade subscription finishing it right now
 }
 
 /** A payment seen by the webhook (amounts in the plan currency; refunds negative). */
@@ -178,6 +179,7 @@ function storeDetails(s: Store, sub: PayPalSubscription, opts: { pseudo?: string
     upgradeIssue: prev?.upgradeIssue,
     upgradeDone: prev?.upgradeDone,
     upgradeBusy: prev?.upgradeBusy,
+    upgradeClaim: prev?.upgradeClaim,
   }
   s.subs[sub.id] = rec
   return { rec, prev }
@@ -208,7 +210,7 @@ export async function syncSubscription(subId: string, reason: string, opts: { ps
     let queued: GradeCommand | null = null
     // an upgrade subscription gets its grade from finishUpgrade, once the difference is seen paid (gradeUpgrade.ts)
     // (upgrades finished before the upgradeDone flag existed: their old subscription points to them)
-    const upgradePending = /\|up:I-/.test(sub.custom_id ?? '') && !rec.upgradeDone && !Object.values(s.subs).some((r) => r.upgradedTo === sub.id)
+    const upgradePending = /\|up:I-/.test(sub.custom_id ?? '') && !rec.upgradeDone && !rec.upgradeIssue && !Object.values(s.subs).some((r) => r.upgradedTo === sub.id)
     if (sub.status === 'ACTIVE' && rec.pseudo && rec.tier && !upgradePending) {
       enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'set', tier: rec.tier, days: daysUntil(rec.nextBilling), months: monthsOf(s, rec.pseudo), reason })
       queued = s.commands[s.commands.length - 1]

@@ -52,6 +52,7 @@ export interface PayPalSubscription {
 export async function getSubscription(id: string): Promise<PayPalSubscription | null> {
   const get = async () => fetch(`${cfg().base}/v1/billing/subscriptions/${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${await accessToken()}` },
+    signal: AbortSignal.timeout(30_000),
   })
   let res = await get()
   if (res.status === 403) { token = null; res = await get() } // feature switched on since the token was issued
@@ -77,6 +78,7 @@ async function ordersCall(method: 'GET' | 'POST', path: string, body?: unknown):
     method,
     headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
     body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000), // a hung PayPal call must not hold a claim (finishUpgrade) for minutes
   })
   let res = await call()
   if (res.status === 403) { token = null; res = await call() }
@@ -105,15 +107,15 @@ export async function createOrder(o: { amount: string; name: string; description
  * buyer cannot change the amount. It starts on the old subscription's next billing date and charges the prorated
  * difference at once as its setup fee (PayPal: "any setup or one-time fee [...] is charged immediately upon sign-up").
  */
-export async function createUpgradeSubscription(o: { planId: string; startTime: string; customId: string; setupFee: string }): Promise<string> {
+export async function createServerSubscription(o: { planId: string; customId: string; startTime?: string; setupFee?: string }): Promise<string> {
   const res = await ordersCall('POST', '/v1/billing/subscriptions', {
     plan_id: o.planId,
-    start_time: o.startTime,
     custom_id: o.customId,
-    plan: { payment_preferences: { setup_fee: { currency_code: 'EUR', value: o.setupFee }, setup_fee_failure_action: 'CANCEL', auto_bill_outstanding: true } },
+    ...(o.startTime ? { start_time: o.startTime } : {}),
+    ...(o.setupFee ? { plan: { payment_preferences: { setup_fee: { currency_code: 'EUR', value: o.setupFee }, setup_fee_failure_action: 'CANCEL', auto_bill_outstanding: true } } } : {}),
     application_context: { brand_name: 'Create France', shipping_preference: 'NO_SHIPPING', user_action: 'SUBSCRIBE_NOW' },
   })
-  if (!res.ok) throw new Error(`PayPal upgrade subscription: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`)
+  if (!res.ok) throw new Error(`PayPal subscription create: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`)
   return ((await res.json()) as { id: string }).id
 }
 

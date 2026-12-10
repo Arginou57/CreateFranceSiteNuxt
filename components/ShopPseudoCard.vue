@@ -90,6 +90,8 @@ function syncRestored() {
 }
 
 onMounted(() => {
+  // pseudo kept from an earlier visit of the shop (same tab): its grade may have changed, look it up again
+  if (SHOP_PSEUDO_RE.test(pseudo.value)) onPseudoInput()
   setTimeout(syncRestored, 300)
   window.addEventListener('pageshow', syncRestored)
   // in-game / launcher link: /boutique?pseudo=Steve fills the field (and picks a grade with &grade=mecene)

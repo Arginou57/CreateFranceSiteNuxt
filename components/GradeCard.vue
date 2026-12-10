@@ -130,6 +130,7 @@ const currentName = computed(() => NAMES[current.value?.tier ?? ''] ?? '')
 const upgradeFee = computed(() => { const f = current.value?.quotes[props.slug] ?? ''; return locale.value === 'en' ? f : f.replace('.', ',') })
 const untilDate = computed(() => (current.value?.until ? new Date(current.value.until + 'T12:00:00').toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }) : ''))
 let upgrading = false
+let clickedPseudo = '' // pseudo at the click: the subscription, the thanks and the refresh use it
 // shown in place of the PayPal button once the subscription is approved (no browser alert)
 const thanks = ref('')
 const thanksName = ref('')
@@ -214,22 +215,31 @@ onMounted(() => {
         }
         cardError.value = ''
         if (mode.value !== 'new' && mode.value !== 'upgrade') return actions.reject()
+        clickedPseudo = pseudo.value
         const why = giftProblem() // Patron during an offer: who receives the Mecene must be chosen first
         if (why) { giftError.value = why; return actions.reject() }
         return actions.resolve()
       },
       // the pseudo travels with the subscription (custom_id): the server reads it back from PayPal
       // "pseudo|friend" when a Patron names a friend for the Christmas Mecene (server/utils/gradeOrders.ts parseCustomId)
-      createSubscription: async (_d: any, actions: any) => {
-        // upgrade: the server creates the subscription (amount and start date decided there, never here)
+      // both kinds are created by the server: an upgrade (amount and start date decided there) and a new subscription,
+      // which the server refuses to a pseudo that already pays a grade (no second full subscription, whatever this
+      // page shows)
+      createSubscription: async () => {
         upgrading = mode.value === 'upgrade'
-        if (upgrading) {
-          return (await $fetch<{ id: string }>('/api/shop/upgrade', { method: 'POST', body: { pseudo: pseudo.value, tier: props.slug, consent: consent.value } })).id
+        try {
+          if (upgrading) {
+            return (await $fetch<{ id: string }>('/api/shop/upgrade', { method: 'POST', body: { pseudo: clickedPseudo, tier: props.slug, consent: consent.value } })).id
+          }
+          const friend = giftOffer.value && giftMode.value === 'friend' && friendState.value === 'found' ? friendName.value : ''
+          return (await $fetch<{ id: string }>('/api/shop/subscribe', { method: 'POST', body: { pseudo: clickedPseudo, tier: props.slug, friend, consent: consent.value } })).id
+        } catch (e: any) {
+          if (e?.data?.data?.reason === 'subscribed') {
+            cardError.value = t('shop3.upgrade.already')
+            lookupCurrent(clickedPseudo)
+          }
+          throw e
         }
-        return actions.subscription.create({
-          plan_id: props.planId,
-          custom_id: giftOffer.value && giftMode.value === 'friend' && friendState.value === 'found' ? `${pseudo.value}|${friendName.value}` : pseudo.value,
-        })
       },
       onApprove: async (data: any) => {
         let queued = false
@@ -237,19 +247,21 @@ onMounted(() => {
           const r = await $fetch<{ queued: boolean }>('/api/paypal/confirm', { method: 'POST', body: { subscriptionID: data.subscriptionID } })
           queued = r.queued
         } catch { /* the PayPal webhook delivers the grade anyway */ }
-        thanksName.value = pseudo.value
+        thanksName.value = clickedPseudo || pseudo.value
+        // this pseudo now pays this grade: the cards must know it before any other click (no 2nd subscription)
+        currentFor.value = ''
+        lookupCurrent(thanksName.value)
         if (upgrading) {
           // the old subscription is cancelled by the server once PayPal confirms the difference (gradeUpgrade.ts):
           // not promised as done here
           thanks.value = t('shop3.upgrade.thanks', { grade: props.name })
-          lookupCurrent(pseudo.value)
           return
         }
         const gift = !giftOffer.value ? '' : giftMode.value === 'friend' ? t('grades.gift.thanks', { friend: friendName.value }) : t('grades.gift.thanksLater')
         thanks.value = t(queued ? 'grades.thanks' : 'grades.thanksPending', { id: data.subscriptionID }) + gift
       },
       // the upgrade could not be prepared (flood guard, renewal too close) or PayPal failed: nothing was charged
-      onError: () => { cardError.value = t('shop3.payError') },
+      onError: () => { if (!cardError.value) cardError.value = t('shop3.payError') },
     }).render(selector)
   }).catch(() => { /* PayPal blocked or offline: the card stays without its button */ })
   // The SDK is only fetched when the grades get close to the screen (composables/usePayPal.ts), and the buttons are

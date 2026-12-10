@@ -269,7 +269,9 @@
                   <div class="d-card-head"><h3>À traiter · {{ todoTotal }}</h3><a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">Ouvrir dans Abonnés →</a></div>
                   <span class="todo-line"><span>Abonnés sans pseudo lié</span><strong>{{ subStats.unlinked }}</strong></span>
                   <span class="todo-line"><span>Paiements en échec (PayPal réessaie)</span><strong>{{ subStats.unpaid }}</strong></span>
+                  <span v-if="subStats.issues" class="todo-line"><span>Montées de grade à vérifier</span><strong>{{ subStats.issues }}</strong></span>
                   <span class="todo-line" :class="{ off: !failedDeliveries }"><span>Livraisons en jeu en échec ce mois-ci</span><strong>{{ failedDeliveries }}</strong></span>
+                  <span class="muted small">Un même abonné peut être sur plusieurs lignes.</span>
                 </section>
 
                 <section class="d-card">
@@ -942,7 +944,7 @@ const paidThisMonth = (s: any) => isLive(s) && sameMonth(s.lastPayment)
 // a renewal still to come this month, whatever was paid earlier in the month (an upgrade difference, a late retry);
 // a payment made for that date (PayPal's details not refreshed yet) closes it
 const isDue = (s: any) => isLive(s) && !!s.nextBilling && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0
-  && !(s.lastPayment && Date.parse(s.lastPayment) >= Date.parse(s.nextBilling) - 3 * DAY_MS)
+  && !(s.lastPayment && Date.parse(s.lastPayment) >= Date.parse(s.nextBilling) - 12 * 3_600_000)
 const needsCare = (s: any) => isLive(s) && (s.unpaid || !s.pseudo || !!s.upgradeIssue)
 const monthWord = computed(() => new Date(clock.value).toLocaleDateString('fr-FR', { month: 'long' }))
 function subState(s: any): { key: string; label: string } {
@@ -975,7 +977,7 @@ const subStats = computed(() => {
   return {
     live: live.length,
     toRenew: toRenew.length, toRenewSum: toRenew.reduce((n, s) => n + s.price, 0), soon: toRenew.filter((s) => relDays(s.nextBilling) <= 2).length,
-    paid: paid.length, paidSum: live.reduce((n, s) => n + (s.payments ?? []).filter((p: any) => !p.refund && sameMonth(p.time)).reduce((m: number, p: any) => m + p.gross, 0), 0), upgrades: paid.filter((s) => s.upgradedFrom).length,
+    paid: paid.length, paidSum: allSubs.value.reduce((n, s) => n + (s.payments ?? []).filter((p: any) => !p.refund && !p.estimated && sameMonth(p.time)).reduce((m: number, p: any) => m + p.gross, 0), 0), upgrades: paid.filter((s) => s.upgradedFrom).length,
     todo: live.filter(needsCare).length, unpaid: live.filter((s) => s.unpaid).length, unlinked: live.filter((s) => !s.pseudo).length,
     issues: live.filter((s) => s.upgradeIssue).length,
   }
@@ -1015,6 +1017,7 @@ const hoverMonth = ref<any>(null)
 const hoverDay = ref(0)
 const monthsShown = ref(6)
 const calDay = ref(new Date().getDate())
+// (watcher below the clock values: today moves on, the selection follows when it was on today or out of the month)
 const WEEKDAYS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.']
 const estNet = (p: number) => p - (p * 0.029 + 0.35) // PayPal's standard French rate, for renewals not paid yet
 const now0 = computed(() => new Date(clock.value))
@@ -1039,9 +1042,12 @@ const dueByDay = computed<Record<number, number>>(() => {
 const projection = computed(() => (data.value?.thisMonth.net ?? 0) + Object.values(dueByDay.value).reduce((n, v) => n + v, 0))
 const cumForecast = computed<number[]>(() => {
   const out: number[] = []
-  // today's renewals not paid yet count from tomorrow on the curve (the projection includes them too)
-  let n = (cumThis.value[dayNum.value - 1] ?? 0) + (dueByDay.value[dayNum.value] ?? 0)
-  for (let d = 1; d <= 31; d++) { if (d > dayNum.value) n += dueByDay.value[d] ?? 0; out.push(d <= dayNum.value ? cumThis.value[d - 1] : n) }
+  // from today on: what was received + every renewal still due up to that day (today's included), like the projection
+  let n = cumThis.value[dayNum.value - 1] ?? 0
+  for (let d = 1; d <= 31; d++) {
+    if (d >= dayNum.value) n += dueByDay.value[d] ?? 0
+    out.push(d < dayNum.value ? cumThis.value[d - 1] : n)
+  }
   return out
 })
 const newThisMonth = computed(() => allSubs.value.filter((s: any) => isLive(s) && sameMonth(s.since) && !s.upgradedFrom).length)
@@ -1058,7 +1064,8 @@ const dY = (v: number) => (v / dMax.value) * 100
 const dPaths = computed(() => {
   const pt = (d: number, v: number) => `${(dX(d) * 10).toFixed(1)},${(200 - dY(v) * 2).toFixed(1)}`
   const actual = Array.from({ length: dayNum.value }, (_, i) => pt(i + 1, cumThis.value[i]))
-  const forecast = Array.from({ length: daysInMonth.value - dayNum.value + 1 }, (_, i) => pt(dayNum.value + i, cumForecast.value[dayNum.value + i - 1]))
+  // starts on today's received point, then follows the expected total (a step today when renewals are due today)
+  const forecast = [pt(dayNum.value, cumThis.value[dayNum.value - 1])].concat(Array.from({ length: daysInMonth.value - dayNum.value + 1 }, (_, i) => pt(dayNum.value + i, cumForecast.value[dayNum.value + i - 1])))
   const prev = Array.from({ length: daysInMonth.value }, (_, i) => pt(i + 1, cumPrev.value[i]))
   return {
     actual: 'M' + actual.join(' L'),
@@ -1093,9 +1100,10 @@ const lastPurchase = computed(() => {
   return b ? `Dernier achat : ${b.pseudo || '?'}, ${b.label}, ${ago(Date.parse(b.time))}` : "Aucun achat d'item ce mois-ci."
 })
 // renewal calendar of the current month (Monday first)
+watch(dayNum, (d, old) => { if (calDay.value === old || calDay.value > daysInMonth.value) calDay.value = d })
 const calOffset = computed(() => (new Date(now0.value.getFullYear(), now0.value.getMonth(), 1).getDay() + 6) % 7)
 const dTicks = computed(() => [1, 8, 15, 22, 29].filter((d) => d <= daysInMonth.value))
-type CalEntry = { key: string; sub: string; who: string; tier: string; amount: number; state: 'ok' | 'due' | 'fail' }
+type CalEntry = { key: string; sub: string; who: string; tier: string; amount: number; state: 'ok' | 'due' | 'fail'; unpaid?: boolean }
 const calEntries = computed(() => {
   const out: Record<number, CalEntry[]> = {}
   const push = (d: number, e: CalEntry) => { (out[d] ??= []).push(e) }
@@ -1108,7 +1116,7 @@ const calEntries = computed(() => {
     if (isLive(s) && sameMonth(s.nextBilling)) {
       const d0 = relDays(s.nextBilling)
       // unpaid: a failure on its past or today's date; a later date stays expected, flagged in the label
-      if (isDue(s)) push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier) + (s.unpaid && d0 > 0 ? ' · impayé en cours' : ''), amount: s.price, state: s.unpaid && d0 <= 0 ? 'fail' : 'due' })
+      if (isDue(s)) push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier) + (s.unpaid && d0 > 0 ? ' · impayé en cours' : ''), amount: s.price, state: s.unpaid && d0 <= 0 ? 'fail' : 'due', unpaid: !!s.unpaid && d0 > 0 })
       else if (d0 < 0 && s.unpaid && !paidThisMonth(s)) push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier), amount: s.price, state: 'fail' })
     }
   }
@@ -1117,7 +1125,7 @@ const calEntries = computed(() => {
 const calDays = computed(() => Array.from({ length: daysInMonth.value }, (_, i) => {
   const d = i + 1
   const list = calEntries.value[d] ?? []
-  const total = list.reduce((n, e) => n + e.amount, 0)
+  const total = list.reduce((n, e) => n + (e.unpaid ? 0 : e.amount), 0) // unpaid ones: shown, not expected (same as the projection)
   const state = !list.length ? 'none' : list.some((e) => e.state === 'fail') ? 'fail' : list.some((e) => e.state === 'due') ? 'due' : 'ok'
   const bg = state === 'due' ? `rgba(212,118,78,${Math.min(0.75, 0.25 + total / 30).toFixed(2)})` : state === 'ok' ? 'rgba(143,174,139,0.3)' : ''
   return { day: d, total, state, bg, aria: `${d} : ${list.length ? list.length + ' renouvellement(s), ' + eur(total) : 'aucun renouvellement'}` }

@@ -915,6 +915,7 @@
       "then": "puis {price} par mois à partir du {date}",
       "chipUpgrade2": "Montée de grade depuis {from}",
       "checking": "Vérification de ton abonnement en cours… réessaie dans un instant.",
+      "already": "Tu es déjà abonné : pour changer de grade, utilise la montée de grade (la carte indique le prix à payer).",
       "checkFailed": "Impossible de vérifier ton abonnement pour le moment : réessaie dans un instant.",
       "chipCurrent": "Ton grade actuel",
       "chipUpgrade": "Pour toi : {fee} € aujourd'hui",
