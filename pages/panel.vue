@@ -255,6 +255,7 @@
               <option value="active">Actifs</option>
               <option value="unlinked">Actifs sans pseudo</option>
               <option value="unpaid">Impayés</option>
+              <option value="upgrades">Montées de grade</option>
               <option value="ended">Résiliés / suspendus</option>
               <option value="all">Tous</option>
             </select>
@@ -795,6 +796,7 @@ const shownSubs = computed(() => {
     if (filter.value === 'active' && s.status !== 'ACTIVE') return false
     if (filter.value === 'unlinked' && (s.status !== 'ACTIVE' || s.pseudo)) return false
     if (filter.value === 'unpaid' && !s.unpaid) return false
+    if (filter.value === 'upgrades' && !s.upgradedFrom && !s.upgradedTo) return false
     if (filter.value === 'ended' && s.status === 'ACTIVE') return false
     return !q || [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q))
   })
