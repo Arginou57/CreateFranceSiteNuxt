@@ -182,6 +182,9 @@
         }
       ]
     },
+    "impactHours": "≈ {h} h of server paid each month",
+    "impactDays": "≈ {d} days of server paid each month",
+    "impactDaysHours": "≈ {d} days and {h} h of server paid each month",
     "impact": {
       "mecene": "≈ 14 h of server paid each month",
       "bienfaiteur": "≈ 29 h of server paid each month",

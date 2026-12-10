@@ -81,7 +81,18 @@ const gradeData = [
     featured: true, // best seller (owner 2026-12-01)
   },
 ]
-const grades = computed(() => gradeData.map((g) => ({ ...g, perks: perksOf(g.slug), tagline: t(`grades.tagline.${g.slug}`), impact: t(`grades.impact.${g.slug}`) })))
+// hours of server a month of each grade pays, from the panel's monthly cost (server/api/grades/impact.get.ts); the fixed
+// text of the locale files stays as a fallback
+const { data: impactData } = await useFetch<{ hours: Record<string, number> }>('/api/grades/impact', { key: 'grade-impact' })
+function impactOf(slug: string): string {
+  const h = impactData.value?.hours?.[slug]
+  if (!h) return t(`grades.impact.${slug}`)
+  if (h < 48) return t('grades.impactHours', { h })
+  const d = Math.floor(h / 24)
+  const r = h % 24
+  return r ? t('grades.impactDaysHours', { d, h: r }) : t('grades.impactDays', { d })
+}
+const grades = computed(() => gradeData.map((g) => ({ ...g, perks: perksOf(g.slug), tagline: t(`grades.tagline.${g.slug}`), impact: impactOf(g.slug) })))
 const pickOrder = [...gradeData].reverse()
 </script>
 
