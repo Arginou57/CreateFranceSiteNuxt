@@ -57,7 +57,7 @@ import type { ShopCurrentGrade } from '~/composables/useShop'
 
 const { t, locale } = useI18n()
 const route = useRoute()
-const { pseudo, pseudoError, consent, consentError, buyer, grade, current } = useShopState()
+const { pseudo, pseudoError, consent, consentError, buyer, grade, current, currentFor } = useShopState()
 const TRUST = ['delivery', 'fair', 'secure'] as const
 const NAMES: Record<string, string> = { mecene: 'Mécène', bienfaiteur: 'Bienfaiteur', patron: 'Patron' }
 const untilDate = computed(() => (current.value?.until ? new Date(current.value.until + 'T12:00:00').toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }) : '…'))
@@ -67,16 +67,13 @@ function onPseudoInput() {
   pseudoError.value = false
   buyer.value = { state: '', name: '', id: '' }
   current.value = null
+  currentFor.value = ''
   clearTimeout(buyerTimer)
   const name = pseudo.value
   if (!SHOP_PSEUDO_RE.test(name)) return
   buyerTimer = setTimeout(async () => {
-    // already a subscriber? the grade cards then offer an upgrade instead of a second subscription (one retry: the
-    // server's flood guard can refuse a lookup made right after another)
-    const lookUp = (retry: boolean): Promise<void> => $fetch<{ current: ShopCurrentGrade | null; quotes?: Record<string, string>; renewalSoon?: boolean }>('/api/shop/upgrade', { query: { pseudo: name } })
-      .then((r) => { if (pseudo.value === name) current.value = r.current ? { ...r.current, quotes: r.quotes ?? {}, renewalSoon: r.renewalSoon } : null })
-      .catch(() => { if (retry && pseudo.value === name) return new Promise<void>((ok) => setTimeout(() => ok(lookUp(false)), 1500)) })
-    lookUp(true)
+    // already a subscriber? the grade cards then offer an upgrade instead of a second subscription
+    lookupCurrent(name)
     try {
       const r = await $fetch<{ found: boolean; name?: string; id?: string; unknown?: boolean }>('/api/mc/profile', { query: { name } })
       if (pseudo.value !== name || r.unknown) return

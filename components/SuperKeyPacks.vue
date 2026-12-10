@@ -6,7 +6,7 @@
     <header class="shop-family__head">
       <p class="eyebrow">{{ t('shop2.bombs.eyebrow') }}</p>
       <h2 class="shop-family__title">{{ t('superKeys.title') }}</h2>
-      <p class="shop-family__lead">{{ t('superKeys.lead') }} <a href="#superclefs-contenu" class="lead-link">{{ t('shop3.keysContentsLink') }}</a></p>
+      <p class="shop-family__lead">{{ t('superKeys.lead') }} <a href="#superclefs-contenu" class="lead-link" @click.prevent="toContents">{{ t('shop3.keysContentsLink') }}</a></p>
     </header>
 
     <ShopPackPicker v-model="keySize" :packs="packs" :label="t('shop3.keysPacksLabel')">
@@ -38,6 +38,8 @@
 <script setup lang="ts">
 const { t, tm, rt, locale } = useI18n()
 const { keySize } = useShopState()
+// the address keeps #superclefs (the tab), the page only scrolls
+const toContents = () => document.getElementById('superclefs-contenu')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
 // same ids and prices as server/utils/shopPacks.ts (the server decides the amount anyway):
 // 1, 3 + 1 offered, 10 + 4 offered; the price counts the bought ones only

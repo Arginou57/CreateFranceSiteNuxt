@@ -25,8 +25,8 @@
         <span class="tier-name">{{ g.name }}<em v-if="g.featured">{{ t('grades.popular') }}</em></span>
         <!-- the typed pseudo already pays a grade: his grade, or what an upgrade costs today -->
         <span v-if="current && current.tier === g.slug" class="tier-price tier-price--mine">{{ t('shop3.upgrade.chipCurrent') }}</span>
-        <span v-else-if="current && current.quotes[g.slug]" class="tier-price">{{ priceOf(current.quotes[g.slug]) }} €<small>{{ t('shop3.upgrade.today') }}</small></span>
-        <span v-else class="tier-price">{{ priceOf(g.price) }} €<small>{{ t('grades.period') }}</small></span>
+        <span v-else-if="current && current.quotes[g.slug]" class="tier-price">{{ t('grades.price', { price: priceOf(current.quotes[g.slug]) }) }}<small>{{ t('shop3.upgrade.today') }}</small></span>
+        <span v-else class="tier-price">{{ t('grades.price', { price: priceOf(g.price) }) }}<small>{{ t('grades.period') }}</small></span>
       </button>
     </div>
     <div class="grades-container">

@@ -29,7 +29,10 @@ export default defineEventHandler(async (event) => {
 
   if (SUB_EVENTS.has(type)) {
     const out = await syncSubscription(res.id, type)
-    if (type === 'BILLING.SUBSCRIPTION.ACTIVATED' && (await finishUpgrade(res.id))) return { ok: true } // told by finishUpgrade
+    if (type === 'BILLING.SUBSCRIPTION.ACTIVATED') {
+      if (await finishUpgrade(res.id)) return { ok: true } // told by finishUpgrade
+      await warnIfDoubleSub(res.id)
+    }
     if (out.ok) await tell(type, out.rec, !!out.queued)
     return { ok: true }
   }
@@ -43,10 +46,10 @@ export default defineEventHandler(async (event) => {
     const out = await syncSubscription(res.billing_agreement_id, type, { sale: res.id })
     if (out.ok) await tell(type, out.rec, !!out.queued, res.amount?.total, res.amount?.currency)
     // grade upgrade: this payment is the prorated difference; only the bombs the new grade adds, no Christmas gift
-    if (await upgradeFeeBombs(res.billing_agreement_id, res.id, res.amount?.total ?? 0)) {
-      await finishUpgrade(res.billing_agreement_id, true)
-      return { ok: true }
-    }
+    const isFee = await upgradeFeeBombs(res.billing_agreement_id, res.id, res.amount?.total ?? 0)
+    // every payment of an upgrade subscription may finish it (a fee seen late, or the first regular month)
+    await finishUpgrade(res.billing_agreement_id, isFee)
+    if (isFee) return { ok: true }
     await maybeBomb(res.billing_agreement_id, res.id) // every grade: its bomb of the month (power by grade), set off in game
     const gift = await maybeGift(res.billing_agreement_id, res.id, res.create_time ?? new Date().toISOString())
     if (gift) {

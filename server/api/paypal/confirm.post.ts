@@ -21,6 +21,7 @@ export default defineEventHandler(async (event) => {
   // grade upgrade (server/utils/gradeUpgrade.ts): the old subscription is cancelled once the difference is paid; its own
   // Discord line replaces the "new subscription" one
   const upgrade = await finishUpgrade(id)
+  if (out.isNew && !upgrade) await warnIfDoubleSub(id)
   if (out.isNew && !upgrade) {
     await notifyDiscord(`🎉 Nouvel abonnement **${tierName(out.rec)}** pour ${out.rec.pseudo ? `**${out.rec.pseudo}**` : '⚠️ *pseudo inconnu*'}`
       + `${out.queued ? ' → grade envoyé au serveur' : ` (statut PayPal : ${out.rec.status})`} — ${id}`)

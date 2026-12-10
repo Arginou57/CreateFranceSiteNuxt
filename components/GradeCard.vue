@@ -85,6 +85,7 @@
         <p v-else-if="mode === 'soon'" class="mode-box">{{ current?.renewalSoon ? t('shop3.upgrade.soon') : t('shop3.upgrade.unavailable') }}</p>
         <p v-else-if="mode === 'upgrade'" class="mode-box upgrade">{{ t('shop3.upgrade.offer', { from: currentName, name, fee: upgradeFee, date: untilDate, price: displayPrice }) }}</p>
         <!-- the PayPal SDK draws its buttons here (kept in the page, only hidden): the height is reserved so nothing jumps -->
+        <p v-if="cardError" class="mode-box" role="alert">{{ cardError }}</p>
         <div v-show="mode === 'new' || mode === 'upgrade'" class="pay-wrap">
           <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
           <p class="recurring">{{ t('grades.recurring') }}</p>
@@ -110,7 +111,8 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
-const { pseudo, consent, current } = useShopState()
+const { pseudo, consent, current, currentFor } = useShopState()
+const cardError = ref('') // why the PayPal window did not open / failed, shown on the card
 
 // what this card offers to the typed pseudo: a new subscription, an upgrade of the current one (prorated difference
 // paid today, server/utils/gradeUpgrade.ts), or nothing (his grade, a lower one: no downgrade online, owner 2026-12-10)
@@ -204,6 +206,13 @@ onMounted(() => {
       onClick: (_d: any, actions: any) => {
         // pseudo + adult / parent box of the shop's pseudo card (components/ShopPseudoCard.vue)
         if (!shopBuyerReady()) return actions.reject()
+        // the grade lookup of this pseudo must be finished: a subscriber gets an upgrade, never a 2nd subscription
+        if (currentFor.value !== pseudo.value) {
+          cardError.value = t('shop3.upgrade.checking')
+          lookupCurrent(pseudo.value).then((ok) => { cardError.value = ok ? '' : t('shop3.upgrade.checkFailed') })
+          return actions.reject()
+        }
+        cardError.value = ''
         if (mode.value !== 'new' && mode.value !== 'upgrade') return actions.reject()
         const why = giftProblem() // Patron during an offer: who receives the Mecene must be chosen first
         if (why) { giftError.value = why; return actions.reject() }
@@ -230,13 +239,17 @@ onMounted(() => {
         } catch { /* the PayPal webhook delivers the grade anyway */ }
         thanksName.value = pseudo.value
         if (upgrading) {
+          // the old subscription is cancelled by the server once PayPal confirms the difference (gradeUpgrade.ts):
+          // not promised as done here
           thanks.value = t('shop3.upgrade.thanks', { grade: props.name })
-          if (current.value) current.value = { ...current.value, tier: props.slug, quotes: {} }
+          lookupCurrent(pseudo.value)
           return
         }
         const gift = !giftOffer.value ? '' : giftMode.value === 'friend' ? t('grades.gift.thanks', { friend: friendName.value }) : t('grades.gift.thanksLater')
         thanks.value = t(queued ? 'grades.thanks' : 'grades.thanksPending', { id: data.subscriptionID }) + gift
       },
+      // the upgrade could not be prepared (flood guard, renewal too close) or PayPal failed: nothing was charged
+      onError: () => { cardError.value = t('shop3.payError') },
     }).render(selector)
   }).catch(() => { /* PayPal blocked or offline: the card stays without its button */ })
   // The SDK is only fetched when the grades get close to the screen (composables/usePayPal.ts), and the buttons are
@@ -247,6 +260,7 @@ onMounted(() => {
   let near = !('IntersectionObserver' in window)
   let drawn = false
   let ro: ResizeObserver | null = null
+  let io: IntersectionObserver | null = null
   const tryRender = () => {
     if (drawn || !near || el.offsetWidth === 0) return
     drawn = true
@@ -255,14 +269,14 @@ onMounted(() => {
   }
   if ('ResizeObserver' in window) { ro = new ResizeObserver(tryRender); ro.observe(el) }
   if (!near) {
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); near = true; tryRender() }
+    io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io?.disconnect(); near = true; tryRender() }
     }, { rootMargin: '600px 0px' })
     // watch the whole grid: a hidden card never intersects by itself
     io.observe(el.closest('.grades-container') ?? el)
   }
   tryRender()
-  stopObserving = () => ro?.disconnect()
+  stopObserving = () => { ro?.disconnect(); io?.disconnect() }
 })
 let stopObserving = () => {}
 onBeforeUnmount(() => stopObserving())

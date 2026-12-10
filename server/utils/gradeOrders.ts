@@ -44,6 +44,8 @@ export interface SubRecord {
   unpaid?: boolean // PayPal "Impayés": a payment failed and is still owed (outstanding balance)
   upgradedTo?: string // replaced by this subscription (grade upgrade, server/utils/gradeUpgrade.ts): cancelled on purpose
   upgradeIssue?: string // upgrade not finished (different payer, cancel refused): the owner was told on Discord
+  upgradeDone?: boolean // upgrade finished (old subscription cancelled, grade sent)
+  upgradeBusy?: number // finishUpgrade working on it (claim, so two calls never cancel twice)
 }
 
 /** A payment seen by the webhook (amounts in the plan currency; refunds negative). */
@@ -146,7 +148,7 @@ export function parseCustomId(v?: string | null): { pseudo: string | null; frien
 }
 
 /** Months paid in all by a pseudo, every subscription of his counted (gaps allowed): PayPal's billing cycles. */
-function monthsOf(s: Store, pseudo: string): number {
+export function monthsOf(s: Store, pseudo: string): number {
   const p = pseudo.toLowerCase()
   return Object.values(s.subs).filter((r) => r.pseudo?.toLowerCase() === p).reduce((n, r) => n + (r.cycles ?? 0), 0)
 }
@@ -174,6 +176,8 @@ function storeDetails(s: Store, sub: PayPalSubscription, opts: { pseudo?: string
     unpaid: (sub.billing_info?.failed_payments_count ?? 0) > 0 || Number(sub.billing_info?.outstanding_balance?.value ?? 0) > 0,
     upgradedTo: prev?.upgradedTo,
     upgradeIssue: prev?.upgradeIssue,
+    upgradeDone: prev?.upgradeDone,
+    upgradeBusy: prev?.upgradeBusy,
   }
   s.subs[sub.id] = rec
   return { rec, prev }
@@ -202,7 +206,10 @@ export async function syncSubscription(subId: string, reason: string, opts: { ps
   return withStore((s) => {
     const { rec, prev } = storeDetails(s, sub, opts)
     let queued: GradeCommand | null = null
-    if (sub.status === 'ACTIVE' && rec.pseudo && rec.tier) {
+    // an upgrade subscription gets its grade from finishUpgrade, once the difference is seen paid (gradeUpgrade.ts)
+    // (upgrades finished before the upgradeDone flag existed: their old subscription points to them)
+    const upgradePending = /\|up:I-/.test(sub.custom_id ?? '') && !rec.upgradeDone && !Object.values(s.subs).some((r) => r.upgradedTo === sub.id)
+    if (sub.status === 'ACTIVE' && rec.pseudo && rec.tier && !upgradePending) {
       enqueue(s, { sub: subId, pseudo: rec.pseudo, action: 'set', tier: rec.tier, days: daysUntil(rec.nextBilling), months: monthsOf(s, rec.pseudo), reason })
       queued = s.commands[s.commands.length - 1]
     }

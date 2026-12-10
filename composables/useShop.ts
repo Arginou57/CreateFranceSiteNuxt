@@ -29,6 +29,28 @@ export function useShopState() {
     bombSize: useState('shop-bomb-size', () => 1), // 0 = 1, 1 = 3 + 1, 2 = 10 + 4
     keySize: useState('shop-key-size', () => 1),
     current: useState<ShopCurrentGrade | null>('shop-current-grade', () => null),
+    // pseudo whose grade lookup has finished: a grade card never sells a new subscription before it (an existing
+    // subscriber would pay twice; reviewer 2026-12-10)
+    currentFor: useState('shop-current-for', () => ''),
+  }
+}
+
+/**
+ * Looks up the grade a pseudo already pays for (server/api/shop/upgrade.get.ts); true once the answer is known (a
+ * subscriber or not). One retry: the server's flood guard can refuse a lookup made right after another.
+ */
+export async function lookupCurrent(name: string, retry = true): Promise<boolean> {
+  const { pseudo, current, currentFor } = useShopState()
+  try {
+    const r = await $fetch<{ current: ShopCurrentGrade | null; quotes?: Record<string, string>; renewalSoon?: boolean }>('/api/shop/upgrade', { query: { pseudo: name } })
+    if (pseudo.value !== name) return false
+    current.value = r.current ? { ...r.current, quotes: r.quotes ?? {}, renewalSoon: r.renewalSoon } : null
+    currentFor.value = name
+    return true
+  } catch {
+    if (!retry || pseudo.value !== name) return false
+    await new Promise((ok) => setTimeout(ok, 1500))
+    return pseudo.value === name ? lookupCurrent(name, false) : false
   }
 }
 

@@ -903,6 +903,7 @@
     "waiverError": "Tick both boxes above: the purchase is delivered in game at once.",
     "waiversNote": "Asked only once for the bombs and the Super keys.",
     "payFailed": "The payment did not go through: PayPal refused it and nothing was charged. Try again, or pick another way to pay. Reference: {id}",
+    "payUnknown": "The payment could not be confirmed. Don't pay again yet: check your PayPal account, then contact the staff on Discord with reference {id}.",
     "payError": "PayPal could not complete the payment. Nothing was charged: try again in a moment.",
     "upgrade": {
       "current": "This is your current rank (renewed on {date}).",
@@ -913,12 +914,14 @@
       "today": "today",
       "then": "then {price} a month from {date}",
       "chipUpgrade2": "Upgrade from {from}",
+      "checking": "Checking your subscription… try again in a moment.",
+      "checkFailed": "Your subscription can't be checked right now: try again in a moment.",
       "chipCurrent": "Your current rank",
       "chipUpgrade": "For you: €{fee} today",
       "chipLower": "Below your rank",
       "chipSoon": "Change after your renewal",
-      "pseudoSub": "{name} subscriber, renewed on {date}: you can move up a rank by paying just the difference (see the cards).",
-      "thanks": "You are now {grade}! The rank arrives in game within 2 minutes, and your old subscription is cancelled automatically."
+      "pseudoSub": "{name} subscriber, next renewal on {date}: you can move up a rank by paying just the difference (see the cards).",
+      "thanks": "You are now {grade}! The rank arrives in game within 2 minutes. Your old subscription is cancelled automatically once PayPal confirms the difference; if it isn't within 24 hours, contact the staff."
     },
     "bombsLead": "A boost for the whole server for 30 minutes. You buy a power; the kind (fishing, loot, XP or ores) is chosen in game when you set the bomb off."
   },

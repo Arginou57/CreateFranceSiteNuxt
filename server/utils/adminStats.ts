@@ -285,7 +285,7 @@ export async function dashboard(force = false) {
     }
   }).sort((x, y) => (rank[x.status] ?? 9) - (rank[y.status] ?? 9) || y.price - x.price || (x.since ?? '').localeCompare(y.since ?? ''))
 
-  const active = subscribers.filter((s) => s.status === 'ACTIVE')
+  const active = subscribers.filter((s) => s.status === 'ACTIVE' && !s.upgradedTo) // replaced by an upgrade: not counted
   const paying = active.filter((s) => !s.unpaid) // PayPal "Impayés" stay ACTIVE while it retries: not counted as income
   const byTier: Record<string, number> = { Mecene: 0, Bienfaiteur: 0, Patron: 0 }
   for (const s of active) byTier[s.tier] = (byTier[s.tier] ?? 0) + 1

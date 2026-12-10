@@ -62,7 +62,7 @@
                 <span class="k-label">Perçu en {{ monthWord }}</span>
                 <span class="k-value">{{ eur(data.thisMonth.net) }}</span>
                 <span class="k-sub">net, après frais PayPal · {{ data.thisMonth.payments }} paiement(s)</span>
-                <span class="k-sub" :class="sameDayDelta >= 0 ? 'up' : 'down'">{{ sameDayDelta >= 0 ? '▲ +' : '▼ −' }}{{ eur(Math.abs(sameDayDelta)) }} par rapport au {{ dayNum }} {{ prevMonthWord }}</span>
+                <span class="k-sub" :class="sameDayDelta >= 0 ? 'd-up' : 'd-down'">{{ sameDayDelta >= 0 ? '▲ +' : '▼ −' }}{{ eur(Math.abs(sameDayDelta)) }} par rapport au {{ dayNum }} {{ prevMonthWord }}</span>
               </div>
               <div class="d-kpi">
                 <span class="k-label">Ligne rouge ({{ eur(data.monthlyCost) }})</span>
@@ -75,13 +75,13 @@
                 <span class="k-label">Projection fin {{ monthWord }}</span>
                 <span class="k-value">≈ {{ eur(projection) }}</span>
                 <span class="k-sub">si les {{ dueThisMonth.length }} renouvellement(s) prévus passent</span>
-                <span class="k-sub" :class="projection >= data.monthlyCost ? 'up' : 'warn'">{{ data.monthlyCost ? Math.round(projection / data.monthlyCost * 100) : 0 }} % de la ligne rouge</span>
+                <span class="k-sub" :class="projection >= data.monthlyCost ? 'd-up' : 'd-warn'">{{ data.monthlyCost ? Math.round(projection / data.monthlyCost * 100) : 0 }} % de la ligne rouge</span>
               </div>
               <div class="d-kpi">
                 <span class="k-label">Abonnés actifs</span>
                 <span class="k-value">{{ data.activeCount }}</span>
                 <span class="k-sub">{{ eur(data.mrr) }} par mois attendus</span>
-                <span class="k-sub"><span class="up">+{{ newThisMonth }} nouveau(x)</span> ce mois-ci<template v-if="data.unpaidCount"> · <span class="warn">{{ data.unpaidCount }} impayé(s)</span></template></span>
+                <span class="k-sub"><span class="d-up">+{{ newThisMonth }} nouveau(x)</span> ce mois-ci<template v-if="data.unpaidCount"> · <span class="d-warn">{{ data.unpaidCount }} impayé(s)</span></template></span>
               </div>
             </div>
 
@@ -103,14 +103,14 @@
                   <div class="m-bars">
                     <button v-for="m in shownMonths" :key="m.month" type="button" class="m-slot" :class="{ picked: detail?.month === m.month }"
                             :aria-label="monthName(m.month) + ' : ' + eur(m.net)"
-                            @mouseenter="hoverMonth = m" @mouseleave="hoverMonth = null" @focus="hoverMonth = m" @blur="hoverMonth = null" @click="openMonth(m.month)">
+                            @mouseenter="hoverMonth = m.month" @mouseleave="hoverMonth = null" @focus="hoverMonth = m.month" @blur="hoverMonth = null" @click="openMonth(m.month)">
                       <span class="m-stack" :class="{ est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / mMax * 100 + '%' }">
                         <span v-if="m.net > 0" class="m-val">{{ Math.round(m.net) }} €</span>
                         <span v-if="m.shopNet > 0" class="m-shop" :style="{ height: Math.min(100, m.shopNet / Math.max(m.net, 0.01) * 100) + '%' }" />
                         <span class="m-sub" />
                       </span>
                       <span class="m-label">{{ monthShort(m.month) }}</span>
-                      <span v-if="hoverMonth === m" class="tip">
+                      <span v-if="hoverMonth === m.month" class="tip">
                         <strong>{{ monthName(m.month) }}</strong>
                         <span><i class="sw" style="background: #D4764E" />Abonnements {{ eur(m.net - m.shopNet) }}</span>
                         <span><i class="sw" style="background: #9085e9" />Boutique {{ eur(m.shopNet) }}</span>
@@ -153,7 +153,7 @@
                       <span class="muted">{{ prevMonthCap }} au {{ hoverDay }} : {{ eur(cumPrev[hoverDay - 1]) }}</span>
                     </span>
                   </template>
-                  <div class="d-ticks"><span v-for="d in [1, 8, 15, 22, 29]" :key="d" :style="{ left: dX(d) + '%' }">{{ d }}</span></div>
+                  <div class="d-ticks"><span v-for="d in dTicks" :key="d" :style="{ left: dX(d) + '%' }">{{ d }}</span></div>
                 </div>
               </section>
             </div>
@@ -230,7 +230,7 @@
                   <summary>Voir les {{ data.shop.purchases.length }} achat(s) et leur livraison</summary>
                   <div v-for="b in data.shop.purchases" :key="b.id" class="pay-line">
                     <span>{{ dateTime(b.time) }} · <strong>{{ b.pseudo || '—' }}</strong> · {{ b.label }}</span>
-                    <span :class="b.delivery === 'failed' ? 'error' : b.delivery === 'pending' ? 'warn' : 'muted'">{{ b.delivery === 'done' ? 'livré' : b.delivery === 'failed' ? 'échec' : b.delivery === 'pending' ? 'en attente' : '—' }}</span>
+                    <span :class="b.delivery === 'failed' ? 'error' : b.delivery === 'pending' ? 'd-warn' : 'muted'">{{ b.delivery === 'done' ? 'livré' : b.delivery === 'failed' ? 'échec' : b.delivery === 'pending' ? 'en attente' : '—' }}</span>
                   </div>
                 </details>
               </section>
@@ -259,7 +259,7 @@
                   <strong>{{ calDay }} {{ monthWord }}{{ calDay === dayNum ? " (aujourd'hui)" : '' }} · {{ calItems.length ? calItems.length + ' renouvellement(s)' : 'aucun renouvellement' }}</strong>
                   <button v-for="i in calItems" :key="i.key" type="button" class="pay-line link" @click="openSub(i.sub)">
                     <span>{{ i.who }} <span class="muted">· {{ i.tier }}</span></span>
-                    <span class="strong" :class="i.state === 'ok' ? 'okText' : i.state === 'fail' ? 'warn' : ''">{{ eur(i.amount) }}{{ i.state === 'ok' ? ' ✓' : i.state === 'fail' ? ' · échec' : ' · prévu' }}</span>
+                    <span class="strong" :class="i.state === 'ok' ? 'okText' : i.state === 'fail' ? 'd-warn' : ''">{{ eur(i.amount) }}{{ i.state === 'ok' ? ' ✓' : i.state === 'fail' ? ' · échec' : ' · prévu' }}</span>
                   </button>
                 </div>
               </section>
@@ -267,8 +267,8 @@
               <div class="d-side">
                 <section class="d-card todo" :class="{ calm: !todoTotal }">
                   <div class="d-card-head"><h3>À traiter · {{ todoTotal }}</h3><a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">Ouvrir dans Abonnés →</a></div>
-                  <span class="todo-line"><span>Abonnés sans pseudo lié</span><strong>{{ data.unlinked }}</strong></span>
-                  <span class="todo-line"><span>Paiements en échec (PayPal réessaie)</span><strong>{{ data.unpaidCount }}</strong></span>
+                  <span class="todo-line"><span>Abonnés sans pseudo lié</span><strong>{{ subStats.unlinked }}</strong></span>
+                  <span class="todo-line"><span>Paiements en échec (PayPal réessaie)</span><strong>{{ subStats.unpaid }}</strong></span>
                   <span class="todo-line" :class="{ off: !failedDeliveries }"><span>Livraisons en jeu en échec ce mois-ci</span><strong>{{ failedDeliveries }}</strong></span>
                 </section>
 
@@ -382,12 +382,12 @@
                   <span>Aucun pseudo lié : le grade n'est pas renouvelé en jeu.</span>
                   <span class="sc-link">
                     <input v-model="linkInput[selSub.id]" placeholder="Pseudo Minecraft" maxlength="16" spellcheck="false" aria-label="Pseudo Minecraft à lier">
-                    <button class="btn small primary" :disabled="linking === selSub.id">Lier</button>
+                    <button class="btn small primary" :disabled="linking === selSub.id || !(linkInput[selSub.id] || '').trim()">Lier</button>
                   </span>
                 </form>
                 <p v-if="selSub.unpaid && isLive(selSub)" class="sc-alert">Paiement en échec : PayPal réessaie, le grade reste en jeu quelques jours.</p>
                 <p v-if="selSub.upgradeIssue" class="sc-alert">Montée de grade à vérifier : {{ selSub.upgradeIssue === 'payer' ? 'payée par un autre compte PayPal' : selSub.upgradeIssue === 'cancel' ? "l'ancien abonnement n'a pas pu être résilié" : selSub.upgradeIssue }}.</p>
-                <p v-if="linkMsg" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
+                <p v-if="linkMsg && linkMsgSub === selSub.id" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
 
                 <section>
                   <h3>Abonnement</h3>
@@ -432,6 +432,7 @@
               </aside>
             </div>
           </template>
+          <p v-if="linkMsg && !linkMsgSub" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
           <form class="card import" @submit.prevent="importSubs">
             <h3>Ajouter des abonnés par leur identifiant PayPal</h3>
             <p class="muted small">Sur paypal.com → Gérer les abonnements → Abonnements, copiez les identifiants <code>I-…</code> (un ou plusieurs, n'importe quel
@@ -682,13 +683,15 @@ const loadError = ref('')
 const refreshing = ref(false)
 const players = ref<{ players: number; max: number } | null>(null)
 const launcher = ref<any>(null)
-const hover = ref<any>(null)
 const search = ref('')
 const filter = ref('live')
+// "now" of the panel, refreshed with each data load: a page left open follows midnight and the change of month
+const clock = ref(Date.now())
 const linkInput = reactive<Record<string, string>>({})
 const linking = ref('')
 const detail = ref<any>(null)
 const linkMsg = ref<{ ok: boolean; text: string } | null>(null)
+const linkMsgSub = ref('') // subscription the message is about ('' = the import form)
 const pw = reactive({ current: '', next: '', again: '' })
 const pwMsg = ref<{ ok: boolean; text: string } | null>(null)
 const needCode = ref(false)
@@ -812,6 +815,7 @@ async function load(force: boolean) {
   if (force) refreshing.value = true
   try {
     data.value = await $fetch('/api/admin/dashboard', { query: force ? { refresh: '1' } : {} })
+    clock.value = Date.now()
     if (!costMsg.value) { costInput.value = data.value.monthlyCost; goalInput.value = data.value.publicGoal }
     if (!promoMsg.value && data.value.promo) Object.assign(promoForm, data.value.promo)
     loadError.value = ''
@@ -848,9 +852,11 @@ async function linkSub(id: string) {
   linking.value = id
   try {
     const r = await $fetch<any>('/api/admin/link', { method: 'POST', body: { sub: id, pseudo } })
+    linkMsgSub.value = id
     linkMsg.value = { ok: true, text: `${id} lié à ${pseudo}` + (r.queued ? ` : grade envoyé pour ${r.days} jours (appliqué d'ici 90 s, ou à sa prochaine connexion).` : ' (abonnement non actif : pas de grade envoyé).') }
     await load(false)
   } catch (e) {
+    linkMsgSub.value = id
     linkMsg.value = { ok: false, text: errText(e) }
   } finally {
     linking.value = ''
@@ -858,6 +864,7 @@ async function linkSub(id: string) {
 }
 
 async function importSubs() {
+  linkMsgSub.value = ''
   linkMsg.value = null
   importing.value = true
   try {
@@ -927,11 +934,17 @@ const DAY_MS = 86_400_000
 const TIER_FR: Record<string, string> = { Mecene: 'Mécène', Bienfaiteur: 'Bienfaiteur', Patron: 'Patron' }
 const tierLabel = (t: string) => TIER_FR[t] ?? t
 const isLive = (s: any) => s.status === 'ACTIVE' && !s.upgradedTo // a replaced subscription stays ACTIVE a moment at PayPal
-const sameMonth = (iso: any, ref = new Date()) => { if (!iso) return false; const d = new Date(iso); return d.getFullYear() === ref.getFullYear() && d.getMonth() === ref.getMonth() }
-const relDays = (iso: any) => (iso ? Math.ceil((Date.parse(iso) - Date.now()) / DAY_MS) : 9999)
+const sameMonth = (iso: any, ref = new Date(clock.value)) => { if (!iso) return false; const d = new Date(iso); return d.getFullYear() === ref.getFullYear() && d.getMonth() === ref.getMonth() }
+// calendar days between today and iso (not 24 h slices: due at 10:00 today is "aujourd'hui" at 9:00)
+const startOfDay = (t: number) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
+const relDays = (iso: any) => (iso ? Math.round((startOfDay(Date.parse(iso)) - startOfDay(clock.value)) / DAY_MS) : 9999)
 const paidThisMonth = (s: any) => isLive(s) && sameMonth(s.lastPayment)
+// a renewal still to come this month, whatever was paid earlier in the month (an upgrade difference, a late retry);
+// a payment made for that date (PayPal's details not refreshed yet) closes it
+const isDue = (s: any) => isLive(s) && !!s.nextBilling && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0
+  && !(s.lastPayment && Date.parse(s.lastPayment) >= Date.parse(s.nextBilling) - 3 * DAY_MS)
 const needsCare = (s: any) => isLive(s) && (s.unpaid || !s.pseudo || !!s.upgradeIssue)
-const monthWord = computed(() => new Date().toLocaleDateString('fr-FR', { month: 'long' }))
+const monthWord = computed(() => new Date(clock.value).toLocaleDateString('fr-FR', { month: 'long' }))
 function subState(s: any): { key: string; label: string } {
   if (s.upgradedTo) return { key: 'off', label: 'Remplacé' }
   if (s.status !== 'ACTIVE') return { key: 'off', label: STATUS[s.status] || s.status }
@@ -940,15 +953,15 @@ function subState(s: any): { key: string; label: string } {
 }
 function renewLabel(s: any): string {
   if (!isLive(s)) return s.upgradedTo ? 'montée de grade' : 'dernier paiement'
-  if (paidThisMonth(s)) return `payé le ${new Date(s.lastPayment).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} ✓`
+  if (paidThisMonth(s) && !isDue(s)) return `payé le ${new Date(s.lastPayment).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} ✓`
   const d = relDays(s.nextBilling)
   return d === 9999 ? '' : d < 0 ? `en retard de ${-d} j` : d === 0 ? "aujourd'hui" : d === 1 ? 'demain' : `dans ${d} j`
 }
-const renewClass = (s: any) => (isLive(s) && !paidThisMonth(s) && relDays(s.nextBilling) < 0 ? 'late' : paidThisMonth(s) ? 'paid' : '')
+const renewClass = (s: any) => (isLive(s) && !paidThisMonth(s) && relDays(s.nextBilling) < 0 ? 'late' : paidThisMonth(s) && !isDue(s) ? 'paid' : '')
 const SUB_VIEWS: { id: string; label: () => string; test: (s: any) => boolean; always?: boolean }[] = [
   { id: 'live', label: () => 'En cours', test: isLive, always: true },
   { id: 'todo', label: () => 'À traiter', test: needsCare, always: true },
-  { id: 'month', label: () => `À renouveler en ${monthWord.value}`, test: (s) => isLive(s) && !paidThisMonth(s) && (sameMonth(s.nextBilling) || relDays(s.nextBilling) < 0), always: true },
+  { id: 'month', label: () => `À renouveler en ${monthWord.value}`, test: (s) => isDue(s) || (isLive(s) && !paidThisMonth(s) && relDays(s.nextBilling) < 0), always: true },
   { id: 'upgrades', label: () => 'Montées de grade', test: (s) => !!(s.upgradedFrom || s.upgradedTo) },
   { id: 'ended', label: () => 'Terminés', test: (s) => !isLive(s), always: true },
 ]
@@ -957,12 +970,12 @@ const subViews = computed(() => SUB_VIEWS.map((v) => ({ id: v.id, label: v.label
   .filter((v) => v.always || v.n || filter.value === v.id))
 const subStats = computed(() => {
   const live = allSubs.value.filter(isLive)
-  const toRenew = live.filter((s) => !paidThisMonth(s) && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0)
+  const toRenew = live.filter((s) => isDue(s) && !s.unpaid) // same list as the dashboard projection
   const paid = live.filter(paidThisMonth)
   return {
     live: live.length,
     toRenew: toRenew.length, toRenewSum: toRenew.reduce((n, s) => n + s.price, 0), soon: toRenew.filter((s) => relDays(s.nextBilling) <= 2).length,
-    paid: paid.length, paidSum: paid.reduce((n, s) => n + (s.payments?.[0]?.gross ?? s.price), 0), upgrades: paid.filter((s) => s.upgradedFrom).length,
+    paid: paid.length, paidSum: live.reduce((n, s) => n + (s.payments ?? []).filter((p: any) => !p.refund && sameMonth(p.time)).reduce((m: number, p: any) => m + p.gross, 0), 0), upgrades: paid.filter((s) => s.upgradedFrom).length,
     todo: live.filter(needsCare).length, unpaid: live.filter((s) => s.unpaid).length, unlinked: live.filter((s) => !s.pseudo).length,
     issues: live.filter((s) => s.upgradeIssue).length,
   }
@@ -983,11 +996,16 @@ const shownSubs = computed(() => {
   return [...list].sort(by[subSort.value] ?? by.renew)
 })
 const selSub = computed<any>(() => allSubs.value.find((s: any) => s.id === selId.value) ?? null)
+watch(selId, () => { if (linkMsgSub.value) { linkMsg.value = null; linkMsgSub.value = '' } })
+const onEsc = (e: KeyboardEvent) => { if (e.key === 'Escape' && selId.value) selId.value = '' }
+onMounted(() => window.addEventListener('keydown', onEsc))
+onBeforeUnmount(() => window.removeEventListener('keydown', onEsc))
 async function copyId(id: string) {
   try { await navigator.clipboard.writeText(id); copied.value = id; setTimeout(() => { if (copied.value === id) copied.value = '' }, 1500) } catch { /* no clipboard */ }
 }
 function giveTo(pseudo: string) {
   giveForm.pseudo = pseudo
+  selId.value = '' // the card (full screen on phones) does not reopen on the way back
   tab.value = 'server'
   nextTick(() => document.querySelector('.give-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 }
@@ -999,20 +1017,20 @@ const monthsShown = ref(6)
 const calDay = ref(new Date().getDate())
 const WEEKDAYS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.']
 const estNet = (p: number) => p - (p * 0.029 + 0.35) // PayPal's standard French rate, for renewals not paid yet
-const now0 = new Date()
-const dayNum = now0.getDate()
-const daysInMonth = new Date(now0.getFullYear(), now0.getMonth() + 1, 0).getDate()
-const prevMonthWord = new Date(now0.getFullYear(), now0.getMonth() - 1, 15).toLocaleDateString('fr-FR', { month: 'long' })
+const now0 = computed(() => new Date(clock.value))
+const dayNum = computed(() => now0.value.getDate())
+const daysInMonth = computed(() => new Date(now0.value.getFullYear(), now0.value.getMonth() + 1, 0).getDate())
+const prevMonthWord = computed(() => new Date(now0.value.getFullYear(), now0.value.getMonth() - 1, 15).toLocaleDateString('fr-FR', { month: 'long' }))
 const upFirst = (x: string) => x.replace(/^./, (c) => c.toUpperCase())
-const todayLong = upFirst(now0.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))
+const todayLong = computed(() => upFirst(now0.value.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })))
 const monthCap = computed(() => upFirst(monthWord.value))
-const prevMonthCap = upFirst(prevMonthWord)
+const prevMonthCap = computed(() => upFirst(prevMonthWord.value))
 const cumul = (arr: number[]) => { let n = 0; return arr.map((v) => (n += v)) }
 const cumThis = computed<number[]>(() => cumul(data.value?.days?.this ?? Array(31).fill(0)))
 const cumPrev = computed<number[]>(() => cumul(data.value?.days?.prev ?? Array(31).fill(0)))
-const sameDayDelta = computed(() => (data.value ? data.value.thisMonth.net - (cumPrev.value[dayNum - 1] ?? 0) : 0))
+const sameDayDelta = computed(() => (data.value ? data.value.thisMonth.net - (cumPrev.value[dayNum.value - 1] ?? 0) : 0))
 // renewals still to come this month (live, not unpaid, not paid this month, due from today on)
-const dueThisMonth = computed(() => allSubs.value.filter((s: any) => isLive(s) && !s.unpaid && !paidThisMonth(s) && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0))
+const dueThisMonth = computed(() => allSubs.value.filter((s: any) => isDue(s) && !s.unpaid))
 const dueByDay = computed<Record<number, number>>(() => {
   const out: Record<number, number> = {}
   for (const s of dueThisMonth.value) { const d = new Date(s.nextBilling).getDate(); out[d] = (out[d] ?? 0) + estNet(s.price) }
@@ -1021,8 +1039,9 @@ const dueByDay = computed<Record<number, number>>(() => {
 const projection = computed(() => (data.value?.thisMonth.net ?? 0) + Object.values(dueByDay.value).reduce((n, v) => n + v, 0))
 const cumForecast = computed<number[]>(() => {
   const out: number[] = []
-  let n = cumThis.value[dayNum - 1] ?? 0
-  for (let d = 1; d <= 31; d++) { if (d > dayNum) n += dueByDay.value[d] ?? 0; out.push(d <= dayNum ? cumThis.value[d - 1] : n) }
+  // today's renewals not paid yet count from tomorrow on the curve (the projection includes them too)
+  let n = (cumThis.value[dayNum.value - 1] ?? 0) + (dueByDay.value[dayNum.value] ?? 0)
+  for (let d = 1; d <= 31; d++) { if (d > dayNum.value) n += dueByDay.value[d] ?? 0; out.push(d <= dayNum.value ? cumThis.value[d - 1] : n) }
   return out
 })
 const newThisMonth = computed(() => allSubs.value.filter((s: any) => isLive(s) && sameMonth(s.since) && !s.upgradedFrom).length)
@@ -1032,18 +1051,18 @@ const niceMax = (v: number) => { const step = v > 400 ? 100 : v > 150 ? 50 : 20;
 const mMax = computed(() => niceMax(Math.max(10, (data.value?.monthlyCost ?? 0) * 1.08, ...shownMonths.value.map((m) => m.net))))
 const mGrid = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(mMax.value * f)))
 // day-by-day chart (x / y in % of the plot)
-const dMax = computed(() => niceMax(Math.max(20, ...cumForecast.value.slice(0, daysInMonth), ...cumPrev.value.slice(0, daysInMonth))))
+const dMax = computed(() => niceMax(Math.max(20, ...cumForecast.value.slice(0, daysInMonth.value), ...cumPrev.value.slice(0, daysInMonth.value))))
 const dGrid = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(dMax.value * f)))
-const dX = (d: number) => ((d - 1) / Math.max(1, daysInMonth - 1)) * 100
+const dX = (d: number) => ((d - 1) / Math.max(1, daysInMonth.value - 1)) * 100
 const dY = (v: number) => (v / dMax.value) * 100
 const dPaths = computed(() => {
   const pt = (d: number, v: number) => `${(dX(d) * 10).toFixed(1)},${(200 - dY(v) * 2).toFixed(1)}`
-  const actual = Array.from({ length: dayNum }, (_, i) => pt(i + 1, cumThis.value[i]))
-  const forecast = Array.from({ length: daysInMonth - dayNum + 1 }, (_, i) => pt(dayNum + i, cumForecast.value[dayNum + i - 1]))
-  const prev = Array.from({ length: daysInMonth }, (_, i) => pt(i + 1, cumPrev.value[i]))
+  const actual = Array.from({ length: dayNum.value }, (_, i) => pt(i + 1, cumThis.value[i]))
+  const forecast = Array.from({ length: daysInMonth.value - dayNum.value + 1 }, (_, i) => pt(dayNum.value + i, cumForecast.value[dayNum.value + i - 1]))
+  const prev = Array.from({ length: daysInMonth.value }, (_, i) => pt(i + 1, cumPrev.value[i]))
   return {
     actual: 'M' + actual.join(' L'),
-    area: 'M' + actual.join(' L') + ` L${(dX(dayNum) * 10).toFixed(1)},200 L0,200 Z`,
+    area: 'M' + actual.join(' L') + ` L${(dX(dayNum.value) * 10).toFixed(1)},200 L0,200 Z`,
     forecast: 'M' + forecast.join(' L'),
     prev: 'M' + prev.join(' L'),
   }
@@ -1074,7 +1093,8 @@ const lastPurchase = computed(() => {
   return b ? `Dernier achat : ${b.pseudo || '?'}, ${b.label}, ${ago(Date.parse(b.time))}` : "Aucun achat d'item ce mois-ci."
 })
 // renewal calendar of the current month (Monday first)
-const calOffset = (new Date(now0.getFullYear(), now0.getMonth(), 1).getDay() + 6) % 7
+const calOffset = computed(() => (new Date(now0.value.getFullYear(), now0.value.getMonth(), 1).getDay() + 6) % 7)
+const dTicks = computed(() => [1, 8, 15, 22, 29].filter((d) => d <= daysInMonth.value))
 type CalEntry = { key: string; sub: string; who: string; tier: string; amount: number; state: 'ok' | 'due' | 'fail' }
 const calEntries = computed(() => {
   const out: Record<number, CalEntry[]> = {}
@@ -1082,20 +1102,19 @@ const calEntries = computed(() => {
   for (const s of allSubs.value) {
     const who = s.pseudo || `${s.payerName || 'Pseudo à lier'} (à lier)`
     for (const p of s.payments ?? []) {
-      if (p.refund || !sameMonth(p.time)) continue
+      if (p.refund || p.estimated || !sameMonth(p.time)) continue
       push(new Date(p.time).getDate(), { key: s.id + p.time, sub: s.id, who, tier: tierLabel(s.tier) + (s.upgradedFrom && sameMonth(s.since) ? ' (montée)' : ''), amount: p.gross, state: 'ok' })
     }
-    if (isLive(s) && !paidThisMonth(s) && sameMonth(s.nextBilling)) {
-      const late = relDays(s.nextBilling) < 0
-      if (late && !s.unpaid) continue // PayPal's date moved past without a failure: the next sync fixes it
-      // an unpaid one is a failure on its (past or today's) date; a later date stays expected, flagged in the label
-      const failed = s.unpaid && relDays(s.nextBilling) <= 0
-      push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier) + (s.unpaid && !failed ? ' · impayé en cours' : ''), amount: s.price, state: failed ? 'fail' : 'due' })
+    if (isLive(s) && sameMonth(s.nextBilling)) {
+      const d0 = relDays(s.nextBilling)
+      // unpaid: a failure on its past or today's date; a later date stays expected, flagged in the label
+      if (isDue(s)) push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier) + (s.unpaid && d0 > 0 ? ' · impayé en cours' : ''), amount: s.price, state: s.unpaid && d0 <= 0 ? 'fail' : 'due' })
+      else if (d0 < 0 && s.unpaid && !paidThisMonth(s)) push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier), amount: s.price, state: 'fail' })
     }
   }
   return out
 })
-const calDays = computed(() => Array.from({ length: daysInMonth }, (_, i) => {
+const calDays = computed(() => Array.from({ length: daysInMonth.value }, (_, i) => {
   const d = i + 1
   const list = calEntries.value[d] ?? []
   const total = list.reduce((n, e) => n + e.amount, 0)
@@ -1112,14 +1131,14 @@ function openSub(id: string) {
 }
 // what to do
 const failedDeliveries = computed(() => (data.value?.commands ?? []).filter((c: any) => c.doneAt && c.ok === false && sameMonth(c.doneAt)).length)
-const todoTotal = computed(() => (data.value?.unlinked ?? 0) + (data.value?.unpaidCount ?? 0) + failedDeliveries.value)
+const todoTotal = computed(() => subStats.value.todo + failedDeliveries.value) // same subscribers as the « À traiter » view
 // recent activity: payments, upgrades, refunds, shop purchases, failed deliveries
 const feed = computed(() => {
   const ev: { key: string; t: number; text: string; color: string }[] = []
   for (const s of allSubs.value) {
     const who = s.pseudo || s.payerName || s.id
     const pays = s.payments ?? []
-    for (const p of pays.slice(0, 2)) {
+    for (const p of pays.filter((x: any) => !x.estimated).slice(0, 2)) {
       const t = Date.parse(p.time)
       const firstOfUpgrade = s.upgradedFrom && p === pays[pays.length - 1]
       const text = p.refund ? `Remboursement : ${who}, ${eur(-p.gross)}`
@@ -1139,7 +1158,6 @@ const feed = computed(() => {
 // ---- formatting (French, Paris time)
 const fmtEur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
 const eur = (n: number) => fmtEur.format(n || 0)
-const eurShort = (n: number) => `${n} €`
 const date = (d: any) => (d ? new Date(d).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', year: 'numeric' }) : '—')
 const dateTime = (d: any) => (d ? new Date(d).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—')
 const monthName = (k: string) => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) }
@@ -1320,9 +1338,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .d-kpi .k-sub { font-size: 0.76rem; color: var(--text-secondary); }
 .d-kpi .meter { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .d-kpi .meter .fill { height: 100%; background: var(--terre-cuite); }
-.up { color: var(--sauge) !important; }
-.down { color: #ff8a80 !important; }
-.warn { color: var(--mandarine) !important; }
+/* dashboard colour words (own names: .warn is used by other parts of the panel) */
+.d-up, .k-sub.d-up { color: var(--sauge); }
+.d-down, .k-sub.d-down { color: #ff8a80; }
+.d-warn, .k-sub.d-warn, .strong.d-warn { color: var(--mandarine); }
 .d-row { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; align-items: start; }
 .d-row.two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 .d-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }

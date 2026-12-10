@@ -8,6 +8,8 @@ const ORDER_RE = /^[A-Z0-9]{10,24}$/
 const recent = new Map<string, number>()
 // PayPal's advice: these refusals are fixed by the buyer choosing another card / funding source (actions.restart())
 const RETRY = new Set(['INSTRUMENT_DECLINED', 'PAYER_ACTION_REQUIRED', 'TRANSACTION_REFUSED'])
+// one Discord alert per order (a refused order id replayed must not flood the channel)
+const alerted = new Set<string>()
 
 export default defineEventHandler(async (event) => {
   const ip = getRequestIP(event, { xForwardedFor: true }) ?? '?'
@@ -25,10 +27,14 @@ export default defineEventHandler(async (event) => {
     console.warn(`[shop] order ${id} not delivered: ${out.why}${order.captureIssue ? ` (${order.captureIssue})` : ''}`)
     const shop = parseShopCustomId(order.purchase_units?.[0]?.custom_id)
     const capStatus = order.purchase_units?.[0]?.payments?.captures?.[0]?.status
-    const reason = capStatus === 'PENDING' ? 'pending' : order.captureIssue || order.status === 'APPROVED' ? 'declined' : 'other'
-    if (shop) {
+    const reason = capStatus === 'PENDING' ? 'pending' : capStatus === 'COMPLETED' ? 'paid' : order.captureIssue || order.status === 'APPROVED' ? 'declined' : 'other'
+    if (alerted.size > 2000) alerted.clear()
+    if (shop && !alerted.has(id)) {
+      alerted.add(id)
       const payer = [order.payer?.name?.given_name, order.payer?.name?.surname].filter(Boolean).join(' ')
-      await notifyDiscord(reason === 'pending'
+      await notifyDiscord(reason === 'paid'
+        ? `⚠️ Boutique : achat de **${shop.pseudo}** (${shopPackLabel(shop.pack)}) ENCAISSÉ mais pas livré (${out.why}) : livre-le à la main (panneau, Grades en jeu › Offrir) ou rembourse (${id})`
+        : reason === 'pending'
         ? `⏳ Boutique : paiement de **${shop.pseudo}** (${shopPackLabel(shop.pack)}, ${shop.pack.price} €) **retenu par PayPal** : livré automatiquement quand PayPal le libère (${id})`
         : `⚠️ Boutique : achat de **${shop.pseudo}** (${shopPackLabel(shop.pack)}, ${shop.pack.price} €) **non encaissé**, aucun argent prélevé. PayPal : ${order.captureIssue ?? out.why}${payer ? ` · payeur ${payer}` : ''} (${id})`)
     }

@@ -24,8 +24,11 @@
       <span v-else class="waivers-note">{{ t('shop3.waiversNote') }}</span>
     </fieldset>
 
-    <div v-if="thanks" class="thanks" role="status">{{ thanks }}</div>
-    <div v-if="failed" class="failed" role="alert">{{ failed }}</div>
+    <!-- always in the page (screen readers announce what appears inside) -->
+    <div role="status" aria-live="polite" class="live">
+      <div v-if="thanks" class="thanks">{{ thanks }}</div>
+      <div v-if="failed" class="failed">{{ failed }}</div>
+    </div>
     <!-- the PayPal SDK draws its two buttons (PayPal + card) here: the height is reserved so nothing jumps -->
     <div ref="box" class="paypal" />
   </div>
@@ -58,6 +61,7 @@ function ready(): boolean {
 }
 
 let stop = () => {}
+let orderedFor = ''
 onMounted(() => {
   if (!box.value) return
   const el = box.value
@@ -65,13 +69,22 @@ onMounted(() => {
     loadPayPalOrders().then((sdk) => {
       sdk.Buttons({
         style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'pay', height: 45 },
-        onClick: (_d: any, actions: any) => (ready() ? actions.resolve() : actions.reject()),
-        // props read at click time: the button always buys the pack chosen right now
-        createOrder: async () => (await $fetch<{ id: string }>('/api/shop/order', {
-          method: 'POST', body: { pack: props.packId, pseudo: pseudo.value, consent: consent.value, immediate: immediate.value, waiver: waiver.value },
-        })).id,
+        onClick: (_d: any, actions: any) => {
+          if (!ready()) return actions.reject()
+          thanks.value = ''
+          failed.value = ''
+          return actions.resolve()
+        },
+        // pack and pseudo frozen when the order is created: the page may change while PayPal is open, the thanks
+        // name the player the order delivers to
+        createOrder: async () => {
+          orderedFor = pseudo.value
+          return (await $fetch<{ id: string }>('/api/shop/order', {
+            method: 'POST', body: { pack: props.packId, pseudo: orderedFor, consent: consent.value, immediate: immediate.value, waiver: waiver.value },
+          })).id
+        },
         onApprove: async (data: any, actions: any) => {
-          const name = pseudo.value
+          const name = orderedFor || pseudo.value
           failed.value = ''
           try {
             const r = await $fetch<{ count: number }>('/api/shop/capture', { method: 'POST', body: { orderID: data.orderID } })
@@ -81,7 +94,9 @@ onMounted(() => {
             // card or PayPal balance refused: PayPal reopens its window to pick another way to pay (its documented advice)
             if (d.retry) return actions.restart()
             if (d.reason === 'pending') thanks.value = t(props.kind === 'bomb' ? 'bombs.thanksPending' : 'superKeys.thanksPending', { id: data.orderID })
-            else failed.value = t('shop3.payFailed', { id: data.orderID })
+            // "nothing charged" only when PayPal refused the capture; any other error (network, timeout...) is unknown
+            else if (d.reason === 'declined') failed.value = t('shop3.payFailed', { id: data.orderID })
+            else failed.value = t('shop3.payUnknown', { id: data.orderID })
           }
         },
         onError: () => { failed.value = t('shop3.payError') },
