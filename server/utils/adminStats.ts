@@ -19,6 +19,7 @@ interface TxnCache { months: Record<string, MonthCache>; error?: { status: numbe
 let cache: TxnCache | null = null
 let syncing: Promise<void> | null = null
 let lastRanksPoll = 0
+const startedAt = Date.now() // the last poll is kept in memory: just after a restart, "no contact" is not a failure
 
 export function markRanksPoll() { lastRanksPoll = Date.now() }
 
@@ -308,6 +309,7 @@ export async function dashboard(force = false) {
     pendingCommands: commands.filter((x) => !x.doneAt).length,
     commands: commands.slice(0, 30),
     ranksLastPoll: lastRanksPoll || null,
+    siteStartedAt: startedAt,
     paypal: {
       syncedAt: Math.max(0, ...Object.values(c.months).map((m) => m.fetchedAt)) || null,
       historyFrom: (useRuntimeConfig().paypalHistoryStart as string) || '2025-01',

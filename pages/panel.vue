@@ -916,7 +916,8 @@ async function changePw() {
 }
 
 // ---- derived
-const ranksDown = computed(() => data.value && (!data.value.ranksLastPoll || Date.now() - data.value.ranksLastPoll > 10 * 60_000))
+// the site forgets the last contact when it restarts (deploy): no alarm during the first 5 minutes, Ranks polls every 90 s
+const ranksDown = computed(() => data.value && (data.value.ranksLastPoll ? Date.now() - data.value.ranksLastPoll > 10 * 60_000 : Date.now() - (data.value.siteStartedAt ?? 0) > 5 * 60_000))
 const goalPct = computed(() => (data.value?.monthlyCost ? Math.max(0, data.value.thisMonth.net) / data.value.monthlyCost * 100 : 0))
 // ---- subscribers tab (owner 2026-12-10): views, key figures, sort, the selected subscriber's card
 const subSort = ref('renew')
@@ -1087,7 +1088,9 @@ const calEntries = computed(() => {
     if (isLive(s) && !paidThisMonth(s) && sameMonth(s.nextBilling)) {
       const late = relDays(s.nextBilling) < 0
       if (late && !s.unpaid) continue // PayPal's date moved past without a failure: the next sync fixes it
-      push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier), amount: s.price, state: late || s.unpaid ? 'fail' : 'due' })
+      // an unpaid one is a failure on its (past or today's) date; a later date stays expected, flagged in the label
+      const failed = s.unpaid && relDays(s.nextBilling) <= 0
+      push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier) + (s.unpaid && !failed ? ' · impayé en cours' : ''), amount: s.price, state: failed ? 'fail' : 'due' })
     }
   }
   return out
