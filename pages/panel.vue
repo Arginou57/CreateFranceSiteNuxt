@@ -134,20 +134,24 @@
                 <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0" role="button" :class="{ picked: detail?.month === m.month }"
                      @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null"
                      @click="openMonth(m.month)" @keydown.enter="openMonth(m.month)">
-                  <div class="bar" :class="{ current: m.month === data.thisMonth.month, est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }" />
+                  <div class="bar" :class="{ current: m.month === data.thisMonth.month, est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }">
+                    <div v-if="m.shopNet > 0 && m.net > 0" class="bar-shop" :style="{ height: Math.min(100, m.shopNet / m.net * 100) + '%' }" />
+                  </div>
                   <span class="bar-label">{{ monthShort(m.month) }}</span>
                   <div v-if="hover === m" class="tip">
                     <strong>{{ monthName(m.month) }}</strong>
                     <span>Net {{ eur(m.net) }}</span>
                     <span class="muted">Brut {{ eur(m.gross) }} · frais {{ eur(m.fee) }}</span>
                     <span class="muted">{{ m.payments }} paiement(s){{ m.refunds ? ' · ' + m.refunds + ' remboursement(s)' : '' }}</span>
-                    <span v-if="m.shopPayments" class="muted">dont boutique {{ eur(m.shopNet) }} net ({{ m.shopPayments }} achat(s))</span>
+                    <span><i class="key grade" /> Abonnements {{ eur(m.net - m.shopNet) }}</span>
+                    <span><i class="key shop" /> Boutique {{ eur(m.shopNet) }}{{ m.shopPayments ? ' (' + m.shopPayments + ' achat(s))' : '' }}</span>
                     <span v-if="m.estimated" class="muted">dont {{ m.estimated }} reconstitué(s), frais estimés</span>
                     <span :class="m.net >= data.monthlyCost ? 'okText' : 'error'">{{ m.net >= data.monthlyCost ? 'Frais du serveur couverts' : 'Il manquait ' + eur(data.monthlyCost - m.net) }}</span>
                   </div>
                 </div>
               </div>
             </div>
+            <p class="muted small chart-legend"><span><i class="key grade" /> Abonnements (grades)</span> <span><i class="key shop" /> Boutique (Super clefs, bombes)</span></p>
             <p v-if="data.months.some((m: any) => m.estimated)" class="muted small est-legend">
               <span class="swatch" /> Barres hachurées : mois reconstitués d'après les abonnements (prix du grade × mois payés comptés par PayPal ;
               frais PayPal estimés à 2,9 % + 0,35 €). Les vrais montants les remplacent dès que l'historique PayPal est accessible.
@@ -841,7 +845,13 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 .grid-line span { position: absolute; left: -2.8rem; top: -0.55rem; font-size: 0.7rem; color: var(--text-secondary); }
 .bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--glass-border); }
 .bar-slot { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; }
-.bar { width: 62%; max-width: 44px; background: var(--terre-cuite-dark); border-radius: 4px 4px 0 0; transition: background 0.15s; }
+.bar { width: 62%; max-width: 44px; background: var(--terre-cuite-dark); border-radius: 4px 4px 0 0; transition: background 0.15s; display: flex; flex-direction: column; overflow: hidden; }
+.bar-shop { flex: none; width: 100%; background: #9b5de5; border-bottom: 1px solid rgba(0, 0, 0, 0.35); }
+.bar-slot:hover .bar-shop, .bar-slot:focus .bar-shop { background: #c77dff; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 0.25rem; }
+.key.grade { background: var(--terre-cuite); }
+.key.shop { background: #9b5de5; }
+.chart-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 0 0 0.6rem; }
 .bar.current { background: var(--terre-cuite); }
 .bar-slot:hover .bar, .bar-slot:focus .bar { background: var(--terre-cuite-light); }
 /* rebuilt months: same hue, hatched at 45° (identity never by colour alone) */
