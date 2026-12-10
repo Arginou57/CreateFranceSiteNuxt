@@ -43,6 +43,11 @@ const parisMonth = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', 
 export function monthOf(iso: string | number | Date): string {
   return parisMonth.format(new Date(iso)).slice(0, 7)
 }
+const parisDay = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', day: 'numeric' })
+/** Day of the month (1-31) in Paris time. */
+function dayOf(iso: string | number | Date): number {
+  return Number(parisDay.format(new Date(iso)))
+}
 
 function utcMonths(from: string, until: Date): string[] {
   const out: string[] = []
@@ -192,10 +197,14 @@ export async function dashboard(force = false) {
     }
   }
   const months = Object.fromEntries(keys.map((k) => [k, { month: k, gross: 0, fee: 0, net: 0, payments: 0, refunds: 0, estimated: 0, shopGross: 0, shopFee: 0, shopNet: 0, shopPayments: 0 }]))
+  // net money per day of this month and of the previous one (dashboard: day-by-day curve, "same date last month")
+  const prevKeyD = keys[keys.length - 2]
+  const days = { this: Array(31).fill(0) as number[], prev: Array(31).fill(0) as number[] }
   for (const p of pays.values()) {
     const k = monthOf(p.time)
     const m = months[k]
     if (!m || p.currency !== 'EUR') continue
+    if (k === nowKey || k === prevKeyD) days[k === nowKey ? 'this' : 'prev'][dayOf(p.time) - 1] += p.gross - p.fee
     m.gross += p.gross
     m.fee += p.fee
     if (p.refund) m.refunds++
@@ -288,6 +297,7 @@ export async function dashboard(force = false) {
     prevMonth: months[prevKey],
     months: keys.map((k) => months[k]),
     shop: { kinds: shopKinds, purchases: shopPurchases.slice(0, 50) },
+    days: { this: days.this.map(round), prev: days.prev.map(round) },
     mrr: round(paying.reduce((n, s) => n + s.price, 0)),
     mrrNet: round(paying.reduce((n, s) => n + s.price - estFee(s.price), 0)), // after PayPal's standard fees
     unpaidCount: active.length - paying.length,

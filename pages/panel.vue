@@ -30,9 +30,13 @@
 
         <!-- ============ DASHBOARD ============ -->
         <section v-if="tab === 'dash'">
-          <div class="head-row">
-            <h2>Tableau de bord</h2>
-            <span class="muted small">{{ data ? 'Mis à jour ' + ago(data.generatedAt) : 'Chargement…' }}</span>
+          <!-- dashboard (owner 2026-12-10, approved mockup): where I stand this month -> money over time -> who pays
+               what -> what is coming (renewal calendar) -> what to do (to fix, server, recent activity) -->
+          <div class="dash-head">
+            <div>
+              <h2>Tableau de bord</h2>
+              <p class="muted small">{{ todayLong }}{{ data ? ' · données PayPal à jour ' + ago(data.generatedAt) : '' }}</p>
+            </div>
             <button class="btn ghost small" :disabled="refreshing" @click="load(true)">{{ refreshing ? 'Actualisation…' : 'Actualiser depuis PayPal' }}</button>
           </div>
 
@@ -41,123 +45,121 @@
               La double authentification n'est pas activée : avec le seul mot de passe, quelqu'un qui le devine voit tous les abonnés et leurs e-mails.
               <a href="#" @click.prevent="tab = 'settings'">L'activer (QR code)</a>
             </p>
-            <p v-if="data.paypal.historyOk" class="banner ok">
-              Historique PayPal réel chargé (depuis {{ monthName(data.paypal.historyFrom) }}) : les montants sont ceux encaissés, plus aucune estimation.
-              <template v-if="data.paypal.unmatched"> {{ data.paypal.unmatched }} paiement(s) d'abonnement sans identifiant d'abonnement : comptés dans les mois, pas dans les totaux par abonné.</template>
-            </p>
             <p v-if="data.paypal.error" class="banner warn">
-              Historique PayPal indisponible ({{ data.paypal.error.message }}).
-              <template v-if="data.paypal.error.status === 403">
-                Activez <strong>Transaction search</strong> dans developer.paypal.com → Live → Default App → Features, puis attendez quelques heures.
-                En attendant, seuls les paiements reçus depuis la mise en place du webhook sont comptés.
-              </template>
-            </p>
-            <p v-if="data.unlinked" class="banner warn">
-              {{ data.unlinked }} abonné(s) actif(s) sans pseudo : leur grade n'est pas renouvelé automatiquement.
-              <a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">Les lier</a>
+              Historique PayPal indisponible ({{ data.paypal.error.message }}) : seuls les paiements vus par le webhook sont comptés.
+              <template v-if="data.paypal.error.status === 403">Activez <strong>Transaction search</strong> dans developer.paypal.com → Live → Default App → Features.</template>
             </p>
             <p v-if="ranksDown" class="banner warn">
-              Le serveur Minecraft n'a pas contacté le site depuis {{ data.ranksLastPoll ? ago(data.ranksLastPoll) : 'le dernier redémarrage du site' }}
-              (config/ranks-boutique-web.json ou serveur éteint).
+              Le serveur Minecraft n'a pas contacté le site depuis {{ data.ranksLastPoll ? ago(data.ranksLastPoll) : 'le dernier redémarrage du site' }} : les livraisons attendent.
             </p>
           </div>
+          <p v-if="!data" class="muted">Chargement…</p>
 
-          <div v-if="data" class="tiles">
-            <div class="tile hero">
-              <span class="label">Perçu ce mois-ci</span>
-              <span class="value">{{ eur(data.thisMonth.net) }}</span>
-              <span class="sub">{{ eur(data.thisMonth.gross) }} brut − {{ eur(data.thisMonth.fee) }} de frais PayPal · {{ data.thisMonth.payments }} paiement(s)</span>
-              <span class="sub">dont {{ eur(data.thisMonth.net - data.thisMonth.shopNet) }} de grades · {{ eur(data.thisMonth.shopNet) }} de boutique (items)</span>
-              <span v-if="data.thisMonth.estimated" class="sub est-note">dont {{ data.thisMonth.estimated }} reconstitué(s) d'après les abonnements (frais estimés)</span>
-              <span class="sub" :class="delta >= 0 ? 'up' : 'down'">
-                {{ delta >= 0 ? '▲' : '▼' }} {{ eur(Math.abs(delta)) }} par rapport à {{ monthName(data.prevMonth.month) }} ({{ eur(data.prevMonth.net) }})
-              </span>
-            </div>
-            <div class="tile goal" :class="{ reached: goalPct >= 100 }">
-              <span class="label">Ligne rouge : frais du serveur</span>
-              <span class="value">{{ Math.floor(goalPct) }} %</span>
-              <div class="meter" role="meter" :aria-valuenow="Math.round(goalPct)" aria-valuemin="0" aria-valuemax="100" aria-label="Frais du serveur couverts ce mois-ci">
-                <div class="fill" :style="{ width: Math.min(100, goalPct) + '%' }" />
+          <template v-if="data">
+            <!-- 1. where I stand this month -->
+            <div class="d-kpis">
+              <div class="d-kpi lead">
+                <span class="k-label">Perçu en {{ monthWord }}</span>
+                <span class="k-value">{{ eur(data.thisMonth.net) }}</span>
+                <span class="k-sub">net, après frais PayPal · {{ data.thisMonth.payments }} paiement(s)</span>
+                <span class="k-sub" :class="sameDayDelta >= 0 ? 'up' : 'down'">{{ sameDayDelta >= 0 ? '▲ +' : '▼ −' }}{{ eur(Math.abs(sameDayDelta)) }} par rapport au {{ dayNum }} {{ prevMonthWord }}</span>
               </div>
-              <span class="sub">{{ eur(data.thisMonth.net) }} perçus sur {{ eur(data.monthlyCost) }} ce mois-ci
-                {{ goalPct >= 100 ? '· couverts ✓' : '· il manque ' + eur(data.monthlyCost - data.thisMonth.net) }}</span>
-              <span class="sub" :class="data.mrrNet >= data.monthlyCost ? 'up' : 'down'">
-                Si tous les abonnés actifs renouvellent : {{ eur(data.mrrNet) }} net
-                ({{ data.mrrNet >= data.monthlyCost ? 'ligne rouge dépassée de ' + eur(data.mrrNet - data.monthlyCost) : 'il manquerait ' + eur(data.monthlyCost - data.mrrNet) }})
-              </span>
+              <div class="d-kpi">
+                <span class="k-label">Ligne rouge ({{ eur(data.monthlyCost) }})</span>
+                <span class="k-value">{{ Math.floor(goalPct) }} %</span>
+                <div class="meter" role="meter" :aria-valuenow="Math.round(goalPct)" aria-valuemin="0" aria-valuemax="100" aria-label="Frais du serveur couverts ce mois-ci"><div class="fill" :style="{ width: Math.min(100, goalPct) + '%' }" /></div>
+                <span class="k-sub">{{ goalPct >= 100 ? 'frais du serveur couverts ✓' : 'il manque ' + eur(data.monthlyCost - data.thisMonth.net) + ' ce mois-ci' }}</span>
+                <span v-if="data.publicGoal" class="k-sub">objectif public : {{ Math.min(100, Math.floor(Math.max(0, data.thisMonth.net) / data.publicGoal * 100)) }} % de {{ eur(data.publicGoal) }}</span>
+              </div>
+              <div class="d-kpi">
+                <span class="k-label">Projection fin {{ monthWord }}</span>
+                <span class="k-value">≈ {{ eur(projection) }}</span>
+                <span class="k-sub">si les {{ dueThisMonth.length }} renouvellement(s) prévus passent</span>
+                <span class="k-sub" :class="projection >= data.monthlyCost ? 'up' : 'warn'">{{ data.monthlyCost ? Math.round(projection / data.monthlyCost * 100) : 0 }} % de la ligne rouge</span>
+              </div>
+              <div class="d-kpi">
+                <span class="k-label">Abonnés actifs</span>
+                <span class="k-value">{{ data.activeCount }}</span>
+                <span class="k-sub">{{ eur(data.mrr) }} par mois attendus</span>
+                <span class="k-sub"><span class="up">+{{ newThisMonth }} nouveau(x)</span> ce mois-ci<template v-if="data.unpaidCount"> · <span class="warn">{{ data.unpaidCount }} impayé(s)</span></template></span>
+              </div>
             </div>
-            <div class="tile">
-              <span class="label">Objectif public du site</span>
-              <span class="value">{{ data.publicGoal ? Math.min(100, Math.floor(Math.max(0, data.thisMonth.net) / data.publicGoal * 100)) : 0 }} %</span>
-              <span class="sub">de {{ eur(data.publicGoal) }} (jauge affichée aux joueurs, en pourcentage seulement ; mise à jour toutes les 10 min)</span>
-            </div>
-            <div class="tile shop">
-              <span class="label">Boutique ce mois-ci <span class="muted">(items, hors grades)</span></span>
-              <span class="value">{{ eur(data.thisMonth.shopNet) }}</span>
-              <span class="sub">{{ data.thisMonth.shopPayments }} achat(s) · {{ eur(data.thisMonth.shopGross) }} brut − {{ eur(data.thisMonth.shopFee) }} de frais</span>
-              <span class="sub">
-                <span class="tier-chip" data-tier="superkey">♦ Super clefs : {{ data.shop.kinds.superkey.units }} ({{ data.shop.kinds.superkey.purchases }} achat(s), {{ eur(data.shop.kinds.superkey.net) }})</span>
-                <span class="tier-chip" data-tier="bomb">💣 Bombes : {{ data.shop.kinds.bomb.units }} ({{ data.shop.kinds.bomb.purchases }} achat(s), {{ eur(data.shop.kinds.bomb.net) }})</span>
-              </span>
-              <span class="sub">{{ monthName(data.prevMonth.month) }} : {{ eur(data.prevMonth.shopNet) }} ({{ data.prevMonth.shopPayments }} achat(s))</span>
-            </div>
-            <div class="tile">
-              <span class="label">Abonnés actifs</span>
-              <span class="value">{{ data.activeCount }}</span>
-              <span class="sub">
-                <span v-for="(n, tier) in data.byTier" :key="tier" class="tier-chip" :data-tier="tier">{{ tier }} {{ n }}</span>
-              </span>
-              <span v-if="data.unpaidCount" class="sub down">
-                dont {{ data.unpaidCount }} en impayé (paiement échoué, PayPal réessaie) · <a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">voir</a>
-              </span>
-            </div>
-            <div class="tile">
-              <span class="label">Revenu mensuel attendu</span>
-              <span class="value">{{ eur(data.mrr) }}</span>
-              <span class="sub">si tous les abonnés à jour renouvellent (brut, impayés exclus)</span>
-            </div>
-            <div class="tile">
-              <span class="label">Joueurs en ligne</span>
-              <span class="value">{{ players ? players.players : '—' }}<small v-if="players">/{{ players.max }}</small></span>
-              <span class="sub">Serveur : {{ data.ranksLastPoll ? 'liaison boutique ' + ago(data.ranksLastPoll) : 'liaison boutique inconnue' }}</span>
-            </div>
-          </div>
 
-          <div v-if="data" class="card chart-card">
-            <h3>Argent perçu par mois <span class="muted small">(net, après frais PayPal)</span></h3>
-            <div class="chart" role="img" :aria-label="'Argent perçu net sur 12 mois, maximum ' + eur(chartMax)">
-              <div class="grid-line" v-for="g in gridLines" :key="g" :style="{ bottom: (g / chartMax) * 100 + '%' }"><span>{{ eurShort(g) }}</span></div>
-              <div v-if="data.monthlyCost" class="goal-line" :style="{ bottom: (data.monthlyCost / chartMax) * 100 + '%' }">
-                <span>Ligne rouge {{ eur(data.monthlyCost) }}</span>
-              </div>
-              <div class="bars">
-                <div v-for="m in data.months" :key="m.month" class="bar-slot" tabindex="0" role="button" :class="{ picked: detail?.month === m.month }"
-                     @mouseenter="hover = m" @mouseleave="hover = null" @focus="hover = m" @blur="hover = null"
-                     @click="openMonth(m.month)" @keydown.enter="openMonth(m.month)">
-                  <div class="bar" :class="{ current: m.month === data.thisMonth.month, est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / chartMax * 100 + '%' }">
-                    <div v-if="m.shopNet > 0 && m.net > 0" class="bar-shop" :style="{ height: Math.min(100, m.shopNet / m.net * 100) + '%' }" />
-                  </div>
-                  <span class="bar-label">{{ monthShort(m.month) }}</span>
-                  <div v-if="hover === m" class="tip">
-                    <strong>{{ monthName(m.month) }}</strong>
-                    <span>Net {{ eur(m.net) }}</span>
-                    <span class="muted">Brut {{ eur(m.gross) }} · frais {{ eur(m.fee) }}</span>
-                    <span class="muted">{{ m.payments }} paiement(s){{ m.refunds ? ' · ' + m.refunds + ' remboursement(s)' : '' }}</span>
-                    <span><i class="key grade" /> Abonnements {{ eur(m.net - m.shopNet) }}</span>
-                    <span><i class="key shop" /> Boutique {{ eur(m.shopNet) }}{{ m.shopPayments ? ' (' + m.shopPayments + ' achat(s))' : '' }}</span>
-                    <span v-if="m.estimated" class="muted">dont {{ m.estimated }} reconstitué(s), frais estimés</span>
-                    <span :class="m.net >= data.monthlyCost ? 'okText' : 'error'">{{ m.net >= data.monthlyCost ? 'Frais du serveur couverts' : 'Il manquait ' + eur(data.monthlyCost - m.net) }}</span>
+            <!-- 2. money over time -->
+            <div class="d-row two">
+              <section class="d-card">
+                <div class="d-card-head">
+                  <h3>Revenus par mois <span class="muted small">net, après frais</span></h3>
+                  <div class="d-legend">
+                    <span><i class="sw" style="background: #D4764E" />Abonnements</span>
+                    <span><i class="sw" style="background: #9085e9" />Boutique</span>
+                    <span><i class="sw dash" />Ligne rouge</span>
+                    <select v-model.number="monthsShown" aria-label="Période" class="d-period"><option :value="6">6 mois</option><option :value="12">12 mois</option></select>
                   </div>
                 </div>
-              </div>
+                <div class="mchart" role="img" :aria-label="'Revenus nets par mois, ligne rouge ' + eur(data.monthlyCost)">
+                  <div v-for="g in mGrid" :key="g" class="m-grid" :style="{ bottom: g / mMax * 100 + '%' }"><span>{{ g }} €</span></div>
+                  <div v-if="data.monthlyCost" class="m-red" :style="{ bottom: Math.min(100, data.monthlyCost / mMax * 100) + '%' }"><span>Ligne rouge {{ eur(data.monthlyCost) }}</span></div>
+                  <div class="m-bars">
+                    <button v-for="m in shownMonths" :key="m.month" type="button" class="m-slot" :class="{ picked: detail?.month === m.month }"
+                            :aria-label="monthName(m.month) + ' : ' + eur(m.net)"
+                            @mouseenter="hoverMonth = m" @mouseleave="hoverMonth = null" @focus="hoverMonth = m" @blur="hoverMonth = null" @click="openMonth(m.month)">
+                      <span class="m-stack" :class="{ est: m.estimated && m.estimated === m.payments }" :style="{ height: Math.max(0, m.net) / mMax * 100 + '%' }">
+                        <span v-if="m.net > 0" class="m-val">{{ Math.round(m.net) }} €</span>
+                        <span v-if="m.shopNet > 0" class="m-shop" :style="{ height: Math.min(100, m.shopNet / Math.max(m.net, 0.01) * 100) + '%' }" />
+                        <span class="m-sub" />
+                      </span>
+                      <span class="m-label">{{ monthShort(m.month) }}</span>
+                      <span v-if="hoverMonth === m" class="tip">
+                        <strong>{{ monthName(m.month) }}</strong>
+                        <span><i class="sw" style="background: #D4764E" />Abonnements {{ eur(m.net - m.shopNet) }}</span>
+                        <span><i class="sw" style="background: #9085e9" />Boutique {{ eur(m.shopNet) }}</span>
+                        <span class="muted">Total {{ eur(m.net) }} · {{ data.monthlyCost ? Math.round(m.net / data.monthlyCost * 100) : 0 }} % de la ligne rouge</span>
+                        <span class="muted">{{ m.payments }} paiement(s) · clic : le détail</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <p class="muted small">Clique sur un mois pour voir chaque transaction PayPal, comptée ou non, et pourquoi.</p>
+              </section>
+
+              <section class="d-card">
+                <div class="d-card-head">
+                  <h3>{{ monthCap }}, jour par jour <span class="muted small">cumulé, net</span></h3>
+                  <div class="d-legend">
+                    <span><i class="sw line" />Perçu</span>
+                    <span><i class="sw line dashed" />Prévu</span>
+                    <span><i class="sw line grey" />{{ prevMonthCap }}</span>
+                  </div>
+                </div>
+                <div class="dchart" role="img" :aria-label="'Cumul du mois : ' + eur(data.thisMonth.net) + ' au ' + dayNum + ', environ ' + eur(projection) + ' prévus à la fin du mois'">
+                  <div v-for="g in dGrid" :key="g" class="m-grid" :style="{ bottom: g / dMax * 100 + '%' }"><span>{{ g }} €</span></div>
+                  <svg class="d-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path :d="dPaths.prev" fill="none" stroke="#8C7E74" stroke-width="1.5" stroke-dasharray="2 5" vector-effect="non-scaling-stroke" />
+                    <path :d="dPaths.area" fill="rgba(212,118,78,0.14)" />
+                    <path :d="dPaths.actual" fill="none" stroke="#D4764E" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                    <path :d="dPaths.forecast" fill="none" stroke="#D4764E" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
+                  </svg>
+                  <span class="d-today" :style="{ left: dX(dayNum) + '%', bottom: dY(cumThis[dayNum - 1]) + '%' }" />
+                  <div class="d-hits">
+                    <span v-for="d in daysInMonth" :key="d" class="d-hit" @mouseenter="hoverDay = d" @mouseleave="hoverDay = 0" />
+                  </div>
+                  <template v-if="hoverDay">
+                    <span class="d-cross" :style="{ left: dX(hoverDay) + '%' }" />
+                    <span class="tip d-tip" :style="{ left: Math.min(70, Math.max(18, dX(hoverDay))) + '%' }">
+                      <strong>{{ hoverDay }} {{ monthWord }}{{ hoverDay === dayNum ? " (aujourd'hui)" : hoverDay > dayNum ? ' (prévu)' : '' }}</strong>
+                      <span>{{ hoverDay > dayNum ? 'Cumul prévu' : 'Cumul perçu' }} : {{ eur(hoverDay > dayNum ? cumForecast[hoverDay - 1] : cumThis[hoverDay - 1]) }}</span>
+                      <span class="muted">{{ hoverDay > dayNum ? (dueByDay[hoverDay] ? 'Renouvellements : ' + eur(dueByDay[hoverDay]) : 'Aucun renouvellement') : (data.days.this[hoverDay - 1] ? 'Reçu ce jour : ' + eur(data.days.this[hoverDay - 1]) : 'Rien reçu ce jour') }}</span>
+                      <span class="muted">{{ prevMonthCap }} au {{ hoverDay }} : {{ eur(cumPrev[hoverDay - 1]) }}</span>
+                    </span>
+                  </template>
+                  <div class="d-ticks"><span v-for="d in [1, 8, 15, 22, 29]" :key="d" :style="{ left: dX(d) + '%' }">{{ d }}</span></div>
+                </div>
+              </section>
             </div>
-            <p class="muted small chart-legend"><span><i class="key grade" /> Abonnements (grades)</span> <span><i class="key shop" /> Boutique (Super clefs, bombes)</span></p>
-            <p v-if="data.months.some((m: any) => m.estimated)" class="muted small est-legend">
-              <span class="swatch" /> Barres hachurées : mois reconstitués d'après les abonnements (prix du grade × mois payés comptés par PayPal ;
-              frais PayPal estimés à 2,9 % + 0,35 €). Les vrais montants les remplacent dès que l'historique PayPal est accessible.
-            </p>
-            <p class="muted small">Cliquez sur un mois pour voir chaque transaction PayPal, comptée ou non, et pourquoi.</p>
-            <div v-if="detail" class="month-detail">
+
+            <!-- detail of a month (click on a bar) -->
+            <div v-if="detail" class="card month-detail">
               <div class="head-row">
                 <h3>Détail de {{ monthName(detail.month) }}</h3>
                 <button class="btn ghost small" @click="detail = null">Fermer</button>
@@ -191,59 +193,106 @@
               <template v-if="detail.notPaid.length">
                 <h3 class="np-title">Abonnés actifs sans paiement compté ce mois-là ({{ detail.notPaid.length }})</h3>
                 <ul class="plain small">
-                  <li v-for="n in detail.notPaid" :key="n.sub">
-                    <strong>{{ n.pseudo || n.payer || n.sub }}</strong> — {{ n.tier }} · abonné depuis {{ date(n.since) }} · dernier paiement {{ date(n.lastPayment) }}
-                  </li>
+                  <li v-for="n in detail.notPaid" :key="n.sub"><strong>{{ n.pseudo || n.payer || n.sub }}</strong> — {{ n.tier }} · abonné depuis {{ date(n.since) }} · dernier paiement {{ date(n.lastPayment) }}</li>
                 </ul>
               </template>
             </div>
-            <details class="table-view">
-              <summary>Voir le tableau</summary>
-              <table>
-                <thead><tr><th>Mois</th><th>Paiements</th><th>dont estimés</th><th>Brut</th><th>Frais</th><th>Net</th><th>dont boutique (net)</th></tr></thead>
-                <tbody>
-                  <tr v-for="m in [...data.months].reverse()" :key="m.month">
-                    <td>{{ monthName(m.month) }}</td><td>{{ m.payments }}</td><td>{{ m.estimated || '' }}</td><td>{{ eur(m.gross) }}</td><td>{{ eur(m.fee) }}</td><td>{{ eur(m.net) }}</td><td>{{ m.shopPayments ? eur(m.shopNet) + ' (' + m.shopPayments + ')' : '' }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </details>
-          </div>
 
-          <div v-if="data" class="card">
-            <h3>Achats boutique de {{ monthName(data.thisMonth.month) }} <span class="muted small">(Super clefs et bombes)</span></h3>
-            <p v-if="!data.shop.purchases.length" class="muted">Aucun achat d'item ce mois-ci.</p>
-            <div v-else class="table-wrap">
-              <table>
-                <thead><tr><th>Date</th><th>Joueur</th><th>Achat</th><th>Prix</th><th>Livraison en jeu</th></tr></thead>
-                <tbody>
-                  <tr v-for="b in data.shop.purchases" :key="b.id">
-                    <td>{{ dateTime(b.time) }}</td>
-                    <td><strong>{{ b.pseudo || '—' }}</strong><div class="id">{{ b.id }}</div></td>
-                    <td>{{ b.kind === 'superkey' ? '♦' : '💣' }} {{ b.label }}</td>
-                    <td class="num">{{ eur(b.gross) }}</td>
-                    <td>
-                      <span v-if="b.delivery === 'done'" class="status" data-status="ACTIVE">Livré</span>
-                      <span v-else-if="b.delivery === 'failed'" class="status" data-status="CANCELLED">Échec</span>
-                      <span v-else-if="b.delivery === 'pending'" class="status" data-status="PENDING">En attente</span>
-                      <span v-else class="muted small">—</span>
-                      <div v-if="b.message" class="small muted">{{ b.message }}</div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <!-- 3. who pays what -->
+            <div class="d-row three">
+              <section class="d-card">
+                <h3>Par grade <span class="muted small">par mois, abonnés actifs</span></h3>
+                <div v-for="t in tierRows" :key="t.tier" class="hbar">
+                  <div class="hbar-top"><strong>{{ t.name }}</strong><span class="muted">{{ t.count }} abonné(s) · <span class="strong">{{ eur(t.money) }}</span></span></div>
+                  <div class="hbar-track"><div class="hbar-fill" :style="{ width: t.pct + '%' }" /></div>
+                </div>
+                <p v-if="tierRows.length && tierRows[0].money" class="muted small">{{ tierRows[0].name }} fait {{ tierRows[0].moneyShare }} % du revenu avec {{ tierRows[0].countShare }} % des abonnés.</p>
+              </section>
+
+              <section class="d-card">
+                <h3>Paiements d'abonnement <span class="muted small">par mois</span></h3>
+                <div class="cchart">
+                  <div v-for="m in subCounts" :key="m.month" class="c-slot" :title="monthName(m.month) + ' : ' + m.n + ' paiement(s)'">
+                    <span class="c-bar" :style="{ height: m.n / subCountMax * 100 + '%' }"><span class="c-val">{{ m.n || '' }}</span></span>
+                    <span class="c-label">{{ monthShort(m.month) }}</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="d-card">
+                <h3>Boutique en {{ monthWord }} <span class="muted small">hors grades</span></h3>
+                <div v-for="k in shopRows" :key="k.name" class="hbar">
+                  <div class="hbar-top"><strong>{{ k.name }}</strong><span class="muted">{{ k.count }} · <span class="strong">{{ eur(k.net) }}</span></span></div>
+                  <div class="hbar-track"><div class="hbar-fill shop" :style="{ width: k.pct + '%' }" /></div>
+                </div>
+                <p class="muted small d-sep">{{ lastPurchase }}</p>
+                <details v-if="data.shop.purchases.length" class="d-more">
+                  <summary>Voir les {{ data.shop.purchases.length }} achat(s) et leur livraison</summary>
+                  <div v-for="b in data.shop.purchases" :key="b.id" class="pay-line">
+                    <span>{{ dateTime(b.time) }} · <strong>{{ b.pseudo || '—' }}</strong> · {{ b.label }}</span>
+                    <span :class="b.delivery === 'failed' ? 'error' : b.delivery === 'pending' ? 'warn' : 'muted'">{{ b.delivery === 'done' ? 'livré' : b.delivery === 'failed' ? 'échec' : b.delivery === 'pending' ? 'en attente' : '—' }}</span>
+                  </div>
+                </details>
+              </section>
             </div>
-          </div>
 
-          <div v-if="data" class="card">
-            <h3>Prochains renouvellements <span class="muted small">(7 jours)</span></h3>
-            <p v-if="!upcoming.length" class="muted">Aucun dans les 7 prochains jours.</p>
-            <ul v-else class="plain">
-              <li v-for="s in upcoming" :key="s.id">
-                <strong>{{ s.pseudo || s.payerName || s.id }}</strong> — {{ s.tier }} {{ eur(s.price) }} le {{ date(s.nextBilling) }}
-              </li>
-            </ul>
-          </div>
+            <!-- 4. what is coming, what to do -->
+            <div class="d-row cal">
+              <section class="d-card">
+                <div class="d-card-head">
+                  <h3>Calendrier des renouvellements <span class="muted small">{{ monthWord }} {{ now0.getFullYear() }}</span></h3>
+                  <div class="d-legend">
+                    <span><i class="sw" style="background: rgba(143,174,139,0.45)" />Payé</span>
+                    <span><i class="sw" style="background: rgba(212,118,78,0.6)" />Prévu</span>
+                    <span><i class="sw ring" />Échec</span>
+                  </div>
+                </div>
+                <div class="cal-grid">
+                  <span v-for="w in WEEKDAYS" :key="w" class="cal-wd">{{ w }}</span>
+                  <span v-for="n in calOffset" :key="'e' + n" />
+                  <button v-for="c in calDays" :key="c.day" type="button" class="cal-day" :class="[c.state, { today: c.day === dayNum, sel: c.day === calDay }]"
+                          :style="c.bg ? { background: c.bg } : {}" :aria-label="c.aria" @click="calDay = c.day">
+                    <span class="cd-n">{{ c.day }}</span><span class="cd-a">{{ c.total ? Math.round(c.total) + ' €' : '' }}</span>
+                  </button>
+                </div>
+                <div class="cal-detail">
+                  <strong>{{ calDay }} {{ monthWord }}{{ calDay === dayNum ? " (aujourd'hui)" : '' }} · {{ calItems.length ? calItems.length + ' renouvellement(s)' : 'aucun renouvellement' }}</strong>
+                  <button v-for="i in calItems" :key="i.key" type="button" class="pay-line link" @click="openSub(i.sub)">
+                    <span>{{ i.who }} <span class="muted">· {{ i.tier }}</span></span>
+                    <span class="strong" :class="i.state === 'ok' ? 'okText' : i.state === 'fail' ? 'warn' : ''">{{ eur(i.amount) }}{{ i.state === 'ok' ? ' ✓' : i.state === 'fail' ? ' · échec' : ' · prévu' }}</span>
+                  </button>
+                </div>
+              </section>
+
+              <div class="d-side">
+                <section class="d-card todo" :class="{ calm: !todoTotal }">
+                  <div class="d-card-head"><h3>À traiter · {{ todoTotal }}</h3><a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">Ouvrir dans Abonnés →</a></div>
+                  <span class="todo-line"><span>Abonnés sans pseudo lié</span><strong>{{ data.unlinked }}</strong></span>
+                  <span class="todo-line"><span>Paiements en échec (PayPal réessaie)</span><strong>{{ data.unpaidCount }}</strong></span>
+                  <span class="todo-line" :class="{ off: !failedDeliveries }"><span>Livraisons en jeu en échec ce mois-ci</span><strong>{{ failedDeliveries }}</strong></span>
+                </section>
+
+                <section class="d-card">
+                  <h3>Serveur Minecraft</h3>
+                  <div class="srv">
+                    <span><span class="srv-v"><i class="sdot" :data-s="ranksDown ? 'warn' : 'ok'" />{{ ranksDown ? 'Pas de contact' : 'Relié' }}</span>{{ data.ranksLastPoll ? 'contact ' + ago(data.ranksLastPoll) : 'aucun contact' }}</span>
+                    <span><span class="srv-v">{{ data.pendingCommands }}</span>livraison(s) en attente</span>
+                    <span><span class="srv-v">{{ players ? players.players + ' / ' + players.max : '—' }}</span>joueurs en ligne</span>
+                  </div>
+                </section>
+
+                <section class="d-card">
+                  <h3>Activité récente</h3>
+                  <p v-if="!feed.length" class="muted small">Rien pour l'instant.</p>
+                  <div v-for="f in feed" :key="f.key" class="feed-line">
+                    <i class="fdot" :style="{ background: f.color }" aria-hidden="true" />
+                    <span class="feed-text">{{ f.text }}</span>
+                    <span class="feed-when">{{ f.when }}</span>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </template>
         </section>
 
         <!-- ============ SUBSCRIBERS ============ -->
@@ -867,18 +916,8 @@ async function changePw() {
 }
 
 // ---- derived
-const delta = computed(() => (data.value ? data.value.thisMonth.net - data.value.prevMonth.net : 0))
 const ranksDown = computed(() => data.value && (!data.value.ranksLastPoll || Date.now() - data.value.ranksLastPoll > 10 * 60_000))
 const goalPct = computed(() => (data.value?.monthlyCost ? Math.max(0, data.value.thisMonth.net) / data.value.monthlyCost * 100 : 0))
-const chartMax = computed(() => {
-  const m = Math.max(10, (data.value?.monthlyCost ?? 0) * 1.1, ...(data.value?.months ?? []).map((x: any) => x.net))
-  const step = m > 200 ? 50 : m > 80 ? 20 : 10
-  return Math.ceil(m / step) * step
-})
-const gridLines = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(chartMax.value * f)))
-const upcoming = computed(() => (data.value?.subscribers ?? [])
-  .filter((s: any) => s.nextBilling && new Date(s.nextBilling).getTime() - Date.now() < 7 * 86_400_000)
-  .sort((a: any, b: any) => a.nextBilling.localeCompare(b.nextBilling)))
 // ---- subscribers tab (owner 2026-12-10): views, key figures, sort, the selected subscriber's card
 const subSort = ref('renew')
 const selId = ref('')
@@ -951,6 +990,148 @@ function giveTo(pseudo: string) {
   tab.value = 'server'
   nextTick(() => document.querySelector('.give-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 }
+
+// ---- dashboard (owner 2026-12-10, approved mockup)
+const hoverMonth = ref<any>(null)
+const hoverDay = ref(0)
+const monthsShown = ref(6)
+const calDay = ref(new Date().getDate())
+const WEEKDAYS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.']
+const estNet = (p: number) => p - (p * 0.029 + 0.35) // PayPal's standard French rate, for renewals not paid yet
+const now0 = new Date()
+const dayNum = now0.getDate()
+const daysInMonth = new Date(now0.getFullYear(), now0.getMonth() + 1, 0).getDate()
+const prevMonthWord = new Date(now0.getFullYear(), now0.getMonth() - 1, 15).toLocaleDateString('fr-FR', { month: 'long' })
+const upFirst = (x: string) => x.replace(/^./, (c) => c.toUpperCase())
+const todayLong = upFirst(now0.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))
+const monthCap = computed(() => upFirst(monthWord.value))
+const prevMonthCap = upFirst(prevMonthWord)
+const cumul = (arr: number[]) => { let n = 0; return arr.map((v) => (n += v)) }
+const cumThis = computed<number[]>(() => cumul(data.value?.days?.this ?? Array(31).fill(0)))
+const cumPrev = computed<number[]>(() => cumul(data.value?.days?.prev ?? Array(31).fill(0)))
+const sameDayDelta = computed(() => (data.value ? data.value.thisMonth.net - (cumPrev.value[dayNum - 1] ?? 0) : 0))
+// renewals still to come this month (live, not unpaid, not paid this month, due from today on)
+const dueThisMonth = computed(() => allSubs.value.filter((s: any) => isLive(s) && !s.unpaid && !paidThisMonth(s) && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0))
+const dueByDay = computed<Record<number, number>>(() => {
+  const out: Record<number, number> = {}
+  for (const s of dueThisMonth.value) { const d = new Date(s.nextBilling).getDate(); out[d] = (out[d] ?? 0) + estNet(s.price) }
+  return out
+})
+const projection = computed(() => (data.value?.thisMonth.net ?? 0) + Object.values(dueByDay.value).reduce((n, v) => n + v, 0))
+const cumForecast = computed<number[]>(() => {
+  const out: number[] = []
+  let n = cumThis.value[dayNum - 1] ?? 0
+  for (let d = 1; d <= 31; d++) { if (d > dayNum) n += dueByDay.value[d] ?? 0; out.push(d <= dayNum ? cumThis.value[d - 1] : n) }
+  return out
+})
+const newThisMonth = computed(() => allSubs.value.filter((s: any) => isLive(s) && sameMonth(s.since) && !s.upgradedFrom).length)
+// months chart
+const shownMonths = computed<any[]>(() => (data.value?.months ?? []).slice(-monthsShown.value))
+const niceMax = (v: number) => { const step = v > 400 ? 100 : v > 150 ? 50 : 20; return Math.max(step, Math.ceil(v / step) * step) }
+const mMax = computed(() => niceMax(Math.max(10, (data.value?.monthlyCost ?? 0) * 1.08, ...shownMonths.value.map((m) => m.net))))
+const mGrid = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(mMax.value * f)))
+// day-by-day chart (x / y in % of the plot)
+const dMax = computed(() => niceMax(Math.max(20, ...cumForecast.value.slice(0, daysInMonth), ...cumPrev.value.slice(0, daysInMonth))))
+const dGrid = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(dMax.value * f)))
+const dX = (d: number) => ((d - 1) / Math.max(1, daysInMonth - 1)) * 100
+const dY = (v: number) => (v / dMax.value) * 100
+const dPaths = computed(() => {
+  const pt = (d: number, v: number) => `${(dX(d) * 10).toFixed(1)},${(200 - dY(v) * 2).toFixed(1)}`
+  const actual = Array.from({ length: dayNum }, (_, i) => pt(i + 1, cumThis.value[i]))
+  const forecast = Array.from({ length: daysInMonth - dayNum + 1 }, (_, i) => pt(dayNum + i, cumForecast.value[dayNum + i - 1]))
+  const prev = Array.from({ length: daysInMonth }, (_, i) => pt(i + 1, cumPrev.value[i]))
+  return {
+    actual: 'M' + actual.join(' L'),
+    area: 'M' + actual.join(' L') + ` L${(dX(dayNum) * 10).toFixed(1)},200 L0,200 Z`,
+    forecast: 'M' + forecast.join(' L'),
+    prev: 'M' + prev.join(' L'),
+  }
+})
+// who pays what
+const TIER_PRICE: Record<string, number> = { Patron: 9.99, Bienfaiteur: 5.99, Mecene: 2.99 }
+const tierRows = computed(() => {
+  const by: Record<string, number> = data.value?.byTier ?? {}
+  const rows = ['Patron', 'Bienfaiteur', 'Mecene'].map((t) => ({ tier: t, name: tierLabel(t), count: by[t] ?? 0, money: (by[t] ?? 0) * TIER_PRICE[t] }))
+  const total = rows.reduce((n, r) => n + r.money, 0)
+  const count = rows.reduce((n, r) => n + r.count, 0)
+  const max = Math.max(0.01, ...rows.map((r) => r.money))
+  return rows.map((r) => ({ ...r, pct: (r.money / max) * 100, moneyShare: total ? Math.round((r.money / total) * 100) : 0, countShare: count ? Math.round((r.count / count) * 100) : 0 }))
+    .sort((a, b) => b.money - a.money)
+})
+const subCounts = computed(() => (data.value?.months ?? []).slice(-6).map((m: any) => ({ month: m.month, n: Math.max(0, m.payments - (m.shopPayments ?? 0)) })))
+const subCountMax = computed(() => Math.max(1, ...subCounts.value.map((m: any) => m.n)))
+const shopRows = computed(() => {
+  const k = data.value?.shop?.kinds ?? { superkey: { units: 0, purchases: 0, net: 0 }, bomb: { units: 0, purchases: 0, net: 0 } }
+  const max = Math.max(0.01, k.superkey.net, k.bomb.net)
+  return [
+    { name: 'Super clefs', count: `${k.superkey.units} clef(s), ${k.superkey.purchases} achat(s)`, net: k.superkey.net, pct: (k.superkey.net / max) * 100 },
+    { name: 'Bombes de ressources', count: `${k.bomb.units} bombe(s), ${k.bomb.purchases} achat(s)`, net: k.bomb.net, pct: (k.bomb.net / max) * 100 },
+  ]
+})
+const lastPurchase = computed(() => {
+  const b = data.value?.shop?.purchases?.[0]
+  return b ? `Dernier achat : ${b.pseudo || '?'}, ${b.label}, ${ago(Date.parse(b.time))}` : "Aucun achat d'item ce mois-ci."
+})
+// renewal calendar of the current month (Monday first)
+const calOffset = (new Date(now0.getFullYear(), now0.getMonth(), 1).getDay() + 6) % 7
+type CalEntry = { key: string; sub: string; who: string; tier: string; amount: number; state: 'ok' | 'due' | 'fail' }
+const calEntries = computed(() => {
+  const out: Record<number, CalEntry[]> = {}
+  const push = (d: number, e: CalEntry) => { (out[d] ??= []).push(e) }
+  for (const s of allSubs.value) {
+    const who = s.pseudo || `${s.payerName || 'Pseudo à lier'} (à lier)`
+    for (const p of s.payments ?? []) {
+      if (p.refund || !sameMonth(p.time)) continue
+      push(new Date(p.time).getDate(), { key: s.id + p.time, sub: s.id, who, tier: tierLabel(s.tier) + (s.upgradedFrom && sameMonth(s.since) ? ' (montée)' : ''), amount: p.gross, state: 'ok' })
+    }
+    if (isLive(s) && !paidThisMonth(s) && sameMonth(s.nextBilling)) {
+      const late = relDays(s.nextBilling) < 0
+      if (late && !s.unpaid) continue // PayPal's date moved past without a failure: the next sync fixes it
+      push(new Date(s.nextBilling).getDate(), { key: s.id + 'n', sub: s.id, who, tier: tierLabel(s.tier), amount: s.price, state: late || s.unpaid ? 'fail' : 'due' })
+    }
+  }
+  return out
+})
+const calDays = computed(() => Array.from({ length: daysInMonth }, (_, i) => {
+  const d = i + 1
+  const list = calEntries.value[d] ?? []
+  const total = list.reduce((n, e) => n + e.amount, 0)
+  const state = !list.length ? 'none' : list.some((e) => e.state === 'fail') ? 'fail' : list.some((e) => e.state === 'due') ? 'due' : 'ok'
+  const bg = state === 'due' ? `rgba(212,118,78,${Math.min(0.75, 0.25 + total / 30).toFixed(2)})` : state === 'ok' ? 'rgba(143,174,139,0.3)' : ''
+  return { day: d, total, state, bg, aria: `${d} : ${list.length ? list.length + ' renouvellement(s), ' + eur(total) : 'aucun renouvellement'}` }
+}))
+const calItems = computed(() => calEntries.value[calDay.value] ?? [])
+function openSub(id: string) {
+  tab.value = 'subs'
+  filter.value = 'live'
+  search.value = ''
+  selId.value = id
+}
+// what to do
+const failedDeliveries = computed(() => (data.value?.commands ?? []).filter((c: any) => c.doneAt && c.ok === false && sameMonth(c.doneAt)).length)
+const todoTotal = computed(() => (data.value?.unlinked ?? 0) + (data.value?.unpaidCount ?? 0) + failedDeliveries.value)
+// recent activity: payments, upgrades, refunds, shop purchases, failed deliveries
+const feed = computed(() => {
+  const ev: { key: string; t: number; text: string; color: string }[] = []
+  for (const s of allSubs.value) {
+    const who = s.pseudo || s.payerName || s.id
+    const pays = s.payments ?? []
+    for (const p of pays.slice(0, 2)) {
+      const t = Date.parse(p.time)
+      const firstOfUpgrade = s.upgradedFrom && p === pays[pays.length - 1]
+      const text = p.refund ? `Remboursement : ${who}, ${eur(-p.gross)}`
+        : firstOfUpgrade ? `${who} passe de ${tierLabel(s.upgradedFrom)} à ${tierLabel(s.tier)} (différence payée ${eur(p.gross)})`
+          : `Paiement reçu : ${who}, ${tierLabel(s.tier)} ${eur(p.gross)}`
+      ev.push({ key: s.id + p.time, t, text, color: p.refund ? '#F2A65A' : '#D4764E' })
+    }
+  }
+  for (const b of data.value?.shop?.purchases ?? []) ev.push({ key: b.id, t: Date.parse(b.time), text: `${b.pseudo || '?'} a acheté ${b.label}${b.delivery === 'done' ? ', livré en jeu' : ''}`, color: '#9085e9' })
+  for (const c of data.value?.commands ?? []) if (c.doneAt && c.ok === false) ev.push({ key: c.id, t: c.doneAt, text: `Échec de livraison en jeu : ${c.pseudo} (${c.message || c.action})`, color: '#F2A65A' })
+  return ev.filter((e) => e.t).sort((a, b) => b.t - a.t).slice(0, 7).map((e) => ({
+    ...e,
+    when: Date.now() - e.t < 86_400_000 ? new Date(e.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : new Date(e.t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }),
+  }))
+})
 
 // ---- formatting (French, Paris time)
 const fmtEur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
@@ -1124,6 +1305,116 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .status[data-status='SUSPENDED'], .status[data-status='PENDING'] { color: var(--mandarine); border-color: rgba(242, 166, 90, 0.45); }
 .link-form { display: flex; gap: 0.3rem; }
 .up-note { color: var(--sauge); font-weight: 600; }
+/* ---- dashboard ---- */
+.dash-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.dash-head h2 { margin: 0 0 0.2rem; }
+.d-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+.d-kpi { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--glass-border); min-width: 0; }
+.d-kpi.lead { background: rgba(212, 118, 78, 0.1); border-color: rgba(212, 118, 78, 0.35); }
+.d-kpi .k-label { font-size: 0.76rem; color: var(--text-secondary); }
+.d-kpi.lead .k-label { color: var(--terre-cuite-light); font-weight: 600; }
+.d-kpi .k-value { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700; }
+.d-kpi .k-sub { font-size: 0.76rem; color: var(--text-secondary); }
+.d-kpi .meter { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.d-kpi .meter .fill { height: 100%; background: var(--terre-cuite); }
+.up { color: var(--sauge) !important; }
+.down { color: #ff8a80 !important; }
+.warn { color: var(--mandarine) !important; }
+.d-row { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; align-items: start; }
+.d-row.two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.d-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.d-row.cal { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.d-card { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.1rem 1.2rem; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--glass-border); min-width: 0; }
+.d-card h3 { margin: 0; font-size: 0.95rem; }
+.d-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.d-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; font-size: 0.74rem; color: var(--text-secondary); }
+.d-legend > span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; margin-right: 0.3rem; vertical-align: -1px; }
+.sw.dash { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed #a89a90; }
+.sw.line { width: 14px; height: 0; border-radius: 0; border-top: 2px solid #d4764e; }
+.sw.line.dashed { border-top-style: dashed; }
+.sw.line.grey { border-top: 2px dotted #8c7e74; }
+.sw.ring { background: transparent; border: 2px solid var(--mandarine); box-sizing: border-box; }
+.d-period { height: 28px; padding: 0 0.4rem; font-size: 0.76rem; }
+/* months chart (HTML bars: text never stretches) */
+.mchart, .dchart { position: relative; height: 230px; margin: 0.6rem 0 1.4rem 2.6rem; }
+.m-grid { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.m-grid span { position: absolute; right: calc(100% + 0.4rem); top: -0.55rem; font-size: 0.68rem; color: #8c7e74; white-space: nowrap; }
+.m-red { position: absolute; left: 0; right: 0; border-top: 2px dashed #a89a90; z-index: 2; pointer-events: none; }
+.m-red span { position: absolute; right: 0; bottom: 0.2rem; font-size: 0.7rem; color: #c9bdb2; }
+.m-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 4px; }
+.m-slot { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: none; background: transparent; cursor: pointer; font: inherit; color: inherit; }
+.m-slot:hover, .m-slot:focus-visible { background: rgba(255, 255, 255, 0.03); outline: none; }
+.m-stack { position: relative; width: 58%; max-width: 48px; display: flex; flex-direction: column; gap: 2px; }
+.m-sub { flex: 1; background: #d4764e; border-radius: 0; min-height: 2px; }
+.m-shop { flex: none; background: #9085e9; border-radius: 4px 4px 0 0; }
+.m-stack:not(:has(.m-shop)) .m-sub { border-radius: 4px 4px 0 0; }
+.m-stack.est .m-sub { background: repeating-linear-gradient(45deg, #b05a35 0 4px, rgba(176, 90, 53, 0.45) 4px 8px); }
+.m-slot.picked .m-stack { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.m-val { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+.m-label { position: absolute; bottom: -1.35rem; font-size: 0.7rem; color: var(--text-secondary); }
+.tip { position: absolute; z-index: 5; bottom: 60%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0.25rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: #2e2926; border: 1px solid rgba(212, 118, 78, 0.3); font-size: 0.74rem; white-space: nowrap; text-align: left; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.m-slot:first-child .tip { left: 0; transform: none; }
+.m-slot:last-child .tip { left: auto; right: 0; transform: none; }
+/* day by day chart */
+.d-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.d-today { position: absolute; width: 10px; height: 10px; margin: 0 0 -5px -5px; border-radius: 50%; background: #d4764e; box-shadow: 0 0 0 2px #262220; pointer-events: none; }
+.d-hits { position: absolute; inset: 0; display: flex; }
+.d-hit { flex: 1; }
+.d-cross { position: absolute; top: 0; bottom: 0; width: 1px; background: #c9bdb2; pointer-events: none; }
+.d-tip { top: 0.5rem; bottom: auto; }
+.d-ticks span { position: absolute; bottom: -1.35rem; transform: translateX(-50%); font-size: 0.7rem; color: var(--text-secondary); }
+/* horizontal bars */
+.hbar { display: flex; flex-direction: column; gap: 0.35rem; }
+.hbar-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; }
+.hbar-track { height: 10px; border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, 0.06); }
+.hbar-fill { height: 100%; border-radius: 0 4px 4px 0; background: #d4764e; min-width: 2px; }
+.hbar-fill.shop { background: #9085e9; }
+.d-sep { border-top: 1px solid rgba(212, 118, 78, 0.12); padding-top: 0.6rem; margin: 0; }
+.d-more summary { cursor: pointer; font-size: 0.8rem; color: var(--terre-cuite-light); }
+/* subscription payments per month */
+.cchart { display: flex; align-items: flex-end; gap: 6px; height: 150px; margin-bottom: 1.3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.c-slot { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.c-bar { position: relative; width: 60%; max-width: 36px; background: #d4764e; border-radius: 4px 4px 0 0; min-height: 2px; }
+.c-val { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 0.72rem; font-weight: 600; }
+.c-label { position: absolute; bottom: -1.3rem; font-size: 0.7rem; color: var(--text-secondary); }
+/* renewal calendar */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-wd { font-size: 0.68rem; color: #8c7e74; text-align: center; }
+.cal-day { height: 54px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 0.35rem 0.45rem; border-radius: 8px; border: 1px solid rgba(212, 118, 78, 0.1); background: rgba(255, 255, 255, 0.03); color: var(--text-primary); font: inherit; cursor: pointer; text-align: left; }
+.cal-day.none { color: #8c7e74; }
+.cal-day.fail { border: 2px solid var(--mandarine); background: rgba(242, 166, 90, 0.06); }
+.cal-day.today { box-shadow: inset 0 0 0 2px var(--text-primary); }
+.cal-day.sel { outline: 2px solid var(--terre-cuite-light); outline-offset: 1px; }
+.cd-n { font-size: 0.76rem; font-weight: 600; }
+.cd-a { font-size: 0.7rem; }
+.cal-detail { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.75rem 0.85rem; border-radius: 10px; background: var(--bg-lighter); font-size: 0.84rem; }
+.pay-line.link { width: 100%; border: none; border-bottom: 1px solid rgba(212, 118, 78, 0.1); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pay-line.link:hover { color: var(--terre-cuite-light); }
+.d-side { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.d-card.todo { background: rgba(242, 166, 90, 0.08); border-color: rgba(242, 166, 90, 0.35); }
+.d-card.todo h3 { color: var(--mandarine); }
+.d-card.todo.calm { background: var(--bg-card); border-color: var(--glass-border); }
+.d-card.todo.calm h3 { color: inherit; }
+.todo-line { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; }
+.todo-line.off { color: var(--text-secondary); }
+.srv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; font-size: 0.74rem; color: var(--text-secondary); }
+.srv > span { display: flex; flex-direction: column; gap: 0.15rem; }
+.srv-v { display: flex; align-items: center; gap: 0.35rem; font-size: 0.92rem; font-weight: 600; color: var(--text-primary); }
+.feed-line { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.4rem 0; border-top: 1px solid rgba(212, 118, 78, 0.08); font-size: 0.82rem; }
+.fdot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 0.35rem; }
+.feed-text { flex: 1; min-width: 0; }
+.feed-when { font-size: 0.74rem; color: #8c7e74; white-space: nowrap; }
+@media (max-width: 1100px) {
+  .d-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-row.two, .d-row.cal { grid-template-columns: minmax(0, 1fr); }
+  .d-row.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .d-kpis, .d-row.three { grid-template-columns: minmax(0, 1fr); }
+  .cal-day { height: 44px; }
+  .cd-a { display: none; }
+}
 /* ---- subscribers tab ---- */
 .subs-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
 .subs-head h2 { margin: 0 0 0.2rem; }
