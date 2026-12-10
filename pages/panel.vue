@@ -67,6 +67,7 @@
               <span class="label">Perçu ce mois-ci</span>
               <span class="value">{{ eur(data.thisMonth.net) }}</span>
               <span class="sub">{{ eur(data.thisMonth.gross) }} brut − {{ eur(data.thisMonth.fee) }} de frais PayPal · {{ data.thisMonth.payments }} paiement(s)</span>
+              <span class="sub">dont {{ eur(data.thisMonth.net - data.thisMonth.shopNet) }} de grades · {{ eur(data.thisMonth.shopNet) }} de boutique (items)</span>
               <span v-if="data.thisMonth.estimated" class="sub est-note">dont {{ data.thisMonth.estimated }} reconstitué(s) d'après les abonnements (frais estimés)</span>
               <span class="sub" :class="delta >= 0 ? 'up' : 'down'">
                 {{ delta >= 0 ? '▲' : '▼' }} {{ eur(Math.abs(delta)) }} par rapport à {{ monthName(data.prevMonth.month) }} ({{ eur(data.prevMonth.net) }})
@@ -89,6 +90,16 @@
               <span class="label">Objectif public du site</span>
               <span class="value">{{ data.publicGoal ? Math.min(100, Math.floor(Math.max(0, data.thisMonth.net) / data.publicGoal * 100)) : 0 }} %</span>
               <span class="sub">de {{ eur(data.publicGoal) }} (jauge affichée aux joueurs, en pourcentage seulement ; mise à jour toutes les 10 min)</span>
+            </div>
+            <div class="tile shop">
+              <span class="label">Boutique ce mois-ci <span class="muted">(items, hors grades)</span></span>
+              <span class="value">{{ eur(data.thisMonth.shopNet) }}</span>
+              <span class="sub">{{ data.thisMonth.shopPayments }} achat(s) · {{ eur(data.thisMonth.shopGross) }} brut − {{ eur(data.thisMonth.shopFee) }} de frais</span>
+              <span class="sub">
+                <span class="tier-chip" data-tier="superkey">♦ Super clefs : {{ data.shop.kinds.superkey.units }} ({{ data.shop.kinds.superkey.purchases }} achat(s), {{ eur(data.shop.kinds.superkey.net) }})</span>
+                <span class="tier-chip" data-tier="bomb">💣 Bombes : {{ data.shop.kinds.bomb.units }} ({{ data.shop.kinds.bomb.purchases }} achat(s), {{ eur(data.shop.kinds.bomb.net) }})</span>
+              </span>
+              <span class="sub">{{ monthName(data.prevMonth.month) }} : {{ eur(data.prevMonth.shopNet) }} ({{ data.prevMonth.shopPayments }} achat(s))</span>
             </div>
             <div class="tile">
               <span class="label">Abonnés actifs</span>
@@ -130,6 +141,7 @@
                     <span>Net {{ eur(m.net) }}</span>
                     <span class="muted">Brut {{ eur(m.gross) }} · frais {{ eur(m.fee) }}</span>
                     <span class="muted">{{ m.payments }} paiement(s){{ m.refunds ? ' · ' + m.refunds + ' remboursement(s)' : '' }}</span>
+                    <span v-if="m.shopPayments" class="muted">dont boutique {{ eur(m.shopNet) }} net ({{ m.shopPayments }} achat(s))</span>
                     <span v-if="m.estimated" class="muted">dont {{ m.estimated }} reconstitué(s), frais estimés</span>
                     <span :class="m.net >= data.monthlyCost ? 'okText' : 'error'">{{ m.net >= data.monthlyCost ? 'Frais du serveur couverts' : 'Il manquait ' + eur(data.monthlyCost - m.net) }}</span>
                   </div>
@@ -184,14 +196,39 @@
             <details class="table-view">
               <summary>Voir le tableau</summary>
               <table>
-                <thead><tr><th>Mois</th><th>Paiements</th><th>dont estimés</th><th>Brut</th><th>Frais</th><th>Net</th></tr></thead>
+                <thead><tr><th>Mois</th><th>Paiements</th><th>dont estimés</th><th>Brut</th><th>Frais</th><th>Net</th><th>dont boutique (net)</th></tr></thead>
                 <tbody>
                   <tr v-for="m in [...data.months].reverse()" :key="m.month">
-                    <td>{{ monthName(m.month) }}</td><td>{{ m.payments }}</td><td>{{ m.estimated || '' }}</td><td>{{ eur(m.gross) }}</td><td>{{ eur(m.fee) }}</td><td>{{ eur(m.net) }}</td>
+                    <td>{{ monthName(m.month) }}</td><td>{{ m.payments }}</td><td>{{ m.estimated || '' }}</td><td>{{ eur(m.gross) }}</td><td>{{ eur(m.fee) }}</td><td>{{ eur(m.net) }}</td><td>{{ m.shopPayments ? eur(m.shopNet) + ' (' + m.shopPayments + ')' : '' }}</td>
                   </tr>
                 </tbody>
               </table>
             </details>
+          </div>
+
+          <div v-if="data" class="card">
+            <h3>Achats boutique de {{ monthName(data.thisMonth.month) }} <span class="muted small">(Super clefs et bombes)</span></h3>
+            <p v-if="!data.shop.purchases.length" class="muted">Aucun achat d'item ce mois-ci.</p>
+            <div v-else class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Joueur</th><th>Achat</th><th>Prix</th><th>Livraison en jeu</th></tr></thead>
+                <tbody>
+                  <tr v-for="b in data.shop.purchases" :key="b.id">
+                    <td>{{ dateTime(b.time) }}</td>
+                    <td><strong>{{ b.pseudo || '—' }}</strong><div class="id">{{ b.id }}</div></td>
+                    <td>{{ b.kind === 'superkey' ? '♦' : '💣' }} {{ b.label }}</td>
+                    <td class="num">{{ eur(b.gross) }}</td>
+                    <td>
+                      <span v-if="b.delivery === 'done'" class="status" data-status="ACTIVE">Livré</span>
+                      <span v-else-if="b.delivery === 'failed'" class="status" data-status="CANCELLED">Échec</span>
+                      <span v-else-if="b.delivery === 'pending'" class="status" data-status="PENDING">En attente</span>
+                      <span v-else class="muted small">—</span>
+                      <div v-if="b.message" class="small muted">{{ b.message }}</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div v-if="data" class="card">
@@ -794,6 +831,9 @@ input:focus, select:focus { border-color: var(--terre-cuite); }
 .tier-chip[data-tier='Patron'] { border-color: rgba(232, 160, 48, 0.6); }
 .tier-chip[data-tier='Bienfaiteur'] { border-color: rgba(85, 255, 255, 0.4); }
 .tier-chip[data-tier='Mecene'] { border-color: rgba(85, 255, 85, 0.4); }
+.tier-chip[data-tier='superkey'] { border-color: rgba(199, 125, 255, 0.55); }
+.tier-chip[data-tier='bomb'] { border-color: rgba(255, 138, 80, 0.5); }
+.tile.shop .value { color: #c77dff; }
 
 /* chart (single series: one hue, no legend; hover / focus tooltip; table view below) */
 .chart { position: relative; height: 240px; margin: 0.5rem 0 2rem 2.8rem; }

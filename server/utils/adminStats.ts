@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import type { PayPalTxn } from './paypal'
 import type { Store } from './gradeOrders'
+import type { ShopPack } from './shopPacks'
 
 // Admin dashboard figures: PayPal transaction history (Transaction Search API, cached month by month in
 // .data/paypal-transactions.json; closed months are never fetched again) + payments seen by the webhook + subscription
@@ -97,7 +98,7 @@ function ignoredReason(t: PayPalTxn, sub: string | null, shop?: Set<string>): st
   return null
 }
 
-interface Pay { id: string; sub: string | null; time: string; gross: number; fee: number; currency: string; refund: boolean; estimated?: boolean; shop?: boolean }
+interface Pay { id: string; sub: string | null; time: string; gross: number; fee: number; currency: string; refund: boolean; estimated?: boolean; shop?: boolean; item?: string; pseudo?: string }
 
 /** Capture ids of the one-time shop packs (server/utils/shopPacks.ts): income too, without a subscription. */
 function shopIds(store: Store): Set<string> {
@@ -133,10 +134,10 @@ export async function dashboard(force = false) {
   for (const t of txns) {
     const sub = subOf(t, byId)
     if (ignoredReason(t, sub, shop)) continue // only completed subscription and shop money here (detail: monthDetail)
-    pays.set(t.id, { id: t.id, sub, time: t.time, gross: t.gross, fee: t.fee, currency: t.currency, refund: t.gross < 0, shop: shop.has(t.id) })
+    pays.set(t.id, { id: t.id, sub, time: t.time, gross: t.gross, fee: t.fee, currency: t.currency, refund: t.gross < 0, shop: shop.has(t.id), item: store.payments[t.id]?.item, pseudo: store.payments[t.id]?.pseudo })
   }
   for (const p of Object.values(store.payments)) {
-    if (!pays.has(p.id)) pays.set(p.id, { id: p.id, sub: p.sub, time: p.time, gross: p.gross, fee: p.fee, currency: p.currency, refund: p.gross < 0, shop: !!p.item })
+    if (!pays.has(p.id)) pays.set(p.id, { id: p.id, sub: p.sub, time: p.time, gross: p.gross, fee: p.fee, currency: p.currency, refund: p.gross < 0, shop: !!p.item, item: p.item, pseudo: p.pseudo })
   }
 
   // subscriptions known from payments but never read: details from PayPal (pseudo unknown until linked)
@@ -188,7 +189,7 @@ export async function dashboard(force = false) {
       keys.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`)
     }
   }
-  const months = Object.fromEntries(keys.map((k) => [k, { month: k, gross: 0, fee: 0, net: 0, payments: 0, refunds: 0, estimated: 0 }]))
+  const months = Object.fromEntries(keys.map((k) => [k, { month: k, gross: 0, fee: 0, net: 0, payments: 0, refunds: 0, estimated: 0, shopGross: 0, shopFee: 0, shopNet: 0, shopPayments: 0 }]))
   for (const p of pays.values()) {
     const k = monthOf(p.time)
     const m = months[k]
@@ -198,10 +199,35 @@ export async function dashboard(force = false) {
     if (p.refund) m.refunds++
     else m.payments++
     if (p.estimated) m.estimated++
+    if (p.shop) { // shop items (Super clefs, bombs): also counted apart, the grades are the rest
+      m.shopGross += p.gross
+      m.shopFee += p.fee
+      if (!p.refund) m.shopPayments++
+    }
   }
   for (const m of Object.values(months)) {
     m.gross = round(m.gross); m.fee = round(m.fee); m.net = round(m.gross - m.fee)
+    m.shopGross = round(m.shopGross); m.shopFee = round(m.shopFee); m.shopNet = round(m.shopGross - m.shopFee)
   }
+
+  // shop purchases of the current month, by kind, with their delivery in game (Ranks command `${kind}-${capture id}`)
+  const cmdById = new Map(store.commands.map((x) => [x.id, x]))
+  const shopKinds = { superkey: { purchases: 0, units: 0, net: 0 }, bomb: { purchases: 0, units: 0, net: 0 } }
+  const shopPurchases = [...pays.values()]
+    .filter((p) => p.shop && !p.refund && monthOf(p.time) === nowKey)
+    .sort((a, b) => b.time.localeCompare(a.time))
+    .map((p) => {
+      const pack = p.item ? SHOP_PACKS[p.item] : undefined
+      const k = pack ? shopKinds[pack.kind] : undefined
+      if (pack && k) { k.purchases++; k.units += pack.count; k.net += p.gross - p.fee }
+      const cmd = pack ? cmdById.get(`${pack.kind}-${p.id}`) : undefined
+      return {
+        id: p.id, time: p.time, pseudo: p.pseudo ?? null, item: p.item ?? null, kind: pack?.kind ?? null,
+        label: pack ? itemLabel(pack) : p.item ?? '?', gross: p.gross,
+        delivery: !cmd ? null : !cmd.doneAt ? 'pending' : cmd.ok ? 'done' : 'failed', message: cmd?.message ?? null,
+      }
+    })
+  for (const k of Object.values(shopKinds)) k.net = round(k.net)
 
   // one row per subscription
   const perSub = new Map<string, { paid: number; total: number; first: string | null; last: string | null }>()
@@ -250,6 +276,7 @@ export async function dashboard(force = false) {
     thisMonth: months[nowKey],
     prevMonth: months[prevKey],
     months: keys.map((k) => months[k]),
+    shop: { kinds: shopKinds, purchases: shopPurchases.slice(0, 50) },
     mrr: round(paying.reduce((n, s) => n + s.price, 0)),
     mrrNet: round(paying.reduce((n, s) => n + s.price - estFee(s.price), 0)), // after PayPal's standard fees
     unpaidCount: active.length - paying.length,
@@ -273,6 +300,18 @@ export async function dashboard(force = false) {
 
 function round(n: number) { return Math.round(n * 100) / 100 }
 
+/** "Boutique : 4 Super clefs" for the month detail (column Grade). */
+function shopTier(item?: string) {
+  const pack = item ? SHOP_PACKS[item] : undefined
+  return pack ? `Boutique : ${itemLabel(pack)}` : `Boutique (${item ?? '?'})`
+}
+
+/** "4 Super clefs", "3 bombes moyennes". */
+function itemLabel(pack: ShopPack) {
+  const s = pack.count > 1 ? 's' : ''
+  return pack.kind === 'superkey' ? shopPackLabel(pack) : `${pack.count} bombe${s} ${pack.power}${s}`
+}
+
 /**
  * Every PayPal transaction of a month (Paris time) with what the dashboard does with it: counted (subscription money)
  * or ignored and why - the "click a bar" detail of the admin panel, to explain a monthly figure.
@@ -289,7 +328,7 @@ export async function monthDetail(month: string) {
     const reason = ignoredReason(t, sub, shop)
     return {
       id: t.id, time: t.time, sub, pseudo: who(sub)?.pseudo ?? store.payments[t.id]?.pseudo ?? null, payer: t.payer ?? who(sub)?.payerName ?? null,
-      tier: shop.has(t.id) ? `Boutique (${store.payments[t.id]?.item})` : who(sub) ? PLAN_TIERS[who(sub)!.planId]?.name ?? null : null,
+      tier: shop.has(t.id) ? shopTier(store.payments[t.id]?.item) : who(sub) ? PLAN_TIERS[who(sub)!.planId]?.name ?? null : null,
       event: t.event, status: t.status, gross: t.gross, fee: t.fee, currency: t.currency, counted: !reason, reason, source: 'PayPal',
     }
   })
@@ -298,7 +337,7 @@ export async function monthDetail(month: string) {
     if (monthOf(p.time) !== month || byId.has(p.id)) continue
     rows.push({
       id: p.id, time: p.time, sub: p.sub, pseudo: who(p.sub)?.pseudo ?? p.pseudo ?? null, payer: who(p.sub)?.payerName ?? null,
-      tier: p.item ? `Boutique (${p.item})` : who(p.sub) ? PLAN_TIERS[who(p.sub)!.planId]?.name ?? null : null,
+      tier: p.item ? shopTier(p.item) : who(p.sub) ? PLAN_TIERS[who(p.sub)!.planId]?.name ?? null : null,
       event: p.kind === 'payment' ? 'T0002' : 'T1107', status: 'S', gross: p.gross, fee: p.fee, currency: p.currency,
       counted: true, reason: null, source: 'webhook',
     })
