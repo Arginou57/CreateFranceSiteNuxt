@@ -42,6 +42,8 @@ export interface SubRecord {
   payerName?: string | null
   payerEmail?: string | null
   unpaid?: boolean // PayPal "Impayés": a payment failed and is still owed (outstanding balance)
+  upgradedTo?: string // replaced by this subscription (grade upgrade, server/utils/gradeUpgrade.ts): cancelled on purpose
+  upgradeIssue?: string // upgrade not finished (different payer, cancel refused): the owner was told on Discord
 }
 
 /** A payment seen by the webhook (amounts in the plan currency; refunds negative). */
@@ -121,14 +123,14 @@ export function readStore<T>(fn: (s: Store) => T): Promise<T> {
   return run
 }
 
-function daysUntil(nextBilling: string | null): number {
+export function daysUntil(nextBilling: string | null): number {
   const t = nextBilling ? Date.parse(nextBilling) : NaN
   if (Number.isNaN(t)) return 30 + GRACE_DAYS
   return Math.min(400, Math.max(1, Math.ceil((t - Date.now()) / DAY) + GRACE_DAYS))
 }
 
 /** Queues a command; an unsent command of the same subscription is replaced (only the latest state matters). */
-function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>, id?: string) {
+export function enqueue(s: Store, c: Omit<GradeCommand, 'id' | 'createdAt'>, id?: string) {
   // an unsent grade command of the same subscription is replaced (only the latest state matters); gifts and bombs are
   // kept, one per payment (their id is the payment id: Ranks refuses a second delivery of the same one)
   const perPayment = (a: GradeCommand['action']) => a === 'gift' || a === 'bomb' || a === 'superkey'
@@ -170,6 +172,8 @@ function storeDetails(s: Store, sub: PayPalSubscription, opts: { pseudo?: string
     payerName: name ? [name.given_name, name.surname].filter(Boolean).join(' ') : prev?.payerName ?? null,
     payerEmail: sub.subscriber?.email_address ?? prev?.payerEmail ?? null,
     unpaid: (sub.billing_info?.failed_payments_count ?? 0) > 0 || Number(sub.billing_info?.outstanding_balance?.value ?? 0) > 0,
+    upgradedTo: prev?.upgradedTo,
+    upgradeIssue: prev?.upgradeIssue,
   }
   s.subs[sub.id] = rec
   return { rec, prev }

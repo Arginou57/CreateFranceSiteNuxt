@@ -40,12 +40,12 @@ export interface PayPalSubscription {
   start_time?: string
   billing_info?: {
     next_billing_time?: string
-    last_payment?: { time?: string; amount?: { value?: string } }
+    last_payment?: { time?: string; amount?: { value?: string; currency_code?: string } }
     cycle_executions?: { tenure_type?: string; cycles_completed?: number }[]
     failed_payments_count?: number // payments that failed since the last success (PayPal retries, then suspends)
     outstanding_balance?: { value?: string }
   }
-  subscriber?: { email_address?: string; name?: { given_name?: string; surname?: string } }
+  subscriber?: { email_address?: string; payer_id?: string; name?: { given_name?: string; surname?: string } }
 }
 
 /** null when PayPal does not know this id. */
@@ -98,6 +98,31 @@ export async function createOrder(o: { amount: string; name: string; description
   })
   if (!res.ok) throw new Error(`PayPal order: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
   return ((await res.json()) as PayPalOrder).id
+}
+
+/**
+ * Grade upgrade (owner 2026-12-10, server/utils/gradeUpgrade.ts): a subscription created here, not in the browser, so the
+ * buyer cannot change the amount. It starts on the old subscription's next billing date and charges the prorated
+ * difference at once as its setup fee (PayPal: "any setup or one-time fee [...] is charged immediately upon sign-up").
+ */
+export async function createUpgradeSubscription(o: { planId: string; startTime: string; customId: string; setupFee: string }): Promise<string> {
+  const res = await ordersCall('POST', '/v1/billing/subscriptions', {
+    plan_id: o.planId,
+    start_time: o.startTime,
+    custom_id: o.customId,
+    plan: { payment_preferences: { setup_fee: { currency_code: 'EUR', value: o.setupFee }, setup_fee_failure_action: 'CANCEL', auto_bill_outstanding: true } },
+    application_context: { brand_name: 'Create France', shipping_preference: 'NO_SHIPPING', user_action: 'SUBSCRIBE_NOW' },
+  })
+  if (!res.ok) throw new Error(`PayPal upgrade subscription: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`)
+  return ((await res.json()) as { id: string }).id
+}
+
+/** Cancels a subscription on the merchant side (the grade stays until the end of the period already paid). */
+export async function cancelSubscription(id: string, reason: string): Promise<boolean> {
+  const res = await ordersCall('POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/cancel`, { reason: reason.slice(0, 127) })
+  if (res.status === 204 || res.status === 200) return true
+  console.warn(`[grades] cancel ${id}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
+  return false
 }
 
 /**

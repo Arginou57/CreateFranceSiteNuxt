@@ -52,19 +52,26 @@
 </template>
 
 <script setup lang="ts">
+import type { ShopCurrentGrade } from '~/composables/useShop'
+
 const { t } = useI18n()
 const route = useRoute()
-const { pseudo, pseudoError, consent, consentError, buyer, grade } = useShopState()
+const { pseudo, pseudoError, consent, consentError, buyer, grade, current } = useShopState()
 const TRUST = ['delivery', 'fair', 'secure'] as const
 
 let buyerTimer: ReturnType<typeof setTimeout> | undefined
 function onPseudoInput() {
   pseudoError.value = false
   buyer.value = { state: '', name: '', id: '' }
+  current.value = null
   clearTimeout(buyerTimer)
   const name = pseudo.value
   if (!SHOP_PSEUDO_RE.test(name)) return
   buyerTimer = setTimeout(async () => {
+    // already a subscriber? the grade cards then offer an upgrade instead of a second subscription
+    $fetch<{ current: ShopCurrentGrade | null; quotes?: Record<string, string>; renewalSoon?: boolean }>('/api/shop/upgrade', { query: { pseudo: name } })
+      .then((r) => { if (pseudo.value === name) current.value = r.current ? { ...r.current, quotes: r.quotes ?? {}, renewalSoon: r.renewalSoon } : null })
+      .catch(() => {})
     try {
       const r = await $fetch<{ found: boolean; name?: string; id?: string; unknown?: boolean }>('/api/mc/profile', { query: { name } })
       if (pseudo.value !== name || r.unknown) return

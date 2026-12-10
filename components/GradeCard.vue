@@ -70,9 +70,16 @@
         <p>{{ thanks }}</p>
       </div>
       <template v-else>
-        <!-- the PayPal SDK draws its buttons here: the height is reserved so nothing jumps when they appear -->
-        <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
-        <p class="recurring">{{ t('grades.recurring') }}</p>
+        <!-- the typed pseudo already pays a grade (components/ShopPseudoCard.vue): upgrade instead of a 2nd subscription -->
+        <p v-if="mode === 'current'" class="mode-box current">✓ {{ t('shop3.upgrade.current', { date: untilDate }) }}</p>
+        <p v-else-if="mode === 'lower'" class="mode-box">{{ t('shop3.upgrade.lower', { name: currentName }) }}</p>
+        <p v-else-if="mode === 'soon'" class="mode-box">{{ current?.renewalSoon ? t('shop3.upgrade.soon') : t('shop3.upgrade.unavailable') }}</p>
+        <p v-else-if="mode === 'upgrade'" class="mode-box upgrade">{{ t('shop3.upgrade.offer', { from: currentName, name, fee: upgradeFee, date: untilDate, price: displayPrice }) }}</p>
+        <!-- the PayPal SDK draws its buttons here (kept in the page, only hidden): the height is reserved so nothing jumps -->
+        <div v-show="mode === 'new' || mode === 'upgrade'" class="pay-wrap">
+          <div :id="`paypal-button-container-${planId}`" class="paypal-container"></div>
+          <p class="recurring">{{ t('grades.recurring') }}</p>
+        </div>
       </template>
     </div>
   </article>
@@ -94,7 +101,24 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
-const { pseudo } = useShopState()
+const { pseudo, consent, current } = useShopState()
+
+// what this card offers to the typed pseudo: a new subscription, an upgrade of the current one (prorated difference
+// paid today, server/utils/gradeUpgrade.ts), or nothing (his grade, a lower one: no downgrade online, owner 2026-12-10)
+const ORDER = ['mecene', 'bienfaiteur', 'patron']
+const mode = computed<'new' | 'current' | 'lower' | 'upgrade' | 'soon'>(() => {
+  const c = current.value
+  if (!c || !PSEUDO_RE.test(pseudo.value)) return 'new'
+  const d = ORDER.indexOf(props.slug) - ORDER.indexOf(c.tier)
+  if (d === 0) return 'current'
+  if (d < 0) return 'lower'
+  return c.quotes[props.slug] ? 'upgrade' : 'soon'
+})
+const NAMES: Record<string, string> = { mecene: 'Mécène', bienfaiteur: 'Bienfaiteur', patron: 'Patron' }
+const currentName = computed(() => NAMES[current.value?.tier ?? ''] ?? '')
+const upgradeFee = computed(() => { const f = current.value?.quotes[props.slug] ?? ''; return locale.value === 'en' ? f : f.replace('.', ',') })
+const untilDate = computed(() => (current.value?.until ? new Date(current.value.until + 'T12:00:00').toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }) : ''))
+let upgrading = false
 // shown in place of the PayPal button once the subscription is approved (no browser alert)
 const thanks = ref('')
 const thanksName = ref('')
@@ -118,7 +142,7 @@ const ICONS: Record<string, string> = {
 }
 
 // gift (Patron, during an offer): explicit choice, friend's account checked at Mojang and shown with his head
-const giftOffer = computed(() => props.slug === 'patron' && !!promo.value?.active)
+const giftOffer = computed(() => props.slug === 'patron' && !!promo.value?.active && mode.value === 'new') // an upgrade fee is not a Patron month
 const giftMode = ref<'' | 'friend' | 'later'>('')
 const friend = ref('')
 const friendState = ref<'' | 'checking' | 'found' | 'missing' | 'self'>('')
@@ -171,24 +195,37 @@ onMounted(() => {
       onClick: (_d: any, actions: any) => {
         // pseudo + adult / parent box of the shop's pseudo card (components/ShopPseudoCard.vue)
         if (!shopBuyerReady()) return actions.reject()
+        if (mode.value !== 'new' && mode.value !== 'upgrade') return actions.reject()
         const why = giftProblem() // Patron during an offer: who receives the Mecene must be chosen first
         if (why) { giftError.value = why; return actions.reject() }
         return actions.resolve()
       },
       // the pseudo travels with the subscription (custom_id): the server reads it back from PayPal
       // "pseudo|friend" when a Patron names a friend for the Christmas Mecene (server/utils/gradeOrders.ts parseCustomId)
-      createSubscription: (_d: any, actions: any) => actions.subscription.create({
-        plan_id: props.planId,
-        custom_id: giftOffer.value && giftMode.value === 'friend' && friendState.value === 'found' ? `${pseudo.value}|${friendName.value}` : pseudo.value,
-      }),
+      createSubscription: async (_d: any, actions: any) => {
+        // upgrade: the server creates the subscription (amount and start date decided there, never here)
+        upgrading = mode.value === 'upgrade'
+        if (upgrading) {
+          return (await $fetch<{ id: string }>('/api/shop/upgrade', { method: 'POST', body: { pseudo: pseudo.value, tier: props.slug, consent: consent.value } })).id
+        }
+        return actions.subscription.create({
+          plan_id: props.planId,
+          custom_id: giftOffer.value && giftMode.value === 'friend' && friendState.value === 'found' ? `${pseudo.value}|${friendName.value}` : pseudo.value,
+        })
+      },
       onApprove: async (data: any) => {
         let queued = false
         try {
           const r = await $fetch<{ queued: boolean }>('/api/paypal/confirm', { method: 'POST', body: { subscriptionID: data.subscriptionID } })
           queued = r.queued
         } catch { /* the PayPal webhook delivers the grade anyway */ }
-        const gift = !giftOffer.value ? '' : giftMode.value === 'friend' ? t('grades.gift.thanks', { friend: friendName.value }) : t('grades.gift.thanksLater')
         thanksName.value = pseudo.value
+        if (upgrading) {
+          thanks.value = t('shop3.upgrade.thanks', { grade: props.name })
+          if (current.value) current.value = { ...current.value, tier: props.slug, quotes: {} }
+          return
+        }
+        const gift = !giftOffer.value ? '' : giftMode.value === 'friend' ? t('grades.gift.thanks', { friend: friendName.value }) : t('grades.gift.thanksLater')
         thanks.value = t(queued ? 'grades.thanks' : 'grades.thanksPending', { id: data.subscriptionID }) + gift
       },
     }).render(selector)
@@ -323,6 +360,14 @@ onBeforeUnmount(() => stopObserving())
    or more (measured): reserved so the page does not jump when they load */
 .paypal-container { position: relative; z-index: 1; min-height: 114px; }
 @container (min-width: 300px) { .paypal-container { min-height: 140px; } }
+.mode-box {
+    margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
+    font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--color-text);
+    background: var(--c-paper); border: 1px solid var(--color-border);
+}
+.mode-box.current { color: var(--color-success); font-weight: var(--fw-semibold); background: var(--c-emerald-50); border-color: var(--c-emerald-200); }
+.mode-box.upgrade { border-color: var(--c-copper); border-left-width: 4px; }
+.pay-wrap { display: flex; flex-direction: column; gap: var(--space-3); }
 .recurring { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--color-text-muted); text-align: center; }
 .thanks-box {
     padding: var(--space-4); border-radius: var(--radius-sm);

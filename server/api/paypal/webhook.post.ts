@@ -29,6 +29,7 @@ export default defineEventHandler(async (event) => {
 
   if (SUB_EVENTS.has(type)) {
     const out = await syncSubscription(res.id, type)
+    if (type === 'BILLING.SUBSCRIPTION.ACTIVATED' && (await finishUpgrade(res.id))) return { ok: true } // told by finishUpgrade
     if (out.ok) await tell(type, out.rec, !!out.queued)
     return { ok: true }
   }
@@ -41,6 +42,11 @@ export default defineEventHandler(async (event) => {
     })
     const out = await syncSubscription(res.billing_agreement_id, type, { sale: res.id })
     if (out.ok) await tell(type, out.rec, !!out.queued, res.amount?.total, res.amount?.currency)
+    // grade upgrade: this payment is the prorated difference; only the bombs the new grade adds, no Christmas gift
+    if (await upgradeFeeBombs(res.billing_agreement_id, res.id, res.amount?.total ?? 0)) {
+      await finishUpgrade(res.billing_agreement_id, true)
+      return { ok: true }
+    }
     await maybeBomb(res.billing_agreement_id, res.id) // every grade: its bomb of the month (power by grade), set off in game
     const gift = await maybeGift(res.billing_agreement_id, res.id, res.create_time ?? new Date().toISOString())
     if (gift) {
@@ -96,7 +102,9 @@ async function tell(type: string, rec: SubRecord, queued: boolean, amount?: stri
   const line = {
     'BILLING.SUBSCRIPTION.ACTIVATED': `🎉 Nouvel abonnement **${grade}** pour ${who}`,
     'PAYMENT.SALE.COMPLETED': `💶 Paiement reçu${amount ? ` (${amount} ${currency ?? ''})` : ''} : **${grade}** de ${who}`,
-    'BILLING.SUBSCRIPTION.CANCELLED': `🛑 Abonnement **${grade}** de ${who} résilié (le grade reste jusqu'à la fin de la période payée)`,
+    'BILLING.SUBSCRIPTION.CANCELLED': rec.upgradedTo
+      ? `🔁 Abonnement **${grade}** de ${who} remplacé par ${rec.upgradedTo} (montée de grade)`
+      : `🛑 Abonnement **${grade}** de ${who} résilié (le grade reste jusqu'à la fin de la période payée)`,
     'BILLING.SUBSCRIPTION.SUSPENDED': `⏸️ Abonnement **${grade}** de ${who} suspendu (paiement en échec)`,
     'BILLING.SUBSCRIPTION.PAYMENT.FAILED': `⚠️ Paiement en échec pour **${grade}** de ${who}`,
     'BILLING.SUBSCRIPTION.EXPIRED': `⌛ Abonnement **${grade}** de ${who} expiré`,

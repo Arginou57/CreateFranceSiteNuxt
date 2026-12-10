@@ -7,6 +7,9 @@ export const SHOP_TABS: ShopTab[] = ['grades', 'bombes', 'superclefs']
 /** Same rule as server/utils/gradeOrders.ts PSEUDO_RE. */
 export const SHOP_PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/
 
+/** The grade the typed pseudo already pays for, and the prorated price of each upgrade (server/api/shop/upgrade.get.ts). */
+export interface ShopCurrentGrade { tier: string; until: string | null; quotes: Record<string, string>; renewalSoon?: boolean }
+
 export function useShopState() {
   return {
     tab: useState<ShopTab>('shop-tab', () => 'grades'),
@@ -25,6 +28,7 @@ export function useShopState() {
     bombPower: useState<BombPower>('shop-bomb-power', () => 'moyenne'),
     bombSize: useState('shop-bomb-size', () => 1), // 0 = 1, 1 = 3 + 1, 2 = 10 + 4
     keySize: useState('shop-key-size', () => 1),
+    current: useState<ShopCurrentGrade | null>('shop-current-grade', () => null),
   }
 }
 

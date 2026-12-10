@@ -901,6 +901,14 @@
     "waiversNote": "Demandé une seule fois pour les bombes et les Super clefs.",
     "payFailed": "Le paiement n'a pas abouti : PayPal l'a refusé et aucun montant n'a été prélevé. Réessaie, ou choisis un autre moyen de paiement. Référence : {id}",
     "payError": "PayPal n'a pas pu terminer le paiement. Rien n'a été prélevé : réessaie dans un instant.",
+    "upgrade": {
+      "current": "C'est ton grade actuel (renouvelé le {date}).",
+      "lower": "Tu as déjà le grade {name}, au-dessus de celui-ci. Les baisses de grade ne se font pas en ligne : contacte le staff sur Discord.",
+      "offer": "Tu es {from} : passe {name} pour {fee} € aujourd'hui (la différence jusqu'au {date}), puis {price} € par mois. Ton abonnement {from} est remplacé, sans double paiement.",
+      "soon": "Ton abonnement se renouvelle dans moins de 24 h : reviens après le renouvellement pour changer de grade.",
+      "unavailable": "Changement de grade indisponible pour le moment : contacte le staff sur Discord.",
+      "thanks": "Tu passes {grade} ! Le grade arrive en jeu dans les 2 minutes, et ton ancien abonnement est résilié automatiquement."
+    },
     "bombsLead": "Un boost pour tout le serveur pendant 30 minutes. Tu achètes une puissance ; le type (pêche, butin, XP ou minerais) se choisit en jeu au moment de lancer la bombe."
   },
   "shop2": {

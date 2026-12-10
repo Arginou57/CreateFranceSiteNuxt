@@ -901,6 +901,14 @@
     "waiversNote": "Asked only once for the bombs and the Super keys.",
     "payFailed": "The payment did not go through: PayPal refused it and nothing was charged. Try again, or pick another way to pay. Reference: {id}",
     "payError": "PayPal could not complete the payment. Nothing was charged: try again in a moment.",
+    "upgrade": {
+      "current": "This is your current rank (renewed on {date}).",
+      "lower": "You already have the {name} rank, above this one. Downgrades are not done online: contact the staff on Discord.",
+      "offer": "You are {from}: move up to {name} for €{fee} today (the difference until {date}), then €{price} a month. Your {from} subscription is replaced, no double payment.",
+      "soon": "Your subscription renews in less than 24 hours: come back after the renewal to change rank.",
+      "unavailable": "Changing rank is not available right now: contact the staff on Discord.",
+      "thanks": "You are now {grade}! The rank arrives in game within 2 minutes, and your old subscription is cancelled automatically."
+    },
     "bombsLead": "A boost for the whole server for 30 minutes. You buy a power; the kind (fishing, loot, XP or ores) is chosen in game when you set the bomb off."
   },
   "shop2": {

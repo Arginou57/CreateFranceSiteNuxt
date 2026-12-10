@@ -528,6 +528,7 @@ const REASON: Record<string, string> = {
   'PAYMENT.SALE.REFUNDED': 'remboursement', 'PAYMENT.SALE.REVERSED': 'litige', STAFF_LINK: 'liaison en jeu', ADMIN_LINK: 'liaison depuis le panneau',
   NOEL: 'cadeau de Noël',
   ADMIN_GIFT: 'offert depuis le panneau',
+  UPGRADE: 'montée de grade (différence payée)',
 }
 
 const state = ref<'loading' | 'login' | 'in'>('loading')

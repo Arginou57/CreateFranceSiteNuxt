@@ -18,9 +18,12 @@ export default defineEventHandler(async (event) => {
 
   const out = await syncSubscription(id, 'BROWSER_CONFIRM')
   if (!out.ok) throw createError({ statusCode: 404, statusMessage: 'Unknown subscription' })
-  if (out.isNew) {
+  // grade upgrade (server/utils/gradeUpgrade.ts): the old subscription is cancelled once the difference is paid; its own
+  // Discord line replaces the "new subscription" one
+  const upgrade = await finishUpgrade(id)
+  if (out.isNew && !upgrade) {
     await notifyDiscord(`🎉 Nouvel abonnement **${tierName(out.rec)}** pour ${out.rec.pseudo ? `**${out.rec.pseudo}**` : '⚠️ *pseudo inconnu*'}`
       + `${out.queued ? ' → grade envoyé au serveur' : ` (statut PayPal : ${out.rec.status})`} — ${id}`)
   }
-  return { ok: true, queued: !!out.queued, status: out.rec.status }
+  return { ok: true, queued: !!out.queued, status: out.rec.status, upgrade }
 })
