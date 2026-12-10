@@ -307,6 +307,26 @@
             <div class="tile"><span class="label">Dernier contact du serveur</span><span class="value sm">{{ data.ranksLastPoll ? ago(data.ranksLastPoll) : 'aucun depuis le redémarrage du site' }}</span></div>
             <div class="tile"><span class="label">Grades en attente</span><span class="value sm">{{ data.pendingCommands }}</span><span class="sub">récupérés toutes les 90 s</span></div>
           </div>
+          <!-- send Super clefs / bombs without a payment (delivery test, goodwill gesture): server/api/admin/give.post.ts -->
+          <form class="card give-form" @submit.prevent="give">
+            <h3>Offrir au serveur</h3>
+            <p class="muted small">Envoie des Super clefs ou des bombes à un joueur, sans paiement (test de livraison, geste commercial). Livré en jeu d'ici 90 s, même hors ligne. Prévenu sur Discord.</p>
+            <div class="give-row">
+              <input v-model.trim="giveForm.pseudo" placeholder="Pseudo" maxlength="16" spellcheck="false" aria-label="Pseudo du joueur" required>
+              <select v-model="giveForm.kind" aria-label="Quoi">
+                <option value="superkey">Super clefs</option>
+                <option value="bomb">Bombes</option>
+              </select>
+              <select v-if="giveForm.kind === 'bomb'" v-model="giveForm.power" aria-label="Puissance">
+                <option value="petite">Petite</option>
+                <option value="moyenne">Moyenne</option>
+                <option value="grosse">Grosse</option>
+              </select>
+              <input v-model.number="giveForm.count" type="number" min="1" max="64" aria-label="Quantité" class="give-count">
+              <button class="btn small primary" :disabled="giving">{{ giving ? 'Envoi…' : 'Envoyer' }}</button>
+            </div>
+            <p v-if="giveMsg" class="banner" :class="giveMsg.ok ? 'ok' : 'bad'">{{ giveMsg.text }}</p>
+          </form>
           <div v-if="data" class="table-wrap card">
             <table>
               <thead><tr><th>Date</th><th>Joueur</th><th>Action</th><th>Origine</th><th>Résultat</th></tr></thead>
@@ -507,6 +527,7 @@ const REASON: Record<string, string> = {
   'BILLING.SUBSCRIPTION.UPDATED': 'abonnement modifié', 'BILLING.SUBSCRIPTION.RE-ACTIVATED': 'abonnement réactivé',
   'PAYMENT.SALE.REFUNDED': 'remboursement', 'PAYMENT.SALE.REVERSED': 'litige', STAFF_LINK: 'liaison en jeu', ADMIN_LINK: 'liaison depuis le panneau',
   NOEL: 'cadeau de Noël',
+  ADMIN_GIFT: 'offert depuis le panneau',
 }
 
 const state = ref<'loading' | 'login' | 'in'>('loading')
@@ -542,6 +563,24 @@ const goalInput = ref<number>(165)
 const promoForm = reactive({ enabled: false, start: '2026-12-01', end: '2027-01-06' })
 const promoMsg = ref<{ ok: boolean; text: string } | null>(null)
 const importing = ref(false)
+const giveForm = reactive({ pseudo: '', kind: 'superkey', power: 'petite', count: 1 })
+const giving = ref(false)
+const giveMsg = ref<{ ok: boolean; text: string } | null>(null)
+
+async function give() {
+  giveMsg.value = null
+  giving.value = true
+  try {
+    const r = await $fetch<{ id: string }>('/api/admin/give', { method: 'POST', body: { ...giveForm } })
+    const what = giveForm.kind === 'superkey' ? `${giveForm.count} Super clef(s)` : `${giveForm.count} bombe(s) ${giveForm.power}`
+    giveMsg.value = { ok: true, text: `${what} envoyée(s) à ${giveForm.pseudo} (${r.id}) : « Appliqué » d'ici 90 s dans le tableau ci-dessous.` }
+    await load(false)
+  } catch (e) {
+    giveMsg.value = { ok: false, text: errText(e) }
+  } finally {
+    giving.value = false
+  }
+}
 
 const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
 
@@ -928,6 +967,11 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .status[data-status='CANCELLED'], .status[data-status='EXPIRED'] { color: #ff8a80; border-color: rgba(255, 138, 128, 0.4); }
 .status[data-status='SUSPENDED'], .status[data-status='PENDING'] { color: var(--mandarine); border-color: rgba(242, 166, 90, 0.45); }
 .link-form { display: flex; gap: 0.3rem; }
+.give-form { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
+.give-form h3 { margin: 0; }
+.give-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.give-row input, .give-row select { padding: 0.45rem 0.6rem; font-size: 0.88rem; }
+.give-row .give-count { width: 5rem; }
 .link-form input { width: 9rem; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
 .search { min-width: 220px; }
 .import { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; max-width: 640px; }
