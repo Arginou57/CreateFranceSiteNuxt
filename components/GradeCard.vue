@@ -11,6 +11,10 @@
       <p class="price">
         <span class="price-amount">{{ t('grades.price', { price: displayPrice }) }}</span><span class="price-period">{{ t('grades.period') }}</span>
       </p>
+      <!-- for a pseudo that already pays a grade: said at the top of the card, where the eye is (details at the bottom) -->
+      <p v-if="mode === 'current'" class="you you--current">✓ {{ t('shop3.upgrade.chipCurrent') }}</p>
+      <p v-else-if="mode === 'upgrade'" class="you you--upgrade">{{ t('shop3.upgrade.chipUpgrade', { fee: upgradeFee }) }}</p>
+      <p v-else-if="mode === 'lower' || mode === 'soon'" class="you">{{ mode === 'lower' ? t('shop3.upgrade.chipLower') : t('shop3.upgrade.chipSoon') }}</p>
       <p v-if="impact" class="impact">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
         <span>{{ impact }}</span>
@@ -303,6 +307,12 @@ onBeforeUnmount(() => stopObserving())
     line-height: 1; color: var(--c-copper);
 }
 .price-period { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.you {
+    margin: 0; align-self: flex-start; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+    font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); background: var(--c-paper-200);
+}
+.you--current { color: var(--color-success); background: var(--c-emerald-50); border: 1px solid var(--c-emerald-200); }
+.you--upgrade { color: var(--c-brass-ink); background: var(--c-brass); }
 .impact {
     display: flex; align-items: center; gap: var(--space-2);
     font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-success);

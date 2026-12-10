@@ -907,6 +907,11 @@
       "offer": "Tu es {from} : passe {name} pour {fee} € aujourd'hui (la différence jusqu'au {date}), puis {price} € par mois. Ton abonnement {from} est remplacé, sans double paiement.",
       "soon": "Ton abonnement se renouvelle dans moins de 24 h : reviens après le renouvellement pour changer de grade.",
       "unavailable": "Changement de grade indisponible pour le moment : contacte le staff sur Discord.",
+      "chipCurrent": "Ton grade actuel",
+      "chipUpgrade": "Pour toi : {fee} € aujourd'hui",
+      "chipLower": "Inférieur à ton grade",
+      "chipSoon": "Changement après ton renouvellement",
+      "pseudoSub": "Abonné {name}, renouvelé le {date} : tu peux monter de grade en payant juste la différence (voir les cartes).",
       "thanks": "Tu passes {grade} ! Le grade arrive en jeu dans les 2 minutes, et ton ancien abonnement est résilié automatiquement."
     },
     "bombsLead": "Un boost pour tout le serveur pendant 30 minutes. Tu achètes une puissance ; le type (pêche, butin, XP ou minerais) se choisit en jeu au moment de lancer la bombe."

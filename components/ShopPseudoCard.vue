@@ -33,6 +33,7 @@
       <p v-else-if="buyer.state === 'found'" id="pseudo-msg" class="pseudo-msg pseudo-ok">✓ {{ t('grades.buyerFound', { name: buyer.name }) }}</p>
       <p v-else-if="buyer.state === 'missing'" id="pseudo-msg" class="pseudo-msg pseudo-warn"><span aria-hidden="true">⚠ </span>{{ t('grades.buyerMissing') }}</p>
       <p v-else id="pseudo-msg" class="pseudo-msg pseudo-hint">{{ t('shop3.pseudoHint') }}</p>
+      <p v-if="current" class="pseudo-msg pseudo-sub" role="status">{{ t('shop3.upgrade.pseudoSub', { name: NAMES[current.tier] ?? current.tier, date: untilDate }) }}</p>
     </div>
 
     <!-- PayPal is for adults: asked once, before any PayPal window opens -->
@@ -54,10 +55,12 @@
 <script setup lang="ts">
 import type { ShopCurrentGrade } from '~/composables/useShop'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const { pseudo, pseudoError, consent, consentError, buyer, grade, current } = useShopState()
 const TRUST = ['delivery', 'fair', 'secure'] as const
+const NAMES: Record<string, string> = { mecene: 'Mécène', bienfaiteur: 'Bienfaiteur', patron: 'Patron' }
+const untilDate = computed(() => (current.value?.until ? new Date(current.value.until + 'T12:00:00').toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }) : '…'))
 
 let buyerTimer: ReturnType<typeof setTimeout> | undefined
 function onPseudoInput() {
@@ -139,6 +142,10 @@ onBeforeUnmount(() => window.removeEventListener('pageshow', syncRestored))
 .pseudo-ok { color: var(--color-success); font-weight: var(--fw-medium); }
 .pseudo-warn { color: var(--color-warning); font-weight: var(--fw-medium); }
 .pseudo-hint { color: var(--color-text-muted); }
+.pseudo-sub {
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-weight: var(--fw-medium);
+  color: var(--color-text); background: var(--c-paper); border-left: 3px solid var(--c-brass);
+}
 .consent {
   display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap); padding: var(--space-2) 0;
   font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--color-text); cursor: pointer;

@@ -907,6 +907,11 @@
       "offer": "You are {from}: move up to {name} for €{fee} today (the difference until {date}), then €{price} a month. Your {from} subscription is replaced, no double payment.",
       "soon": "Your subscription renews in less than 24 hours: come back after the renewal to change rank.",
       "unavailable": "Changing rank is not available right now: contact the staff on Discord.",
+      "chipCurrent": "Your current rank",
+      "chipUpgrade": "For you: €{fee} today",
+      "chipLower": "Below your rank",
+      "chipSoon": "Change after your renewal",
+      "pseudoSub": "{name} subscriber, renewed on {date}: you can move up a rank by paying just the difference (see the cards).",
       "thanks": "You are now {grade}! The rank arrives in game within 2 minutes, and your old subscription is cancelled automatically."
     },
     "bombsLead": "A boost for the whole server for 30 minutes. You buy a power; the kind (fishing, loot, XP or ores) is chosen in game when you set the bomb off."
