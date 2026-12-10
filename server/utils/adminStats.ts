@@ -232,11 +232,12 @@ export async function dashboard(force = false) {
   for (const k of Object.values(shopKinds)) k.net = round(k.net)
 
   // one row per subscription
-  const perSub = new Map<string, { paid: number; total: number; first: string | null; last: string | null }>()
+  const perSub = new Map<string, { paid: number; total: number; first: string | null; last: string | null; list: { time: string; gross: number; refund: boolean; estimated: boolean }[] }>()
   for (const p of pays.values()) {
     if (!p.sub) continue
-    const a = perSub.get(p.sub) ?? { paid: 0, total: 0, first: null, last: null }
+    const a = perSub.get(p.sub) ?? { paid: 0, total: 0, first: null, last: null, list: [] }
     a.total += p.gross
+    a.list.push({ time: p.time, gross: p.gross, refund: p.refund, estimated: !!p.estimated })
     if (!p.refund) {
       a.paid++
       if (!a.first || p.time < a.first) a.first = p.time
@@ -268,6 +269,8 @@ export async function dashboard(force = false) {
       upgradedTo: r?.upgradedTo ?? null,
       upgradedFrom: upFrom.get(id) ?? null,
       upgradeIssue: r?.upgradeIssue ?? null,
+      // the subscriber's card in the panel: last payments, newest first
+      payments: (a?.list ?? []).sort((x, y) => y.time.localeCompare(x.time)).slice(0, 6),
       unpaid: !!r?.unpaid,
     }
   }).sort((x, y) => (rank[x.status] ?? 9) - (rank[y.status] ?? 9) || y.price - x.price || (x.since ?? '').localeCompare(y.since ?? ''))

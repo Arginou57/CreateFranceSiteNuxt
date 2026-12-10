@@ -54,7 +54,7 @@
             </p>
             <p v-if="data.unlinked" class="banner warn">
               {{ data.unlinked }} abonné(s) actif(s) sans pseudo : leur grade n'est pas renouvelé automatiquement.
-              <a href="#" @click.prevent="tab = 'subs'; filter = 'unlinked'">Les lier</a>
+              <a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">Les lier</a>
             </p>
             <p v-if="ranksDown" class="banner warn">
               Le serveur Minecraft n'a pas contacté le site depuis {{ data.ranksLastPoll ? ago(data.ranksLastPoll) : 'le dernier redémarrage du site' }}
@@ -108,7 +108,7 @@
                 <span v-for="(n, tier) in data.byTier" :key="tier" class="tier-chip" :data-tier="tier">{{ tier }} {{ n }}</span>
               </span>
               <span v-if="data.unpaidCount" class="sub down">
-                dont {{ data.unpaidCount }} en impayé (paiement échoué, PayPal réessaie) · <a href="#" @click.prevent="tab = 'subs'; filter = 'unpaid'">voir</a>
+                dont {{ data.unpaidCount }} en impayé (paiement échoué, PayPal réessaie) · <a href="#" @click.prevent="tab = 'subs'; filter = 'todo'">voir</a>
               </span>
             </div>
             <div class="tile">
@@ -248,76 +248,141 @@
 
         <!-- ============ SUBSCRIBERS ============ -->
         <section v-if="tab === 'subs'">
-          <div class="head-row">
-            <h2>Abonnés</h2>
-            <input v-model="search" class="search" type="search" placeholder="Pseudo, nom, e-mail, I-…">
-            <select v-model="subSort" aria-label="Trier les abonnés">
-              <option value="renew">Tri : prochain renouvellement</option>
-              <option value="grade">Tri : grade</option>
-              <option value="since">Tri : ancienneté</option>
-              <option value="total">Tri : total versé</option>
-              <option value="name">Tri : pseudo</option>
-            </select>
+          <!-- subscribers (owner 2026-12-10): a clean list without buttons, one view at a time, the actions in the card
+               of the selected subscriber (right side; full screen on phones) -->
+          <div class="subs-head">
+            <div>
+              <h2>Abonnés</h2>
+              <p v-if="data" class="muted small">{{ subStats.live }} abonnement(s) en cours · {{ eur(data.mrr) }} attendus par mois</p>
+            </div>
+            <label class="subs-search">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input v-model="search" type="search" placeholder="Rechercher un pseudo, un nom, un e-mail, un I-…" aria-label="Rechercher un abonné">
+            </label>
           </div>
           <p v-if="!data" class="muted">Chargement…</p>
           <template v-else>
-            <!-- filters with their counts (owner 2026-12-10: see at a glance who renews this month, who paid, what to fix) -->
-            <div class="sub-filters" role="group" aria-label="Filtrer les abonnés">
-              <button v-for="f in subFilters" :key="f.id" type="button" :class="{ on: filter === f.id }" :aria-pressed="filter === f.id" @click="filter = f.id">
-                {{ f.label }} <b>{{ f.n }}</b>
+            <div class="subs-kpis">
+              <div class="kpi"><span class="k-label">En cours</span><span class="k-value">{{ subStats.live }}</span>
+                <span class="k-sub">{{ data.byTier.Patron || 0 }} Patron · {{ data.byTier.Bienfaiteur || 0 }} Bienfaiteur · {{ data.byTier.Mecene || 0 }} Mécène</span></div>
+              <div class="kpi"><span class="k-label">Renouvellements restants en {{ monthWord }}</span><span class="k-value">{{ subStats.toRenew }} · {{ eur(subStats.toRenewSum) }}</span>
+                <span class="k-sub">{{ subStats.soon ? `dont ${subStats.soon} d'ici 2 jours` : 'aucun d\'ici 2 jours' }}</span></div>
+              <div class="kpi"><span class="k-label">Déjà payé ce mois-ci</span><span class="k-value">{{ subStats.paid }} · {{ eur(subStats.paidSum) }}</span>
+                <span class="k-sub">{{ subStats.upgrades ? `dont ${subStats.upgrades} montée(s) de grade` : 'abonnements renouvelés ce mois' }}</span></div>
+              <button type="button" class="kpi warn" :class="{ zero: !subStats.todo }" @click="filter = 'todo'">
+                <span class="k-label">À traiter</span><span class="k-value">{{ subStats.todo }}</span>
+                <span class="k-sub">{{ subStats.unpaid }} impayé(s) · {{ subStats.unlinked }} sans pseudo{{ subStats.issues ? ` · ${subStats.issues} montée(s) à vérifier` : '' }}</span>
               </button>
             </div>
-            <p v-if="!shownSubs.length" class="muted">Aucun abonné dans ce filtre.</p>
-            <template v-for="g in subGroups" :key="g.id">
-              <h3 class="sub-group">{{ g.title }} <span class="muted small">{{ g.items.length }} · {{ g.hint }}</span></h3>
-              <div class="sub-list">
-                <article v-for="s in g.items" :key="s.id" class="sub-row" :class="{ ended: s.status !== 'ACTIVE' || s.upgradedTo }">
-                  <div class="sr-who">
-                    <strong v-if="s.pseudo">{{ s.pseudo }}</strong>
-                    <form v-else class="link-form" @submit.prevent="linkSub(s.id)">
-                      <input v-model="linkInput[s.id]" placeholder="Pseudo" maxlength="16" spellcheck="false" aria-label="Pseudo à lier">
-                      <button class="btn small primary" :disabled="linking === s.id">Lier</button>
-                    </form>
-                    <span class="id">{{ s.id }}</span>
-                  </div>
-                  <div>
-                    <span class="lbl">Grade</span>
-                    <span><span class="tier-chip" :data-tier="s.tier">{{ s.tier }}</span> <span class="muted small">{{ eur(s.price) }}/mois</span></span>
-                  </div>
-                  <div>
-                    <span class="lbl">Statut</span>
-                    <span class="chips">
-                      <span class="status" :data-status="s.upgradedTo ? 'CANCELLED' : s.status">{{ s.upgradedTo ? 'Remplacé' : STATUS[s.status] || s.status }}</span>
-                      <span v-if="s.unpaid" class="status" data-status="SUSPENDED">Impayé</span>
-                      <span v-if="paidThisMonth(s)" class="status" data-status="ACTIVE">✓ payé ce mois-ci</span>
-                    </span>
-                    <span v-if="s.upgradedFrom" class="small up-note">↑ montée depuis {{ s.upgradedFrom }}</span>
-                    <span v-if="s.upgradedTo" class="small muted">montée de grade → {{ s.upgradedTo }}</span>
-                    <span v-if="s.upgradeIssue" class="small error">montée à vérifier : {{ s.upgradeIssue === 'payer' ? 'autre compte PayPal' : s.upgradeIssue === 'cancel' ? 'ancien abonnement non résilié' : s.upgradeIssue }}</span>
-                  </div>
-                  <div>
-                    <span class="lbl">{{ s.status === 'ACTIVE' && !s.upgradedTo ? 'Renouvellement' : 'Dernier paiement' }}</span>
-                    <template v-if="s.status === 'ACTIVE' && !s.upgradedTo">
-                      <strong>{{ s.nextBilling ? date(s.nextBilling) : '—' }}</strong>
-                      <span class="small" :class="relDays(s.nextBilling) < 0 ? 'error' : 'muted'">{{ relLabel(s.nextBilling) }}</span>
-                    </template>
-                    <strong v-else>{{ date(s.lastPayment) }}</strong>
-                  </div>
-                  <div>
-                    <span class="lbl">Versé</span>
-                    <strong>{{ eur(s.total) }}</strong>
-                    <span class="muted small">{{ s.months }} mois · depuis {{ date(s.since) }}</span>
-                  </div>
-                  <div>
-                    <span class="lbl">Compte PayPal</span>
-                    <span class="ellipsis">{{ s.payerName || '—' }}</span>
-                    <span class="muted small ellipsis" :title="s.payerEmail || ''">{{ s.payerEmail }}</span>
-                  </div>
-                </article>
+
+            <div class="subs-bar">
+              <div class="subs-views" role="tablist" aria-label="Vues">
+                <button v-for="v in subViews" :key="v.id" type="button" role="tab" :aria-selected="filter === v.id" :class="{ on: filter === v.id, warn: v.id === 'todo' && v.n }" @click="filter = v.id">
+                  {{ v.label }} <span class="count">{{ v.n }}</span>
+                </button>
               </div>
-            </template>
+              <label class="subs-sort">Trier par
+                <select v-model="subSort">
+                  <option value="renew">Prochain paiement</option>
+                  <option value="grade">Grade</option>
+                  <option value="since">Ancienneté</option>
+                  <option value="total">Total versé</option>
+                  <option value="name">Pseudo</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="subs-layout" :class="{ open: !!selSub }">
+              <div class="subs-table" role="table" aria-label="Abonnés">
+                <div class="srow shead" role="row">
+                  <span role="columnheader">Joueur</span><span role="columnheader">Grade</span><span role="columnheader">Statut</span>
+                  <span role="columnheader">Prochain paiement</span><span role="columnheader">Versé</span><span />
+                </div>
+                <button v-for="s in shownSubs" :key="s.id" type="button" role="row" class="srow" :class="{ sel: selId === s.id, ended: !isLive(s) }" @click="selId = s.id">
+                  <span class="who">
+                    <img v-if="s.pseudo" :src="`https://mc-heads.net/avatar/${s.pseudo}/32`" alt="" width="32" height="32" class="head" loading="lazy">
+                    <span v-else class="head none" aria-hidden="true">?</span>
+                    <span class="who-text"><span class="name" :class="{ missing: !s.pseudo }">{{ s.pseudo || 'Pseudo à lier' }}</span><span class="sub">{{ s.payerName || '—' }}</span></span>
+                  </span>
+                  <span class="cell"><span class="line"><i class="tdot" :data-tier="s.tier" aria-hidden="true" />{{ tierLabel(s.tier) }}</span><span class="sub">{{ eur(s.price) }} / mois</span></span>
+                  <span class="cell"><span class="line"><i class="sdot" :data-s="subState(s).key" aria-hidden="true" /><span :class="`st-${subState(s).key}`">{{ subState(s).label }}</span></span>
+                    <span v-if="s.upgradedFrom" class="sub up-note">↑ montée depuis {{ tierLabel(s.upgradedFrom) }}</span></span>
+                  <span class="cell"><span class="line strong">{{ isLive(s) ? (s.nextBilling ? date(s.nextBilling) : '—') : date(s.lastPayment) }}</span>
+                    <span class="sub" :class="renewClass(s)">{{ renewLabel(s) }}</span></span>
+                  <span class="cell"><span class="line strong">{{ eur(s.total) }}</span><span class="sub">{{ s.months }} mois</span></span>
+                  <svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+                <p v-if="!shownSubs.length" class="muted empty">Aucun abonné ne correspond.</p>
+              </div>
+
+              <!-- card of the selected subscriber: everything you can do with him -->
+              <aside v-if="selSub" class="sub-card" aria-label="Fiche de l'abonné">
+                <div class="sc-head">
+                  <img v-if="selSub.pseudo" :src="`https://mc-heads.net/avatar/${selSub.pseudo}/52`" alt="" width="52" height="52" class="head big">
+                  <span v-else class="head big none" aria-hidden="true">?</span>
+                  <div class="sc-title">
+                    <span class="name" :class="{ missing: !selSub.pseudo }">{{ selSub.pseudo || 'Pseudo à lier' }}</span>
+                    <span class="sub"><i class="tdot" :data-tier="selSub.tier" aria-hidden="true" />{{ tierLabel(selSub.tier) }} · {{ eur(selSub.price) }} / mois</span>
+                  </div>
+                  <button type="button" class="icon-btn" aria-label="Fermer la fiche" @click="selId = ''">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                  </button>
+                </div>
+
+                <form v-if="!selSub.pseudo && isLive(selSub)" class="sc-alert" @submit.prevent="linkSub(selSub.id)">
+                  <span>Aucun pseudo lié : le grade n'est pas renouvelé en jeu.</span>
+                  <span class="sc-link">
+                    <input v-model="linkInput[selSub.id]" placeholder="Pseudo Minecraft" maxlength="16" spellcheck="false" aria-label="Pseudo Minecraft à lier">
+                    <button class="btn small primary" :disabled="linking === selSub.id">Lier</button>
+                  </span>
+                </form>
+                <p v-if="selSub.unpaid && isLive(selSub)" class="sc-alert">Paiement en échec : PayPal réessaie, le grade reste en jeu quelques jours.</p>
+                <p v-if="selSub.upgradeIssue" class="sc-alert">Montée de grade à vérifier : {{ selSub.upgradeIssue === 'payer' ? 'payée par un autre compte PayPal' : selSub.upgradeIssue === 'cancel' ? "l'ancien abonnement n'a pas pu être résilié" : selSub.upgradeIssue }}.</p>
+                <p v-if="linkMsg" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
+
+                <section>
+                  <h3>Abonnement</h3>
+                  <dl>
+                    <dt>Statut</dt><dd><i class="sdot" :data-s="subState(selSub).key" aria-hidden="true" />{{ subState(selSub).label }}</dd>
+                    <dt>{{ isLive(selSub) ? 'Prochain paiement' : 'Dernier paiement' }}</dt>
+                    <dd>{{ isLive(selSub) ? date(selSub.nextBilling) : date(selSub.lastPayment) }} <span class="muted">{{ renewLabel(selSub) }}</span></dd>
+                    <dt>Abonné depuis</dt><dd>{{ date(selSub.since) }}</dd>
+                    <dt>Mois payés</dt><dd>{{ selSub.months }}</dd>
+                    <dt>Total versé</dt><dd class="strong">{{ eur(selSub.total) }}</dd>
+                  </dl>
+                  <p v-if="selSub.upgradedFrom" class="small up-note">↑ Montée de grade depuis {{ tierLabel(selSub.upgradedFrom) }} : la différence a été payée, l'ancien abonnement est résilié.</p>
+                  <p v-if="selSub.upgradedTo" class="small muted">Remplacé par {{ selSub.upgradedTo }} (montée de grade).</p>
+                </section>
+
+                <section>
+                  <h3>Compte PayPal</h3>
+                  <dl>
+                    <dt>Payeur</dt><dd>{{ selSub.payerName || '—' }}</dd>
+                    <dt>E-mail</dt><dd class="wrap">{{ selSub.payerEmail || '—' }}</dd>
+                    <dt>Abonnement</dt><dd class="idline"><code>{{ selSub.id }}</code>
+                      <button type="button" class="icon-btn sm" :aria-label="copied === selSub.id ? 'Copié' : 'Copier l\'identifiant'" @click="copyId(selSub.id)">
+                        <svg v-if="copied !== selSub.id" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
+                        <svg v-else aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                      </button></dd>
+                  </dl>
+                </section>
+
+                <section>
+                  <h3>Derniers paiements</h3>
+                  <p v-if="!selSub.payments?.length" class="muted small">Aucun paiement connu.</p>
+                  <div v-for="p in selSub.payments" :key="p.time + p.gross" class="pay-line">
+                    <span>{{ date(p.time) }} <span class="muted">· {{ p.refund ? 'remboursement' : p.estimated ? 'reconstitué' : 'paiement' }}</span></span>
+                    <span class="strong">{{ eur(p.gross) }}</span>
+                  </div>
+                </section>
+
+                <div class="sc-actions">
+                  <button v-if="selSub.pseudo" type="button" class="btn ghost" @click="giveTo(selSub.pseudo)">Offrir des Super clefs ou des bombes</button>
+                  <a class="btn ghost" href="https://www.paypal.com/billing/subscriptions" target="_blank" rel="noopener">Ouvrir les abonnements PayPal ↗</a>
+                </div>
+              </aside>
+            </div>
           </template>
-          <p v-if="linkMsg" class="banner" :class="linkMsg.ok ? 'ok' : 'bad'">{{ linkMsg.text }}</p>
           <form class="card import" @submit.prevent="importSubs">
             <h3>Ajouter des abonnés par leur identifiant PayPal</h3>
             <p class="muted small">Sur paypal.com → Gérer les abonnements → Abonnements, copiez les identifiants <code>I-…</code> (un ou plusieurs, n'importe quel
@@ -570,7 +635,7 @@ const players = ref<{ players: number; max: number } | null>(null)
 const launcher = ref<any>(null)
 const hover = ref<any>(null)
 const search = ref('')
-const filter = ref('active')
+const filter = ref('live')
 const linkInput = reactive<Record<string, string>>({})
 const linking = ref('')
 const detail = ref<any>(null)
@@ -750,7 +815,7 @@ async function importSubs() {
     const r = await $fetch<{ asked: number; found: number }>('/api/admin/import', { method: 'POST', body: { text: importText.value } })
     linkMsg.value = { ok: r.found > 0, text: `${r.found} abonnement(s) sur ${r.asked} trouvé(s) chez PayPal et ajouté(s).` + (r.found < r.asked ? ' Les autres identifiants sont inconnus de PayPal (faute de frappe ?).' : '') }
     importText.value = ''
-    filter.value = 'all'
+    filter.value = 'live'
     await load(false)
   } catch (e) {
     linkMsg.value = { ok: false, text: errText(e) }
@@ -814,62 +879,79 @@ const gridLines = computed(() => [0.25, 0.5, 0.75, 1].map((f) => Math.round(char
 const upcoming = computed(() => (data.value?.subscribers ?? [])
   .filter((s: any) => s.nextBilling && new Date(s.nextBilling).getTime() - Date.now() < 7 * 86_400_000)
   .sort((a: any, b: any) => a.nextBilling.localeCompare(b.nextBilling)))
-// ---- subscribers tab: filters (with counts), groups by renewal date, sort
+// ---- subscribers tab (owner 2026-12-10): views, key figures, sort, the selected subscriber's card
 const subSort = ref('renew')
+const selId = ref('')
+const copied = ref('')
 const DAY_MS = 86_400_000
+const TIER_FR: Record<string, string> = { Mecene: 'Mécène', Bienfaiteur: 'Bienfaiteur', Patron: 'Patron' }
+const tierLabel = (t: string) => TIER_FR[t] ?? t
 const isLive = (s: any) => s.status === 'ACTIVE' && !s.upgradedTo // a replaced subscription stays ACTIVE a moment at PayPal
 const sameMonth = (iso: any, ref = new Date()) => { if (!iso) return false; const d = new Date(iso); return d.getFullYear() === ref.getFullYear() && d.getMonth() === ref.getMonth() }
-const paidThisMonth = (s: any) => isLive(s) && sameMonth(s.lastPayment)
 const relDays = (iso: any) => (iso ? Math.ceil((Date.parse(iso) - Date.now()) / DAY_MS) : 9999)
-const relLabel = (iso: any) => { const d = relDays(iso); return d === 9999 ? '' : d < 0 ? `en retard de ${-d} j` : d === 0 ? "aujourd'hui" : d === 1 ? 'demain' : `dans ${d} j` }
-const SUB_FILTERS: { id: string; label: string; test: (s: any) => boolean }[] = [
-  { id: 'active', label: 'En cours', test: isLive },
-  { id: 'renew-month', label: 'Renouvellent ce mois-ci', test: (s) => isLive(s) && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0 },
-  { id: 'paid-month', label: 'Déjà payé ce mois-ci', test: paidThisMonth },
-  { id: 'unpaid', label: 'Impayés', test: (s) => isLive(s) && s.unpaid },
-  { id: 'unlinked', label: 'Sans pseudo', test: (s) => isLive(s) && !s.pseudo },
-  { id: 'upgrades', label: 'Montées de grade', test: (s) => !!(s.upgradedFrom || s.upgradedTo) },
-  { id: 'ended', label: 'Terminés', test: (s) => !isLive(s) },
-  { id: 'all', label: 'Tous', test: () => true },
+const paidThisMonth = (s: any) => isLive(s) && sameMonth(s.lastPayment)
+const needsCare = (s: any) => isLive(s) && (s.unpaid || !s.pseudo || !!s.upgradeIssue)
+const monthWord = computed(() => new Date().toLocaleDateString('fr-FR', { month: 'long' }))
+function subState(s: any): { key: string; label: string } {
+  if (s.upgradedTo) return { key: 'off', label: 'Remplacé' }
+  if (s.status !== 'ACTIVE') return { key: 'off', label: STATUS[s.status] || s.status }
+  if (s.unpaid) return { key: 'warn', label: 'Impayé' }
+  if (!s.pseudo) return { key: 'warn', label: 'Actif · pseudo à lier' }
+  return { key: 'ok', label: 'Actif' }
+}
+function renewLabel(s: any): string {
+  if (!isLive(s)) return s.upgradedTo ? 'montée de grade' : 'dernier paiement'
+  if (paidThisMonth(s)) return `payé le ${new Date(s.lastPayment).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} ✓`
+  const d = relDays(s.nextBilling)
+  return d === 9999 ? '' : d < 0 ? `en retard de ${-d} j` : d === 0 ? "aujourd'hui" : d === 1 ? 'demain' : `dans ${d} j`
+}
+const renewClass = (s: any) => (isLive(s) && !paidThisMonth(s) && relDays(s.nextBilling) < 0 ? 'late' : paidThisMonth(s) ? 'paid' : '')
+const SUB_VIEWS: { id: string; label: () => string; test: (s: any) => boolean; always?: boolean }[] = [
+  { id: 'live', label: () => 'En cours', test: isLive, always: true },
+  { id: 'todo', label: () => 'À traiter', test: needsCare, always: true },
+  { id: 'month', label: () => `À renouveler en ${monthWord.value}`, test: (s) => isLive(s) && !paidThisMonth(s) && (sameMonth(s.nextBilling) || relDays(s.nextBilling) < 0), always: true },
+  { id: 'upgrades', label: () => 'Montées de grade', test: (s) => !!(s.upgradedFrom || s.upgradedTo) },
+  { id: 'ended', label: () => 'Terminés', test: (s) => !isLive(s), always: true },
 ]
-const subFilters = computed(() => SUB_FILTERS.map((f) => ({ ...f, n: (data.value?.subscribers ?? []).filter(f.test).length })))
-const shownSubs = computed(() => {
-  const q = search.value.trim().toLowerCase()
-  const f = SUB_FILTERS.find((x) => x.id === filter.value) ?? SUB_FILTERS[0]
-  return (data.value?.subscribers ?? []).filter((s: any) => f.test(s)
-    && (!q || [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q))))
+const allSubs = computed<any[]>(() => data.value?.subscribers ?? [])
+const subViews = computed(() => SUB_VIEWS.map((v) => ({ id: v.id, label: v.label(), n: allSubs.value.filter(v.test).length, always: v.always }))
+  .filter((v) => v.always || v.n || filter.value === v.id))
+const subStats = computed(() => {
+  const live = allSubs.value.filter(isLive)
+  const toRenew = live.filter((s) => !paidThisMonth(s) && sameMonth(s.nextBilling) && relDays(s.nextBilling) >= 0)
+  const paid = live.filter(paidThisMonth)
+  return {
+    live: live.length,
+    toRenew: toRenew.length, toRenewSum: toRenew.reduce((n, s) => n + s.price, 0), soon: toRenew.filter((s) => relDays(s.nextBilling) <= 2).length,
+    paid: paid.length, paidSum: paid.reduce((n, s) => n + (s.payments?.[0]?.gross ?? s.price), 0), upgrades: paid.filter((s) => s.upgradedFrom).length,
+    todo: live.filter(needsCare).length, unpaid: live.filter((s) => s.unpaid).length, unlinked: live.filter((s) => !s.pseudo).length,
+    issues: live.filter((s) => s.upgradeIssue).length,
+  }
 })
 const GRADE_ORDER: Record<string, number> = { Patron: 0, Bienfaiteur: 1, Mecene: 2 }
-function sortSubs(list: any[]) {
+const shownSubs = computed(() => {
+  const q = search.value.trim().toLowerCase()
+  const view = SUB_VIEWS.find((v) => v.id === filter.value) ?? SUB_VIEWS[0]
+  // a search looks in every subscription, whatever the view
+  const list = allSubs.value.filter((s: any) => (q ? [s.pseudo, s.payerName, s.payerEmail, s.id].some((x) => x && String(x).toLowerCase().includes(q)) : view.test(s)))
   const by: Record<string, (a: any, b: any) => number> = {
-    renew: (a, b) => (Date.parse(a.nextBilling ?? '') || Infinity) - (Date.parse(b.nextBilling ?? '') || Infinity),
+    renew: (a, b) => (isLive(a) ? relDays(a.nextBilling) : 1e6) - (isLive(b) ? relDays(b.nextBilling) : 1e6) || String(b.lastPayment ?? '').localeCompare(String(a.lastPayment ?? '')),
     grade: (a, b) => (GRADE_ORDER[a.tier] ?? 9) - (GRADE_ORDER[b.tier] ?? 9) || String(a.pseudo ?? '').localeCompare(String(b.pseudo ?? '')),
     since: (a, b) => String(a.since ?? '').localeCompare(String(b.since ?? '')),
     total: (a, b) => b.total - a.total,
     name: (a, b) => String(a.pseudo ?? '~').localeCompare(String(b.pseudo ?? '~'), 'fr', { sensitivity: 'base' }),
   }
   return [...list].sort(by[subSort.value] ?? by.renew)
-}
-// renewal order: one group per period (each subscriber in one group only, the first that fits); other sorts: one list
-const subGroups = computed(() => {
-  const list = shownSubs.value
-  const live = list.filter(isLive)
-  const ended = list.filter((s: any) => !isLive(s)).sort((a: any, b: any) => String(b.lastPayment ?? '').localeCompare(String(a.lastPayment ?? '')))
-  if (subSort.value !== 'renew') {
-    return [
-      { id: 'live', title: 'En cours', hint: 'triés', items: sortSubs(live) },
-      { id: 'ended', title: 'Terminés', hint: 'résiliés, expirés ou remplacés', items: ended },
-    ].filter((g) => g.items.length)
-  }
-  const groups = [
-    { id: 'fix', title: '⚠ À traiter', hint: 'impayé, sans pseudo ou montée à vérifier', test: (s: any) => s.unpaid || !s.pseudo || !!s.upgradeIssue },
-    { id: 'week', title: 'Renouvellement dans les 7 jours', hint: 'prochains paiements', test: (s: any) => relDays(s.nextBilling) <= 7 },
-    { id: 'month', title: 'Plus tard ce mois-ci', hint: 'renouvellement avant la fin du mois', test: (s: any) => sameMonth(s.nextBilling) },
-    { id: 'later', title: 'Le mois prochain et après', hint: 'déjà payés pour ce mois', test: () => true },
-  ].map((g) => ({ ...g, items: [] as any[] }))
-  for (const s of sortSubs(live)) groups.find((g) => g.test(s))!.items.push(s)
-  return [...groups, { id: 'ended', title: 'Terminés', hint: 'résiliés, expirés ou remplacés', test: () => true, items: ended }].filter((g) => g.items.length)
 })
+const selSub = computed<any>(() => allSubs.value.find((s: any) => s.id === selId.value) ?? null)
+async function copyId(id: string) {
+  try { await navigator.clipboard.writeText(id); copied.value = id; setTimeout(() => { if (copied.value === id) copied.value = '' }, 1500) } catch { /* no clipboard */ }
+}
+function giveTo(pseudo: string) {
+  giveForm.pseudo = pseudo
+  tab.value = 'server'
+  nextTick(() => document.querySelector('.give-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+}
 
 // ---- formatting (French, Paris time)
 const fmtEur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
@@ -1043,29 +1125,106 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .status[data-status='SUSPENDED'], .status[data-status='PENDING'] { color: var(--mandarine); border-color: rgba(242, 166, 90, 0.45); }
 .link-form { display: flex; gap: 0.3rem; }
 .up-note { color: var(--sauge); font-weight: 600; }
-.sub-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem; }
-.sub-filters button {
-  font: inherit; font-size: 0.82rem; padding: 0.35rem 0.75rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--text-secondary);
+/* ---- subscribers tab ---- */
+.subs-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.subs-head h2 { margin: 0 0 0.2rem; }
+.subs-search { display: flex; align-items: center; gap: 0.6rem; width: 360px; max-width: 100%; height: 40px; padding: 0 0.75rem; border-radius: 10px; background: var(--bg-lighter); border: 1px solid rgba(212, 118, 78, 0.22); color: var(--text-secondary); }
+.subs-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--text-primary); font: inherit; font-size: 0.85rem; padding: 0; }
+.subs-search:focus-within { border-color: var(--terre-cuite); }
+.subs-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+.kpi { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--glass-border); text-align: left; font: inherit; color: inherit; }
+.kpi .k-label { font-size: 0.75rem; color: var(--text-secondary); }
+.kpi .k-value { font-size: 1.35rem; font-weight: 700; }
+.kpi .k-sub { font-size: 0.75rem; color: var(--text-secondary); }
+.kpi.warn { cursor: pointer; background: rgba(242, 166, 90, 0.08); border-color: rgba(242, 166, 90, 0.35); }
+.kpi.warn .k-label, .kpi.warn .k-value { color: var(--mandarine); }
+.kpi.warn.zero { background: var(--bg-card); border-color: var(--glass-border); }
+.kpi.warn.zero .k-label, .kpi.warn.zero .k-value { color: inherit; }
+.subs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid rgba(212, 118, 78, 0.14); margin-bottom: 0.4rem; }
+.subs-views { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.subs-views button { padding: 0.6rem 0.85rem; margin-bottom: -1px; border: none; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: inherit; font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); }
+.subs-views button:hover { color: var(--text-primary); }
+.subs-views button.on { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--terre-cuite); }
+.subs-views .count { margin-left: 0.35rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.7rem; background: rgba(255, 255, 255, 0.07); }
+.subs-views button.warn .count { background: rgba(242, 166, 90, 0.18); color: var(--mandarine); }
+.subs-sort { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.45rem; font-size: 0.82rem; color: var(--text-secondary); }
+.subs-sort select { height: 32px; padding: 0 0.5rem; font-size: 0.82rem; }
+.subs-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; margin-bottom: 1.6rem; }
+.subs-layout.open { grid-template-columns: minmax(0, 1fr) 380px; }
+.subs-table { display: flex; flex-direction: column; min-width: 0; }
+.srow {
+  display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 18px;
+  gap: 1rem; align-items: center; width: 100%; padding: 0.7rem 0.85rem; text-align: left; font: inherit; font-size: 0.86rem; color: inherit;
+  background: transparent; border: none; border-top: 1px solid rgba(212, 118, 78, 0.1); border-radius: 8px; cursor: pointer;
 }
-.sub-filters button:hover { color: var(--text-primary); }
-.sub-filters button.on { background: var(--terre-cuite); color: #fff; border-color: transparent; }
-.sub-filters b { margin-left: 0.25rem; }
-.sub-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin: 1.3rem 0 0.5rem; font-size: 1rem; }
-.sub-list { display: flex; flex-direction: column; gap: 0.5rem; }
-.sub-row {
-  display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(120px, 0.9fr) minmax(150px, 1.2fr) minmax(120px, 0.9fr) minmax(130px, 1fr) minmax(0, 1.3fr);
-  gap: 0.5rem 1rem; align-items: start; padding: 0.7rem 0.9rem; border-radius: 12px;
-  background: var(--bg-card); border: 1px solid var(--glass-border);
+.srow:hover { background: rgba(255, 255, 255, 0.045); }
+.srow.sel { background: rgba(212, 118, 78, 0.12); box-shadow: inset 3px 0 0 var(--terre-cuite); }
+.srow.ended { opacity: 0.6; }
+.srow.shead { cursor: default; border-top: none; padding-block: 0.4rem 0.55rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+.srow.shead:hover { background: transparent; }
+.srow .who { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+.who-text, .srow .cell { display: flex; flex-direction: column; min-width: 0; }
+.srow .name, .sc-title .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name.missing { color: var(--mandarine); font-style: italic; }
+.srow .sub, .sc-title .sub { font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow .line { display: flex; align-items: center; gap: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strong { font-weight: 600; }
+.sub.late { color: #ff8a80; }
+.sub.paid { color: var(--sauge); }
+.chev { color: var(--text-secondary); }
+.head { width: 32px; height: 32px; flex: none; border-radius: 5px; image-rendering: pixelated; background: var(--bg-lighter); }
+.head.big { width: 52px; height: 52px; border-radius: 8px; }
+.head.none { display: grid; place-items: center; color: var(--mandarine); font-weight: 700; border: 1px dashed rgba(242, 166, 90, 0.5); }
+.tdot, .sdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; margin-right: 0.1rem; }
+.tdot[data-tier='Patron'] { background: #e8a030; }
+.tdot[data-tier='Bienfaiteur'] { background: #55c8d8; }
+.tdot[data-tier='Mecene'] { background: var(--sauge); }
+.sdot[data-s='ok'] { background: var(--sauge); }
+.sdot[data-s='warn'] { background: var(--mandarine); }
+.sdot[data-s='off'] { background: #8c7e74; }
+.st-warn { color: var(--mandarine); }
+.st-off { color: var(--text-secondary); }
+.empty { padding: 1.2rem 0.85rem; }
+.sub-card {
+  position: sticky; top: 76px; display: flex; flex-direction: column; gap: 1.1rem; padding: 1.2rem;
+  border-radius: 14px; background: var(--bg-lighter); border: 1px solid rgba(212, 118, 78, 0.18); max-height: calc(100vh - 96px); overflow: auto;
 }
-.sub-row.ended { opacity: 0.7; }
-.sub-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; font-size: 0.88rem; }
-.sub-row .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
-.sub-row .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.sub-row .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sub-row .link-form input { width: 100%; max-width: 9rem; }
-@media (max-width: 1100px) { .sub-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .sub-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sc-head { display: flex; align-items: flex-start; gap: 0.8rem; }
+.sc-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.sc-title .name { font-size: 1.1rem; }
+.sc-title .sub { display: flex; align-items: center; gap: 0.4rem; }
+.icon-btn { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(212, 118, 78, 0.22); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.icon-btn:hover { color: var(--text-primary); border-color: var(--terre-cuite); }
+.icon-btn.sm { width: 26px; height: 26px; border-radius: 6px; }
+.sc-alert { display: flex; flex-direction: column; gap: 0.55rem; margin: 0; padding: 0.75rem 0.85rem; border-radius: 10px; font-size: 0.82rem; color: var(--mandarine); background: rgba(242, 166, 90, 0.08); border: 1px solid rgba(242, 166, 90, 0.35); }
+.sc-link { display: flex; gap: 0.5rem; }
+.sc-link input { flex: 1; min-width: 0; }
+.sub-card h3 { margin: 0 0 0.55rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+.sub-card dl { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); row-gap: 0.45rem; font-size: 0.84rem; }
+.sub-card dt { color: var(--text-secondary); }
+.sub-card dd { margin: 0; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; min-width: 0; }
+.sub-card dd.wrap { overflow-wrap: anywhere; }
+.sub-card .idline code { font-size: 0.76rem; }
+.pay-line { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(212, 118, 78, 0.1); font-size: 0.84rem; }
+.sc-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+.sc-actions .btn { justify-content: center; }
+@media (max-width: 1180px) {
+  .subs-layout.open { grid-template-columns: minmax(0, 1fr) 340px; }
+  .srow { grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.2fr) 18px; }
+  .srow > :nth-child(5) { display: none; }
+}
+@media (max-width: 900px) {
+  .subs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the card covers the screen; the list stays underneath */
+  .subs-layout.open { grid-template-columns: minmax(0, 1fr); }
+  .sub-card { position: fixed; inset: 0; z-index: 50; top: 0; max-height: none; border-radius: 0; }
+}
+@media (max-width: 640px) {
+  .srow { grid-template-columns: minmax(0, 1fr) auto; }
+  .srow.shead { display: none; }
+  .srow > :nth-child(2), .srow > :nth-child(3), .srow > :nth-child(5), .srow .chev { display: none; }
+  .srow > :nth-child(4) { text-align: right; }
+}
 .give-form { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
 .give-form h3 { margin: 0; }
 .give-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
