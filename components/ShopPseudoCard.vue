@@ -82,13 +82,23 @@ function onPseudoInput() {
   }, 450)
 }
 
+// the browser puts back the last pseudo by itself on a reload (form restore, no input event): read it, or the cards
+// stay as for a new buyer while the field shows a pseudo
+function syncRestored() {
+  const v = document.querySelector<HTMLInputElement>('#pseudo-input')?.value.trim() ?? ''
+  if (v && v !== pseudo.value) { pseudo.value = v; onPseudoInput() }
+}
+
 onMounted(() => {
+  setTimeout(syncRestored, 300)
+  window.addEventListener('pageshow', syncRestored)
   // in-game / launcher link: /boutique?pseudo=Steve fills the field (and picks a grade with &grade=mecene)
   const q = String(route.query.pseudo ?? '')
   if (!pseudo.value && SHOP_PSEUDO_RE.test(q)) { pseudo.value = q; onPseudoInput() }
   const g = String(route.query.grade ?? '')
   if (['mecene', 'bienfaiteur', 'patron'].includes(g)) grade.value = g
 })
+onBeforeUnmount(() => window.removeEventListener('pageshow', syncRestored))
 </script>
 
 <style scoped>
