@@ -2,6 +2,8 @@ import { promises as fs } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import type { PayPalTxn } from './paypal'
 import type { Store } from './gradeOrders'
+// explicit: the auto-import dropped it once (dashboard "PLAN_TIERS is not defined", 2026-12-10)
+import { PLAN_TIERS } from './gradeOrders'
 import type { ShopPack } from './shopPacks'
 
 // Admin dashboard figures: PayPal transaction history (Transaction Search API, cached month by month in
