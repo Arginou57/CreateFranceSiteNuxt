@@ -276,7 +276,10 @@
                     <div class="id">{{ s.id }}</div>
                   </td>
                   <td><span class="tier-chip" :data-tier="s.tier">{{ s.tier }}</span> <span class="muted small">{{ eur(s.price) }}</span></td>
-                  <td><span class="status" :data-status="s.status">{{ STATUS[s.status] || s.status }}</span>
+                  <td><span class="status" :data-status="s.status">{{ s.upgradedTo ? 'Remplacé (montée de grade)' : STATUS[s.status] || s.status }}</span>
+                    <div v-if="s.upgradedFrom" class="small up-note">↑ montée depuis {{ s.upgradedFrom }}</div>
+                    <div v-if="s.upgradedTo" class="small muted">par {{ s.upgradedTo }}</div>
+                    <div v-if="s.upgradeIssue" class="small error">montée à vérifier : {{ s.upgradeIssue === 'payer' ? 'autre compte PayPal' : s.upgradeIssue === 'cancel' ? 'ancien abonnement non résilié' : s.upgradeIssue }}</div>
                     <span v-if="s.unpaid" class="status" data-status="SUSPENDED">Impayé</span></td>
                   <td>{{ date(s.since) }}</td>
                   <td class="num">{{ s.months }}</td>
@@ -968,6 +971,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .status[data-status='CANCELLED'], .status[data-status='EXPIRED'] { color: #ff8a80; border-color: rgba(255, 138, 128, 0.4); }
 .status[data-status='SUSPENDED'], .status[data-status='PENDING'] { color: var(--mandarine); border-color: rgba(242, 166, 90, 0.45); }
 .link-form { display: flex; gap: 0.3rem; }
+.up-note { color: var(--sauge); font-weight: 600; }
 .give-form { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
 .give-form h3 { margin: 0; }
 .give-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }

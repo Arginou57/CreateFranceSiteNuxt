@@ -242,6 +242,8 @@ export async function dashboard(force = false) {
     }
     perSub.set(p.sub, a)
   }
+  const upFrom = new Map<string, string>() // new subscription -> grade it was upgraded from
+  for (const r of Object.values(store.subs)) if (r.upgradedTo) upFrom.set(r.upgradedTo, PLAN_TIERS[r.planId]?.name ?? r.planId)
   const rank: Record<string, number> = { ACTIVE: 0, SUSPENDED: 1, APPROVED: 2, APPROVAL_PENDING: 3, CANCELLED: 4, EXPIRED: 5 }
   const subscribers = [...subIds].map((id) => {
     const r = store.subs[id]
@@ -260,6 +262,10 @@ export async function dashboard(force = false) {
       nextBilling: r?.status === 'ACTIVE' ? r?.nextBilling ?? null : null,
       payerName: r?.payerName ?? null,
       payerEmail: r?.payerEmail ?? null,
+      // grade upgrades (server/utils/gradeUpgrade.ts): the old subscription points to the new one
+      upgradedTo: r?.upgradedTo ?? null,
+      upgradedFrom: upFrom.get(id) ?? null,
+      upgradeIssue: r?.upgradeIssue ?? null,
       unpaid: !!r?.unpaid,
     }
   }).sort((x, y) => (rank[x.status] ?? 9) - (rank[y.status] ?? 9) || y.price - x.price || (x.since ?? '').localeCompare(y.since ?? ''))
