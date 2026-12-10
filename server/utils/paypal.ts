@@ -64,6 +64,7 @@ export async function getSubscription(id: string): Promise<PayPalSubscription | 
 export interface PayPalOrder {
   id: string
   status: string // CREATED, APPROVED, COMPLETED...
+  payer?: { name?: { given_name?: string; surname?: string } }
   purchase_units?: {
     custom_id?: string
     payments?: { captures?: { id: string; status: string; amount?: { value?: string; currency_code?: string }; create_time?: string;
@@ -99,13 +100,26 @@ export async function createOrder(o: { amount: string; name: string; description
   return ((await res.json()) as PayPalOrder).id
 }
 
-/** Captures an approved order; an order already captured is read back instead (replay of the browser call). */
-export async function captureOrder(id: string): Promise<PayPalOrder | null> {
+/**
+ * Captures an approved order; an order already captured is read back instead (replay of the browser call).
+ * When PayPal refuses the capture (422: INSTRUMENT_DECLINED, PAYER_ACTION_REQUIRED, PAYEE_ACCOUNT_RESTRICTED...), the
+ * order is read back with the refusal in `captureIssue`: no money was taken (owner 2026-12-10: a buyer was shown "PayPal
+ * still validating" while nothing had been captured, and the reason was lost).
+ */
+export async function captureOrder(id: string): Promise<(PayPalOrder & { captureIssue?: string }) | null> {
   const res = await ordersCall('POST', `/v2/checkout/orders/${encodeURIComponent(id)}/capture`, {})
   if (res.ok) return (await res.json()) as PayPalOrder
   if (res.status === 404) return null
-  if (res.status === 422) return getOrder(id) // ORDER_ALREADY_CAPTURED or not approved: the order tells
-  throw new Error(`PayPal capture ${id}: HTTP ${res.status}`)
+  if (res.status === 422) {
+    const j: any = await res.json().catch(() => ({}))
+    const issue = String(j?.details?.[0]?.issue ?? j?.name ?? 'UNPROCESSABLE_ENTITY')
+    if (issue !== 'ORDER_ALREADY_CAPTURED') {
+      console.warn(`[shop] capture ${id} refused by PayPal: ${issue} - ${j?.details?.[0]?.description ?? j?.message ?? ''} (debug_id ${j?.debug_id ?? '?'})`)
+    }
+    const order = await getOrder(id)
+    return order && issue !== 'ORDER_ALREADY_CAPTURED' ? { ...order, captureIssue: issue } : order
+  }
+  throw new Error(`PayPal capture ${id}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`)
 }
 
 export async function getOrder(id: string): Promise<PayPalOrder | null> {

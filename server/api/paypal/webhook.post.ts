@@ -60,6 +60,19 @@ export default defineEventHandler(async (event) => {
     return { ok: true }
   }
 
+  // shop pack held or refused by PayPal (only sent if these events are ticked on the webhook): the owner is told
+  if (type === 'PAYMENT.CAPTURE.PENDING' || type === 'PAYMENT.CAPTURE.DENIED') {
+    const orderId = res.supplementary_data?.related_ids?.order_id
+    const order = orderId ? await getOrder(orderId) : null
+    const shop = parseShopCustomId(order?.purchase_units?.[0]?.custom_id)
+    if (shop) {
+      await notifyDiscord(type === 'PAYMENT.CAPTURE.PENDING'
+        ? `⏳ Boutique : paiement de **${shop.pseudo}** (${shopPackLabel(shop.pack)}) retenu par PayPal (${res.status_details?.reason ?? 'en attente'}) : livré quand PayPal le libère (${orderId})`
+        : `⚠️ Boutique : paiement de **${shop.pseudo}** (${shopPackLabel(shop.pack)}) refusé par PayPal : rien n'est livré (${orderId})`)
+    }
+    return { ok: true }
+  }
+
   if (type === 'PAYMENT.SALE.REFUNDED' || type === 'PAYMENT.SALE.REVERSED') {
     // refund: resource = the refund (sale_id); reversal: resource = the sale itself
     const rec = await revokeForSale(res.sale_id ?? res.id, type)

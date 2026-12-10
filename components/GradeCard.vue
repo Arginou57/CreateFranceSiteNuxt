@@ -94,10 +94,7 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
-const pseudo = useState('grade-pseudo', () => '')
-const pseudoError = useState('grade-pseudo-error', () => false)
-const consent = useState('grade-consent', () => false)
-const consentError = useState('grade-consent-error', () => false)
+const { pseudo } = useShopState()
 // shown in place of the PayPal button once the subscription is approved (no browser alert)
 const thanks = ref('')
 const thanksName = ref('')
@@ -172,16 +169,8 @@ onMounted(() => {
       style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
       // no pseudo, no payment: the field is highlighted and the PayPal window does not open
       onClick: (_d: any, actions: any) => {
-        if (!PSEUDO_RE.test(pseudo.value)) {
-          pseudoError.value = true
-          document.querySelector('.pseudo-field input')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-          return actions.reject()
-        }
-        if (!consent.value) { // adult, or a parent's agreement (a PayPal account is for adults)
-          consentError.value = true
-          document.querySelector('.consent')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-          return actions.reject()
-        }
+        // pseudo + adult / parent box of the shop's pseudo card (components/ShopPseudoCard.vue)
+        if (!shopBuyerReady()) return actions.reject()
         const why = giftProblem() // Patron during an offer: who receives the Mecene must be chosen first
         if (why) { giftError.value = why; return actions.reject() }
         return actions.resolve()
@@ -372,7 +361,8 @@ onBeforeUnmount(() => stopObserving())
     padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--c-paper-200);
 }
 
-@media (max-width: 1199px) and (min-width: 960px) {
+/* narrow cards (the grid of GradesSection is a size container: next to the shop's pseudo card, or a mid-size screen) */
+@container grades (max-width: 900px) and (min-width: 600px) {
     .card-header, .perks-list, .card-foot { padding-inline: var(--space-4); }
     .offer-ribbon { margin-inline: calc(-1 * var(--space-4)); }
     .card-scene { height: 280px; }
@@ -382,7 +372,7 @@ onBeforeUnmount(() => stopObserving())
     .card-header, .perks-list, .card-foot { padding-inline: var(--space-4); }
     .offer-ribbon { margin-inline: calc(-1 * var(--space-4)); }
 }
-@media (max-width: 1023px) and (min-width: 960px) {
+@container grades (max-width: 860px) and (min-width: 600px) {
     /* three narrow cards: the badge goes under the name instead of squeezing it */
     .title-row { flex-wrap: wrap; }
     .popular-badge { margin-left: 0; order: 3; }

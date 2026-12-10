@@ -853,11 +853,61 @@
       "meta": "Java 1.21.1 · NeoForge · Windows and Linux launcher"
     }
   },
+  "shop3": {
+    "lead": "Monthly ranks, resource bombs and Super keys. Everything is delivered in game automatically, even when you're offline.",
+    "featuredTitle": "Featured",
+    "mostChosen": "Most chosen",
+    "new": "New",
+    "see": "See",
+    "featured": {
+      "patron": {
+        "kind": "Rank",
+        "name": "Patron",
+        "desc": "3 bombs a month, /spawn and /fly"
+      },
+      "keys": {
+        "kind": "Super keys",
+        "name": "3 + 1 free",
+        "desc": "that is €0.75 a Super key"
+      },
+      "bombs": {
+        "kind": "Resource bombs",
+        "name": "3 Small + 1 free",
+        "desc": "+25 % for the whole server"
+      }
+    },
+    "tabsLabel": "Shop sections",
+    "tabs": {
+      "grades": "Ranks",
+      "bombes": "Bombs",
+      "superclefs": "Super keys"
+    },
+    "from": "from {price}",
+    "fromMonth": "from {price} / month",
+    "pillFor": "For",
+    "pillMissing": "Enter your Minecraft username",
+    "pseudoTitle": "Your username",
+    "pseudoLead": "The Minecraft username that receives your purchases. Asked only once for the whole shop.",
+    "pseudoHint": "Everything is delivered in game automatically, even offline. To give a gift, enter that player's username.",
+    "pseudoMissing": "Enter your Minecraft username first.",
+    "consent": "I am 18 or older, or I have a parent's agreement for my purchases.",
+    "choice": "Your choice",
+    "quantity": "Pick the quantity",
+    "keysPacksLabel": "Pick your Super key pack",
+    "keysContentsLink": "What's inside the crate?",
+    "goodDeal": "Good deal",
+    "immediate": "I ask for my purchase to be delivered in game at once, before the end of the 14-day withdrawal period.",
+    "waiverError": "Tick both boxes above: the purchase is delivered in game at once.",
+    "waiversNote": "Asked only once for the bombs and the Super keys.",
+    "payFailed": "The payment did not go through: PayPal refused it and nothing was charged. Try again, or pick another way to pay. Reference: {id}",
+    "payError": "PayPal could not complete the payment. Nothing was charged: try again in a moment.",
+    "bombsLead": "A boost for the whole server for 30 minutes. You buy a power; the kind (fishing, loot, XP or ores) is chosen in game when you set the bomb off."
+  },
   "shop2": {
     "goalSoon": "This month's goal will be published soon",
     "seo": {
-      "title": "Create France shop: ranks and resource bombs",
-      "description": "Ranks from €2.99/month and resource bombs from €0.99, delivered in game even offline. Cancel anytime and help keep the Create France server online."
+      "title": "Create France shop: ranks, bombs and Super keys",
+      "description": "Ranks from €2.99/month, resource bombs and Super keys from €0.99, delivered in game even offline. Help keep the Create France server online."
     },
     "hero": {
       "eyebrowSupport": "Support Create France · 100% optional",

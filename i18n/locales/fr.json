@@ -853,11 +853,61 @@
       "meta": "Java 1.21.1 · NeoForge · launcher pour Windows et Linux"
     }
   },
+  "shop3": {
+    "lead": "Grades mensuels, bombes de ressources et Super clefs. Tout est livré en jeu automatiquement, même si tu n'es pas connecté.",
+    "featuredTitle": "À la une",
+    "mostChosen": "Le plus choisi",
+    "new": "Nouveau",
+    "see": "Voir",
+    "featured": {
+      "patron": {
+        "kind": "Grade",
+        "name": "Patron",
+        "desc": "3 bombes par mois, /spawn et /fly"
+      },
+      "keys": {
+        "kind": "Super clefs",
+        "name": "3 + 1 offerte",
+        "desc": "soit 0,75 € la Super clef"
+      },
+      "bombs": {
+        "kind": "Bombes de ressources",
+        "name": "3 Petites + 1 offerte",
+        "desc": "+25 % pour tout le serveur"
+      }
+    },
+    "tabsLabel": "Rayons de la boutique",
+    "tabs": {
+      "grades": "Grades",
+      "bombes": "Bombes",
+      "superclefs": "Super clefs"
+    },
+    "from": "dès {price}",
+    "fromMonth": "dès {price} / mois",
+    "pillFor": "Pour",
+    "pillMissing": "Indique ton pseudo Minecraft",
+    "pseudoTitle": "Ton pseudo",
+    "pseudoLead": "Le pseudo Minecraft qui reçoit tes achats. Demandé une seule fois pour toute la boutique.",
+    "pseudoHint": "Tout est livré en jeu automatiquement, même hors ligne. Pour offrir, entre le pseudo du joueur.",
+    "pseudoMissing": "Indique d'abord ton pseudo Minecraft.",
+    "consent": "J'ai 18 ans ou plus, ou l'accord d'un parent pour mes achats.",
+    "choice": "Ton choix",
+    "quantity": "Choisis la quantité",
+    "keysPacksLabel": "Choisis ton pack de Super clefs",
+    "keysContentsLink": "Que contient la caisse ?",
+    "goodDeal": "Bon plan",
+    "immediate": "Je demande la livraison immédiate de mon achat en jeu, avant la fin du délai de rétractation de 14 jours.",
+    "waiverError": "Cochez les deux cases ci-dessus : l'achat est livré tout de suite en jeu.",
+    "waiversNote": "Demandé une seule fois pour les bombes et les Super clefs.",
+    "payFailed": "Le paiement n'a pas abouti : PayPal l'a refusé et aucun montant n'a été prélevé. Réessaie, ou choisis un autre moyen de paiement. Référence : {id}",
+    "payError": "PayPal n'a pas pu terminer le paiement. Rien n'a été prélevé : réessaie dans un instant.",
+    "bombsLead": "Un boost pour tout le serveur pendant 30 minutes. Tu achètes une puissance ; le type (pêche, butin, XP ou minerais) se choisit en jeu au moment de lancer la bombe."
+  },
   "shop2": {
     "goalSoon": "Objectif du mois bientôt publié",
     "seo": {
-      "title": "Boutique Create France : grades et bombes de ressources",
-      "description": "Grades dès 2,99 €/mois et bombes de ressources dès 0,99 €, livrés en jeu même hors ligne. Résiliable à tout moment : soutiens le serveur Create France."
+      "title": "Boutique Create France : grades, bombes et Super clefs",
+      "description": "Grades dès 2,99 €/mois, bombes de ressources et Super clefs dès 0,99 €, livrés en jeu même hors ligne. Soutiens le serveur Create France."
     },
     "hero": {
       "eyebrowSupport": "Soutenir Create France · 100 % facultatif",
