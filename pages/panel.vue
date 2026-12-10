@@ -896,7 +896,6 @@ function subState(s: any): { key: string; label: string } {
   if (s.upgradedTo) return { key: 'off', label: 'Remplacé' }
   if (s.status !== 'ACTIVE') return { key: 'off', label: STATUS[s.status] || s.status }
   if (s.unpaid) return { key: 'warn', label: 'Impayé' }
-  if (!s.pseudo) return { key: 'warn', label: 'Actif · pseudo à lier' }
   return { key: 'ok', label: 'Actif' }
 }
 function renewLabel(s: any): string {
