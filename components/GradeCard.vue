@@ -200,7 +200,7 @@ const displayPrice = computed(() => (locale.value === 'en' ? props.price : props
 onMounted(() => {
   if (props.slug === 'patron' && promo.value === null) $fetch<any>('/api/promo').then((r) => (promo.value = r)).catch(() => {})
   const selector = `#paypal-button-container-${props.planId}`
-  const renderPayPal = () => loadPayPal().then((paypal) => {
+  const renderPayPal = () => loadPayPal(locale.value).then((paypal) => {
     paypal.Buttons({
       style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
       // no pseudo, no payment: the field is highlighted and the PayPal window does not open

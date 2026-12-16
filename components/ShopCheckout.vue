@@ -41,7 +41,7 @@ const props = defineProps<{
   item: string // what is bought, as shown: "3 Super clefs + 1 offerte"
   price: string // shown price: "2,99 €"
 }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { pseudo, consent, immediate, waiver, waiverError } = useShopState()
 const pseudoOk = computed(() => SHOP_PSEUDO_RE.test(pseudo.value))
 const thanks = ref('')
@@ -66,7 +66,7 @@ onMounted(() => {
   if (!box.value) return
   const el = box.value
   stop = whenShown(el, () => {
-    loadPayPalOrders().then((sdk) => {
+    loadPayPalOrders(locale.value).then((sdk) => {
       sdk.Buttons({
         style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'pay', height: 45 },
         onClick: (_d: any, actions: any) => {
