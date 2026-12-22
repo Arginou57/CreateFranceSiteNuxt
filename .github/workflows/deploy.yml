@@ -16,13 +16,11 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd /var/www/createfrance
-            git checkout -- package-lock.json
-            /var/www/createfrance/deploy.sh
             export NUXT_CURSEFORGE_API_KEY='${{ secrets.NUXT_CURSEFORGE_API_KEY }}'
             export NUXT_PAYPAL_CLIENT_SECRET='${{ secrets.NUXT_PAYPAL_CLIENT_SECRET }}'
             export NUXT_PAYPAL_WEBHOOK_ID='${{ secrets.NUXT_PAYPAL_WEBHOOK_ID }}'
             export NUXT_RANKS_TOKEN='${{ secrets.NUXT_RANKS_TOKEN }}'
             export NUXT_DISCORD_GRADES_WEBHOOK='${{ secrets.NUXT_DISCORD_GRADES_WEBHOOK }}'
             export NUXT_ADMIN_PASSWORD='${{ secrets.NUXT_ADMIN_PASSWORD }}'
-            pm2 restart createfrance --update-env
+            # compte limite cfdeploy : ne peut lancer que ce script (git pull, build, pm2 restart)
+            sudo /usr/local/sbin/deploy-createfrance
