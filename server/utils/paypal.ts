@@ -177,6 +177,23 @@ export async function verifyWebhook(headers: Record<string, string | undefined>,
   return j.verification_status === 'SUCCESS'
 }
 
+/** Payments of one subscription, up to date at once (unlike the Transaction Search below, a few hours late). */
+export async function subscriptionTransactions(id: string, start: Date, end: Date) {
+  const q = new URLSearchParams({ start_time: start.toISOString(), end_time: end.toISOString() })
+  const res = await ordersCall('GET', `/v1/billing/subscriptions/${encodeURIComponent(id)}/transactions?${q}`)
+  if (res.status === 404) return []
+  if (!res.ok) throw new Error(`PayPal subscription transactions ${id}: HTTP ${res.status}`)
+  const j: any = await res.json()
+  return ((j.transactions ?? []) as any[]).map((t) => ({
+    id: String(t.id),
+    status: String(t.status ?? ''), // COMPLETED, DECLINED, PARTIALLY_REFUNDED, PENDING, REFUNDED, FAILED
+    time: String(t.time),
+    gross: Number(t.amount_with_breakdown?.gross_amount?.value ?? 0),
+    fee: Math.abs(Number(t.amount_with_breakdown?.fee_amount?.value ?? 0)),
+    currency: String(t.amount_with_breakdown?.gross_amount?.currency_code ?? 'EUR'),
+  }))
+}
+
 export interface PayPalTxn {
   id: string
   time: string

@@ -91,6 +91,13 @@ export function syncTransactions(force = false): Promise<void> {
   return syncing
 }
 
+/** Subscriptions paid since a date according to PayPal's history (server/utils/paymentCheck.ts). */
+export async function recentSubRefs(since: number): Promise<string[]> {
+  const c = await load()
+  return [...new Set(Object.values(c.months).flatMap((m) => m.txns)
+    .filter((t) => t.ref?.startsWith('I-') && t.status === 'S' && t.gross > 0 && Date.parse(t.time) >= since).map((t) => t.ref!))]
+}
+
 /** Subscription a transaction belongs to: its own I-... reference, or (refund) the one of the payment it refunds. */
 function subOf(t: PayPalTxn, byId: Map<string, PayPalTxn>): string | null {
   if (t.ref?.startsWith('I-')) return t.ref
@@ -306,6 +313,8 @@ export async function dashboard(force = false) {
     byTier,
     unlinked: active.filter((s) => !s.pseudo).length,
     subscribers,
+    owedBombs: owedBombs(store),
+    paymentCheck: paymentCheckState(store),
     pendingCommands: commands.filter((x) => !x.doneAt).length,
     commands: commands.slice(0, 30),
     ranksLastPoll: lastRanksPoll || null,

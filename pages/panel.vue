@@ -271,7 +271,27 @@
                   <span class="todo-line"><span>Paiements en échec (PayPal réessaie)</span><strong>{{ subStats.unpaid }}</strong></span>
                   <span v-if="subStats.issues" class="todo-line"><span>Montées de grade à vérifier</span><strong>{{ subStats.issues }}</strong></span>
                   <span class="todo-line" :class="{ off: !failedDeliveries }"><span>Livraisons en jeu en échec ce mois-ci</span><strong>{{ failedDeliveries }}</strong></span>
+                  <span class="todo-line" :class="{ off: !owed.length }"><span>Paiements sans toutes leurs bombes</span><strong>{{ owed.length }}</strong></span>
                   <span class="muted small">Un même abonné peut être sur plusieurs lignes.</span>
+                </section>
+
+                <!-- grade payments whose bombs did not reach the game (server/utils/paymentCheck.ts) -->
+                <section v-if="owed.length || owedMsg || data.paymentCheck.missed" class="d-card todo">
+                  <h3>Bombes non livrées · {{ owed.length }}</h3>
+                  <p v-if="data.paymentCheck.missed" class="small d-warn owed-text">PayPal ne prévient plus le site : {{ data.paymentCheck.missed }} paiement(s) retrouvé(s) par la vérification automatique depuis le {{ data.paymentCheck.lastWebhookPayment ? dateTime(data.paymentCheck.lastWebhookPayment) : '—' }}. Le webhook PayPal est à réparer.</p>
+                  <div v-for="o in owed" :key="o.sale" class="owed">
+                    <button type="button" class="owed-who" @click="openSub(o.sub)"><strong>{{ o.pseudo || o.payer || o.sub }}</strong> <span class="muted">· {{ o.tier }} payé le {{ dateTime(o.time) }}</span></button>
+                    <span class="small">Il manque : {{ o.missing.join(', ') }}</span>
+                    <span v-if="o.failed" class="small error">Échec en jeu : {{ o.failed }}</span>
+                    <span v-if="!o.active" class="small d-warn">Abonnement arrêté : vérifie qu'il n'a pas été remboursé</span>
+                    <div class="owed-acts">
+                      <button v-if="o.pseudo" type="button" class="btn small primary" :disabled="!!settling" @click="settle(o, 'send')">Envoyer</button>
+                      <span v-else class="small d-warn">Pseudo à lier d'abord</span>
+                      <button type="button" class="btn small" :disabled="!!settling" @click="settle(o, 'given')">Déjà donné</button>
+                    </div>
+                  </div>
+                  <p v-if="owed.length" class="muted small owed-text">Avant d'envoyer, vérifie que le staff ne les a pas déjà données en jeu.</p>
+                  <p v-if="owedMsg" class="banner" :class="owedMsg.ok ? 'ok' : 'bad'">{{ owedMsg.text }}</p>
                 </section>
 
                 <section class="d-card">
@@ -730,6 +750,25 @@ async function give() {
   }
 }
 
+// grade payments whose bombs are missing: sent now, or noted as given by hand (server/api/admin/bombs.post.ts)
+const owed = computed<any[]>(() => (data.value?.owedBombs ?? []).filter((o: any) => !o.pending)) // pending: on their way
+const settling = ref('')
+const owedMsg = ref<{ ok: boolean; text: string } | null>(null)
+async function settle(o: any, how: 'send' | 'given') {
+  owedMsg.value = null
+  settling.value = o.sale
+  try {
+    await $fetch('/api/admin/bombs', { method: 'POST', body: { sale: o.sale, how } })
+    const who = o.pseudo || o.payer || o.sub
+    owedMsg.value = { ok: true, text: how === 'send' ? `Bombes de ${who} envoyées : en jeu d'ici 2 minutes.` : `Bombes de ${who} notées déjà données.` }
+    await load(false)
+  } catch (e) {
+    owedMsg.value = { ok: false, text: errText(e) }
+  } finally {
+    settling.value = ''
+  }
+}
+
 const errText = (e: any) => e?.data?.statusMessage || e?.statusMessage || e?.message || 'Erreur'
 
 onMounted(async () => {
@@ -1139,7 +1178,7 @@ function openSub(id: string) {
 }
 // what to do
 const failedDeliveries = computed(() => (data.value?.commands ?? []).filter((c: any) => c.doneAt && c.ok === false && sameMonth(c.doneAt)).length)
-const todoTotal = computed(() => subStats.value.todo + failedDeliveries.value) // same subscribers as the « À traiter » view
+const todoTotal = computed(() => subStats.value.todo + failedDeliveries.value + owed.value.length) // same subscribers as the « À traiter » view
 // recent activity: payments, upgrades, refunds, shop purchases, failed deliveries
 const feed = computed(() => {
   const ev: { key: string; t: number; text: string; color: string }[] = []
@@ -1428,6 +1467,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .d-card.todo.calm h3 { color: inherit; }
 .todo-line { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; }
 .todo-line.off { color: var(--text-secondary); }
+.owed { display: flex; flex-direction: column; gap: 0.3rem; padding-bottom: 0.7rem; border-bottom: 1px solid rgba(242, 166, 90, 0.25); }
+.owed-who { padding: 0; border: none; background: none; color: inherit; font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.owed-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.owed-text { margin: 0; }
 .srv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; font-size: 0.74rem; color: var(--text-secondary); }
 .srv > span { display: flex; flex-direction: column; gap: 0.15rem; }
 .srv-v { display: flex; align-items: center; gap: 0.35rem; font-size: 0.92rem; font-weight: 600; color: var(--text-primary); }

@@ -59,6 +59,7 @@ export interface PaymentRecord {
   currency: string
   kind: 'payment' | 'refund' | 'reversal'
   pseudo?: string // shop pack: who it was bought for
+  source?: 'webhook' | 'check' // who told us (subscriptions): PayPal, or our own check (server/utils/paymentCheck.ts)
   item?: string // one-time shop pack (server/utils/shopPacks.ts), counted as income like the subscriptions
 }
 

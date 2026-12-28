@@ -38,20 +38,14 @@ export default defineEventHandler(async (event) => {
   }
 
   if (type === 'PAYMENT.SALE.COMPLETED' && res.billing_agreement_id) {
-    await recordPayment({
+    const done = await handleSubPayment({
       id: res.id, sub: res.billing_agreement_id, time: res.create_time ?? new Date().toISOString(),
       gross: Number(res.amount?.total ?? 0), fee: Math.abs(Number(res.transaction_fee?.value ?? 0)),
-      currency: res.amount?.currency ?? 'EUR', kind: 'payment',
-    })
-    const out = await syncSubscription(res.billing_agreement_id, type, { sale: res.id })
+      currency: res.amount?.currency ?? 'EUR',
+    }, 'webhook')
+    if (!done) return { ok: true }
+    const { out, gift } = done
     if (out.ok) await tell(type, out.rec, !!out.queued, res.amount?.total, res.amount?.currency)
-    // grade upgrade: this payment is the prorated difference; only the bombs the new grade adds, no Christmas gift
-    const isFee = await upgradeFeeBombs(res.billing_agreement_id, res.id, res.amount?.total ?? 0)
-    // every payment of an upgrade subscription may finish it (a fee seen late, or the first regular month)
-    await finishUpgrade(res.billing_agreement_id, isFee)
-    if (isFee) return { ok: true }
-    await maybeBomb(res.billing_agreement_id, res.id) // every grade: its bomb of the month (power by grade), set off in game
-    const gift = await maybeGift(res.billing_agreement_id, res.id, res.create_time ?? new Date().toISOString())
     if (gift) {
       await notifyDiscord(`🎁 Noël : **${gift.pseudo}** offre 1 mois de Mécène à ${gift.friend ? `**${gift.friend}**` : 'un ami (à choisir en jeu : /rank parrain <pseudo>)'}`)
     }
