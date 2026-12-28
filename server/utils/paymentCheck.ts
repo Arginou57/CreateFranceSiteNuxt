@@ -30,10 +30,13 @@ function twinOf(s: Store, p: SubPayment): PaymentRecord | undefined {
 /**
  * A completed payment of a grade subscription, seen by the webhook or found by the check: records it, renews the grade,
  * gives the bombs of the month (and the Christmas gift). Safe to replay: every command has the payment id.
- * null = already handled under another id. perks false = grade only, the bombs are left to the owner (panel).
+ * null = already handled (under another id, or left to the owner in the panel). perks false = grade only, the bombs are left to the owner (panel).
  */
 export async function handleSubPayment(p: SubPayment, source: 'webhook' | 'check', perks = true) {
   if (await readStore((s) => !!twinOf(s, p))) return null
+  // found by the check before the feature existed: its bombs are the owner's decision (panel), a webhook PayPal sends
+  // again days later must not add them on top of the ones the staff gave by hand (the grade was already sent)
+  if (source === 'webhook' && Date.parse(p.time) < AUTO_FROM && await readStore((s) => s.payments[p.id]?.source === 'check')) return null
   await recordPayment({ ...p, kind: 'payment', source })
   const out = await syncSubscription(p.sub, 'PAYMENT.SALE.COMPLETED', { sale: p.id })
   if (!perks) {
